@@ -9,6 +9,9 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const pic = (src, cls = '') => { const i = el('img', cls); i.src = src + VER; i.alt = ''; return i; };
 const button = (text, cls, fn, off = false) => { const b = el('button', cls, text); b.type = 'button'; b.disabled = off; b.onclick = fn; return b; };
 const DESKTOP = window.chrome?.webview, HOST = DESKTOP ? Number(new URLSearchParams(location.search).get('host')) || 1 : 0; // 桌面版程式的版本，0 是一般瀏覽器
+// 程式（exe）的版本：1.3 以後會自己報，之前的從網址分辨
+const ARGS = new URLSearchParams(location.search), PROGRAM = !DESKTOP ? '' : ARGS.get('app') || (HOST < 2 ? '1.0' : ARGS.has('t') ? '1.2' : '1.1'), TITLE = `幼稚園遊戲站 v${VERSION}`;
+$('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '');
 const TABS = { games: GAMES, tools: TOOLS }, find = id => [...GAMES, ...TOOLS].find(x => x.id === id);
 let tab = 'games', picked = { games: '', tools: '' }, helper = null, playing = null;
 
@@ -54,7 +57,7 @@ function page() {
   let main, more = [], rows = [], note = '', bad = '';
   if (game) {
     let p = null; try { p = g.progress?.(); } catch {}
-    main = button(S.last[g.id] ? '繼續玩' : '開始玩', 'go', () => play(g)); rows = [['上次玩', ago(S.last[g.id])], ['遊玩時間', S.last[g.id] ? spent(S.time[g.id]) : '0 分鐘'], ...(p ? [p] : [])];
+    main = button(S.last[g.id] ? '繼續玩' : '開始玩', 'go', () => play(g)); rows = [['上次玩', ago(S.last[g.id])], ['遊玩時間', S.last[g.id] ? spent(S.time[g.id]) : '0 分鐘'], ...(p ? [p] : []), ['版本', 'v' + g.version]];
   } else ({ main, more, rows, note, bad } = tool());
   for (const [k, v] of rows) { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); facts.append(d); }
   const star = button('★', 'star', () => { like(g); document.querySelector('.star').focus(); }); star.setAttribute('aria-pressed', on); star.title = on ? '取消最愛' : '加入最愛'; star.setAttribute('aria-label', star.title);
@@ -73,7 +76,7 @@ function newer(a, b) { const [x, y] = [a, b].map(v => v.split('.').map(Number));
 function outdated() { return !!(helper?.have && helper.latest && newer(helper.latest, helper.have)); }
 function tool() {
   const t = helper, old = outdated(), b = (name, cmd, cls = 'plain', off = false) => button(name, cls, () => DESKTOP.postMessage(cmd), off);
-  if (HOST < 2) return { rows: [], more: [], extra: [], note: HOST ? '這個平台版本太舊，請先下載平台 v1.1。' : '小工具要用桌面版平台才能打開。' };
+  if (HOST < 2) return { rows: [], more: [], extra: [], note: HOST ? `你的程式是 v${PROGRAM}，要換成 v1.2 以上才能用小工具。` : '小工具要用桌面版平台才能打開。' };
   if (!t) return { main: b('尋找中…', '', 'go', true), rows: [], more: [], extra: [] };
   const rows = [['你的版本', t.have ? 'v' + t.have : '還沒安裝'], ['最新版本', t.latest ? 'v' + t.latest : t.checking ? '檢查中…' : '查不到']];
   const main = t.busy ? b(t.have ? '更新中…' : '安裝中…', '', 'go', true) : !t.have ? b('安裝', 'tool-install', 'go') : old ? b('更新', 'tool-install', 'go warn') : t.running ? b('執行中', '', 'go', true) : b('打開', 'tool-open', 'go');
@@ -98,9 +101,9 @@ setInterval(() => { if (playing && !document.hidden) { S.time[playing] = (S.time
 function route() {
   const h = location.hash.slice(1), g = h.startsWith('play=') && GAMES.find(g => g.id === h.slice(5));
   $('play').hidden = !g; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
-  if (g) { S.last[g.id] = Date.now(); save(); picked.games = g.id; tab = 'games'; $('playName').textContent = document.title = g.name; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
+  if (g) { S.last[g.id] = Date.now(); save(); picked.games = g.id; tab = 'games'; $('playName').textContent = g.name; document.title = `${g.name}｜${TITLE}`; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
   if ($('frame').getAttribute('src')) $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停
-  document.title = '幼稚園遊戲站'; const to = TABS[h] ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch();
+  document.title = TITLE; const to = TABS[h] ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch();
 }
 $('back').onclick = () => { location.hash = 'games'; };
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); };

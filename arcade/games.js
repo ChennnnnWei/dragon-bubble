@@ -2,12 +2,14 @@
 //   id 英文代號（不能重複）、name 名稱、intro 介紹、tags 特色
 //   url 遊戲的 index.html 位置、icon 正方形圖示、cover 橫式大圖
 //   focus 可以不寫：大圖要對準的位置
+//   version 遊戲版本，改了遊戲就要加
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
+self.VERSION = '1.3'; // 平台版本，每次更新都要改，會顯示在標題旁邊
 self.GAMES = [
   {
-    id: 'dragon-bubble', name: '龍泡大亂鬥', url: 'dragon-bubble/index.html',
+    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '8', url: 'dragon-bubble/index.html',
     icon: 'img/dragon-bubble-icon.webp', cover: 'img/dragon-bubble-cover.webp', added: '2026-12-30',
     intro: '湊滿 4 顆同色龍珠就會消除，接出連鎖把石頭丟給對手。有 100 關劇情、10 位可以召喚的角色，還能和朋友連線。',
     tags: ['1 到 6 人', '可以連線', '100 關劇情'],

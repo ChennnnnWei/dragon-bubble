@@ -1,9 +1,9 @@
 {
- "version": 3,
+ "version": 4,
  "files": [
   {
    "path": "app.js",
-   "sha256": "91c39a3d61f05a3f3a07099a557b8541f283a9e89f2a3d9ba77f93c7f762c15f"
+   "sha256": "1e9773cd28423363db0b0ea45a702bc093871acc9cb792e88f958f48b859f2b3"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -12,7 +12,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "ab3bc8b33737c343019daf26a4fafc73af2dedf3f46c3bf083b8a5dc3e5786cd"
+   "sha256": "b77628b9d04be912965d9c5709862f59f36f0b497dc07ce8450f812f340b6db9"
   },
   {
    "path": "img/dragon-bubble-cover.webp",
@@ -32,11 +32,11 @@
   },
   {
    "path": "index.html",
-   "sha256": "7c97c4b80be3b2dfd1017d6786c3f968cc47c5c712d5b7b86944a5bb4011d2e6"
+   "sha256": "c3453df41a4d9e7d594b8a566c808f4ea44c6e279cd3a4d5b1d6f523b2cf122f"
   },
   {
    "path": "style.css",
-   "sha256": "38980d71e8cb72c813e80e26dec6e066118ea0bdd34361760c639dedfbbca878"
+   "sha256": "e41d8e2214370b740a090b115ba720789f56870435aa0420b8128995ea90c031"
   }
  ]
 }
