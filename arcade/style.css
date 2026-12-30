@@ -34,3 +34,6 @@ h2{margin:0 0 10px;font-size:19px;font-weight:700}
 header{height:52px}#logo{width:auto;padding-left:10px;gap:5px;font-size:16px}#logo svg{width:30px}nav{margin-left:auto}nav a{min-width:0;padding:0 9px;font-size:16px}#ver{font-size:13px}#foot{padding:4px 16px 20px}#update{position:fixed;z-index:2;left:12px;right:12px;bottom:12px;margin:0}
 .hero{height:auto}.hero img{height:170px}.hero::after{display:none}.txt{position:static;width:auto;padding:12px 16px}.txt h1{font-size:30px}.act{flex-wrap:wrap;gap:12px 20px;padding:14px 16px}.go{width:100%}dl{gap:6px 22px}.note{margin:14px 16px 0}.more{margin:14px 16px 0}
 #shelf,#newsBox{padding:18px 16px 0}#newsBox{padding-bottom:28px}#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}}
+#notice{position:fixed;z-index:3;right:20px;bottom:20px;width:min(360px,calc(100vw - 24px));padding:18px 20px;border-radius:8px;border-left:6px solid var(--warn);background:#404854;box-shadow:0 8px 28px #000a}#notice b{font-size:20px}#notice p{margin:4px 0 14px}#notice div{display:flex;gap:10px}#notice button{height:44px;padding:0 20px;border-radius:4px;background:#59636f;font-weight:700}#notice button:hover{background:#66717e}#notice #noticeGo{background:var(--warn);color:#14171b}
+#playNew{padding:0 12px;color:var(--warn);font-weight:700}
+@media(max-width:700px){#notice{right:12px;bottom:64px}}

@@ -11,7 +11,7 @@ const button = (text, cls, fn, off = false) => { const b = el('button', cls, tex
 const DESKTOP = window.chrome?.webview, HOST = DESKTOP ? Number(new URLSearchParams(location.search).get('host')) || 1 : 0; // 桌面版程式的版本，0 是一般瀏覽器
 // 程式（exe）的版本：1.3 以後會自己報，之前的從網址分辨
 const ARGS = new URLSearchParams(location.search), PROGRAM = !DESKTOP ? '' : ARGS.get('app') || (HOST < 2 ? '1.0' : ARGS.has('t') ? '1.2' : '1.1'), TITLE = `幼稚園遊戲站 v${VERSION}`;
-$('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '');
+$('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (PROGRAM && newer('1.4', PROGRAM) ? '（有新程式 v1.4，換了就不用重開也能更新）' : '');
 const TABS = { games: GAMES, tools: TOOLS }, find = id => [...GAMES, ...TOOLS].find(x => x.id === id);
 let tab = 'games', picked = { games: '', tools: '' }, helper = null, playing = null;
 
@@ -85,11 +85,32 @@ function tool() {
   return { main, more, extra, rows, note: old && !t.busy ? `小幫手需要更新：v${t.have} 可以更新到 v${t.latest}。` : '', bad: t.trouble || '' };
 }
 DESKTOP?.addEventListener('message', e => {
-  const m = String(e.data); if (m === 'update-ready') { $('update').hidden = false; return; }
+  const m = String(e.data); if (m === 'update-ready') { ready = true; notice(); return; }
+  if (m === 'update-failed') return; // 下次檢查會再試
   if (!m.startsWith('tool:') || m === 'tool:' + JSON.stringify(helper)) return;
   helper = JSON.parse(m.slice(5)); $('toolDot').hidden = !outdated(); if (tab === 'tools') draw();
 });
-$('update').onclick = () => DESKTOP?.postMessage('apply-update');
+
+// ---------- 更新提醒：開著時每 5 分鐘檢查一次，從別的視窗切回來也會檢查 ----------
+// 程式 v1.4 以後能直接下載，舊程式只在打開時下載，所以請使用者重開
+const NOW = Number(VER.slice(3)) || 0, PULL = !!PROGRAM && !newer('1.4', PROGRAM), FEED = 'https://chennnnnwei.github.io/dragon-bubble/arcade/update.json';
+let ready = false, latest = null, later = '', looked = 0;
+async function look() {
+  if (!DESKTOP || !NOW || Date.now() - looked < 6e4) return; looked = Date.now();
+  try {
+    const m = await (await fetch(`${FEED}?t=${looked}`, { cache: 'no-store' })).json(); if (!(m.version > NOW)) return;
+    latest = m; if (PULL) DESKTOP.postMessage('check-update'); else notice();
+  } catch {} // 沒有網路，下次再試
+}
+function notice() {
+  if (!ready && !(latest && !PULL)) return;
+  const id = `${ready}${latest?.version || ''}`; $('update').hidden = !ready; $('playNew').hidden = false;
+  $('noticeTitle').textContent = latest?.app ? `平台有新版 v${latest.app}` : '平台有新版'; $('noticeText').textContent = [latest?.note, ready ? '' : '請關掉平台再打開，就會下載新版。'].filter(Boolean).join(' ');
+  $('noticeGo').hidden = !ready; $('noticeNo').textContent = ready ? '晚點' : '知道了'; $('notice').hidden = !!playing || later === id; $('noticeNo').onclick = () => { later = id; $('notice').hidden = true; };
+}
+$('update').onclick = $('noticeGo').onclick = () => DESKTOP?.postMessage('apply-update');
+if (DESKTOP) { setTimeout(look, PULL ? 3000 : 9e4); setInterval(look, 3e5); addEventListener('focus', () => looked && look()); }
+
 const watch = () => { if (tab === 'tools' && !playing) askTool(); };
 setInterval(watch, 15000); setInterval(askTool, 18e5); addEventListener('focus', watch);
 
@@ -100,10 +121,10 @@ function play(g) {
 setInterval(() => { if (playing && !document.hidden) { S.time[playing] = (S.time[playing] || 0) + 10; S.last[playing] = Date.now(); save(); } }, 10000);
 function route() {
   const h = location.hash.slice(1), g = h.startsWith('play=') && GAMES.find(g => g.id === h.slice(5));
-  $('play').hidden = !g; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
+  $('play').hidden = !g; if (g) $('notice').hidden = true; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
   if (g) { S.last[g.id] = Date.now(); save(); picked.games = g.id; tab = 'games'; $('playName').textContent = g.name; document.title = `${g.name}｜${TITLE}`; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
   if ($('frame').getAttribute('src')) $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停
-  document.title = TITLE; const to = TABS[h] ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch();
+  document.title = TITLE; const to = TABS[h] ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice();
 }
 $('back').onclick = () => { location.hash = 'games'; };
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); };
