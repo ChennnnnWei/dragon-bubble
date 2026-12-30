@@ -1,7 +1,7 @@
 {
- "version": 16,
- "app": "1.15",
- "note": "平台和棋類重新設計：圓潤大字、分頁分得更清楚，「回平台」按鈕更明顯。",
+ "version": 17,
+ "app": "1.16",
+ "note": "平台、紙牌和棋類重新設計，全部換成圓潤大字，「回平台」按鈕和分頁更明顯。",
  "files": [
   {
    "path": "app.js",
@@ -33,7 +33,7 @@
   },
   {
    "path": "dragon-bubble/index.html",
-   "sha256": "24d4bc3bce67eda3e0cfffa5636eb85addbf74bbc95c2ba40e0cee047f88f7d7",
+   "sha256": "ca26103bc11ef57ff21eec84a3aff82c27996383fb21930355f9bdacbe27951a",
    "url": "../index.html"
   },
   {
@@ -46,11 +46,11 @@
   },
   {
    "path": "freecell/index.html",
-   "sha256": "0e354d07ee242bd337143dd60589b6ad8fbed0ef71918aed794f11d5fc46f6d7"
+   "sha256": "e11d9f834711f4598c9c4715355d9540248f8cdbdfcc2c022e556a727e4d7c69"
   },
   {
    "path": "games.js",
-   "sha256": "5d237bb2e100c598d981f403d14cda981cba679c1c2f911d890127451d7c3fee"
+   "sha256": "375c19c1b8d468d5b600d2714986e3776a35e778a02b23cd585d8f90606616bd"
   },
   {
    "path": "go/index.html",
@@ -62,7 +62,7 @@
   },
   {
    "path": "hearts/index.html",
-   "sha256": "84517f18f76b427844385a29f2086d19df9135a8e447ed91ca66d77b8786e04b"
+   "sha256": "3c55d9c502174729c75ede6c9f29ee8a29a313d47f7024e1dd3c5fcc63574d83"
   },
   {
    "path": "img/banqi-cover.webp",
@@ -122,11 +122,11 @@
   },
   {
    "path": "img/freecell-cover.webp",
-   "sha256": "4f789749d0da3a7590ac3bb857cb1e48251259ff5ea16c85495c5cc5bbf1c770"
+   "sha256": "11d3633cbf96a05d33375dd851b202ba1603f37eed4e4e7038043cfb1ce5c6b3"
   },
   {
    "path": "img/freecell-icon.webp",
-   "sha256": "fd5eabd5ce3e1c12fff32997ae1a803c27582b32f7d62c881cfb5fcd312d65de"
+   "sha256": "a640fd60bc4c2ff4990934a3f42102e51eff901fb2d44d7e10530c09f90a89e4"
   },
   {
    "path": "img/go-cover.webp",
@@ -146,11 +146,11 @@
   },
   {
    "path": "img/hearts-cover.webp",
-   "sha256": "c068efb6797d9b08b676e8ab51e1b2212f0681cf050dafd485a656da0d3838b1"
+   "sha256": "2b09f5391258a3c282ff8ca5e8c5d64128dc1535a78d01b7af2ff3cf5bf98be3"
   },
   {
    "path": "img/hearts-icon.webp",
-   "sha256": "f1640575bef45eb9e825c9414bc0497f8d54e35569f981f7b33bb9247ca3c891"
+   "sha256": "e75ddadd7c16a8c40b967004332ac4a4a734349f9b7952292d5983dd36ff2865"
   },
   {
    "path": "img/icon.png",
@@ -186,11 +186,11 @@
   },
   {
    "path": "img/minesweeper-cover.webp",
-   "sha256": "ff3271870f2736a1c5f5a840f0694f6bf948f040182e35a20911130b3fdc954d"
+   "sha256": "03be15b305042557b810ff5a6aad9fb187f895fd63771dcdf465a2fd198ef53b"
   },
   {
    "path": "img/minesweeper-icon.webp",
-   "sha256": "8590213133cbc75cdf65e75e4247ceed62b2311aa75445a89b0fe38bb08c8f51"
+   "sha256": "91700db212e8044b1e928043a2854a6df5347e8017dfa7fc486e906d27dfc81a"
   },
   {
    "path": "img/othello-cover.webp",
@@ -202,19 +202,19 @@
   },
   {
    "path": "img/solitaire-cover.webp",
-   "sha256": "e64525e5399f3f9894abcc28668dade37a1670f98530d9391aaff8e5d8a821e6"
+   "sha256": "af1dcf73a77167561da0a5cc84c35b4e2529d0c4039516dfad0be80ec0ae8422"
   },
   {
    "path": "img/solitaire-icon.webp",
-   "sha256": "21dbba1d4841cbf1240f3289e22e2f56cfe96d1c1ba348a43bd44ed1e82af0f1"
+   "sha256": "501cfce2ba97dc4f05a500614677911e36a4830ef272f6fa9ed75a7097f8539d"
   },
   {
    "path": "img/spider-cover.webp",
-   "sha256": "c0ace773729f94973594d1654de2e8ca9bc383ab50c050077d8822aa0a6e9e00"
+   "sha256": "02b1e0ff0e88a662791405f9525e70195344b664df5e2715855d2ccacb0e82e4"
   },
   {
    "path": "img/spider-icon.webp",
-   "sha256": "ff19dd0aa46f359e16f92779f19ee44afd6f8c01d5da13efdc7a0e34e8bb5db6"
+   "sha256": "75947dc97aa0887d54c71ce13c8f70f10b2ce2e8dfc00f680065ca04eca6583b"
   },
   {
    "path": "img/tad-helper-cover.webp",
@@ -234,7 +234,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "446a0f8541a23df74a87defe7141b18f1d5ab20ae10e31b69caf2877d06120d2"
+   "sha256": "8b87ffb02cff00228548cc192f30b77901eb38c6cdfd5fe6877e30ecbc313e1f"
   },
   {
    "path": "jungle/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "minesweeper/index.html",
-   "sha256": "45ee73ab676ca696d858378079433bcef48a797f92400bf5f9e474742098c4a7"
+   "sha256": "bf590fd7b2211d6a9a7247775cf8b5db2bb2d45c89516f736fb47bba64022ef5"
   },
   {
    "path": "othello/index.html",
@@ -250,11 +250,11 @@
   },
   {
    "path": "solitaire/index.html",
-   "sha256": "20d9d20ef1d8ed5cd7b54b09dcaabcb1a138fca78e06a15204ea941bea39230f"
+   "sha256": "c5f5207ee12de264b2a8ab3d98d43df07761f4bfa1b119b4a4372fba571d497a"
   },
   {
    "path": "spider/index.html",
-   "sha256": "6340d23e0777a1f24506a6c9096330edadbccb154f1a46c46516c61efc52ee13"
+   "sha256": "1577af84732a1d0b1307a430ad35379cf84ed49e5000447505e28af736a1a8b2"
   },
   {
    "path": "style.css",
