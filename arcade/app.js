@@ -70,7 +70,7 @@ function ago(t) { if (!t) return '還沒玩過'; const d = Math.round((new Date(
 function spent(s = 0) { return s < 60 ? '不到 1 分鐘' : s < 3600 ? `${Math.floor(s / 60)} 分鐘` : `${(s / 3600).toFixed(1)} 小時`; }
 function page() {
   const g = current(), game = isGame(g), hero = el('div', 'hero'), act = el('div', 'act'), facts = el('dl'), txt = el('div', 'txt'), tags = el('ul', 'tags'), on = S.fav.includes(g.id);
-  g.tags.forEach(t => tags.append(el('li', '', t))); txt.append(el('h1', '', g.name), el('p', '', g.intro), tags); const cover = pic(g.cover); if (g.focus) cover.style.objectPosition = g.focus; hero.append(cover, txt);
+  g.tags.forEach(t => tags.append(el('li', '', t))); txt.append(el('h1', '', g.name), el('p', '', g.intro), tags); const cover = pic(g.cover); if (g.focus) cover.style.objectPosition = g.focus; const shot = el('div', 'shot'); shot.append(cover); hero.append(txt, shot);
   let main, more = [], rows = [], note = '', bad = '';
   if (game) {
     let p = null; try { p = g.progress?.(); } catch {}

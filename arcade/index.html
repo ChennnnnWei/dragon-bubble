@@ -6,21 +6,20 @@
 <title>幼稚園遊戲站</title>
 <meta name="description" content="自製小遊戲的平台。">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="preload" href="font/round.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <div id="intro" hidden><i class="logos" aria-hidden="true"></i></div>
 <header>
-  <a id="logo" href="#"><i class="logos" aria-hidden="true"></i><span>幼稚園遊戲站</span><small id="ver"></small></a>
+  <a id="logo" href="#"><i class="logos" aria-hidden="true"></i><span id="name" role="img" aria-label="幼稚園遊戲站"><span>幼<i aria-hidden="true"><u>ㄧ</u><u>ㄡ</u><s>ˋ</s></i></span><span>稚<i aria-hidden="true"><u>ㄓ</u><s>ˋ</s></i></span><span>園<i aria-hidden="true"><u>ㄩ</u><u>ㄢ</u><s>ˊ</s></i></span><span>遊<i aria-hidden="true"><u>ㄧ</u><u>ㄡ</u><s>ˊ</s></i></span><span>戲<i aria-hidden="true"><u>ㄒ</u><u>ㄧ</u><s>ˋ</s></i></span><span>站<i aria-hidden="true"><u>ㄓ</u><u>ㄢ</u><s>ˋ</s></i></span></span><small id="ver"></small></a>
   <nav aria-label="主選單"><a href="#games" data-tab="games">遊戲</a><a href="#card" data-tab="card">紙牌/益智</a><a href="#board" data-tab="board">棋類</a><a href="#tools" data-tab="tools">小工具<i id="toolDot" hidden>更新</i></a></nav>
-  <label id="find" hidden><span class="sr">搜尋</span><input id="q" type="search" placeholder="搜尋" autocomplete="off"></label>
-  <button id="update" type="button" hidden>有新版，按這裡更新</button>
+  <button id="update" type="button" hidden>更新平台</button>
 </header>
 <div id="body">
   <main>
     <div id="page"></div>
-    <section id="shelf"><h2 id="heading"></h2><ul id="list"></ul></section>
+    <section id="shelf"><div class="top"><h2 id="heading"></h2><label id="find" hidden><span class="sr">搜尋</span><input id="q" type="search" placeholder="搜尋" autocomplete="off"></label></div><ul id="list"></ul></section>
     <section id="newsBox"><h2>更新消息</h2><ol id="news"></ol></section>
     <footer id="foot"></footer>
   </main>
@@ -28,10 +27,10 @@
 <div id="notice" role="status" hidden><b id="noticeTitle"></b><p id="noticeText"></p><div><button id="noticeGo" type="button">現在更新</button><button id="noticeNo" type="button"></button></div></div>
 <div id="menu" role="menu" hidden></div>
 <div id="play" hidden>
-  <div id="bar"><button id="back" type="button">‹ 回平台</button><b id="playName"></b><span id="playNew" hidden>有新版，離開遊戲就能更新</span><button id="full" type="button">全螢幕</button></div>
+  <div id="bar"><button id="back" type="button"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M14 2 1.5 13.2l2.7 3L6 14.6V25h6v-7h4v7h6V14.6l1.8 1.6 2.7-3z"/></svg>回平台</button><b id="playName"></b><div class="end"><span id="playNew" hidden>有新版，離開遊戲就能更新</span><button id="full" type="button">全螢幕</button></div></div>
   <iframe id="frame" title="遊戲" allow="autoplay; fullscreen; clipboard-write; gamepad"></iframe>
 </div>
-<script src="games.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="games.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

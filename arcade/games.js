@@ -7,8 +7,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
-self.VERSION = '1.14'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '新增「棋類」分頁：象棋、暗棋、五子棋、圍棋、西洋棋等 10 款，可以跟 5 級難度的電腦下。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.15'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '平台和棋類重新設計：圓潤大字、分頁分得更清楚，「回平台」按鈕更明顯。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 紙牌/益智共用的戰績
@@ -80,84 +80,104 @@ self.GAMES = [
     news: [{ date: '2026-12-31', title: '傷心小棧上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'xiangqi', name: '象棋', version: '1.0', url: 'xiangqi/index.html', cat: 'board',
+    id: 'xiangqi', name: '象棋', version: '1.1', url: 'xiangqi/index.html', cat: 'board',
     icon: 'img/xiangqi-icon.webp', cover: 'img/xiangqi-cover.webp', added: '2026-12-31',
     intro: '將死對方的將就贏。車馬砲一起進攻，也要顧好自己的帥。',
     tags: ['跟電腦下，5 級難度', '也能跟朋友下'],
     progress() { return beat('xiangqi'); },
-    news: [{ date: '2026-12-31', title: '象棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '象棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'banqi', name: '暗棋', version: '1.0', url: 'banqi/index.html', cat: 'board',
+    id: 'banqi', name: '暗棋', version: '1.1', url: 'banqi/index.html', cat: 'board',
     icon: 'img/banqi-icon.webp', cover: 'img/banqi-cover.webp', added: '2026-12-31',
     intro: '棋子全部蓋著，翻到什麼就用什麼。台灣規則，大的吃小的，卒可以吃將。',
     tags: ['跟電腦下，5 級難度', '一局約 10 分鐘'],
     progress() { return beat('banqi'); },
-    news: [{ date: '2026-12-31', title: '暗棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '暗棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'gomoku', name: '五子棋', version: '1.0', url: 'gomoku/index.html', cat: 'board',
+    id: 'gomoku', name: '五子棋', version: '1.1', url: 'gomoku/index.html', cat: 'board',
     icon: 'img/gomoku-icon.webp', cover: 'img/gomoku-cover.webp', added: '2026-12-31',
     intro: '輪流放棋子，先連成 5 顆就贏。規則簡單，但要一直算對方的下一步。',
     tags: ['跟電腦下，5 級難度', '一局約 5 分鐘'],
     progress() { return beat('gomoku'); },
-    news: [{ date: '2026-12-31', title: '五子棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '五子棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'go', name: '圍棋', version: '1.0', url: 'go/index.html', cat: 'board',
+    id: 'go', name: '圍棋', version: '1.1', url: 'go/index.html', cat: 'board',
     icon: 'img/go-icon.webp', cover: 'img/go-cover.webp', added: '2026-12-31',
     intro: '圍住比較多地盤的人贏。有 9 路、13 路和 19 路棋盤，結束時電腦會幫忙數子。',
     tags: ['跟電腦下，5 級難度', '3 種棋盤'],
     progress() { return beat('go'); },
-    news: [{ date: '2026-12-31', title: '圍棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '圍棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'chess', name: '西洋棋', version: '1.0', url: 'chess/index.html', cat: 'board',
+    id: 'chess', name: '西洋棋', version: '1.1', url: 'chess/index.html', cat: 'board',
     icon: 'img/chess-icon.webp', cover: 'img/chess-cover.webp', added: '2026-12-31',
     intro: '將死國王就贏。王車易位、吃過路兵和升變都有，兵走到底還能選要變成什麼。',
     tags: ['跟電腦下，5 級難度', '也能跟朋友下'],
     progress() { return beat('chess'); },
-    news: [{ date: '2026-12-31', title: '西洋棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '西洋棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'othello', name: '黑白棋', version: '1.0', url: 'othello/index.html', cat: 'board',
+    id: 'othello', name: '黑白棋', version: '1.1', url: 'othello/index.html', cat: 'board',
     icon: 'img/othello-icon.webp', cover: 'img/othello-cover.webp', added: '2026-12-31',
     intro: '把對方的棋夾在中間，全部翻成你的顏色。最後棋子多的人贏。',
     tags: ['跟電腦下，5 級難度', '一局約 5 分鐘'],
     progress() { return beat('othello'); },
-    news: [{ date: '2026-12-31', title: '黑白棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '黑白棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'chinese-checkers', name: '跳棋', version: '1.0', url: 'chinese-checkers/index.html', cat: 'board',
+    id: 'chinese-checkers', name: '跳棋', version: '1.1', url: 'chinese-checkers/index.html', cat: 'board',
     icon: 'img/chinese-checkers-icon.webp', cover: 'img/chinese-checkers-cover.webp', added: '2026-12-31',
     intro: '一路連跳，把 10 顆彈珠送到對面。可以 2 人、3 人或 6 人一起玩，空位由電腦補。',
     tags: ['跟電腦下，5 級難度', '2、3 或 6 人', '一局約 10 分鐘'],
     progress() { return beat('chinese-checkers'); },
-    news: [{ date: '2026-12-31', title: '跳棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '跳棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'checkers', name: '西洋跳棋', version: '1.0', url: 'checkers/index.html', cat: 'board',
+    id: 'checkers', name: '西洋跳棋', version: '1.1', url: 'checkers/index.html', cat: 'board',
     icon: 'img/checkers-icon.webp', cover: 'img/checkers-cover.webp', added: '2026-12-31',
     intro: '斜著走，跳過去就吃掉。能吃一定要吃，走到底會變成王。',
     tags: ['跟電腦下，5 級難度', '一局約 10 分鐘'],
     progress() { return beat('checkers'); },
-    news: [{ date: '2026-12-31', title: '西洋跳棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '西洋跳棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'jungle', name: '鬥獸棋', version: '1.0', url: 'jungle/index.html', cat: 'board',
+    id: 'jungle', name: '鬥獸棋', version: '1.1', url: 'jungle/index.html', cat: 'board',
     icon: 'img/jungle-icon.webp', cover: 'img/jungle-cover.webp', added: '2026-12-31',
     intro: '大象吃獅子，老鼠吃大象。跳過河、閃開陷阱，先走進對方獸穴就贏。',
     tags: ['跟電腦下，5 級難度', '一局約 10 分鐘'],
     progress() { return beat('jungle'); },
-    news: [{ date: '2026-12-31', title: '鬥獸棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '鬥獸棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'connect4', name: '四子棋', version: '1.0', url: 'connect4/index.html', cat: 'board',
+    id: 'connect4', name: '四子棋', version: '1.1', url: 'connect4/index.html', cat: 'board',
     icon: 'img/connect4-icon.webp', cover: 'img/connect4-cover.webp', added: '2026-12-31',
     intro: '棋子從上面掉下來，先連成 4 顆就贏。',
     tags: ['跟電腦下，5 級難度', '一局約 3 分鐘'],
     progress() { return beat('connect4'); },
-    news: [{ date: '2026-12-31', title: '四子棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+    news: [
+      { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
+      { date: '2026-12-31', title: '四子棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
 ];
 // 小工具是電腦上的程式，由桌面版平台負責尋找、打開和更新
