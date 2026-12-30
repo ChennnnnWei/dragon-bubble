@@ -1,0 +1,1770 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>桌邊毛絨探險隊</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#17102a; --bg2:#241740; --panel:#2b1d4d; --panel2:#35245e; --line:#4a3678;
+  --ink:#fff7e8; --muted:#cdbfe8; --gold:#ffcf5c; --orange:#ff9a3c; --pink:#ff7aa8;
+  --teal:#5ce0c3; --blue:#6db9ff; --red:#ff6b6b; --green:#8ee06b;
+  --radius:18px; --shadow:0 14px 34px rgba(0,0,0,.38);
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 15% -5%,rgba(255,154,60,.22),transparent 60%),
+    radial-gradient(900px 600px at 90% 0%,rgba(255,122,168,.16),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+  color:var(--ink); min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font-family:inherit;cursor:pointer;border:0;min-height:38px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1280px;margin:0 auto;padding:14px 16px 40px}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-badge{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#ff9a3c,#ff5c7a);display:grid;place-items:center;box-shadow:var(--shadow);flex:none}
+.logo h1{font-size:24px;margin:0;letter-spacing:.04em}
+.logo p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.resources{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.res{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;display:flex;gap:7px;align-items:center}
+.res .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.icon-btn{position:relative;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.icon-btn:hover{background:rgba(255,255,255,.14)}
+.badge{position:absolute;top:50%;right:7px;transform:translateY(-50%);background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+#mailBtn{padding-right:36px}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:300px 1fr 300px;gap:14px;align-items:start}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;margin:0 0 4px;letter-spacing:.05em}
+.panel .sub{color:var(--muted);font-size:12.5px;margin:0 0 12px;line-height:1.55}
+
+/* ---------- partners ---------- */
+.partner{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.05);border:2px solid transparent;border-radius:14px;padding:8px 10px;color:var(--ink);margin-bottom:8px;transition:border-color .15s,background .15s}
+.partner:hover{background:rgba(255,255,255,.1)}
+.partner.in-team{border-color:var(--gold);background:rgba(255,207,92,.1)}
+.partner.locked{opacity:.55}
+.partner .ava{width:50px;height:50px;flex:none}
+.partner .ava svg{width:100%;height:100%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.partner .info{flex:1;min-width:0}
+.partner .name{font-weight:800;font-size:15px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.partner .role{color:var(--muted);font-size:11.5px;margin-top:1px;white-space:nowrap}
+.partner .stats{font-size:12px;color:var(--gold);margin-top:2px;font-weight:700}
+.team-tag{background:var(--gold);color:#4a2c00;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
+.lock-tag{background:rgba(255,255,255,.14);color:var(--muted);font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.up-btn{background:linear-gradient(180deg,#ffb03c,#ff7a3c);color:#fff;font-weight:800;border-radius:11px;padding:8px 11px;font-size:12.5px;flex:none;line-height:1.35}
+.up-btn small{display:block;font-weight:600;font-size:11px;opacity:.92}
+.team-hint{font-size:12.5px;color:var(--muted);line-height:1.6;background:rgba(0,0,0,.22);border-radius:12px;padding:10px 12px}
+.team-hint b{color:var(--teal)}
+
+/* ---------- stage ---------- */
+.stage-panel{padding:0;overflow:hidden}
+.region-tabs{display:flex;gap:8px;padding:14px 16px 0;flex-wrap:wrap}
+.region-tab{flex:1;min-width:130px;background:rgba(255,255,255,.06);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:10px 12px;text-align:left}
+.region-tab.active{border-color:var(--orange);background:rgba(255,154,60,.14)}
+.region-tab .rt-name{font-weight:800;font-size:15px}
+.region-tab .rt-desc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.region-tab .rt-prog{font-size:12px;color:var(--gold);font-weight:700;margin-top:4px}
+.stage{position:relative;height:380px;margin:14px 16px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.stage svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.actor{position:absolute;bottom:52px;width:118px;text-align:center;transition:left .5s ease,transform .18s ease;z-index:3}
+.actor .sprite{width:104px;height:104px;margin:0 auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.actor .sprite svg{width:100%;height:100%}
+.actor .a-name{font-size:12.5px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.7);margin-top:2px}
+.hpbar{height:9px;background:rgba(0,0,0,.55);border-radius:999px;overflow:hidden;margin:4px 8px 0;border:1px solid rgba(255,255,255,.35)}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#8ee06b,#5ce0c3);border-radius:999px;transition:width .35s ease}
+.hpbar.enemy i{background:linear-gradient(90deg,#ff6b6b,#ff9a3c)}
+.actor.bob .sprite{animation:bob 1.15s ease-in-out infinite}
+.actor.bob:nth-child(2) .sprite{animation-delay:.18s}
+.actor.bob:nth-child(3) .sprite{animation-delay:.36s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.actor.lunge{transform:translateX(34px) scale(1.06)}
+.actor.hurt{animation:hurt .32s ease}
+@keyframes hurt{0%{transform:translateX(0)}30%{transform:translateX(-9px) rotate(-3deg)}65%{transform:translateX(6px)}100%{transform:translateX(0)}}
+.actor.enemy-actor{width:150px;bottom:58px}
+.actor.enemy-actor .sprite{width:138px;height:138px}
+.actor.enemy-actor.boss .sprite{width:190px;height:190px}
+.actor.enemy-actor.boss{width:200px;bottom:44px}
+.dmg{position:absolute;z-index:6;font-weight:900;font-size:21px;color:#ffe27a;text-shadow:0 2px 0 #a34d00,0 4px 12px rgba(0,0,0,.6);pointer-events:none;animation:dmgFloat 1s ease-out forwards}
+.dmg.crit{font-size:29px;color:#ff9a3c}
+.dmg.heal{color:#8ee06b;text-shadow:0 2px 0 #2c5c14,0 4px 12px rgba(0,0,0,.6)}
+.dmg.hurt-num{color:#ff8a8a;text-shadow:0 2px 0 #7a1414,0 4px 12px rgba(0,0,0,.6)}
+@keyframes dmgFloat{0%{opacity:0;transform:translateY(8px) scale(.7)}18%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:0;transform:translateY(-52px) scale(1)}}
+.stage-banner{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:7;background:rgba(20,10,40,.82);border:1.5px solid var(--gold);color:var(--gold);font-weight:900;font-size:17px;border-radius:999px;padding:9px 22px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.stage-banner.show{opacity:1}
+.stage-status{position:absolute;top:12px;left:12px;z-index:7;background:rgba(20,10,40,.72);border-radius:12px;padding:8px 13px;font-size:13px;font-weight:700;line-height:1.6}
+.stage-status .loot-line{color:var(--gold)}
+.controls{display:flex;flex-wrap:wrap;gap:9px;padding:14px 16px 16px;align-items:center}
+.btn{border-radius:14px;padding:12px 20px;font-weight:900;font-size:15.5px;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.3);transition:transform .12s,filter .12s}
+.btn:hover:not(:disabled){filter:brightness(1.1)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn-main{background:linear-gradient(180deg,#ffb03c,#ff6b3c);flex:1;min-width:170px;font-size:17px;padding:15px 20px}
+.btn-boss{background:linear-gradient(180deg,#b45cff,#7a3cff)}
+.btn-ghost{background:rgba(255,255,255,.08);border:1.5px solid var(--line);box-shadow:none;font-size:14px;padding:11px 15px}
+.btn-teal{background:linear-gradient(180deg,#2ec4a6,#1a9e82)}
+.journey-row{display:flex;gap:8px;padding:0 16px;flex-wrap:wrap;align-items:center}
+.journey-row .jr-label{font-size:13px;color:var(--muted);font-weight:700}
+.journey-chip{background:rgba(255,255,255,.06);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 13px;font-size:13.5px;font-weight:700;text-align:left}
+.journey-chip.active{border-color:var(--teal);background:rgba(92,224,195,.13)}
+.journey-chip small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:1px}
+.log{margin:0 16px 16px;background:rgba(0,0,0,.28);border-radius:14px;padding:11px 14px;height:118px;overflow-y:auto;font-size:13.5px;line-height:1.75;color:#e8ddff}
+.log .gold{color:var(--gold);font-weight:700}
+.log .teal{color:var(--teal);font-weight:700}
+.log .pink{color:var(--pink);font-weight:700}
+
+/* ---------- cards ---------- */
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.game-card{border-radius:14px;padding:11px 12px;border:2px solid var(--line);background:rgba(255,255,255,.045);min-height:104px;position:relative}
+.game-card.owned{border-color:#6b54a8;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+.game-card.r-rare.owned{border-color:var(--blue)}
+.game-card.r-epic.owned{border-color:var(--pink);box-shadow:0 0 16px rgba(255,122,168,.28)}
+.game-card.r-legend.owned{border-color:var(--gold);box-shadow:0 0 18px rgba(255,207,92,.35)}
+.game-card.not-owned{opacity:.5}
+.game-card .c-type{font-size:10.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.game-card .c-name{font-weight:900;font-size:15px;margin:3px 0}
+.game-card .c-desc{font-size:12px;color:var(--muted);line-height:1.55}
+.game-card .c-lv{position:absolute;top:9px;right:10px;background:rgba(0,0,0,.4);border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px;color:var(--gold)}
+.t-partner{color:var(--pink)} .t-common{color:var(--blue)} .t-journey{color:var(--teal)}
+.collection-bar{height:10px;background:rgba(0,0,0,.4);border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.collection-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--pink));transition:width .5s}
+.combo-list{font-size:13px;line-height:1.8;color:var(--muted)}
+.combo-list b{color:var(--ink)}
+.combo-list .on{color:var(--teal);font-weight:800}
+
+/* ---------- overlays / modals ---------- */
+.overlay{position:fixed;inset:0;background:rgba(12,6,28,.78);backdrop-filter:blur(4px);z-index:50;display:none;place-items:center;padding:16px;overflow-y:auto}
+.overlay.show{display:grid}
+.modal{background:linear-gradient(180deg,#3a2670,#2a1a52);border:2px solid #5d439c;border-radius:24px;padding:26px;max-width:640px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.55);text-align:center;margin:auto}
+.modal h2{margin:0 0 8px;font-size:26px}
+.modal .lead{color:var(--muted);line-height:1.7;margin:0 0 18px;font-size:15px}
+.chest-wrap{position:relative;width:210px;height:190px;margin:6px auto 4px}
+.chest-wrap svg{width:100%;height:100%}
+.chest-wrap.shaking{animation:shake .45s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-4px)}}
+.draw-count{font-size:44px;font-weight:900;color:var(--gold);text-shadow:0 3px 0 #a34d00;line-height:1.1}
+.draw-label{color:var(--muted);font-size:14px;margin-bottom:14px}
+.reward-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;min-height:40px}
+.chip{background:rgba(255,207,92,.14);border:1.5px solid var(--gold);color:#ffe9b0;border-radius:999px;padding:7px 15px;font-weight:800;font-size:14px;animation:chipIn .4s cubic-bezier(.2,1.6,.4,1) both}
+.chip.pink{background:rgba(255,122,168,.15);border-color:var(--pink);color:#ffd3e2}
+.chip.teal{background:rgba(92,224,195,.13);border-color:var(--teal);color:#c2f5e8}
+@keyframes chipIn{from{opacity:0;transform:translateY(16px) scale(.6)}to{opacity:1;transform:none}}
+.big-reveal{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.reveal-card{background:rgba(255,255,255,.07);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;width:158px;animation:chipIn .55s cubic-bezier(.2,1.6,.4,1) both}
+.reveal-card .ava{width:92px;height:92px;margin:0 auto}
+.reveal-card .ava svg{width:100%;height:100%}
+.reveal-card .r-name{font-weight:900;font-size:17px;margin-top:6px}
+.reveal-card .r-sub{color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.5}
+.choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.choice-card{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:2.5px solid var(--line);border-radius:18px;padding:18px 14px;color:var(--ink);text-align:center;transition:transform .15s,border-color .15s}
+.choice-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.choice-card .c-name{font-size:18px;font-weight:900;margin:6px 0}
+.choice-card .c-desc{font-size:13px;color:var(--muted);line-height:1.65}
+.choice-card .c-icon{width:58px;height:58px;margin:0 auto}
+.choice-card .c-icon svg{width:100%;height:100%}
+.loot-shower{font-size:19px;font-weight:900;line-height:2}
+.loot-shower .gold{color:var(--gold)} .loot-shower .teal{color:var(--teal)} .loot-shower .pink{color:var(--pink)}
+.mail-item{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:10px}
+.mail-item .m-info{flex:1}
+.mail-item .m-title{font-weight:800}
+.mail-item .m-desc{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.55}
+.journal{background:linear-gradient(180deg,#fff6e0,#ffe9c4);color:#4a2c14;border-radius:18px;padding:24px;text-align:left;line-height:1.9;font-size:15px;box-shadow:inset 0 0 0 2px #e8c98a}
+.journal h3{text-align:center;margin:0 0 6px;font-size:22px;letter-spacing:.14em}
+.journal .j-date{text-align:center;color:#9a7440;font-size:13px;margin-bottom:14px}
+.journal .j-row{display:flex;justify-content:space-between;border-bottom:1px dashed #dcb87e;padding:5px 2px}
+.journal .j-end{margin-top:14px;text-align:center;font-weight:700}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(680deg);opacity:.15}}
+.footer-note{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.8}
+.footer-note button{background:none;color:var(--muted);text-decoration:underline;font-size:12.5px;min-height:32px;padding:4px 8px}
+
+
+/* ---------- journey progress / lengths / card kinds ---------- */
+.journey-progress{padding:14px 16px 2px}
+.jp-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13.5px;color:var(--muted)}
+.jp-head b{color:var(--gold);font-size:15px}
+.jp-track{position:relative;height:13px;background:rgba(0,0,0,.42);border-radius:999px;margin:9px 2px 3px;border:1px solid var(--line)}
+.jp-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--pink),var(--gold));transition:width .6s ease;min-width:0}
+.jp-mark{position:absolute;top:-4px;width:3px;height:19px;border-radius:2px;background:#fff3d6;box-shadow:0 0 6px rgba(255,207,92,.8)}
+.jp-labels{position:relative;height:17px;font-size:11px;color:var(--muted)}
+.jp-labels span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.jp-labels span:first-child{transform:none}
+.jp-labels span:last-child{transform:translateX(-100%)}
+.length-row{display:flex;gap:8px;padding:12px 16px 0;flex-wrap:wrap;align-items:center}
+.length-row .lr-label{font-size:13px;color:var(--muted);font-weight:700}
+.length-chip{background:rgba(255,255,255,.06);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 13px;font-size:13.5px;font-weight:800;text-align:left}
+.length-chip small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:1px}
+.length-chip.active{border-color:var(--gold);background:rgba(255,207,92,.13)}
+.game-card.type-partner{border-radius:20px}
+.game-card.type-partner.owned{border-color:var(--pink);background:linear-gradient(180deg,rgba(255,122,168,.16),rgba(255,255,255,.03))}
+.game-card.type-common.owned{border-color:var(--blue);background:linear-gradient(180deg,rgba(109,185,255,.14),rgba(255,255,255,.03))}
+.game-card.type-journey{border-style:dashed}
+.game-card.type-journey.owned{border-color:var(--teal);background:linear-gradient(180deg,rgba(92,224,195,.14),rgba(255,255,255,.03))}
+.choice-card.type-partner{border-color:var(--pink)}
+.choice-card.type-common{border-color:var(--blue)}
+.choice-card.type-journey{border-color:var(--teal);border-style:dashed}
+.c-kind{display:inline-flex;align-items:center;gap:5px}
+.c-kind svg{width:15px;height:15px;flex:none}
+#autoBtn.active{border-color:var(--teal);color:var(--teal)}
+@media (max-width:1060px){
+  .layout{grid-template-columns:1fr 1fr}
+  .stage-col{grid-column:1/-1;order:-1}
+}
+@media (max-width:680px){
+  .layout{grid-template-columns:1fr}
+  .stage{height:320px}
+  .actor{width:70px;bottom:44px}
+  .actor .sprite{width:62px;height:62px}
+  .actor .a-name{font-size:11px}
+  .actor.enemy-actor{width:112px}
+  .actor.enemy-actor .sprite{width:104px;height:104px}
+  .actor.enemy-actor.boss{width:150px}
+  .actor.enemy-actor.boss .sprite{width:142px;height:142px}
+  .choice-row{grid-template-columns:1fr}
+  .logo h1{font-size:20px}
+  .modal{padding:20px 16px}
+  .draw-count{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .actor.bob .sprite,.chest-wrap.shaking{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="grad-adeng" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#6b5a8a"/><stop offset="55%" stop-color="#463a63"/><stop offset="100%" stop-color="#2e2645"/></radialGradient>
+<radialGradient id="grad-mochi" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#fff3e0"/><stop offset="100%" stop-color="#ecd9ba"/></radialGradient>
+<radialGradient id="grad-doupi" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="#f2c184"/><stop offset="60%" stop-color="#e0aa6e"/><stop offset="100%" stop-color="#bd813f"/></radialGradient>
+<radialGradient id="grad-alang" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="#bfe6ff"/><stop offset="60%" stop-color="#7ec3f2"/><stop offset="100%" stop-color="#4a96d8"/></radialGradient>
+<radialGradient id="grad-shanli" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="#ffe9c9"/><stop offset="60%" stop-color="#f2d5ae"/><stop offset="100%" stop-color="#d9ae7c"/></radialGradient>
+<radialGradient id="grad-huhu" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#f4efff"/><stop offset="100%" stop-color="#d9c8f5"/></radialGradient>
+</defs></svg>
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-badge" id="logoBadge"></div>
+      <div>
+        <h1>桌邊毛絨探險隊</h1>
+        <p>毛絨夥伴陪你逛夜市、爬山路，一里一里走完 170 里夜行旅程</p>
+      </div>
+    </div>
+    <div class="resources">
+      <span class="res"><span class="dot" style="background:#ffcf5c"></span><span id="resCoins">0</span> 金幣</span>
+      <span class="res"><span class="dot" style="background:#ff7aa8"></span><span id="resCotton">0</span> 星星棉花</span>
+      <span class="res"><span class="dot" style="background:#5ce0c3"></span>戰力 <span id="resPower">0</span></span>
+      <button class="icon-btn" id="mailBtn">每日信箱<span class="badge" id="mailBadge" style="display:none">0</span></button>
+      <button class="icon-btn" id="musicBtn">音樂：關</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- left: partners -->
+    <section class="panel">
+      <h2>探險夥伴</h2>
+      <p class="sub">點夥伴加入／離開小隊（出發 3 位）。升級用金幣與星星棉花，養成不綁時間。</p>
+      <div id="partnerList"></div>
+      <div class="team-hint" id="comboHint"></div>
+    </section>
+
+    <!-- center: stage -->
+    <section class="panel stage-panel stage-col">
+      <div class="journey-progress" id="journeyProgress"></div>
+      <div class="region-tabs" id="regionTabs"></div>
+      <div class="stage" id="stage">
+        <div id="sceneHolder"></div>
+        <div class="stage-status" id="stageStatus">小隊在桌邊待命中，選好夥伴就出發吧。</div>
+        <div class="stage-banner" id="stageBanner"></div>
+        <div id="actors"></div>
+      </div>
+      <div class="length-row" id="lengthRow"></div>
+      <div class="controls">
+        <button class="btn btn-main" id="expeditionBtn">派隊出發探索</button>
+        <button class="btn btn-boss" id="bossBtn">挑戰區域 Boss</button>
+        <button class="btn btn-ghost" id="speedBtn" style="display:none">速度 ×1</button>
+        <button class="btn btn-ghost" id="retreatBtn" style="display:none">先回來休息</button>
+        <button class="btn btn-ghost" id="autoBtn">自動續走：關</button>
+      </div>
+      <div class="journey-row" id="journeyRow"></div>
+      <div class="log" id="log" style="margin-top:14px"></div>
+    </section>
+
+    <!-- right: cards -->
+    <section class="panel">
+      <h2>卡牌收藏 <span id="collectionCount" style="color:var(--gold)"></span></h2>
+      <p class="sub">探索回來有機會三選一拿新卡；重複卡自動升星，效果直接生效，不用另外裝備。</p>
+      <div class="collection-bar"><i id="collectionBar" style="width:0%"></i></div>
+      <div class="card-grid" id="cardGrid"></div>
+      <h2 style="margin-top:18px">組合招式</h2>
+      <p class="sub">特定夥伴一起出發，戰鬥中會觸發組合技。</p>
+      <div class="combo-list" id="comboList"></div>
+    </section>
+  </div>
+
+  <p class="footer-note">
+    無體力、無每日任務、無限時絕版 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。<br>
+    <button id="journalBtn" style="display:none">重看夜行旅記</button>
+    <button id="resetBtn">重新開始新旅程（清除存檔）</button>
+  </p>
+</div>
+
+<!-- opening overlay -->
+<div class="overlay" id="openingOverlay">
+  <div class="modal">
+    <h2>歡迎來到桌邊毛絨探險隊</h2>
+    <p class="lead">一群毛絨夥伴住在你的桌面角落，準備出發逛台灣夜市、爬山路。<br>先收下迎新禮 — 開場直接送你 <b style="color:var(--gold)">1000 抽</b>，不用等、不用肝。</p>
+    <div class="chest-wrap" id="chestWrap"></div>
+    <div class="draw-count" id="drawCount">1000</div>
+    <div class="draw-label">迎新抽數（一次開完，爽快到底）</div>
+    <div class="reward-chips" id="openingChips"></div>
+    <div class="big-reveal" id="openingReveal"></div>
+    <button class="btn btn-main" id="openingBtn" style="min-width:240px">開啟 1000 抽迎新禮</button>
+  </div>
+</div>
+
+<!-- loot / choice overlay -->
+<div class="overlay" id="lootOverlay">
+  <div class="modal">
+    <h2 id="lootTitle">探險歸來</h2>
+    <p class="lead" id="lootLead"></p>
+    <div class="loot-shower" id="lootShower"></div>
+    <div id="choiceArea"></div>
+    <button class="btn btn-main" id="lootCloseBtn" style="min-width:200px;margin-top:8px">收下戰利品</button>
+  </div>
+</div>
+
+<!-- event choice overlay -->
+<div class="overlay" id="eventOverlay">
+  <div class="modal">
+    <h2 id="eventTitle">路上小插曲</h2>
+    <p class="lead" id="eventLead"></p>
+    <div class="choice-row" id="eventChoices" style="grid-template-columns:1fr 1fr"></div>
+  </div>
+</div>
+
+<!-- mail overlay -->
+<div class="overlay" id="mailOverlay">
+  <div class="modal">
+    <h2>每日信箱</h2>
+    <p class="lead">每天打開遊戲就有一份小禮物，7 天一輪、第七天有大禮包。斷簽不歸零、漏領會補上、沒領不過期，慢慢累積就好。</p>
+    <div id="mailList"></div>
+    <button class="btn btn-teal" id="claimAllBtn" style="margin:6px 4px">全部領取</button>
+    <button class="btn btn-ghost" id="mailCloseBtn" style="margin:6px 4px">關閉</button>
+  </div>
+</div>
+
+<!-- journal overlay -->
+<div class="overlay" id="journalOverlay">
+  <div class="modal">
+    <div class="journal" id="journalBody"></div>
+    <button class="btn btn-main" id="journalCopyBtn" style="margin:16px 4px 0">複製旅記文字（分享用）</button>
+    <button class="btn btn-ghost" id="journalCloseBtn" style="margin:16px 4px 0">關閉</button>
+  </div>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   桌邊毛絨探險隊 — 完整版
+   單一 HTML、無外部依賴、localStorage 存檔（相容原型存檔）
+   節奏：170 里旅程，短程 1 里／中程 2 里／長程 4 里，
+   一般玩家約 65 次回家走完全程，Boss 有里程＋等級門檻。
+   ============================================================ */
+
+/* ---------- 毛絨角色 SVG（程式繪製，無圖片檔） ---------- */
+function stitch(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(w/2)+'" fill="none" stroke="rgba(90,50,20,.35)" stroke-width="2.4" stroke-dasharray="5 5"/>';}
+function eyes(cx,cy,gap,r){r=r||5.5;return '<circle cx="'+(cx-gap)+'" cy="'+cy+'" r="'+r+'" fill="#33231a"/><circle cx="'+(cx+gap)+'" cy="'+cy+'" r="'+r+'" fill="#33231a"/>'
+  +'<circle cx="'+(cx-gap+2)+'" cy="'+(cy-2)+'" r="1.9" fill="#fff"/><circle cx="'+(cx+gap+2)+'" cy="'+(cy-2)+'" r="1.9" fill="#fff"/>';}
+function blush(cx,cy,gap){return '<ellipse cx="'+(cx-gap)+'" cy="'+cy+'" rx="8" ry="5" fill="rgba(255,120,150,.55)"/><ellipse cx="'+(cx+gap)+'" cy="'+cy+'" rx="8" ry="5" fill="rgba(255,120,150,.55)"/>';}
+function mouth(cx,cy){return '<path d="M '+(cx-6)+' '+cy+' Q '+cx+' '+(cy+6)+' '+(cx+6)+' '+cy+'" fill="none" stroke="#33231a" stroke-width="2.6" stroke-linecap="round"/>';}
+
+var ART = {
+  adeng: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<path d="M28 40 L20 10 L48 26 Z" fill="#37304a"/><path d="M92 40 L100 10 L72 26 Z" fill="#37304a"/>'
+    +'<path d="M30 34 L26 18 L42 27 Z" fill="#ff9a3c"/><path d="M90 34 L94 18 L78 27 Z" fill="#ff9a3c"/>'
+    +'<ellipse cx="60" cy="72" rx="42" ry="40" fill="url(#grad-adeng)"/><ellipse cx="44" cy="48" rx="17" ry="11" fill="rgba(255,255,255,.20)" transform="rotate(-24 44 48)"/>'
+    +'<ellipse cx="60" cy="64" rx="30" ry="27" fill="#57496e"/>'
+    +'<ellipse cx="60" cy="90" rx="24" ry="19" fill="#ffe3c4"/>'
+    +'<path d="M40 40 q4 7 0 13 M60 35 q4 7 0 13 M80 40 q4 7 0 13" stroke="#ff9a3c" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+    + eyes(60,62,15) + blush(60,74,27) + mouth(60,73)
+    +'<path d="M18 70 h14 M20 80 l13 -3 M102 70 H88 M100 80 l-13 -3" stroke="rgba(255,227,196,.55)" stroke-width="2.2" stroke-linecap="round"/>'
+    +'<line x1="60" y1="82" x2="60" y2="90" stroke="#8a5a2b" stroke-width="3"/>'
+    +'<circle cx="60" cy="101" r="16" fill="#ffcf5c" opacity=".38"/>'
+    +'<rect x="49" y="90" width="22" height="23" rx="10" fill="#ffd97a" stroke="#c47b1e" stroke-width="2.6"/>'
+    +'<path d="M55 91 q-3 11 0 21 M65 91 q3 11 0 21 M49 101 h22" stroke="#c47b1e" stroke-width="1.8" fill="none"/>'
+    + stitch(24,36,72,72) + '</svg>'; },
+  mochi: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<ellipse cx="26" cy="52" rx="13" ry="24" fill="#e8dcc8" transform="rotate(14 26 52)"/>'
+    +'<ellipse cx="94" cy="52" rx="13" ry="24" fill="#e8dcc8" transform="rotate(-14 94 52)"/>'
+    +'<ellipse cx="60" cy="70" rx="44" ry="41" fill="url(#grad-mochi)"/><ellipse cx="43" cy="46" rx="18" ry="11" fill="rgba(255,255,255,.65)" transform="rotate(-24 43 46)"/>'
+    +'<path d="M34 84 Q60 98 86 84 L80 108 Q60 116 40 108 Z" fill="#2c4a7c"/>'
+    +'<path d="M34 84 Q60 98 86 84" fill="none" stroke="#ffcf5c" stroke-width="3" stroke-dasharray="5 4"/>'
+    +'<circle cx="60" cy="99" r="5" fill="#ffcf5c"/>'
+    + eyes(60,60,15) + blush(60,72,28)
+    +'<ellipse cx="60" cy="71" rx="6.5" ry="5" fill="#5a4030"/><path d="M60 76 v4 M60 80 q-5 5 -10 2 M60 80 q5 5 10 2" stroke="#5a4030" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    +'<g><path d="M88 78 L112 78 L108 108 L92 108 Z" fill="#a97a4b"/>'
+    +'<path d="M94 78 L95 108 M104 78 L103 108" stroke="#7a5228" stroke-width="2.4"/>'
+    +'<rect x="87" y="84" width="26" height="5" rx="2" fill="#6b4423"/><rect x="89" y="99" width="22" height="5" rx="2" fill="#6b4423"/>'
+    +'<path d="M92 78 Q100 66 108 78" fill="none" stroke="#6b4423" stroke-width="3"/></g>'
+    + stitch(22,34,76,74) + '</svg>'; },
+  doupi: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<ellipse cx="42" cy="26" rx="11" ry="26" fill="#c98a4b" transform="rotate(-9 42 26)"/>'
+    +'<ellipse cx="78" cy="26" rx="11" ry="26" fill="#c98a4b" transform="rotate(9 78 26)"/>'
+    +'<ellipse cx="42" cy="28" rx="5.5" ry="18" fill="#ffe9d2" transform="rotate(-9 42 28)"/>'
+    +'<ellipse cx="78" cy="28" rx="5.5" ry="18" fill="#ffe9d2" transform="rotate(9 78 28)"/>'
+    +'<path d="M84 14 q13 -9 18 3 q-12 8 -18 -3" fill="#8ee06b"/><path d="M85 15 q8 1 16 2" stroke="#4d8a2e" stroke-width="2" fill="none"/>'
+    +'<ellipse cx="60" cy="76" rx="40" ry="36" fill="url(#grad-doupi)"/><ellipse cx="44" cy="54" rx="16" ry="10" fill="rgba(255,255,255,.35)" transform="rotate(-24 44 54)"/>'
+    +'<ellipse cx="60" cy="80" rx="30" ry="28" fill="#f7e3c2"/>'
+    +'<ellipse cx="60" cy="94" rx="22" ry="16" fill="#fff3df"/>'
+    + eyes(60,70,14) + blush(60,82,26)
+    +'<path d="M55 80 q5 -4 10 0 q-2 5 -5 5 q-3 0 -5 -5" fill="#ff8fab"/>'
+    +'<rect x="55" y="88" width="10" height="9" rx="2.5" fill="#fff" stroke="#d8c4a4" stroke-width="1.6"/>'
+    +'<path d="M34 66 L84 104" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/>'
+    +'<g><rect x="76" y="92" width="30" height="24" rx="7" fill="#b99a6b"/>'
+    +'<path d="M76 100 h30" stroke="#8a6f45" stroke-width="2.6" stroke-dasharray="4 3"/>'
+    +'<circle cx="91" cy="107" r="4" fill="#ffcf5c"/></g>'
+    + stitch(26,44,68,64) + '</svg>'; },
+  alang: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<ellipse cx="60" cy="72" rx="44" ry="39" fill="url(#grad-alang)"/><ellipse cx="43" cy="48" rx="18" ry="11" fill="rgba(255,255,255,.45)" transform="rotate(-24 43 48)"/>'
+    +'<ellipse cx="60" cy="88" rx="27" ry="21" fill="#e3f3ff"/>'
+    +'<path d="M18 78 q-13 4 -15 16 q13 3 20 -6 Z" fill="#5aa8e0"/><path d="M102 78 q13 4 15 16 q-13 3 -20 -6 Z" fill="#5aa8e0"/>'
+    +'<circle cx="38" cy="48" r="4" fill="rgba(255,255,255,.65)"/><circle cx="84" cy="42" r="5" fill="rgba(255,255,255,.5)"/><circle cx="90" cy="56" r="3.4" fill="rgba(255,255,255,.65)"/>'
+    + eyes(60,66,15) + blush(60,78,28) + mouth(60,77)
+    +'<path d="M46 34 q14 -12 28 0" stroke="#5aa8e0" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    + stitch(22,38,76,70) + '</svg>'; },
+  shanli: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<path d="M60 14 L70 34 L90 24 L92 46 L112 46 L102 64 L116 78 L98 86 L104 104 L82 100 L76 114 L60 102 L44 114 L38 100 L16 104 L22 86 L4 78 L18 64 L8 46 L28 46 L30 24 L50 34 Z" fill="#8a5a3b"/>'
+    +'<ellipse cx="60" cy="74" rx="34" ry="33" fill="url(#grad-shanli)"/><ellipse cx="47" cy="55" rx="13" ry="8" fill="rgba(255,255,255,.4)" transform="rotate(-24 47 55)"/>'
+    +'<ellipse cx="60" cy="90" rx="20" ry="15" fill="#fbe9cf"/>'
+    + eyes(60,68,13) + blush(60,80,23)
+    +'<ellipse cx="60" cy="79" rx="5.5" ry="4.4" fill="#5a4030"/>'+mouth(60,86)
+    +'<path d="M96 30 q12 -8 16 4 q-11 7 -16 -4" fill="#8ee06b"/><path d="M97 31 q7 1 14 3" stroke="#4d8a2e" stroke-width="2" fill="none"/>'
+    + stitch(32,46,56,60) + '</svg>'; },
+  huhu: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<circle cx="36" cy="34" r="14" fill="#e9ddff"/><circle cx="84" cy="34" r="14" fill="#e9ddff"/>'
+    +'<circle cx="36" cy="34" r="7" fill="#cbb4f5"/><circle cx="84" cy="34" r="7" fill="#cbb4f5"/>'
+    +'<ellipse cx="60" cy="72" rx="43" ry="40" fill="url(#grad-huhu)"/><ellipse cx="43" cy="48" rx="17" ry="11" fill="rgba(255,255,255,.7)" transform="rotate(-24 43 48)"/>'
+    +'<circle cx="26" cy="58" r="15" fill="#f4efff"/><circle cx="94" cy="58" r="15" fill="#f4efff"/><circle cx="60" cy="40" r="17" fill="#f4efff"/>'
+    +'<ellipse cx="60" cy="89" rx="24" ry="18" fill="#e4d6ff"/>'
+    +'<path d="M40 66 q5 -6 10 0 M70 66 q5 -6 10 0" stroke="#4a3566" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    + blush(60,78,27)
+    +'<ellipse cx="60" cy="74" rx="5.5" ry="4.2" fill="#7a5aa8"/>'+mouth(60,82)
+    +'<path d="M92 20 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 Z" fill="#ffcf5c"/>'
+    + stitch(24,36,72,72) + '</svg>'; },
+  /* enemies */
+  shadow: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<path d="M60 10 q34 4 38 40 q10 30 -8 48 q-6 -12 -14 -2 q-6 12 -16 0 q-10 12 -16 0 q-8 -10 -14 2 q-18 -18 -8 -48 q4 -36 38 -40Z" fill="#2c2145"/>'
+    +'<circle cx="44" cy="52" r="7" fill="#ffcf5c"/><circle cx="76" cy="52" r="7" fill="#ffcf5c"/>'
+    +'<circle cx="44" cy="52" r="3" fill="#33231a"/><circle cx="76" cy="52" r="3" fill="#33231a"/>'
+    +'<path d="M42 78 q18 12 36 0 l-5 9 -7 -6 -6 8 -6 -8 -7 6 Z" fill="#fff6ea"/>'
+    +'<path d="M22 44 q-14 10 -10 26 M98 44 q14 10 10 26" stroke="#2c2145" stroke-width="11" fill="none" stroke-linecap="round"/>'
+    +'</svg>'; },
+  rat: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<circle cx="34" cy="34" r="15" fill="#9a8fb0"/><circle cx="86" cy="34" r="15" fill="#9a8fb0"/>'
+    +'<circle cx="34" cy="34" r="8" fill="#ffb7c9"/><circle cx="86" cy="34" r="8" fill="#ffb7c9"/>'
+    +'<ellipse cx="60" cy="72" rx="42" ry="38" fill="#b3a8c9"/><ellipse cx="60" cy="89" rx="24" ry="18" fill="#e6dff2"/>'
+    + eyes(60,64,15,6) + '<ellipse cx="60" cy="78" rx="6" ry="4.6" fill="#ff8fab"/>'
+    +'<rect x="54" y="84" width="12" height="11" rx="3" fill="#fff" stroke="#c9bcd9" stroke-width="1.6"/>'
+    +'<path d="M100 92 q18 2 16 -14" stroke="#ffb7c9" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    +'</svg>'; },
+  crow: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<ellipse cx="60" cy="70" rx="38" ry="40" fill="#3a3f5c"/><ellipse cx="60" cy="88" rx="22" ry="19" fill="#565d82"/>'
+    +'<path d="M24 62 q-20 6 -16 28 q16 -2 22 -16 Z" fill="#2c3049"/><path d="M96 62 q20 6 16 28 q-16 -2 -22 -16 Z" fill="#2c3049"/>'
+    + eyes(60,58,14,6)
+    +'<path d="M48 70 L72 70 L60 88 Z" fill="#ffb03c"/>'
+    +'<path d="M46 32 q14 -14 28 0" stroke="#2c3049" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    +'</svg>'; },
+  stone: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<path d="M28 108 L20 52 L38 24 L66 14 L94 30 L102 66 L96 108 Z" fill="#7d8a99"/>'
+    +'<path d="M38 24 L52 58 L40 108 M94 30 L74 62 L86 108 M52 58 L74 62" stroke="#5d6a78" stroke-width="3.4" fill="none"/>'
+    +'<path d="M30 40 q10 -14 24 -10 q-4 12 -24 10 M78 22 q14 -6 20 6 q-12 6 -20 -6" fill="#6fae5a"/>'
+    +'<circle cx="46" cy="52" r="6.5" fill="#ffcf5c"/><circle cx="76" cy="52" r="6.5" fill="#ffcf5c"/>'
+    +'<circle cx="46" cy="52" r="2.8" fill="#33231a"/><circle cx="76" cy="52" r="2.8" fill="#33231a"/>'
+    +'<path d="M44 82 h34" stroke="#43505c" stroke-width="6" stroke-linecap="round"/>'
+    +'<path d="M20 66 q-14 8 -10 24 M102 66 q14 8 10 24" stroke="#7d8a99" stroke-width="13" fill="none" stroke-linecap="round"/>'
+    +'</svg>'; },
+  boar: function(){ return '<svg viewBox="0 0 120 120">'
+    +'<path d="M30 40 L24 16 L46 30 Z" fill="#8a6248"/><path d="M90 40 L96 16 L74 30 Z" fill="#8a6248"/>'
+    +'<ellipse cx="60" cy="72" rx="43" ry="39" fill="#a97a56"/><ellipse cx="60" cy="90" rx="25" ry="18" fill="#d9b48c"/>'
+    + eyes(60,62,16,6)
+    +'<ellipse cx="60" cy="82" rx="13" ry="10" fill="#e8a0a8"/><circle cx="55" cy="82" r="3" fill="#a85a64"/><circle cx="65" cy="82" r="3" fill="#a85a64"/>'
+    +'<path d="M38 92 q-4 10 4 14 M82 92 q4 10 -4 14" stroke="#fff6ea" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    +'</svg>'; },
+  chest: function(open){ return '<svg viewBox="0 0 200 180">'
+    + (open
+      ? '<path d="M30 78 Q100 8 170 78 L170 92 L30 92 Z" fill="#a35a2b"/><path d="M30 78 Q100 8 170 78" fill="none" stroke="#ffcf5c" stroke-width="7"/>'
+        +'<circle cx="100" cy="66" r="30" fill="#ffcf5c" opacity=".5"/><path d="M100 18 l6 16 16 2 -12 11 3 16 -13 -8 -13 8 3 -16 -12 -11 16 -2Z" fill="#ffcf5c"/>'
+      : '<path d="M30 92 Q100 22 170 92 Z" fill="#b96a33"/><path d="M30 92 Q100 22 170 92" fill="none" stroke="#ffcf5c" stroke-width="7"/>')
+    +'<rect x="26" y="90" width="148" height="72" rx="12" fill="#8a4b21"/>'
+    +'<rect x="26" y="90" width="148" height="16" fill="#a35a2b"/>'
+    +'<rect x="88" y="86" width="24" height="38" rx="7" fill="#ffcf5c" stroke="#c47b1e" stroke-width="3"/>'
+    +'<circle cx="100" cy="101" r="5.5" fill="#8a4b21"/><rect x="97.5" y="101" width="5" height="11" rx="2.5" fill="#8a4b21"/>'
+    +'<circle cx="52" cy="128" r="9" fill="#ffcf5c"/><circle cx="148" cy="128" r="9" fill="#ffcf5c"/>'
+    +'</svg>'; },
+  cardIcon: function(color){ return '<svg viewBox="0 0 80 80"><rect x="14" y="8" width="52" height="64" rx="10" fill="'+color+'" opacity=".9"/>'
+    +'<rect x="20" y="14" width="40" height="52" rx="7" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-dasharray="4 4"/>'
+    +'<path d="M40 24 l4.5 10 11 1.4 -8 7.6 2 10.8 -9.5 -5.3 -9.5 5.3 2 -10.8 -8 -7.6 11 -1.4Z" fill="#fff6ea"/></svg>'; },
+  lanternLogo: function(){ return '<svg viewBox="0 0 60 60" width="36" height="36"><line x1="30" y1="2" x2="30" y2="12" stroke="#fff6ea" stroke-width="3"/><ellipse cx="30" cy="32" rx="19" ry="20" fill="#fff6ea"/><path d="M18 16 q-6 16 0 32 M42 16 q6 16 0 32 M30 12 v40" stroke="#ff9a3c" stroke-width="2.6" fill="none"/><rect x="23" y="10" width="14" height="5" rx="2" fill="#7a3c14"/><rect x="23" y="49" width="14" height="5" rx="2" fill="#7a3c14"/><line x1="30" y1="54" x2="30" y2="59" stroke="#ffcf5c" stroke-width="3"/></svg>'; }
+};
+
+/* ---------- 場景背景 ---------- */
+function sceneSVG(region){
+  if(region==="mountain" || region==="finale"){
+    return '<svg class="scene" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid slice">'
+    +'<defs><linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131c3f"/><stop offset=".65" stop-color="#27406b"/><stop offset="1" stop-color="#3c5a7a"/></linearGradient></defs>'
+    +'<rect width="900" height="380" fill="url(#skyM)"/>'
+    + stars(46)
+    +'<circle cx="772" cy="64" r="34" fill="#fdf3d0"/><circle cx="758" cy="56" r="30" fill="#1b2a52" opacity=".35"/>'
+    +'<path d="M0 300 L170 130 L330 300 Z" fill="#22355c"/><path d="M150 165 L170 130 L192 165 L178 158 L170 170 L160 158Z" fill="#e8f0ff"/>'
+    +'<path d="M240 310 L450 100 L660 310 Z" fill="#2a4470"/><path d="M420 140 L450 100 L482 140 L462 130 L450 146 L436 130Z" fill="#e8f0ff"/>'
+    +'<path d="M560 305 L730 160 L900 305 Z" fill="#22355c"/>'
+    + pines([40,110,690,760,830],292)
+    +'<rect y="300" width="900" height="80" fill="#2e4a3a"/>'
+    +'<path d="M0 380 Q300 322 520 344 T900 336 L900 380 Z" fill="#3d5c46"/>'
+    +'<g><path d="M96 336 L140 292 L184 336 Z" fill="#ff9a3c"/><path d="M140 292 L140 336" stroke="#c46a1e" stroke-width="3"/><path d="M124 336 L140 310 L156 336Z" fill="#7a3c14"/></g>'
+    +'<g><circle cx="716" cy="330" r="17" fill="#ffb03c" opacity=".4"/><path d="M700 342 q16 -26 32 0 q-16 8 -32 0" fill="#ff7a3c"/><path d="M708 342 q8 -16 16 0 q-8 5 -16 0" fill="#ffcf5c"/></g>'
+    + fireflies(16)
+    +'<g fill="rgba(230,240,255,.16)"><ellipse cx="220" cy="238" rx="230" ry="20"/><ellipse cx="640" cy="196" rx="260" ry="17"/><ellipse cx="420" cy="282" rx="300" ry="15"/></g>'
+    +'</svg>';
+  }
+  return '<svg class="scene" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid slice">'
+  +'<defs><linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241040"/><stop offset=".6" stop-color="#4a2060"/><stop offset="1" stop-color="#7a3355"/></linearGradient></defs>'
+  +'<rect width="900" height="380" fill="url(#skyN)"/>'
+  + stars(34)
+  +'<circle cx="96" cy="58" r="27" fill="#fdf3d0"/>'
+  +'<g fill="#2e1848"><rect x="0" y="150" width="120" height="170"/><rect x="130" y="110" width="100" height="210"/><rect x="660" y="120" width="110" height="200"/><rect x="780" y="160" width="120" height="160"/></g>'
+  + windows()
+  +'<path d="M-10 96 Q450 168 910 84" stroke="rgba(255,230,180,.55)" stroke-width="2.4" fill="none"/>'
+  + lanternRow()
+  + stall(28,"#ff5c7a") + stall(700,"#2ec4a6")
+  +'<rect y="312" width="900" height="68" fill="#3a2150"/>'
+  +'<path d="M0 380 Q300 330 560 350 T900 342 L900 380Z" fill="#4a2a63"/>'
+  +'<g fill="rgba(255,207,92,.5)"><ellipse cx="240" cy="352" rx="70" ry="8"/><ellipse cx="560" cy="360" rx="90" ry="9"/></g>'
+  +'<g fill="none" stroke="rgba(255,240,220,.4)" stroke-width="5" stroke-linecap="round"><path d="M90 196 q-12 -22 2 -40 q12 -16 2 -32"/><path d="M790 196 q-12 -22 2 -40 q12 -16 2 -32"/><path d="M450 250 q-10 -18 2 -34"/></g>'
+  +'<g fill="rgba(255,180,90,.14)"><ellipse cx="114" cy="262" rx="150" ry="60"/><ellipse cx="786" cy="262" rx="150" ry="60"/></g>'
+  +'</svg>';
+}
+function stars(n){var s="",seed=7;for(var i=0;i<n;i++){seed=(seed*37+11)%997;var x=seed%900;seed=(seed*37+11)%997;var y=seed%150;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(1+seed%2)+'" fill="#fff" opacity="'+(.35+(seed%60)/100)+'"/>';}return s;}
+function windows(){var s="",seed=13;var cols=["#ffcf5c","#ffb03c","#ffe9b0"];for(var i=0;i<26;i++){seed=(seed*41+7)%991;var bx=[14,146,676,796][i%4];var x=bx+(seed%74);seed=(seed*41+7)%991;var y=140+(seed%150);s+='<rect x="'+x+'" y="'+y+'" width="13" height="16" rx="2" fill="'+cols[i%3]+'" opacity=".85"/>';}return s;}
+function lanternRow(){var cols=["#ff5c7a","#ffb03c","#ffcf5c","#ff7aa8","#5ce0c3"];var s="";for(var i=0;i<9;i++){var t=i/8;var x=40+t*820;var y=104+Math.sin(t*Math.PI)*38-Math.abs(t-.5)*26;s+='<line x1="'+x+'" y1="'+(y-16)+'" x2="'+x+'" y2="'+y+'" stroke="rgba(255,230,180,.6)" stroke-width="2"/>'
+  +'<ellipse cx="'+x+'" cy="'+(y+15)+'" rx="17" ry="16" fill="'+cols[i%5]+'"/><ellipse cx="'+x+'" cy="'+(y+15)+'" rx="17" ry="16" fill="none" stroke="rgba(120,40,0,.35)" stroke-width="1.6"/>'
+  +'<path d="M'+(x-9)+' '+(y+2)+' q-4 13 0 26 M'+(x+9)+' '+(y+2)+' q4 13 0 26" stroke="rgba(120,40,0,.35)" stroke-width="1.6" fill="none"/>'
+  +'<line x1="'+x+'" y1="'+(y+31)+'" x2="'+x+'" y2="'+(y+40)+'" stroke="#ffcf5c" stroke-width="2.6"/>';}return s;}
+function stall(x,color){return '<g><rect x="'+x+'" y="252" width="172" height="64" rx="6" fill="#5a3421"/>'
+  +'<path d="M'+(x-10)+' 254 L'+(x+86)+' 206 L'+(x+182)+' 254 Z" fill="'+color+'"/>'
+  +'<path d="M'+(x+22)+' 238 L'+(x+56)+' 222 L'+(x+74)+' 238 Z M'+(x+98)+' 238 L'+(x+116)+' 222 L'+(x+150)+' 238Z" fill="rgba(255,255,255,.85)"/>'
+  +'<rect x="'+(x+14)+'" y="266" width="144" height="10" rx="4" fill="#8a5a33"/>'
+  +'<circle cx="'+(x+40)+'" cy="292" r="11" fill="#ffcf5c"/><circle cx="'+(x+72)+'" cy="292" r="11" fill="#ff9a3c"/><circle cx="'+(x+104)+'" cy="292" r="11" fill="#ff7aa8"/><circle cx="'+(x+134)+'" cy="292" r="11" fill="#8ee06b"/>'
+  +'<ellipse cx="'+(x+86)+'" cy="240" rx="13" ry="12" fill="#ffd97a"/></g>';}
+function pines(xs,y){var s="";xs.forEach(function(x,i){var h=64+(i%3)*16;s+='<path d="M'+x+' '+(y-h)+' L'+(x+24)+' '+(y-14)+' L'+(x+13)+' '+(y-14)+' L'+(x+30)+' '+y+' L'+(x-30)+' '+y+' L'+(x-13)+' '+(y-14)+' L'+(x-24)+' '+(y-14)+'Z" fill="#1d3a2c"/><rect x="'+(x-4)+'" y="'+y+'" width="8" height="14" fill="#4a2f1a"/>';});return s;}
+function fireflies(n){var s="",seed=19;for(var i=0;i<n;i++){seed=(seed*43+9)%983;var x=30+seed%840;seed=(seed*43+9)%983;var y=210+seed%120;s+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="#ffe97a" opacity=".8"/>';}return s;}
+
+/* ---------- 資料定義 ---------- */
+var PARTNERS = [
+  {id:"adeng", name:"阿燈", species:"提燈黑貓", role:"穩定輸出", atk:16, hp:120, skill:"燈光追擊", desc:"炭黑毛色配暖橘耳朵，胸前掛著小紙燈籠，是夜市裡最可靠的光。"},
+  {id:"mochi", name:"麻糬", species:"圍兜白犬", role:"擋傷坦克", atk:10, hp:210, skill:"麻糬護身", desc:"奶白圓滾滾，圍著深藍圍兜、抱著木桶盾，什麼攻擊打上來都像打在棉花上。"},
+  {id:"doupi", name:"豆皮", species:"斜背袋兔", role:"探索收穫", atk:12, hp:110, skill:"豆皮尋寶", desc:"焦糖配奶油杏，斜背麻布袋、耳邊別著小葉子，哪裡有好東西他最先知道。"},
+  {id:"alang", name:"阿浪", species:"藍色小海豹", role:"連續攻擊", atk:14, hp:125, skill:"浪花連打", desc:"拍拍肚皮就能打出連環浪花，節奏感滿分。"},
+  {id:"shanli", name:"山栗", species:"刺蝟布偶", role:"受擊反擊", atk:13, hp:155, skill:"栗刺反擊", desc:"山路上的小刺蝟，誰碰他誰倒楣，頭上還頂著一片葉子。"},
+  {id:"huhu", name:"呼呼", species:"雲朵小熊", role:"治療保護", atk:9, hp:135, skill:"呼呼晚安", desc:"像一朵會走路的雲，抱一下就把傷痛都吹散。"}
+];
+var CARDS = [
+  {id:"c_adeng", name:"燈光追擊", type:"partner", partner:"adeng", rarity:"epic", desc:"阿燈在隊時攻擊 +25%，暴擊時追加燈火傷害。", eff:{partnerAtk:["adeng",.25]}},
+  {id:"c_mochi", name:"麻糬護身", type:"partner", partner:"mochi", rarity:"epic", desc:"麻糬在隊時全隊生命 +18%，並替隊友分擔傷害。", eff:{teamHp:.18}},
+  {id:"c_doupi", name:"豆皮尋寶", type:"partner", partner:"doupi", rarity:"rare", desc:"豆皮在隊時戰利品 +35%，更容易遇到三選一。", eff:{loot:.35}},
+  {id:"c_alang", name:"浪花連打", type:"partner", partner:"alang", rarity:"epic", desc:"阿浪在隊時有 35% 機率連打一次。", eff:{doubleHit:.35}},
+  {id:"c_shanli", name:"栗刺反擊", type:"partner", partner:"shanli", rarity:"rare", desc:"山栗在隊時反彈 30% 受到的傷害。", eff:{reflect:.30}},
+  {id:"c_huhu", name:"呼呼晚安", type:"partner", partner:"huhu", rarity:"epic", desc:"呼呼在隊時每回合治療全隊。", eff:{healTurn:14}},
+  {id:"c_fast", name:"快速出擊", type:"common", rarity:"common", desc:"全隊攻擊 +8%。", eff:{atk:.08}},
+  {id:"c_hug", name:"守護抱抱", type:"common", rarity:"common", desc:"全隊生命 +10%。", eff:{teamHp:.10}},
+  {id:"c_snack", name:"暖心點心", type:"common", rarity:"rare", desc:"每場戰鬥結束回復 25% 生命。", eff:{healAfter:.25}},
+  {id:"c_bell", name:"追擊鈴聲", type:"common", rarity:"rare", desc:"暴擊率 +12%。", eff:{crit:.12}},
+  {id:"c_charge", name:"一起衝呀", type:"common", rarity:"rare", desc:"全隊攻擊 +14%。", eff:{atk:.14}},
+  {id:"c_bounce", name:"柔軟反彈", type:"common", rarity:"common", desc:"受到傷害 -12%。", eff:{armor:.12}},
+  {id:"c_lucky", name:"幸運撿拾", type:"common", rarity:"rare", desc:"戰利品 +20%。", eff:{loot:.20}},
+  {id:"c_steady", name:"穩穩前進", type:"common", rarity:"common", desc:"探索步數 +1，獎勵也多一份。", eff:{extraStep:1}},
+  {id:"j_food", name:"夜市加菜", type:"journey", rarity:"rare", desc:"旅途卡：戰利品 +30%，中途吃點心回復。", eff:{loot:.30, snack:true}},
+  {id:"j_rain", name:"雨夜慢行", type:"journey", rarity:"rare", desc:"旅途卡：星星棉花掉落翻倍，敵人稍弱。", eff:{cottonX2:true, enemyWeak:.12}},
+  {id:"j_shortcut", name:"山路捷徑", type:"journey", rarity:"epic", desc:"旅途卡：少走 2 步直達深處，獎勵不打折。", eff:{shortcut:2}},
+  {id:"j_camp", name:"露營休息", type:"journey", rarity:"epic", desc:"旅途卡：全隊生命 +25%，每步回復。", eff:{teamHp:.25, healStep:10}}
+];
+var COMBOS = [
+  {pair:["adeng","mochi"], name:"燈下守護", desc:"阿燈＋麻糬：麻糬擋傷時阿燈追擊。"},
+  {pair:["doupi","alang"], name:"尋寶浪花", desc:"豆皮＋阿浪：連打時有機會多撿一份戰利品。"},
+  {pair:["shanli","huhu"], name:"山雲晚安", desc:"山栗＋呼呼：反擊後全隊小回復。"},
+  {pair:["adeng","doupi"], name:"夜市雙人組", desc:"阿燈＋豆皮：夜市戰利品再 +20%。"}
+];
+var REGIONS = {
+  night:{name:"夜市街區", desc:"攤位、燈籠、小獎勵多，容易帶回卡牌材料。", bossName:"巨大影子", bossArt:"shadow", bossDesc:"會搶食物的巨大影子", enemyHp:95, enemyAtk:4, loot:1, steps:6,
+    enemies:[{name:"偷吃小鼠",art:"rat"},{name:"搶食烏鴉",art:"crow"},{name:"影子小鬼",art:"shadow"}],
+    events:["在鹽酥雞攤前被老闆多塞了一份九層塔","珍珠奶茶攤的阿姨說你們可愛，珍珠加倍","撿到一枚掉在地上的夜市代幣","跟著燈籠的光走，發現一條沒人知道的小巷","射氣球攤老闆看你們手短，偷偷把靶子往前推","蚵仔煎攤的香氣飄過來，夥伴們肚子一起叫","扭蛋機掉出一顆沒人認領的扭蛋","廟口的阿伯分了你們一小包平安米"]},
+  mountain:{name:"山路營地", desc:"岔路、天氣、休息點，考驗隊伍耐久。", bossName:"石頭巨獸", bossArt:"stone", bossDesc:"守在山路上的石頭巨獸", enemyHp:235, enemyAtk:8, loot:1.9, steps:7,
+    enemies:[{name:"山豬布偶",art:"boar"},{name:"迷路烏鴉",art:"crow"},{name:"小石怪",art:"stone"}],
+    events:["在溪邊洗了洗毛絨爪子，精神百倍","營地管理員分了你們一碗熱湯","山嵐飄過，呼呼跟雲朵打了招呼","在樹洞裡發現前人留下的小餅乾","岔路口的路牌被風吹歪，你們選了有螢火蟲的那條","午後陣雨來得快，躲進涼亭聽雨聲休息","在營火邊烤了棉花糖，黏得滿嘴都是","山泉邊的青蛙合唱團為你們伴奏了一段"]},
+  finale:{name:"終章・夜行歸途", desc:"回到出發的桌邊，完成最後的旅程。", bossName:"夜的守門人", bossArt:"shadow", bossDesc:"守著歸途的巨大影子", enemyHp:380, enemyAtk:11.5, loot:2.6, steps:8,
+    enemies:[{name:"影子小鬼",art:"shadow"},{name:"山豬布偶",art:"boar"},{name:"小石怪",art:"stone"}],
+    events:["回頭望，夜市的燈火和山路的星星都在身後","夥伴們靠在一起，毛絨挨著毛絨","風裡有鹽酥雞和松針的味道","遠處桌邊的燈還亮著，像在等你們回家","夥伴們把這趟的故事講給星星聽","最後一段路，大家走得特別慢、特別珍惜"]}
+};
+var TYPE_LABEL = {partner:"夥伴招式", common:"通用招式", journey:"旅途卡"};
+/* 旅程節奏：全程 170 里；短程 1 里／中程 2 里／長程 4 里，
+   混搭一般玩家約 65 次回家走完。Boss 需里程＋小隊平均等級雙門檻。 */
+var TOTAL_MILES = 170;
+var LENGTHS = {
+  short:{name:"短程", miles:1, steps:10, loot:1,    desc:"1 里・約 10 步・輕鬆回家"},
+  medium:{name:"中程", miles:2, steps:14, loot:1.25, desc:"2 里・約 14 步・剛剛好"},
+  long:{name:"長程", miles:4, steps:22, loot:1.6,  desc:"4 里・約 22 步・獎勵豐厚，養壯一點再走"}
+};
+var BOSS_GATES = {
+  night:{miles:32,  regionMiles:24, level:5},
+  mountain:{miles:92, regionMiles:40, level:9},
+  finale:{miles:168, regionMiles:36, level:13}
+};
+var MILESTONES = [
+  {miles:10,  text:"走了 10 里，夜市的燈籠已經認得你們了。"},
+  {miles:32,  text:"32 里！巨大影子就在前面，準備挑戰夜市 Boss。"},
+  {miles:60,  text:"60 里，山路的霧氣裡有營火的味道。"},
+  {miles:92,  text:"92 里！石頭巨獸守在山口，準備挑戰山路 Boss。"},
+  {miles:130, text:"130 里，回頭望，來時的路亮著一串小燈。"},
+  {miles:168, text:"168 里，夜的守門人就在歸途的盡頭。"}
+];
+var RELATION_LINES = {
+  "燈下守護":"阿燈把燈籠往麻糬身邊挪了挪：「你擋前面，我照亮後面。」",
+  "尋寶浪花":"豆皮站在阿浪背上望遠，阿浪拍著肚皮當鼓點。",
+  "山雲晚安":"山栗靠著呼呼打了個小盹，刺都收得服服貼貼。",
+  "夜市雙人組":"阿燈和豆皮在攤位間穿梭，一個照路、一個撿寶，默契十足。"
+};
+var RARITY_LABEL = {common:"普通", rare:"稀有", epic:"史詩", legend:"傳說"};
+
+/* ---------- 存檔 ---------- */
+var SAVE_KEY = "plush-expedition-save-v1";
+function defaultState(){
+  return {
+    openingDone:false, coins:0, cotton:0,
+    unlocked:["adeng","mochi"], levels:{adeng:1,mochi:1,doupi:1,alang:1,shanli:1,huhu:1},
+    team:["adeng","mochi"], journeyCard:null,
+    cards:{}, region:"night",
+    progress:{night:{clears:0,boss:false}, mountain:{clears:0,boss:false}, finale:{clears:0,boss:false}},
+    stats:{trips:0,wins:0,bossWins:0,cardsDrawn:0,combos:0,returns:0,partnerTrips:{}},
+    mailbox:[], mailCount:0, lastLogin:null, finaleDone:false, firstBossDone:false,
+    miles:0, regionMiles:{night:0,mountain:0,finale:0},
+    tripLength:"medium", autoExplore:false, lastSeen:null
+  };
+}
+var S = load();
+function load(){
+  try{
+    var raw = localStorage.getItem(SAVE_KEY);
+    if(raw){ var s = JSON.parse(raw); var d = defaultState();
+      var hadMiles = (s.miles!==undefined);
+      for(var k in d){ if(s[k]===undefined) s[k]=d[k]; }
+      /* 巢狀欄位補齊（舊存檔相容） */
+      ["night","mountain","finale"].forEach(function(rk){
+        if(!s.progress[rk]) s.progress[rk]={clears:0,boss:false};
+        if(s.regionMiles[rk]===undefined) s.regionMiles[rk]=0;
+      });
+      if(s.stats.returns===undefined) s.stats.returns=s.stats.trips||0;
+      if(!s.stats.partnerTrips) s.stats.partnerTrips={};
+      if(!s.mailCount) s.mailCount=(s.mailbox||[]).length;
+      if(!LENGTHS[s.tripLength]) s.tripLength="medium";
+      if(!hadMiles){
+        /* 原型存檔換算里程：已打過的 Boss 直接記到門檻，不讓老玩家重走 */
+        var clears=(s.progress.night.clears||0)+(s.progress.mountain.clears||0)+(s.progress.finale.clears||0);
+        s.miles=Math.min(TOTAL_MILES, clears*2);
+        s.regionMiles={night:(s.progress.night.clears||0)*2,
+                       mountain:(s.progress.mountain.clears||0)*2,
+                       finale:(s.progress.finale.clears||0)*2};
+        if(s.progress.night.boss){ s.miles=Math.max(s.miles,32); s.regionMiles.night=Math.max(s.regionMiles.night,24); }
+        if(s.progress.mountain.boss){ s.miles=Math.max(s.miles,92); s.regionMiles.mountain=Math.max(s.regionMiles.mountain,40); }
+        if(s.progress.finale.boss){ s.miles=Math.max(s.miles,168); s.regionMiles.finale=Math.max(s.regionMiles.finale,36); }
+        if(s.finaleDone) s.miles=TOTAL_MILES;
+      }
+      return s;
+    }
+  }catch(e){}
+  return defaultState();
+}
+function save(){ S.lastSeen=Date.now(); try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- 工具 ---------- */
+function $(id){return document.getElementById(id);}
+function partnerById(id){return PARTNERS.filter(function(p){return p.id===id;})[0];}
+function cardById(id){return CARDS.filter(function(c){return c.id===id;})[0];}
+function rand(a,b){return a+Math.random()*(b-a);}
+function randInt(a,b){return Math.floor(rand(a,b+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+
+function cardLevel(id){return S.cards[id]||0;}
+function effects(){
+  var e={atk:0,teamHp:0,loot:0,crit:.08,armor:0,healTurn:0,healAfter:0,reflect:0,doubleHit:0,extraStep:0,
+         partnerAtk:{},cottonX2:false,enemyWeak:0,shortcut:0,healStep:0,snack:false};
+  CARDS.forEach(function(c){
+    var lv=cardLevel(c.id); if(!lv) return;
+    if(c.type==="journey" && S.journeyCard!==c.id) return;
+    if(c.type==="partner" && S.team.indexOf(c.partner)<0) return;
+    var mult=1+(Math.min(lv,5)-1)*.5, f=c.eff; /* 星級效果上限 ★5 */
+    if(f.atk)e.atk+=f.atk*mult;
+    if(f.teamHp)e.teamHp+=f.teamHp*mult;
+    if(f.loot)e.loot+=f.loot*mult;
+    if(f.crit)e.crit+=f.crit*mult;
+    if(f.armor)e.armor+=f.armor*mult;
+    if(f.healTurn)e.healTurn+=f.healTurn*mult;
+    if(f.healAfter)e.healAfter+=f.healAfter*mult;
+    if(f.reflect)e.reflect+=f.reflect*mult;
+    if(f.doubleHit)e.doubleHit+=f.doubleHit*mult;
+    if(f.extraStep)e.extraStep+=f.extraStep;
+    if(f.partnerAtk)e.partnerAtk[f.partnerAtk[0]]=(e.partnerAtk[f.partnerAtk[0]]||0)+f.partnerAtk[1]*mult;
+    if(f.cottonX2)e.cottonX2=true;
+    if(f.enemyWeak)e.enemyWeak+=f.enemyWeak;
+    if(f.shortcut)e.shortcut+=f.shortcut;
+    if(f.healStep)e.healStep+=f.healStep*mult;
+    if(f.snack)e.snack=true;
+  });
+  /* 組合加成 */
+  if(hasCombo("adeng","doupi") && S.region==="night") e.loot+=.20;
+  return e;
+}
+function hasCombo(a,b){return S.team.indexOf(a)>=0 && S.team.indexOf(b)>=0;}
+function partnerStats(id){
+  var p=partnerById(id), lv=S.levels[id]||1, e=effects();
+  var atk=p.atk*(1+(lv-1)*.28)*(1+e.atk+(e.partnerAtk[id]||0));
+  var hp=p.hp*(1+(lv-1)*.24)*(1+e.teamHp);
+  return {atk:Math.round(atk), hp:Math.round(hp)};
+}
+function teamPower(){
+  return S.team.reduce(function(sum,id){var st=partnerStats(id);return sum+st.atk*6+st.hp;},0);
+}
+function upgradeCost(id){
+  var lv=S.levels[id]||1;
+  return {coins:Math.round(55*Math.pow(1.38,lv-1)), cotton:lv>=4?Math.round((lv-3)*2):0};
+}
+function regionUnlocked(key){
+  if(key==="night") return true;
+  if(key==="mountain") return S.progress.night.boss;
+  if(key==="finale") return S.progress.mountain.boss;
+  return false;
+}
+function fmtMiles(m){ var v=Math.round(m*10)/10; return (v%1===0)?String(v):v.toFixed(1); }
+function teamAvgLevel(){
+  if(!S.team.length) return 1;
+  return S.team.reduce(function(a,id){return a+(S.levels[id]||1);},0)/S.team.length;
+}
+function bossGate(key){
+  if(S.progress[key].boss) return {ok:true, missing:[]}; /* 已擊敗可再戰 */
+  var g=BOSS_GATES[key], missing=[];
+  if(S.miles<g.miles) missing.push("旅程 "+fmtMiles(S.miles)+" / "+g.miles+" 里");
+  if((S.regionMiles[key]||0)<g.regionMiles)
+    missing.push(REGIONS[key].name+" "+fmtMiles(S.regionMiles[key]||0)+" / "+g.regionMiles+" 里");
+  if(teamAvgLevel()<g.level)
+    missing.push("小隊平均 Lv."+teamAvgLevel().toFixed(1)+" / Lv."+g.level);
+  return {ok:missing.length===0, missing:missing};
+}
+
+/* ---------- 音樂（WebAudio 合成，無音檔） ---------- */
+var Music = {
+  ctx:null, on:false, timer:null, step:0, theme:"night",
+  notes:{ /* 五聲音階旋律，木琴/鈴鐺感 */
+    night:[523,587,659,784,880,784,659,587, 523,587,659,587,523,440,523,0],
+    mountain:[392,440,523,587,659,587,523,440, 392,330,392,440,523,440,392,0],
+    boss:[220,220,262,220,196,196,247,196, 220,220,262,294,262,247,220,0]
+  },
+  bass:{ night:[131,0,196,0,147,0,196,0], mountain:[98,0,147,0,110,0,147,0], boss:[55,55,0,55,49,49,0,62] },
+  toggle:function(){
+    if(this.on){ this.stop(); return false; }
+    if(!this.ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; this.ctx=new AC(); }
+    if(this.ctx.state==="suspended") this.ctx.resume();
+    this.on=true; this.step=0;
+    var self=this;
+    this.timer=setInterval(function(){self.playStep();}, this.theme==="boss"?210:300);
+    return true;
+  },
+  stop:function(){ this.on=false; if(this.timer)clearInterval(this.timer); this.timer=null; },
+  setTheme:function(t){
+    if(this.theme===t) return; this.theme=t;
+    if(this.on){ clearInterval(this.timer); var self=this;
+      this.timer=setInterval(function(){self.playStep();}, t==="boss"?210:300); }
+  },
+  tone:function(freq,time,dur,type,vol){
+    if(!freq||!this.ctx) return;
+    var o=this.ctx.createOscillator(), g=this.ctx.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,time);
+    g.gain.exponentialRampToValueAtTime(.0001,time+dur);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(time); o.stop(time+dur+.05);
+  },
+  playStep:function(){
+    if(!this.ctx) return;
+    var t=this.ctx.currentTime+.02, s=this.step;
+    var mel=this.notes[this.theme], bas=this.bass[this.theme];
+    var bell = this.theme==="night";
+    this.tone(mel[s%mel.length], t, bell?.9:1.1, bell?"sine":"triangle", bell?.16:.14);
+    if(bell && s%4===2) this.tone(mel[s%mel.length]*2, t, .5, "sine", .045); /* 鈴鐺泛音 */
+    this.tone(bas[s%bas.length], t, .8, this.theme==="boss"?"sawtooth":"sine", this.theme==="boss"?.10:.12);
+    if(this.theme==="mountain" && s%8===6) this.tone(4200+Math.random()*800, t, .12, "sine", .018); /* 蟲鳴 */
+    if(this.theme==="boss" && s%2===0) this.tone(70, t, .18, "sine", .30); /* 鼓點 */
+    this.step++;
+  },
+  sfx:function(kind){
+    if(!this.ctx || !this.on) return;
+    var t=this.ctx.currentTime;
+    if(kind==="hit") this.tone(300+Math.random()*160,t,.12,"square",.05);
+    if(kind==="crit"){ this.tone(880,t,.25,"sine",.12); this.tone(1320,t+.06,.3,"sine",.1); }
+    if(kind==="coin"){ this.tone(1046,t,.15,"sine",.1); this.tone(1568,t+.07,.25,"sine",.1); }
+    if(kind==="win"){ var self=this; [523,659,784,1046].forEach(function(f,i){self.tone(f,t+i*.13,.5,"triangle",.14);}); }
+    if(kind==="heal") this.tone(659,t,.4,"sine",.08);
+  }
+};
+
+/* ---------- 畫面渲染 ---------- */
+function renderAll(){
+  $("resCoins").textContent=S.coins.toLocaleString();
+  $("resCotton").textContent=S.cotton.toLocaleString();
+  $("resPower").textContent=teamPower().toLocaleString();
+  renderPartners(); renderRegions(); renderJourney(); renderCards(); renderCombos(); renderMailBadge();
+  renderJourneyProgress(); renderLength();
+  $("autoBtn").textContent="自動續走："+(S.autoExplore?"開":"關");
+  $("autoBtn").classList.toggle("active", !!S.autoExplore);
+  $("journalBtn").style.display=S.finaleDone?"":"none";
+  if(!battle.active) renderIdleStage();
+}
+function renderPartners(){
+  var html="";
+  PARTNERS.forEach(function(p){
+    var unlocked=S.unlocked.indexOf(p.id)>=0;
+    var inTeam=S.team.indexOf(p.id)>=0;
+    var st=partnerStats(p.id), cost=upgradeCost(p.id);
+    var canUp=unlocked && S.coins>=cost.coins && S.cotton>=cost.cotton;
+    html+='<div style="display:flex;gap:8px;align-items:stretch;margin-bottom:8px">'
+      +'<button class="partner'+(inTeam?" in-team":"")+(unlocked?"":" locked")+'" data-partner="'+p.id+'" style="margin:0;flex:1" '+(unlocked?"":"disabled")+'>'
+      +'<span class="ava">'+ART[p.id]()+'</span>'
+      +'<span class="info"><span class="name">'+p.name
+      +(inTeam?'<span class="team-tag">出發中</span>':"")
+      +(unlocked?"":'<span class="lock-tag">尚未相遇</span>')
+      +'</span><span class="role" style="display:block">'+p.species+'・'+p.role+'</span>'
+      +(unlocked
+        ?'<span class="stats" style="display:block">Lv.'+(S.levels[p.id]||1)+'・攻 '+st.atk+'・命 '+st.hp+'</span>'
+        :'<span class="role" style="display:block">'+unlockHint(p.id)+'</span>')
+      +'</span></button>'
+      +(unlocked?'<button class="up-btn" data-upgrade="'+p.id+'" '+(canUp?"":"disabled")+'>升級<small>'+cost.coins+' 金幣'+(cost.cotton?" + "+cost.cotton+" 棉花":"")+'</small></button>':"")
+      +'</div>';
+  });
+  $("partnerList").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-partner]"),function(btn){
+    btn.addEventListener("click",function(){ toggleTeam(btn.getAttribute("data-partner")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-upgrade]"),function(btn){
+    btn.addEventListener("click",function(){ upgrade(btn.getAttribute("data-upgrade")); });
+  });
+  var active=COMBOS.filter(function(c){return hasCombo(c.pair[0],c.pair[1]);});
+  $("comboHint").innerHTML = S.team.length<3
+    ? "小隊還差 <b>"+(3-S.team.length)+" 位</b>夥伴，湊滿 3 位就能出發。"
+    : (active.length
+        ? "目前觸發組合技：<b>"+active.map(function(c){return c.name;}).join("、")+"</b>，戰鬥中會自動發動。"
+        : "試試把 <b>阿燈＋麻糬</b> 或 <b>豆皮＋阿浪</b> 放在同一隊，會有組合技喔。");
+}
+function unlockHint(id){
+  return {doupi:"開啟迎新禮即可相遇", alang:"擊敗夜市 Boss 後加入",
+          shanli:"在山路探索 2 次後相遇", huhu:"擊敗山路 Boss 後加入"}[id]||"旅途中相遇";
+}
+function renderRegions(){
+  var html="";
+  ["night","mountain","finale"].forEach(function(key){
+    var r=REGIONS[key], un=regionUnlocked(key), prog=S.progress[key];
+    html+='<button class="region-tab'+(S.region===key?" active":"")+'" data-region="'+key+'" '+(un?"":"disabled")+'>'
+      +'<span class="rt-name">'+r.name+(un?"":"（未解鎖）")+'</span>'
+      +'<span class="rt-desc" style="display:block">'+(un?r.desc:(key==="mountain"?"擊敗夜市 Boss「巨大影子」後開放。":"擊敗山路 Boss「石頭巨獸」後開放。"))+'</span>'
+      +(un?'<span class="rt-prog" style="display:block">本區 '+fmtMiles(S.regionMiles[key]||0)+' 里・探索 '+prog.clears+' 次・Boss '+(prog.boss?"已擊敗":"未擊敗")+'</span>':"")
+      +'</button>';
+  });
+  $("regionTabs").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-region]"),function(btn){
+    btn.addEventListener("click",function(){
+      if(battle.active) return;
+      S.region=btn.getAttribute("data-region"); save();
+      Music.setTheme(S.region==="night"?"night":"mountain");
+      renderAll();
+      log("小隊望向「"+REGIONS[S.region].name+"」，隨時可以出發。");
+    });
+  });
+  var bossDone=S.progress[S.region].boss;
+  var gate=bossGate(S.region), g=BOSS_GATES[S.region];
+  $("bossBtn").textContent = bossDone
+    ? "挑戰 Boss："+REGIONS[S.region].bossName+"（再戰）"
+    : gate.ok ? "挑戰 Boss："+REGIONS[S.region].bossName+"！"
+              : "Boss："+REGIONS[S.region].bossName+"（需 "+g.miles+" 里・平均 Lv."+g.level+"）";
+}
+function renderJourney(){
+  var owned=CARDS.filter(function(c){return c.type==="journey" && cardLevel(c.id)>0;});
+  var html='<span class="jr-label">旅途卡：</span>';
+  if(!owned.length){
+    html+='<span style="font-size:13px;color:var(--muted)">尚未取得（探索三選一或擊敗 Boss 可獲得），不帶也能出發。</span>';
+  }else{
+    html+='<button class="journey-chip'+(!S.journeyCard?" active":"")+'" data-journey="">不攜帶</button>';
+    owned.forEach(function(c){
+      html+='<button class="journey-chip'+(S.journeyCard===c.id?" active":"")+'" data-journey="'+c.id+'">'+c.name+'<small>'+c.desc.replace("旅途卡：","")+'</small></button>';
+    });
+  }
+  $("journeyRow").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-journey]"),function(btn){
+    btn.addEventListener("click",function(){
+      if(battle.active) return;
+      S.journeyCard=btn.getAttribute("data-journey")||null; save(); renderAll();
+    });
+  });
+}
+function renderCards(){
+  var ownedCount=CARDS.filter(function(c){return cardLevel(c.id)>0;}).length;
+  $("collectionCount").textContent=ownedCount+" / "+CARDS.length;
+  $("collectionBar").style.width=Math.round(ownedCount/CARDS.length*100)+"%";
+  $("cardGrid").innerHTML=CARDS.map(function(c){
+    var lv=cardLevel(c.id);
+    return '<div class="game-card type-'+c.type+' r-'+c.rarity+(lv?" owned":" not-owned")+'">'
+      +(lv?'<span class="c-lv">★'+lv+'</span>':"")
+      +'<div class="c-type t-'+c.type+'"><span class="c-kind">'+typeIcon(c.type)+TYPE_LABEL[c.type]+'</span>・'+RARITY_LABEL[c.rarity]+'</div>'
+      +'<div class="c-name">'+(lv?c.name:"？？？")+'</div>'
+      +'<div class="c-desc">'+(lv?c.desc:"尚未收集，探索或開信箱有機會獲得。")+'</div>'
+      +'</div>';
+  }).join("");
+}
+function renderCombos(){
+  $("comboList").innerHTML=COMBOS.map(function(c){
+    var on=hasCombo(c.pair[0],c.pair[1]);
+    return '<div><b>'+c.name+'</b> '+(on?'<span class="on">發動中</span>':"")+'<br>'+c.desc+'</div>';
+  }).join("");
+}
+function renderMailBadge(){
+  var n=S.mailbox.filter(function(m){return !m.claimed;}).length;
+  $("mailBadge").style.display=n?"grid":"none";
+  $("mailBadge").textContent=n?n:"";
+}
+function nextMilestoneText(){
+  if(S.finaleDone) return "夜行旅程已完成，隨時可以再出發散步";
+  var key=!S.progress.night.boss?"night":!S.progress.mountain.boss?"mountain":"finale";
+  var gate=bossGate(key);
+  if(gate.ok) return "可以挑戰"+REGIONS[key].bossName+"了！";
+  return "距離"+REGIONS[key].bossName+"還差："+gate.missing.join("、");
+}
+function renderJourneyProgress(){
+  var pct=Math.min(100,S.miles/TOTAL_MILES*100);
+  function mark(m){return '<i class="jp-mark" style="left:'+(m/TOTAL_MILES*100)+'%"></i>';}
+  function lab(m,t){return '<span style="left:'+(m/TOTAL_MILES*100)+'%">'+t+'</span>';}
+  $("journeyProgress").innerHTML=
+    '<div class="jp-head"><span>夜行旅程 <b>'+fmtMiles(S.miles)+' / '+TOTAL_MILES+' 里</b></span>'
+    +'<span>回家 '+S.stats.returns+' 次・'+nextMilestoneText()+'</span></div>'
+    +'<div class="jp-track"><i class="jp-fill" style="width:'+pct+'%"></i>'
+    +mark(32)+mark(92)+mark(168)+'</div>'
+    +'<div class="jp-labels"><span style="left:0">桌邊出發</span>'
+    +lab(32,"32里・夜市Boss")+lab(92,"92里・山路Boss")+lab(166,"168里・終章歸途")+'</div>';
+}
+function renderLength(){
+  var html='<span class="lr-label">這趟走多遠：</span>';
+  ["short","medium","long"].forEach(function(k){
+    var L=LENGTHS[k];
+    html+='<button class="length-chip'+(S.tripLength===k?" active":"")+'" data-length="'+k+'">'
+      +L.name+' '+L.miles+' 里<small>'+L.desc+'</small></button>';
+  });
+  $("lengthRow").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-length]"),function(btn){
+    btn.addEventListener("click",function(){
+      if(battle.active) return;
+      S.tripLength=btn.getAttribute("data-length"); save(); renderAll();
+    });
+  });
+}
+function typeIcon(type){
+  if(type==="partner") return '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z" fill="#ff7aa8"/></svg>';
+  if(type==="journey") return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#5ce0c3" stroke-width="2.4"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11Z" fill="#5ce0c3"/></svg>';
+  return '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8Z" fill="#6db9ff"/></svg>';
+}
+
+/* ---------- 舞台 ---------- */
+function actorHTML(id,leftPct){
+  var p=partnerById(id);
+  return '<div class="actor bob" id="actor-'+id+'" style="left:'+leftPct+'%">'
+    +'<div class="sprite">'+ART[id]()+'</div>'
+    +'<div class="a-name">'+p.name+'</div>'
+    +'<div class="hpbar"><i id="hp-'+id+'" style="width:100%"></i></div></div>';
+}
+function renderIdleStage(){
+  $("sceneHolder").innerHTML=sceneSVG(S.region);
+  var spots=[6,19,32];
+  $("actors").innerHTML=S.team.map(function(id,i){return actorHTML(id,spots[i]);}).join("")
+    +'<div class="actor enemy-actor bob" style="right:7%"><div class="sprite" style="opacity:.92">'
+    +ART[REGIONS[S.region].bossArt]()+'</div><div class="a-name">'+REGIONS[S.region].bossDesc+'</div></div>';
+  $("stageStatus").innerHTML="小隊在桌邊待命中<br><span class='loot-line'>"+REGIONS[S.region].name+"・戰力 "+teamPower()+"</span>";
+}
+function banner(text,ms){
+  var b=$("stageBanner"); b.textContent=text; b.classList.add("show");
+  clearTimeout(banner._t); banner._t=setTimeout(function(){b.classList.remove("show");},ms||1900);
+}
+function dmgNumber(actorEl,text,cls){
+  if(!actorEl) return;
+  var stage=$("stage"), sr=stage.getBoundingClientRect(), ar=actorEl.getBoundingClientRect();
+  var el=document.createElement("div");
+  el.className="dmg "+(cls||""); el.textContent=text;
+  el.style.left=(ar.left-sr.left+ar.width/2-18+rand(-14,14))+"px";
+  el.style.top=(ar.top-sr.top-6)+"px";
+  stage.appendChild(el);
+  setTimeout(function(){el.remove();},1020);
+}
+function log(html){
+  var el=$("log"), div=document.createElement("div");
+  div.innerHTML=html; el.appendChild(div);
+  while(el.children.length>60) el.removeChild(el.firstChild);
+  el.scrollTop=el.scrollHeight;
+}
+function confetti(n){
+  var box=$("confetti"), cols=["#ffcf5c","#ff7aa8","#5ce0c3","#6db9ff","#ffb03c","#8ee06b"];
+  for(var i=0;i<(n||70);i++){
+    var p=document.createElement("i");
+    p.style.left=Math.random()*100+"%";
+    p.style.background=pick(cols);
+    p.style.animationDuration=rand(1.6,3.2)+"s";
+    p.style.animationDelay=rand(0,.5)+"s";
+    p.style.transform="rotate("+rand(0,360)+"deg)";
+    box.appendChild(p);
+    (function(el){setTimeout(function(){el.remove();},4200);})(p);
+  }
+}
+
+/* ---------- 隊伍操作 ---------- */
+function toggleTeam(id){
+  if(battle.active){ banner("探索中不能換隊喔"); return; }
+  var idx=S.team.indexOf(id);
+  if(idx>=0){
+    if(S.team.length<=1){ banner("小隊至少要留一位夥伴"); return; }
+    S.team.splice(idx,1);
+  }else{
+    if(S.team.length>=3){ banner("小隊滿員了，先讓一位休息"); return; }
+    S.team.push(id);
+  }
+  save(); renderAll();
+}
+function upgrade(id){
+  var cost=upgradeCost(id);
+  if(S.coins<cost.coins||S.cotton<cost.cotton) return;
+  S.coins-=cost.coins; S.cotton-=cost.cotton;
+  S.levels[id]=(S.levels[id]||1)+1;
+  save(); renderAll();
+  banner(partnerById(id).name+" 升到 Lv."+S.levels[id]+"！");
+  Music.sfx("coin");
+  log("<span class='gold'>"+partnerById(id).name+"</span> 升級了，毛絨變得更蓬鬆有力。");
+}
+
+/* ---------- 戰鬥 / 探索 ---------- */
+var battle={active:false,timer:null,speed:1,mode:null,step:0,totalSteps:0,
+            members:[],enemy:null,loot:{coins:0,cotton:0},turn:0,regionKey:null,
+            lengthMiles:0,lootMult:1};
+
+function startExpedition(mode){
+  if(battle.active) return;
+  if(S.team.length<3){ banner("先湊滿 3 位夥伴再出發"); return; }
+  if(mode==="boss"){
+    var gate=bossGate(S.region);
+    if(!gate.ok){
+      banner("Boss 還在旅程深處，先走完里程吧",2400);
+      log("<span class='pink'>"+REGIONS[S.region].bossName+"</span>還不能挑戰，還差：<span class='gold'>"
+        +gate.missing.join("、")+"</span>。繼續探索累積里程、升級夥伴就好，沒有時間壓力。");
+      return;
+    }
+  }
+  var r=REGIONS[S.region], e=effects(), len=LENGTHS[S.tripLength]||LENGTHS.medium;
+  battle.active=true; battle.mode=mode; battle.regionKey=S.region; battle.turn=0;
+  battle.loot={coins:0,cotton:0};
+  battle.lengthMiles = mode==="boss" ? 0 : len.miles;
+  battle.eventDone=false;
+  battle.lootMult = mode==="boss" ? 1 : len.loot;
+  battle.totalSteps = mode==="boss" ? 1 : Math.max(4, len.steps + e.extraStep - e.shortcut);
+  battle.step=0;
+  battle.members=S.team.map(function(id){
+    var st=partnerStats(id);
+    return {id:id, atk:st.atk, hp:st.hp, maxHp:st.hp, alive:true};
+  });
+  S.team.forEach(function(id){ S.stats.partnerTrips[id]=(S.stats.partnerTrips[id]||0)+1; });
+  if(mode!=="boss") S.stats.trips++;
+  save();
+  $("expeditionBtn").disabled=true; $("bossBtn").disabled=true;
+  $("speedBtn").style.display=""; $("retreatBtn").style.display="";
+  Music.setTheme(mode==="boss"?"boss":(S.region==="night"?"night":"mountain"));
+  $("sceneHolder").innerHTML=sceneSVG(S.region);
+  var spots=[5,18,31];
+  $("actors").innerHTML=S.team.map(function(id,i){return actorHTML(id,spots[i]);}).join("")
+    +'<div class="actor enemy-actor bob" id="actor-enemy" style="right:6%"></div>';
+  log(mode==="boss"
+    ? "<span class='pink'>小隊深吸一口氣，走向"+r.bossName+"……</span>"
+    : "小隊出發前往<span class='gold'>"+r.name+"</span>，這趟走"+len.name+" "+len.miles+" 里，提燈的光在前面晃呀晃。");
+  nextStep();
+}
+function spawnEnemy(){
+  var r=REGIONS[battle.regionKey], e=effects();
+  var scale=1+(S.regionMiles[battle.regionKey]||0)*.006;
+  if(battle.mode==="boss"){
+    var firstBoss = battle.regionKey==="night" && !S.firstBossDone;
+    battle.enemy={name:r.bossName, art:r.bossArt, boss:true,
+      hp:Math.round(r.enemyHp*4.2*scale), atk:Math.round(r.enemyAtk*1.5*(firstBoss?.55:1)),
+      firstBoss:firstBoss};
+  }else{
+    var base=pick(r.enemies);
+    var deep=1+battle.step*.025;
+    battle.enemy={name:base.name, art:base.art, boss:false,
+      hp:Math.round(r.enemyHp*deep*scale*rand(.9,1.15)),
+      atk:Math.round(r.enemyAtk*deep*scale)};
+  }
+  if(e.enemyWeak) battle.enemy.atk=Math.round(battle.enemy.atk*(1-e.enemyWeak));
+  battle.enemy.maxHp=battle.enemy.hp;
+  var el=$("actor-enemy");
+  el.className="actor enemy-actor bob"+(battle.enemy.boss?" boss":"");
+  el.innerHTML='<div class="sprite">'+ART[battle.enemy.art]()+'</div>'
+    +'<div class="a-name">'+battle.enemy.name+'</div>'
+    +'<div class="hpbar enemy"><i id="hp-enemy" style="width:100%"></i></div>';
+  updateStageStatus();
+  if(battle.enemy.boss) banner("Boss 登場："+battle.enemy.name+"！",2200);
+}
+function updateStageStatus(){
+  var r=REGIONS[battle.regionKey];
+  var progress = battle.mode==="boss" ? "Boss 戰" : "第 "+(battle.step+1)+" / "+battle.totalSteps+" 步";
+  $("stageStatus").innerHTML=r.name+"・"+progress
+    +"<br><span class='loot-line'>已撿到 "+battle.loot.coins+" 金幣・"+battle.loot.cotton+" 星星棉花</span>";
+}
+var EVENT_CHOICES={
+  night:{title:"射氣球攤前", lead:"老闆笑著招手：「毛絨小隊來試試手氣？」阿燈的燈籠晃了晃，豆皮已經盯著大獎不放了。",
+    options:[
+      {label:"穩穩拿獎品", desc:"不冒險，直接抱走一份獎品金幣。", apply:function(r){var c=Math.round(90*r.loot);battle.loot.coins+=c;return "穩穩命中！抱走獎品 <span class='gold'>+"+c+" 金幣</span>。";}},
+      {label:"挑戰大獎", desc:"一半機會抱走三倍大獎，另一半只拿到安慰獎棉花。", apply:function(r){
+        if(Math.random()<.5){var c=Math.round(270*r.loot);battle.loot.coins+=c;return "大獎命中！全攤歡呼，<span class='gold'>+"+c+" 金幣</span>！";}
+        var cot=6;battle.loot.cotton+=cot;return "差一點點，老闆塞了安慰獎 <span class='pink'>+"+cot+" 星星棉花</span>。";}}
+    ]},
+  mountain:{title:"山路岔路口", lead:"一條沿著溪流平緩好走，一條爬上觀景台看星星。夥伴們回頭看你，等你決定。",
+    options:[
+      {label:"沿溪慢慢走", desc:"在溪邊休息，全隊回復體力。", apply:function(){healTeam(45,true);return "溪水涼涼的，小隊洗了洗爪子，<span class='teal'>回復體力</span>。";}},
+      {label:"爬上觀景台", desc:"風景絕美還能撿到東西，但爬坡有點累。", apply:function(r){var cot=Math.round(8*r.loot);battle.loot.cotton+=cot;
+        battle.members.forEach(function(m){if(m.alive)m.hp=Math.max(1,m.hp-Math.round(m.maxHp*.06));});syncHpBars();
+        return "觀景台的星星近得像伸手可摘，撿到 <span class='pink'>+"+cot+" 星星棉花</span>，就是腿有點痠。";}}
+    ]},
+  finale:{title:"星光下許願", lead:"歸途的星星特別亮。呼呼小聲說：「現在許願，好像會實現喔。」",
+    options:[
+      {label:"許願夥伴健康", desc:"全隊回復大量體力，毛絨蓬鬆如新。", apply:function(){healTeam(70,true);return "星光落在毛絨上，暖暖的，<span class='teal'>全隊回復體力</span>。";}},
+      {label:"許願滿載而歸", desc:"這趟剩下的路，戰利品變得更豐厚。", apply:function(){battle.lootMult=Math.round((battle.lootMult+.35)*100)/100;return "願望生效！剩下的路<span class='gold'>戰利品更豐厚</span>了。";}}
+    ]}
+};
+function showEventChoice(){
+  var ev=EVENT_CHOICES[battle.regionKey];
+  $("eventTitle").textContent=ev.title;
+  $("eventLead").textContent=ev.lead;
+  $("eventChoices").innerHTML=ev.options.map(function(o,i){
+    return '<button class="choice-card" data-event="'+i+'"><span class="c-name" style="display:block">'
+      +o.label+'</span><span class="c-desc" style="display:block">'+o.desc+'</span></button>';
+  }).join("");
+  $("eventOverlay").classList.add("show");
+  Array.prototype.forEach.call($("eventChoices").querySelectorAll("[data-event]"),function(btn){
+    btn.addEventListener("click",function(){
+      var o=ev.options[+btn.getAttribute("data-event")];
+      $("eventOverlay").classList.remove("show");
+      log(o.apply(REGIONS[battle.regionKey]));
+      updateStageStatus();
+      if(battle.active) nextStep(); /* 回到同一步繼續，旅途卡的點心和每步回復才不會被跳過 */
+    });
+  });
+}
+function nextStep(){
+  if(!battle.active) return;
+  if(battle.step>=battle.totalSteps){ finishExpedition(true); return; }
+  if(battle.mode!=="boss" && !battle.eventDone && battle.step===Math.floor(battle.totalSteps/2)){
+    battle.eventDone=true;
+    showEventChoice();
+    return;
+  }
+  var e=effects();
+  if(e.healStep) healTeam(e.healStep,false);
+  if(e.snack && battle.step===Math.floor(battle.totalSteps/2)){
+    healTeam(30,true);
+    log("夜市加菜時間到，小隊分食了一份熱騰騰的點心，<span class='teal'>回復體力</span>。");
+  }
+  if(battle.mode!=="boss" && battle.step>0 && Math.random()<.32){
+    var activeCombos=COMBOS.filter(function(c){return hasCombo(c.pair[0],c.pair[1]);});
+    if(activeCombos.length && Math.random()<.3){
+      log(pick(activeCombos.map(function(c){return RELATION_LINES[c.name];})));
+      healTeam(12,false);
+    }else{
+      var ev=pick(REGIONS[battle.regionKey].events), roll=Math.random();
+      if(roll<.55){
+        var bonus=Math.round(rand(18,42)*REGIONS[battle.regionKey].loot*(1+e.loot));
+        battle.loot.coins+=bonus;
+        log(ev+"。<span class='gold'>+"+bonus+" 金幣</span>");
+        Music.sfx("coin");
+      }else if(roll<.78){
+        var cot=Math.max(1,Math.round(rand(2,5)*REGIONS[battle.regionKey].loot));
+        battle.loot.cotton+=cot;
+        log(ev+"。<span class='pink'>+"+cot+" 星星棉花</span>");
+      }else{
+        healTeam(22,true);
+        log(ev+"。小隊休息了一下，<span class='teal'>回復體力</span>。");
+      }
+    }
+    updateStageStatus();
+  }
+  spawnEnemy();
+  scheduleTick(650);
+}
+function scheduleTick(ms){
+  clearTimeout(battle.timer);
+  battle.timer=setTimeout(tick,(ms||950)/battle.speed);
+}
+function tick(){
+  if(!battle.active) return;
+  battle.turn++;
+  var e=effects(), enemy=battle.enemy;
+  var alive=battle.members.filter(function(m){return m.alive;});
+  if(!alive.length){ finishExpedition(false); return; }
+
+  /* 夥伴輪流攻擊 */
+  var attacker=alive[(battle.turn-1)%alive.length];
+  doAttack(attacker,e,false);
+  if(e.doubleHit>0 && attacker.id==="alang" && Math.random()<e.doubleHit && enemy.hp>0){
+    setTimeout(function(){
+      if(!battle.active||battle.enemy!==enemy||enemy.hp<=0) return;
+      doAttack(attacker,e,true);
+      if(enemy.hp<=0) onEnemyDown(); /* 連打第二下擊殺也要結算，不能卡死 */
+    },260/battle.speed);
+    log("<span class='teal'>浪花連打</span>！阿浪拍拍肚皮，又補了一擊。");
+  }
+  if(enemy.hp<=0){ onEnemyDown(); return; }
+
+  /* 呼呼治療 */
+  if(e.healTurn>0 && battle.turn%2===0) healTeam(Math.round(e.healTurn),true);
+
+  /* 敵人反擊（麻糬優先擋傷） */
+  setTimeout(function(){
+    if(!battle.active||battle.enemy.hp<=0) return;
+    var targets=battle.members.filter(function(m){return m.alive;});
+    if(!targets.length){ finishExpedition(false); return; }
+    var mochi=targets.filter(function(m){return m.id==="mochi";})[0];
+    var target=(mochi && Math.random()<.55)?mochi:pick(targets);
+    var dmg=Math.max(1,Math.round(enemy.atk*rand(.8,1.25)*(1-e.armor)));
+    if(enemy.firstBoss) dmg=Math.max(1,Math.round(dmg*.6));
+    target.hp-=dmg;
+    var el=$("actor-"+target.id);
+    if(el){ el.classList.remove("hurt"); void el.offsetWidth; el.classList.add("hurt");
+      dmgNumber(el,"-"+dmg,"hurt-num"); }
+    if(mochi && target.id==="mochi" && hasCombo("adeng","mochi") && enemy.hp>0){
+      var adeng=battle.members.filter(function(m){return m.id==="adeng"&&m.alive;})[0];
+      if(adeng){ comboProc("燈下守護");
+        var cd=Math.round(adeng.atk*.8); enemy.hp-=cd;
+        dmgNumber($("actor-enemy"),"-"+cd,"crit");
+        log("<span class='teal'>組合技・燈下守護</span>！麻糬擋下攻擊，阿燈立刻追擊。");
+      }
+    }
+    if(e.reflect>0 && S.team.indexOf("shanli")>=0 && enemy.hp>0){
+      var rd=Math.max(1,Math.round(dmg*e.reflect)); enemy.hp-=rd;
+      dmgNumber($("actor-enemy"),"-"+rd,"");
+      if(hasCombo("shanli","huhu")){ comboProc("山雲晚安"); healTeam(8,false);
+        log("<span class='teal'>組合技・山雲晚安</span>！栗刺反擊後，呼呼吹來一陣涼風。"); }
+    }
+    if(target.hp<=0){ target.hp=0; target.alive=false;
+      log("<span class='pink'>"+partnerById(target.id).name+"</span> 累得趴下了，先在旁邊休息。");
+      if(el) el.style.opacity=".35";
+    }
+    syncHpBars();
+    if(enemy.hp<=0){ onEnemyDown(); return; }
+    if(!battle.members.some(function(m){return m.alive;})){ finishExpedition(false); return; }
+    scheduleTick(950);
+  },430/battle.speed);
+}
+function doAttack(attacker,e,isComboHit){
+  var enemy=battle.enemy;
+  var crit=Math.random()<e.crit;
+  var dmg=Math.round(attacker.atk*rand(.85,1.2)*(crit?1.9:1));
+  if(enemy.firstBoss) dmg=Math.round(dmg*1.45); /* 首 Boss 必勝的爽感保障 */
+  enemy.hp-=dmg;
+  var el=$("actor-"+attacker.id);
+  if(el){ el.classList.add("lunge"); setTimeout(function(){el.classList.remove("lunge");},240); }
+  dmgNumber($("actor-enemy"),(crit?"暴擊 ":"")+"-"+dmg,crit?"crit":"");
+  Music.sfx(crit?"crit":"hit");
+  if(crit && attacker.id==="adeng" && cardLevel("c_adeng")>0 && enemy.hp>0){
+    var extra=Math.round(attacker.atk*.6); enemy.hp-=extra;
+    dmgNumber($("actor-enemy"),"燈火 -"+extra,"crit");
+  }
+  if(attacker.id==="doupi" && hasCombo("doupi","alang") && Math.random()<.3){
+    comboProc("尋寶浪花");
+    var bonus=randInt(8,20); battle.loot.coins+=bonus;
+    log("<span class='teal'>組合技・尋寶浪花</span>！豆皮在浪花裡撿到 <span class='gold'>+"+bonus+" 金幣</span>。");
+    updateStageStatus();
+  }
+  syncHpBars();
+}
+function comboProc(name){
+  S.stats.combos++;
+  if(S.stats.combos===1) banner("第一次組合技："+name+"！",2300);
+}
+function healTeam(amount,announce){
+  var healed=false;
+  battle.members.forEach(function(m){
+    if(m.alive && m.hp<m.maxHp){ m.hp=Math.min(m.maxHp,m.hp+amount); healed=true;
+      if(announce) dmgNumber($("actor-"+m.id),"+"+amount,"heal"); }
+  });
+  if(healed && announce){ Music.sfx("heal"); }
+  syncHpBars();
+}
+function syncHpBars(){
+  battle.members.forEach(function(m){
+    var bar=$("hp-"+m.id);
+    if(bar) bar.style.width=Math.max(0,m.hp/m.maxHp*100)+"%";
+  });
+  var eb=$("hp-enemy");
+  if(eb && battle.enemy) eb.style.width=Math.max(0,battle.enemy.hp/battle.enemy.maxHp*100)+"%";
+}
+function onEnemyDown(){
+  if(!battle.active||!battle.enemy||battle.enemy.dead) return;
+  battle.enemy.dead=true;
+  var r=REGIONS[battle.regionKey], e=effects();
+  var coins=Math.round(rand(26,48)*r.loot*(1+e.loot)*battle.lootMult*(battle.enemy.boss?7:1));
+  var cotton=Math.max(1,Math.round(rand(1,3)*r.loot*(e.cottonX2?2:1)*battle.lootMult*(battle.enemy.boss?6:1)));
+  if(S.team.indexOf("doupi")>=0) coins=Math.round(coins*1.15);
+  battle.loot.coins+=coins; battle.loot.cotton+=cotton;
+  log("打倒了"+battle.enemy.name+"！<span class='gold'>+"+coins+" 金幣</span>、<span class='pink'>+"+cotton+" 星星棉花</span>");
+  Music.sfx("coin");
+  var el=$("actor-enemy");
+  if(el){ el.style.transition="opacity .45s, transform .45s"; el.style.opacity="0"; el.style.transform="translateY(16px) scale(.85)"; }
+  if(e.healAfter>0) battle.members.forEach(function(m){
+    if(m.alive) m.hp=Math.min(m.maxHp,m.hp+Math.round(m.maxHp*e.healAfter));
+  });
+  syncHpBars(); updateStageStatus();
+  battle.step++;
+  scheduleTick(800);
+  clearTimeout(battle.timer);
+  battle.timer=setTimeout(function(){ if(battle.active) nextStep(); },820/battle.speed);
+}
+function finishExpedition(won){
+  var mode=battle.mode, key=battle.regionKey, r=REGIONS[key];
+  battle.active=false; clearTimeout(battle.timer);
+  $("expeditionBtn").disabled=false; $("bossBtn").disabled=false;
+  $("speedBtn").style.display="none"; $("retreatBtn").style.display="none";
+  Music.setTheme(key==="night"?"night":"mountain");
+
+  var coins=battle.loot.coins, cotton=battle.loot.cotton;
+  var newPartner=null, guaranteedCard=null;
+  /* 里程：走完全程拿滿；撤退/打輸依走完的步數比例給，不白走 */
+  var milesBefore=S.miles, earnedMiles=0;
+  if(mode!=="boss"){
+    earnedMiles = won ? battle.lengthMiles
+      : Math.round(battle.lengthMiles*Math.min(1,battle.step/battle.totalSteps)*10)/10;
+    S.miles=Math.min(TOTAL_MILES, Math.round((S.miles+earnedMiles)*10)/10);
+    S.regionMiles[key]=Math.round(((S.regionMiles[key]||0)+earnedMiles)*10)/10;
+    S.stats.returns++;
+  }
+  if(!won && S.autoExplore){ S.autoExplore=false; } /* 打輸就停下休息，不自動送頭 */
+  if(won && mode==="boss"){
+    S.stats.bossWins++;
+    if(!S.progress[key].boss){
+      S.progress[key].boss=true;
+      if(key==="night"){ S.firstBossDone=true; newPartner="alang"; guaranteedCard="j_food"; }
+      if(key==="mountain"){ newPartner="huhu"; guaranteedCard="j_camp"; }
+      if(key==="finale"){ S.finaleDone=true; }
+    }
+    if(newPartner && S.unlocked.indexOf(newPartner)<0){
+      S.unlocked.push(newPartner);
+      /* 新夥伴帶著旅途經驗加入，不用從 Lv.1 慢慢農 */
+      S.levels[newPartner]=Math.max(2, Math.floor(teamAvgLevel())-1);
+    }
+  }
+  if(won && mode!=="boss"){
+    S.stats.wins++; S.progress[key].clears++;
+    if(key==="mountain" && S.progress.mountain.clears>=2 && S.unlocked.indexOf("shanli")<0){
+      S.unlocked.push("shanli"); newPartner="shanli";
+      S.levels.shanli=Math.max(2, Math.floor(teamAvgLevel())-1);
+    }
+  }
+  /* 撤退/打輸：撿到的東西全部帶回來，沒有任何扣除 */
+  S.coins+=coins; S.cotton+=cotton;
+  save(); renderAll();
+
+  if(won) confetti(mode==="boss"?130:70);
+  Music.sfx(won?"win":"hit");
+
+  /* 結算：先給戰利品爽感，再三選一 */
+  $("lootTitle").textContent = !won ? "先回來休息一下"
+    : mode==="boss" ? "擊敗 "+r.bossName+"！" : "探險歸來，滿載而歸！";
+  var homeText={night:"夥伴們抱著戰利品跑回桌邊，毛絨上還沾著夜市的香氣。",
+                mountain:"夥伴們從山路慢慢走回桌邊，毛絨上沾著松針和營火的暖意。",
+                finale:"夥伴們沿著星光走回桌邊，歸途的風輕輕吹著毛絨。"}[key];
+  $("lootLead").innerHTML = !won
+    ? "小隊累了，先回桌邊睡一覺。已經撿到的東西全部帶回來了，這趟走的里程也算數，升級或換個組合再來就好，沒有任何懲罰。"
+    : mode==="boss"
+      ? (key==="finale" ? "夜的守門人讓開了路。燈火、星星和夥伴們的笑聲，一起回到了桌邊。"
+                        : r.bossDesc+"被毛絨小隊打敗了，"+(key==="night"?"夜市攤位恢復了熱鬧。":"山路營地恢復了平靜。"))
+      : homeText;
+  var shower='<span class="gold">金幣 +'+coins.toLocaleString()+'</span>　<span class="pink">星星棉花 +'+cotton+'</span>';
+  if(mode!=="boss"){
+    shower+='<div style="font-size:15.5px;color:var(--teal);font-weight:800;margin-top:4px">旅程 +'
+      +fmtMiles(earnedMiles)+' 里（累計 '+fmtMiles(S.miles)+' / '+TOTAL_MILES+' 里）・第 '+S.stats.returns+' 次回家</div>';
+    MILESTONES.forEach(function(ms){
+      if(milesBefore<ms.miles && S.miles>=ms.miles){
+        shower+='<div style="font-size:14.5px;color:var(--gold);font-weight:800">'+ms.text+'</div>';
+        log("<span class='gold'>里程碑：</span>"+ms.text);
+      }
+    });
+  }
+  if(newPartner){
+    var p=partnerById(newPartner);
+    shower+='<div class="big-reveal"><div class="reveal-card"><div class="ava">'+ART[newPartner]()+'</div>'
+      +'<div class="r-name">新夥伴 '+p.name+'</div><div class="r-sub">'+p.species+'・'+p.role+'<br>'+p.desc+'</div></div></div>';
+  }
+  $("lootShower").innerHTML=shower;
+
+  var choiceArea=$("choiceArea");
+  choiceArea.innerHTML="";
+  $("lootCloseBtn").style.display="";
+  $("lootOverlay").classList.add("show");
+
+  var offerChoice = won && (mode==="boss" || Math.random()<.82 || S.team.indexOf("doupi")>=0);
+  if(offerChoice){
+    var choices=drawChoices(guaranteedCard);
+    if(choices.length){
+      $("lootCloseBtn").style.display="none";
+      choiceArea.innerHTML='<p style="font-weight:900;font-size:17px;margin:18px 0 2px">挑一張新卡加入收藏</p>'
+        +'<p style="color:var(--muted);font-size:13px;margin:0">重複卡會自動升星，效果更強。</p>'
+        +'<div class="choice-row">'+choices.map(function(c){
+            var lv=cardLevel(c.id);
+            var color=c.type==="journey"?"#2ec4a6":c.type==="partner"?"#ff5c7a":"#4a90d9";
+            return '<button class="choice-card type-'+c.type+'" data-choice="'+c.id+'">'
+              +'<span class="c-icon" style="display:block">'+ART.cardIcon(color)+'</span>'
+              +'<span class="c-type t-'+c.type+'" style="display:block;margin-top:8px">'+TYPE_LABEL[c.type]+'・'+RARITY_LABEL[c.rarity]+(lv?"・升星 ★"+lv+"→★"+(lv+1):"・新卡！")+'</span>'
+              +'<span class="c-name" style="display:block">'+c.name+'</span>'
+              +'<span class="c-desc" style="display:block">'+c.desc+'</span></button>';
+          }).join("")+'</div>';
+      Array.prototype.forEach.call(choiceArea.querySelectorAll("[data-choice]"),function(btn){
+        btn.addEventListener("click",function(){
+          var c=cardById(btn.getAttribute("data-choice"));
+          S.cards[c.id]=cardLevel(c.id)+1; S.stats.cardsDrawn++;
+          if(c.type==="journey" && !S.journeyCard) S.journeyCard=c.id;
+          save(); renderAll();
+          log("收藏新卡：<span class='gold'>"+c.name+" ★"+S.cards[c.id]+"</span>");
+          confetti(50); Music.sfx("win");
+          $("lootOverlay").classList.remove("show");
+          afterLoot(key,mode,won);
+          maybeAutoContinue(mode,won);
+        });
+      });
+      return;
+    }
+  }
+  $("lootCloseBtn").onclick=function(){
+    $("lootOverlay").classList.remove("show");
+    afterLoot(key,mode,won);
+    maybeAutoContinue(mode,won);
+  };
+}
+function maybeAutoContinue(mode,won){
+  if(!S.autoExplore||!won||mode==="boss") return;
+  setTimeout(function(){
+    if(!battle.active && S.team.length===3 && !$("lootOverlay").classList.contains("show"))
+      startExpedition("explore");
+  },1100);
+}
+function afterLoot(key,mode,won){
+  if(won && mode==="boss" && key==="finale"){ showJournal(); return; }
+  if(won && mode==="boss" && key==="night" && S.progress.night.boss)
+    log("<span class='teal'>山路營地開放了！</span>阿浪也加入了小隊，換個組合去爬山吧。");
+  if(won && mode==="boss" && key==="mountain")
+    log("<span class='teal'>終章開放了！</span>呼呼加入小隊，帶上最有感情的組合完成夜行歸途。");
+  renderAll();
+}
+function drawChoices(guaranteedId){
+  var pool=CARDS.filter(function(c){
+    if(cardLevel(c.id)>=5) return false; /* ★5 滿星不再出現 */
+    if(c.type==="partner" && S.unlocked.indexOf(c.partner)<0 && cardLevel(c.id)===0) return false;
+    return true;
+  });
+  var weighted=[];
+  pool.forEach(function(c){
+    var w=c.rarity==="common"?5:c.rarity==="rare"?3.4:1.8;
+    if(cardLevel(c.id)===0) w*=1.7; /* 新卡優先，讓收集有進度感 */
+    weighted.push({c:c,w:w});
+  });
+  var chosen=[];
+  if(guaranteedId && cardLevel(guaranteedId)===0) chosen.push(cardById(guaranteedId));
+  var guard=0;
+  while(chosen.length<3 && guard++<80){
+    var total=weighted.reduce(function(s,x){return s+x.w;},0), roll=Math.random()*total, acc=0, picked=null;
+    for(var i=0;i<weighted.length;i++){ acc+=weighted[i].w; if(roll<=acc){picked=weighted[i].c;break;} }
+    if(picked && chosen.indexOf(picked)<0) chosen.push(picked);
+  }
+  return chosen;
+}
+
+/* ---------- 開場 1000 抽 ---------- */
+function showOpening(){
+  openingBusy=false;
+  var btn=$("openingBtn");
+  btn.disabled=false; btn.textContent="開啟 1000 抽迎新禮";
+  $("drawCount").textContent="1000";
+  $("openingChips").innerHTML=""; $("openingReveal").innerHTML="";
+  $("chestWrap").classList.remove("shaking");
+  $("chestWrap").innerHTML=ART.chest(false);
+  $("openingOverlay").classList.add("show");
+}
+var openingBusy=false;
+$("openingBtn").addEventListener("click",function(){
+  if(S.openingDone){ $("openingOverlay").classList.remove("show"); return; }
+  if(openingBusy) return;
+  openingBusy=true;
+  /* 音樂在使用者手勢中啟動 */
+  if(!Music.on){ var ok=Music.toggle(); $("musicBtn").textContent="音樂："+(ok?"開":"關"); }
+  var btn=$("openingBtn"); btn.disabled=true; btn.textContent="開抽中……";
+  $("chestWrap").classList.add("shaking");
+  var count=1000, chips=$("openingChips");
+  var chipTexts=[
+    ["金幣 +300",""],["星星棉花 +12","pink"],["金幣 +288",""],["快速出擊 ★1","teal"],
+    ["金幣 +300",""],["守護抱抱 ★1","teal"],["星星棉花 +18","pink"],["幸運撿拾 ★1","teal"]
+  ];
+  var chipIdx=0;
+  var iv=setInterval(function(){
+    count=Math.max(0,count-randInt(38,86));
+    $("drawCount").textContent=count;
+    if(chipIdx<chipTexts.length && count<1000-(chipIdx+1)*112){
+      var chip=document.createElement("span");
+      chip.className="chip "+chipTexts[chipIdx][1];
+      chip.textContent=chipTexts[chipIdx][0];
+      chips.appendChild(chip); chipIdx++;
+      Music.sfx("coin");
+    }
+    if(count<=0){
+      clearInterval(iv);
+      $("chestWrap").classList.remove("shaking");
+      $("chestWrap").innerHTML=ART.chest(true);
+      confetti(160); Music.sfx("win");
+      /* 發放獎勵：湊齊小隊 + 稀有卡 + 全員升級感 */
+      S.openingDone=true;
+      S.coins+=888; S.cotton+=30;
+      if(S.unlocked.indexOf("doupi")<0) S.unlocked.push("doupi");
+      if(S.team.indexOf("doupi")<0 && S.team.length<3) S.team.push("doupi");
+      ["c_fast","c_hug","c_lucky","c_adeng"].forEach(function(id){
+        if(!S.cards[id]) S.cards[id]=1;
+      });
+      S.levels.adeng=Math.max(S.levels.adeng,2);
+      S.levels.mochi=Math.max(S.levels.mochi,2);
+      S.levels.doupi=Math.max(S.levels.doupi,2);
+      save(); renderAll();
+      $("openingReveal").innerHTML=
+        '<div class="reveal-card"><div class="ava">'+ART.doupi()+'</div><div class="r-name">新夥伴 豆皮</div><div class="r-sub">斜背袋兔・探索收穫<br>小隊湊齊 3 人！</div></div>'
+        +'<div class="reveal-card" style="animation-delay:.15s"><div class="ava">'+ART.cardIcon("#ff5c7a")+'</div><div class="r-name">史詩卡 燈光追擊</div><div class="r-sub">阿燈專屬招式<br>暴擊追加燈火傷害</div></div>'
+        +'<div class="reveal-card" style="animation-delay:.3s"><div class="ava">'+ART.adeng()+'</div><div class="r-name">全員 Lv.2</div><div class="r-sub">阿燈・麻糬・豆皮<br>開場就養出一隊</div></div>';
+      btn.disabled=false; btn.textContent="帶著小隊出發！";
+      log("<span class='gold'>迎新 1000 抽開完！</span>豆皮加入小隊，拿到史詩卡「燈光追擊」，全員升到 Lv.2。");
+      log("建議第一趟先逛<span class='gold'>夜市街區</span>，回來挑一張新卡。走滿 32 里、小隊平均 Lv.5，就能挑戰巨大影子（首戰有新手好運加持）。");
+    }
+  },90);
+});
+
+/* ---------- 每日登入信箱 ---------- */
+var DAILY_REWARDS=[
+  {title:"夜市小禮包", desc:"金幣 +260、星星棉花 +8", coins:260, cotton:8},
+  {title:"毛絨保養日", desc:"星星棉花 +16、金幣 +180", coins:180, cotton:16},
+  {title:"攤位老闆的心意", desc:"金幣 +420、星星棉花 +6", coins:420, cotton:6},
+  {title:"山路來信", desc:"星星棉花 +14、金幣 +240", coins:240, cotton:14},
+  {title:"幸運鈴鐺", desc:"金幣 +340、星星棉花 +12", coins:340, cotton:12},
+  {title:"營火晚安禮", desc:"星星棉花 +20、金幣 +200", coins:200, cotton:20},
+  {title:"第七天大禮包", desc:"金幣 +600、星星棉花 +24，附贈一張卡", coins:600, cotton:24}
+];
+function dateKeyOf(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function parseDateKey(str){
+  var p=String(str).split("-");
+  return new Date(+p[0],(+p[1])-1,+p[2]);
+}
+function addDailyMail(dateObj){
+  var idx=(S.mailCount||0)%DAILY_REWARDS.length;
+  S.mailCount=(S.mailCount||0)+1;
+  var r=DAILY_REWARDS[idx], giftCard=null;
+  if(idx===6){ /* 第七天附一張未滿星的卡 */
+    var pool=CARDS.filter(function(c){return cardLevel(c.id)<5 && (c.type!=="partner"||S.unlocked.indexOf(c.partner)>=0);});
+    if(pool.length) giftCard=pick(pool).id;
+  }
+  S.mailbox.unshift({id:Date.now()+Math.random()+S.mailCount, date:dateKeyOf(dateObj),
+    title:"第 "+(idx+1)+" 天・"+r.title,
+    desc:r.desc+(giftCard?"：「"+cardById(giftCard).name+"」":""),
+    coins:r.coins, cotton:r.cotton, card:giftCard, claimed:false});
+}
+function checkDailyLogin(){
+  var today=new Date(); today.setHours(0,0,0,0);
+  var count=1;
+  if(S.lastLogin){
+    var diff=Math.round((today-parseDateKey(S.lastLogin))/86400000);
+    if(diff<=0) return; /* 今天已經給過，不重複 */
+    count=Math.min(diff,14); /* 漏掉的天數補上（最多補 14 天），不斷簽 */
+  }
+  for(var i=count-1;i>=0;i--){
+    var d=new Date(today); d.setDate(d.getDate()-i);
+    addDailyMail(d);
+  }
+  S.lastLogin=dateKeyOf(today);
+  save(); renderMailBadge();
+  if(S.openingDone)
+    log(count>1
+      ? "信箱補上了 <span class='gold'>"+count+" 天</span>的每日禮物，斷簽不歸零，有空慢慢領就好。"
+      : "信箱收到今日禮物，有空再領就好，不會過期。");
+}
+function renderMail(){
+  var list=$("mailList");
+  if(!S.mailbox.length){
+    list.innerHTML='<p style="color:var(--muted)">信箱空空的，明天打開遊戲就會有新禮物。</p>';
+  }else{
+    list.innerHTML=S.mailbox.map(function(m){
+      return '<div class="mail-item"><div class="m-info">'
+        +'<div class="m-title">'+m.title+' <span style="color:var(--muted);font-size:12px;font-weight:500">'+m.date+'</span></div>'
+        +'<div class="m-desc">'+m.desc+'</div></div>'
+        +(m.claimed?'<span style="color:var(--muted);font-weight:700;font-size:13px">已領取</span>'
+                   :'<button class="btn btn-teal" data-claim="'+m.id+'" style="padding:10px 18px;font-size:14px">領取</button>')
+        +'</div>';
+    }).join("");
+    Array.prototype.forEach.call(list.querySelectorAll("[data-claim]"),function(btn){
+      btn.addEventListener("click",function(){ claimMail(btn.getAttribute("data-claim")); });
+    });
+  }
+  renderMailBadge();
+}
+function claimMail(id){
+  var m=S.mailbox.filter(function(x){return String(x.id)===String(id);})[0];
+  if(!m||m.claimed) return;
+  m.claimed=true; S.coins+=m.coins; S.cotton+=m.cotton;
+  if(m.card){ S.cards[m.card]=cardLevel(m.card)+1; S.stats.cardsDrawn++; }
+  save(); renderAll(); renderMail();
+  Music.sfx("coin"); confetti(36);
+}
+$("mailBtn").addEventListener("click",function(){ renderMail(); $("mailOverlay").classList.add("show"); });
+$("mailCloseBtn").addEventListener("click",function(){ $("mailOverlay").classList.remove("show"); });
+$("claimAllBtn").addEventListener("click",function(){
+  S.mailbox.forEach(function(m){ if(!m.claimed){ m.claimed=true; S.coins+=m.coins; S.cotton+=m.cotton;
+    if(m.card){ S.cards[m.card]=cardLevel(m.card)+1; S.stats.cardsDrawn++; } } });
+  save(); renderAll(); renderMail(); Music.sfx("win"); confetti(60);
+});
+
+/* ---------- 夜行旅記 ---------- */
+function journalText(){
+  var trips=S.stats.partnerTrips;
+  var sorted=PARTNERS.slice().sort(function(a,b){return (trips[b.id]||0)-(trips[a.id]||0);});
+  var ownedCount=CARDS.filter(function(c){return cardLevel(c.id)>0;}).length;
+  var d=new Date();
+  return {date:d.getFullYear()+" 年 "+(d.getMonth()+1)+" 月 "+d.getDate()+" 日",
+    top:sorted.slice(0,3).map(function(p){return p.name+"（同行 "+(trips[p.id]||0)+" 趟）";}).join("、"),
+    trips:S.stats.trips, wins:S.stats.wins, boss:S.stats.bossWins,
+    miles:fmtMiles(S.miles), returns:S.stats.returns,
+    cards:ownedCount, combos:S.stats.combos, power:teamPower()};
+}
+function showJournal(){
+  var j=journalText();
+  $("journalBody").innerHTML='<h3>夜 行 旅 記</h3><div class="j-date">'+j.date+'・桌邊毛絨探險隊</div>'
+    +'<div class="j-row"><span>最常同行的夥伴</span><b>'+j.top+'</b></div>'
+    +'<div class="j-row"><span>夜行旅程</span><b>'+j.miles+' / '+TOTAL_MILES+' 里・回家 '+j.returns+' 次</b></div>'
+    +'<div class="j-row"><span>出發探索</span><b>'+j.trips+' 趟（完成 '+j.wins+' 趟）</b></div>'
+    +'<div class="j-row"><span>擊敗 Boss</span><b>'+j.boss+' 次</b></div>'
+    +'<div class="j-row"><span>卡牌收藏</span><b>'+j.cards+' / '+CARDS.length+' 張</b></div>'
+    +'<div class="j-row"><span>組合技觸發</span><b>'+j.combos+' 次</b></div>'
+    +'<div class="j-row"><span>小隊戰力</span><b>'+j.power+'</b></div>'
+    +'<p class="j-end">從夜市的燈籠下出發，爬過山路的星空，<br>最後回到桌邊——毛絨夥伴們靠在一起睡著了。<br>這趟旅程，畢業快樂。</p>';
+  $("journalOverlay").classList.add("show");
+  confetti(150);
+}
+$("journalBtn").addEventListener("click",showJournal);
+$("journalCloseBtn").addEventListener("click",function(){ $("journalOverlay").classList.remove("show"); });
+$("journalCopyBtn").addEventListener("click",function(){
+  var j=journalText();
+  var text="《桌邊毛絨探險隊》夜行旅記\n"+j.date+"\n最常同行："+j.top
+    +"\n旅程 "+j.miles+"/"+TOTAL_MILES+" 里・回家 "+j.returns+" 次・探索 "+j.trips+" 趟・擊敗 Boss "+j.boss+" 次・卡牌收藏 "+j.cards+"/"+CARDS.length
+    +"・組合技 "+j.combos+" 次・戰力 "+j.power
+    +"\n從夜市燈籠下出發，爬過山路星空，回到桌邊。畢業快樂。";
+  var btn=$("journalCopyBtn");
+  function done(){ btn.textContent="已複製，去分享吧"; setTimeout(function(){btn.textContent="複製旅記文字（分享用）";},2200); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+  }else{ fallbackCopy(text); done(); }
+});
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  ta.remove();
+}
+
+/* ---------- 控制按鈕 ---------- */
+$("expeditionBtn").addEventListener("click",function(){ startExpedition("explore"); });
+$("bossBtn").addEventListener("click",function(){ startExpedition("boss"); });
+$("speedBtn").addEventListener("click",function(){
+  battle.speed=battle.speed===1?2:battle.speed===2?3:1;
+  $("speedBtn").textContent="速度 ×"+battle.speed;
+});
+$("retreatBtn").addEventListener("click",function(){
+  if(!battle.active) return;
+  log("小隊決定先回來休息，撿到的東西全部帶回來了，走過的里程也算數。");
+  finishExpedition(false);
+});
+$("autoBtn").addEventListener("click",function(){
+  S.autoExplore=!S.autoExplore; save(); renderAll();
+  log(S.autoExplore
+    ? "<span class='teal'>自動續走開啟</span>：回家領完卡會自動再出發；打輸會停下休息，不會硬撐。"
+    : "自動續走關閉，每趟回家等你決定。");
+});
+$("musicBtn").addEventListener("click",function(){
+  var on=Music.toggle();
+  $("musicBtn").textContent="音樂："+(on?"開":"關");
+});
+$("resetBtn").addEventListener("click",function(){
+  if(battle.active) return;
+  var btn=$("resetBtn");
+  if(btn.getAttribute("data-confirm")==="1"){
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+    S=defaultState(); save();
+    $("log").innerHTML="";
+    Music.setTheme("night");
+    checkDailyLogin();
+    renderAll(); showOpening(); /* showOpening 會重置迎新禮按鈕狀態 */
+    btn.removeAttribute("data-confirm");
+    btn.textContent="重新開始新旅程（清除存檔）";
+  }else{
+    btn.setAttribute("data-confirm","1");
+    btn.textContent="確定要清除存檔、重新開始嗎？再按一次確認";
+    setTimeout(function(){ btn.removeAttribute("data-confirm");
+      btn.textContent="重新開始新旅程（清除存檔）"; },4000);
+  }
+});
+
+/* ---------- 啟動 ---------- */
+$("logoBadge").innerHTML=ART.lanternLogo();
+/* 離線收益：不在的時候夥伴在桌邊散步撿東西（只給資源，里程要親自走） */
+var offlineMsg=null;
+(function(){
+  if(!S.openingDone||!S.lastSeen) return;
+  var hours=(Date.now()-S.lastSeen)/3600000;
+  if(hours<0.5) return;
+  var capped=Math.min(hours,12);
+  var coins=Math.round(capped*(30+S.miles*1.2));
+  var cotton=Math.round(capped*1.5);
+  S.coins+=coins; S.cotton+=cotton;
+  offlineMsg="你不在的這段時間，夥伴們在桌邊散步撿到了 <span class='gold'>"+coins+" 金幣</span>和 <span class='pink'>"+cotton+" 星星棉花</span>，都放在桌角等你。";
+})();
+Music.theme = S.region==="night" ? "night" : "mountain"; /* 山路/終章重開播山路音樂 */
+checkDailyLogin();
+renderAll();
+setInterval(save,30000);
+if(!S.openingDone){
+  showOpening();
+}else{
+  log("歡迎回來！小隊在桌邊伸了個懶腰，<span class='gold'>"+REGIONS[S.region].name+"</span>的風還在等你們。旅程已走 "+fmtMiles(S.miles)+" / "+TOTAL_MILES+" 里。");
+  if(offlineMsg) log(offlineMsg);
+  if(S.mailbox.some(function(m){return !m.claimed;}))
+    log("信箱裡有未領的每日禮物，有空點右上角領一下就好。");
+}
+</script>
+</body>
+</html>

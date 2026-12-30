@@ -7,8 +7,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
-self.VERSION = '1.16'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '平台、紙牌和棋類重新設計，全部換成圓潤大字，「回平台」按鈕和分頁更明顯。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.17'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '新遊戲《桌邊毛絨探險隊》上架：帶毛絨夥伴逛夜市、爬山路，開場就送 1000 抽。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 紙牌/益智共用的戰績
@@ -16,6 +16,16 @@ const wins = id => { const a = Object.values(JSON.parse(localStorage.getItem('ca
 // 棋類共用的戰績：打贏過最高哪一級的電腦
 const beat = id => { const r = JSON.parse(localStorage.getItem('board-' + id) || '{}').rec || [], n = r.findLastIndex(x => x[0] > 0); return ['打贏過', n < 0 ? '還沒有' : ['幼幼班', '小班', '中班', '大班', '園長'][n]]; };
 self.GAMES = [
+  {
+    id: 'plush-expedition', name: '桌邊毛絨探險隊', version: '1.0', url: 'plush-expedition/index.html',
+    icon: 'img/plush-expedition-icon.webp', cover: 'img/plush-expedition-cover.webp', focus: '100% 90%', added: '2026-12-31',
+    intro: '帶著毛絨夥伴逛台灣夜市、爬山路，慢慢走完 170 里。選 3 位夥伴出發，他們會自己探索和打怪，回來再挑一張新卡。開場就送 1000 抽，沒有體力，也沒有每日任務。',
+    tags: ['單人', '放置卡牌', '6 位夥伴、18 張卡'],
+    progress() { const s = JSON.parse(localStorage.getItem('plush-expedition-save-v1') || 'null'); return s && ['夜行旅程', s.finaleDone ? '已走完' : `${Math.round((s.miles || 0) * 10) / 10} / 170 里`]; },
+    news: [
+      { date: '2026-12-31', title: '桌邊毛絨探險隊上架', text: '每趟可以選短程、中程或長程，路上會遇到要你決定的小插曲。打贏 Boss 有新夥伴加入，走完終章會收到一篇夜行旅記。每日禮物留在信箱，晚點領也不會過期。' },
+    ],
+  },
   {
     id: 'doom-survivor', name: '末日生存者', version: '0.2 試玩版', url: 'doom-survivor/index.html',
     icon: 'img/doom-survivor-icon.webp', cover: 'img/doom-survivor-cover.webp', added: '2026-12-31',
@@ -28,7 +38,8 @@ self.GAMES = [
     ],
   },
   {
-    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '10', url: 'dragon-bubble/index.html',
+    // 網頁版的遊戲放在儲存庫最外層，桌面版才在 dragon-bubble 資料夾
+    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '10', url: self.chrome?.webview ? 'dragon-bubble/index.html' : '../index.html',
     icon: 'img/dragon-bubble-icon.webp', cover: 'img/dragon-bubble-cover.webp', added: '2026-12-30',
     intro: '湊滿 4 顆同色龍珠就會消除，接出連鎖把石頭丟給對手。有 100 關劇情、10 位可以召喚的角色，還能和朋友連線。',
     tags: ['1 到 6 人', '可以連線', '100 關劇情'],

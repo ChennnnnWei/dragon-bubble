@@ -1,7 +1,7 @@
 {
- "version": 17,
- "app": "1.16",
- "note": "平台、紙牌和棋類重新設計，全部換成圓潤大字，「回平台」按鈕和分頁更明顯。",
+ "version": 18,
+ "app": "1.17",
+ "note": "新遊戲《桌邊毛絨探險隊》上架：帶毛絨夥伴逛夜市、爬山路，開場就送 1000 抽。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "375c19c1b8d468d5b600d2714986e3776a35e778a02b23cd585d8f90606616bd"
+   "sha256": "d6de10336f6e6927d7ec9727e8c1c71b0337f98a16640dbac726276fb0ecbdc7"
   },
   {
    "path": "go/index.html",
@@ -201,6 +201,14 @@
    "sha256": "10d34eb8d068b8a73c1e889c77662a85500817a36ecd43d95a700b97e702c11c"
   },
   {
+   "path": "img/plush-expedition-cover.webp",
+   "sha256": "b90d17eac0d1984ac9d647c749c29336c04518d21b0a1cf09e607a972dc7637a"
+  },
+  {
+   "path": "img/plush-expedition-icon.webp",
+   "sha256": "b97e2a2252641fc6793a685a5eb85e25abc7513363adc309195e5b4d3d893a74"
+  },
+  {
    "path": "img/solitaire-cover.webp",
    "sha256": "af1dcf73a77167561da0a5cc84c35b4e2529d0c4039516dfad0be80ec0ae8422"
   },
@@ -234,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "8b87ffb02cff00228548cc192f30b77901eb38c6cdfd5fe6877e30ecbc313e1f"
+   "sha256": "a540f3dc23a43aa6c3a23baeaa6c60d6f01335704c785bc972c3de283f83a5ab"
   },
   {
    "path": "jungle/index.html",
@@ -247,6 +255,10 @@
   {
    "path": "othello/index.html",
    "sha256": "dba47edfafea452d35e986571ee443313ccba217f05b6605daad2210aaf965ce"
+  },
+  {
+   "path": "plush-expedition/index.html",
+   "sha256": "314ff8790c820f9219ff2acfb0642a895eb1ec3a267531a88f0774c6bdb01a57"
   },
   {
    "path": "solitaire/index.html",
