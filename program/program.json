@@ -1,0 +1,25 @@
+{
+ "version": "1.7",
+ "files": [
+  {
+   "path": "KindergartenArcade.exe",
+   "sha256": "47250fc444582189d38118d7402512f87896275df279a3ee817d4826afd08dfa"
+  },
+  {
+   "path": "KindergartenArcade.exe.config",
+   "sha256": "674295410244bd0b990b5d901107a8233011536836d072e100229a798605443d"
+  },
+  {
+   "path": "Microsoft.Web.WebView2.Core.dll",
+   "sha256": "88a3b62f45225a811cdb85df6dfd95c2bff9a0e43e3b04f813b125eaca56cc9f"
+  },
+  {
+   "path": "Microsoft.Web.WebView2.WinForms.dll",
+   "sha256": "29fc954c3fde1749817d158f3dd5ebe9efd3b3ce9708d86092fb1e9f023a1cb0"
+  },
+  {
+   "path": "WebView2Loader.dll",
+   "sha256": "462b36fd1be6ca9f7563466a89e57c41ef4a4def3e0a84fa885d203aea4a3aaf"
+  }
+ ]
+}

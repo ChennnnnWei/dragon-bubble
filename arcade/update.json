@@ -1,11 +1,11 @@
 {
- "version": 10,
- "app": "1.9",
- "note": "程式有新版時，平台也會提醒。",
+ "version": 11,
+ "app": "1.10",
+ "note": "以後按一下，平台和程式會一起更新。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "47af965c2df833f66f943bea1f6ff191667eb3f0603ff486d3baeef1103367de"
+   "sha256": "a73cff1948ca7728c2a074f9a5de873c0714b9103948eb3e3228bb9de1b48b1a"
   },
   {
    "path": "doom-survivor/index.html",
@@ -18,7 +18,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "afbd913f730d5f8ba440ad8c10c9f68ad6d3da77a64ec0159e25611d7d8f3d61"
+   "sha256": "5d7f60cdb33f7845c61ad03ff73ac7f2059bae75d2c19d82914b1b9f511e5b4c"
   },
   {
    "path": "img/doom-survivor-cover.webp",
@@ -70,7 +70,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "2f1cbb92c1082f1fe80ac0c49da0cd350b7ec8f8e21731495292ae8545266d58"
+   "sha256": "ef9855e16accc1f9636da102b170a532ab23b8c52d1044cab8e5707708b65938"
   },
   {
    "path": "style.css",

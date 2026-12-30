@@ -27,6 +27,7 @@ if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) {
   sessionStorage.setItem('intro', 1); d.hidden = false; const run = logos(box, 750, 600, 3, 2); // 從金線開始，停在霓虹
   box.addEventListener('done', () => setTimeout(shutIntro, 500)); d.onclick = shutIntro; addEventListener('keydown', shutIntro, { once: true });
 } else $('intro').remove();
+const SELF = !!PROGRAM && !newer('1.7', PROGRAM); // v1.7 以後的程式會自己更新
 $('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '');
 const TABS = { games: GAMES, tools: TOOLS }, find = id => [...GAMES, ...TOOLS].find(x => x.id === id);
 let tab = 'games', picked = { games: '', tools: '' }, helper = null, playing = null;
@@ -88,7 +89,7 @@ function draw() {
 
 // ---------- 小幫手：找檔案、查版本和更新由桌面版程式做，這裡只負責顯示 ----------
 const askTool = () => HOST >= 2 && DESKTOP.postMessage('tool-status');
-function oldProgram() { return !!PROGRAM && newer(PROGRAM_NEW, PROGRAM); }
+function oldProgram() { return !!PROGRAM && !SELF && newer(PROGRAM_NEW, PROGRAM); }
 function newer(a, b) { const [x, y] = [a, b].map(v => v.split('.').map(Number)); return (x[0] - y[0] || x[1] - y[1]) > 0; }
 function outdated() { return !!(helper?.have && helper.latest && newer(helper.latest, helper.have)); }
 function tool() {
@@ -103,6 +104,8 @@ function tool() {
 }
 DESKTOP?.addEventListener('message', e => {
   const m = String(e.data); if (m === 'update-ready') { ready = true; notice(); return; }
+  if (m.startsWith('program-ready:')) { program = m.slice(14); notice(); return; }
+  if (m.startsWith('program-failed:')) { program = ''; trouble = m.slice(15); notice(); return; }
   if (m === 'update-failed') return; // 下次檢查會再試
   if (!m.startsWith('tool:') || m === 'tool:' + JSON.stringify(helper)) return;
   helper = JSON.parse(m.slice(5)); $('toolDot').hidden = !outdated(); if (tab === 'tools') draw();
@@ -111,23 +114,28 @@ DESKTOP?.addEventListener('message', e => {
 // ---------- 更新提醒：開著時每 5 分鐘檢查一次，從別的視窗切回來也會檢查 ----------
 // 程式 v1.4 以後能直接下載，舊程式只在打開時下載，所以請使用者重開
 const NOW = Number(VER.slice(3)) || 0, PULL = !!PROGRAM && !newer('1.4', PROGRAM), FEED = 'https://chennnnnwei.github.io/dragon-bubble/arcade/update.json';
-let ready = false, latest = null, later = '', looked = 0;
+let program = '', trouble = '', ready = false, latest = null, later = '', looked = 0;
 async function look() {
-  if (!DESKTOP || !NOW || Date.now() - looked < 6e4) return; looked = Date.now();
+  if (!DESKTOP || !NOW || Date.now() - looked < 6e4) return; looked = Date.now(); if (SELF) DESKTOP.postMessage('check-update'); // 程式會一起查平台和程式
   try {
     const m = await (await fetch(`${FEED}?t=${looked}`, { cache: 'no-store' })).json(); if (!(m.version > NOW)) return;
-    latest = m; if (PULL) DESKTOP.postMessage('check-update'); else notice();
+    latest = m; if (SELF) notice(); else if (PULL) DESKTOP.postMessage('check-update'); else notice();
   } catch {} // 沒有網路，下次再試
 }
 function notice() {
-  if (!ready && !(latest && !PULL)) { // 平台沒有新版，再看程式是不是舊的
+  if (trouble) {
+    $('noticeTitle').textContent = '程式沒有更新成功'; $('noticeText').textContent = trouble; $('noticeGo').hidden = true; $('noticeNo').textContent = '知道了'; $('notice').hidden = !!playing;
+    $('noticeNo').onclick = () => { trouble = ''; $('notice').hidden = true; notice(); }; return;
+  }
+  const any = ready || !!program;
+  if (!any && !(latest && !PULL)) { // 平台沒有新版，再看程式是不是舊的
     if (!oldProgram() || playing || S.program === PROGRAM_NEW) { $('notice').hidden = true; return; }
     $('noticeTitle').textContent = `程式有新版 v${PROGRAM_NEW}`; $('noticeText').textContent = `${PROGRAM_NOTE}你的程式是 v${PROGRAM}，要重新下載才會換。下載檔在雲端的「幼稚園遊戲站」資料夾。`;
     $('noticeGo').hidden = true; $('noticeNo').textContent = '知道了'; $('notice').hidden = false; $('noticeNo').onclick = () => { S.program = PROGRAM_NEW; save(); $('notice').hidden = true; }; return;
   }
-  const id = `${ready}${latest?.version || ''}`; $('update').hidden = !ready; $('playNew').hidden = false;
-  $('noticeTitle').textContent = latest?.app ? `平台有新版 v${latest.app}` : '平台有新版'; $('noticeText').textContent = [latest?.note, ready ? '' : '請關掉平台再打開，就會下載新版。'].filter(Boolean).join(' ');
-  $('noticeGo').hidden = !ready; $('noticeNo').textContent = ready ? '晚點' : '知道了'; $('notice').hidden = !!playing || later === id; $('noticeNo').onclick = () => { later = id; $('notice').hidden = true; };
+  const id = `${ready}${latest?.version || ''}${program}`; $('update').hidden = !any; $('playNew').hidden = false;
+  $('noticeTitle').textContent = !ready && program ? `程式有新版 v${program}` : latest?.app ? `平台有新版 v${latest.app}` : '平台有新版'; $('noticeText').textContent = [ready || !program ? latest?.note : '', program ? '按更新後，平台會自動關掉再打開。' : ready ? '' : '請關掉平台再打開，就會下載新版。'].filter(Boolean).join(' ');
+  $('noticeGo').hidden = !any; $('noticeNo').textContent = any ? '晚點' : '知道了'; $('notice').hidden = !!playing || later === id; $('noticeNo').onclick = () => { later = id; $('notice').hidden = true; };
 }
 $('update').onclick = $('noticeGo').onclick = () => DESKTOP?.postMessage('apply-update');
 if (DESKTOP) { setTimeout(look, PULL ? 3000 : 9e4); setInterval(look, 3e5); addEventListener('focus', () => looked && look()); }
