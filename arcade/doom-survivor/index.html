@@ -24,7 +24,7 @@ kbd { font: 12px/1 inherit; color: var(--gold); margin-left: 2px; }
 #tip { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 7px 14px; text-align: center; max-width: 94vw; } .cost { display: inline-flex; gap: 8px; font-weight: 700; vertical-align: middle; } .cost img { width: 20px; height: 20px; vertical-align: -5px; } .cost .lack { color: var(--bad); }
 #panel { position: absolute; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 12px; width: 236px; display: grid; gap: 7px; } #panel h3 { font: 700 17px/1.3 var(--title); } #panel p { font-size: 13px; color: var(--dim); } #panel button { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }
 #acts { position: absolute; right: 14px; bottom: 14px; display: grid; grid-template-columns: repeat(2, 66px); gap: 8px; } #acts button { position: relative; width: 66px; height: 66px; border-radius: 50%; padding: 0; overflow: hidden; background: #17141fd8; } #acts img { width: 36px; height: 36px; display: block; margin: 4px auto 0; } #acts b { font-size: 11px; display: block; line-height: 1.2; font-weight: 500; } #acts i { position: absolute; inset: 0; background: #000000a8; transform-origin: 0 100%; } #acts .off img { opacity: .4; }
-#boss { position: absolute; top: 118px; left: 50%; transform: translateX(-50%); width: min(520px, 70vw); text-align: center; text-shadow: 0 1px 4px #000; } #boss b { font: 700 18px var(--title); color: #e3c4ff; } #boss .bar i { background: linear-gradient(#d49aff, #6a20b0); }
+#boss { position: absolute; top: 118px; left: 50%; transform: translateX(-50%); width: min(520px, 100vw - 620px); text-align: center; text-shadow: 0 1px 4px #000; } #boss b { font: 700 18px var(--title); color: #e3c4ff; } #boss .bar i { background: linear-gradient(#d49aff, #6a20b0); }
 #say { position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); display: grid; gap: 4px; justify-items: center; } #say p { background: #0d0b14d0; padding: 4px 14px; border-radius: 6px; animation: say 3.4s forwards; white-space: nowrap; } #say .bad { color: var(--bad); } @keyframes say { 0% { opacity: 0; } 6%, 80% { opacity: 1; } to { opacity: 0; } }
 #big { position: absolute; top: 27%; width: 100%; text-align: center; opacity: 0; transition: opacity .5s; text-shadow: 0 2px 12px #000, 0 0 30px #000; } #big.on { opacity: 1; } #big b { display: block; font: 900 clamp(34px, 6vw, 58px)/1.2 var(--title); letter-spacing: .08em; } #big span { font-size: 19px; }
 #stick { position: absolute; width: 120px; height: 120px; margin: -60px; border-radius: 50%; border: 2px solid #ffffff40; background: #0000002a; } #stick i { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: #ffffff66; }
@@ -43,12 +43,13 @@ table { border-collapse: collapse; width: 100%; } td, th { padding: 5px 8px; bor
 @media (max-width: 900px), (max-height: 520px) {
   #bar { gap: 3px; bottom: 6px; } #bar button { width: 46px; height: 54px; } #bar img { width: 32px; height: 32px; } #bar b { font-size: 10px; } #bar kbd { display: none; } #tip { bottom: 66px; font-size: 13px; } #say { bottom: 112px; font-size: 13px; }
   #map { width: 96px; height: 96px; } #res span { min-width: 0; font-size: 13px; padding: 1px 5px 1px 2px; } #res img { width: 18px; height: 18px; } #me > div { width: 130px; } #face { display: none; } #kit span { width: 22px; height: 22px; } #kit img { width: 20px; height: 20px; } #day { width: 170px; } #dayT { font-size: 17px; } #dayS { font-size: 11px; }
-  #acts { grid-template-columns: repeat(2, 54px); bottom: 70px; } #acts button { width: 54px; height: 54px; } #acts img { width: 28px; height: 28px; } #acts b { font-size: 10px; } .sheet { padding: 14px; } .heroes canvas { height: 110px; } .tech { grid-template-columns: repeat(2, 1fr); } .picks button { min-height: 0; padding: 10px 8px; } .picks img { width: 50px; height: 50px; } #boss { top: 96px; } #ver { bottom: 2px; }
+  #acts { grid-template-columns: repeat(2, 54px); bottom: 70px; } #acts button { width: 54px; height: 54px; } #acts img { width: 28px; height: 28px; } #acts b { font-size: 10px; } .sheet { padding: 14px; } .heroes canvas { height: 110px; } .tech { grid-template-columns: repeat(2, 1fr); } .picks button { min-height: 0; padding: 10px 8px; } .picks img { width: 50px; height: 50px; } #boss { top: 96px; width: min(520px, 100vw - 310px); } #ver { bottom: 2px; }
 }
-@media (max-width: 640px) { #day { top: 62px; } #res { gap: 2px; } #boss { top: 160px; } #bar { width: 100%; flex-wrap: wrap; justify-content: center; } #bar button { width: 18%; } #tip { bottom: 122px; width: 94vw; } #say { bottom: 170px; } #acts { bottom: 130px; } .heroes, .picks { grid-template-columns: 1fr; } .heroes canvas { height: 90px; } .picks button { grid-template-columns: 50px 1fr; justify-items: start; text-align: left; } .picks img { grid-row: span 4; } #title { margin: auto !important; } #ver { bottom: auto; top: 160px; } }
+@media (max-width: 640px) { #res { gap: 2px; } #right { top: 6px; right: 8px; } #me { top: 38px; left: 8px; } #me > div { width: 118px; } #day { top: 38px; left: 132px; right: 112px; width: auto; transform: none; } #boss { top: 230px; width: 70vw; } #bar { width: 100%; flex-wrap: wrap; justify-content: center; } #bar button { width: 18%; } #tip { bottom: 122px; width: 94vw; } #say { bottom: 330px; } #acts { bottom: 190px; } .heroes, .picks { grid-template-columns: 1fr; } .heroes canvas { height: 90px; } .picks button { grid-template-columns: 50px 1fr; justify-items: start; text-align: left; } .picks img { grid-row: span 4; } #title { margin: auto !important; } #ver { bottom: auto; left: auto; right: 8px; top: 178px; } }
 @media (prefers-reduced-motion: reduce) { #big { transition: none; } }
 .heroes button:disabled { opacity: .8; }
 .tech button:disabled { opacity: .75; } #panel .cost { flex-shrink: 0; white-space: nowrap; }
+p.lack { color: var(--bad); font-size: 14px; }
 </style>
 </head>
 <body>
@@ -291,7 +292,6 @@ const Sim = (() => {
     else if (q < 0.09 * G.st.loot) drop(G, e.x, e.y, ['wood', 'wood', 'stone', 'stone', 'food', 'iron', 'energy'][Math.floor(rnd(G) * (G.day > 2 ? 7 : 5))], e.k === 'eater' ? 5 : 2); else if (q > 0.988) drop(G, e.x, e.y, 'heal', 15);
     if (G.hero === 'necro' && rnd(G) < 0.12) ally(G, 'skel', e.x, e.y); const w = type === 'poison' && G.weapons.find(w => w.k === 'poison' && w.evo); if (w && rnd(G) < 0.35 && G.pools.length < 30) G.pools.push({ x: e.x, y: e.y, r: 55 * G.st.area, t: 2, tick: 0, d: 20 * G.st.dmg, drift: 40 });
     if (f.boom) boom(G, e.x, e.y, 70, e.dmg * 0.4);
-    if (e.nest != null) { const p = G.pois[e.nest]; if (p && !G.foes.some(o => !o.dead && o.nest === e.nest)) { p.state = 2; G.stat.nests++; G.res.energy += 10; G.res.iron += 15; G.picks++; fx(G, 'note', { text: '清掉巢穴！源能 +10、鐵礦 +15，多選一次能力' }); } }
   }
   // 自爆：只傷到玩家和建築
   function boom(G, x, y, r, d) { fx(G, 'boom', { x, y, r, c: '#b6ff4a' }); if (hyp(G.p.x - x, G.p.y - y) < r) hurtP(G, d * 0.5); for (const b of [...G.blds]) if (hyp(b.x - x, b.y - y) < r + (b.k === 'core' ? 60 : 20)) hurtB(G, b, d); }
@@ -304,7 +304,7 @@ const Sim = (() => {
     for (const e of G.foes) {
       if (e.dead) continue; const f = FOES[e.k]; e.hit -= dt; e.slow -= dt; e.t -= dt; e.wob += dt * 6;
       if (e.burnT > 0) { e.burnT -= dt; e.hp -= e.burn * dt; G.stat.dmg.fire = (G.stat.dmg.fire || 0) + e.burn * dt; if (e.hp <= 0) { die(G, e, 'fire'); continue; } }
-      if (G.dawn && e.k !== 'boss') { e.hp -= e.mhp * 0.12 * dt; if (e.hp <= 0) { die(G, e, 'sun'); continue; } }
+      if (G.dawn && e.k !== 'boss' && e.nest == null) { e.hp -= e.mhp * 0.12 * dt; if (e.hp <= 0) { die(G, e, 'sun'); continue; } }
       if (e.kx || e.ky) { move(G, e, e.kx * dt * 5, e.ky * dt * 5); e.kx *= 1 - 5 * dt; e.ky *= 1 - 5 * dt; if (Math.abs(e.kx) + Math.abs(e.ky) < 2) e.kx = e.ky = 0; }
       if (e.k === 'boss') { boss(G, e, dt); continue; }
       const pd = alive ? hyp(p.x - e.x, p.y - e.y) : 1e9; let sp = e.sp * (e.slow > 0 ? 0.55 : 1), wall = null;
@@ -335,6 +335,8 @@ const Sim = (() => {
       e.lunge = Math.max(0, (e.lunge || 0) - dt);
     }
     G.foes = G.foes.filter(e => !e.dead);
+    // 巢穴的怪物可能被吃掉或自爆，所以看「還有沒有活著的」，不看是誰打倒的
+    G.pois.forEach((o, i) => { if (o.k !== 'nest' || o.state !== 1 || G.foes.some(e => e.nest === i)) return; o.state = 2; G.stat.nests++; G.res.energy += 10; G.res.iron += 15; G.picks++; fx(G, 'note', { text: '清掉巢穴！源能 +10、鐵礦 +15，多選一次能力' }); });
   }
   // 移動並回傳撞到的建築
   function move(G, e, dx, dy) {
@@ -455,7 +457,7 @@ const Sim = (() => {
         else { hit(G, e, b.d, type, { push: [Math.cos(b.a), Math.sin(b.a)], pow: 30, src: b.src }); if (b.area) blast(G, b.x, b.y, b.area, b.d * 0.4, 'fire', { c: '#ffb13c' }); if (b.did) b.did.push(e.id); if (!b.did || b.did.length > b.pierce) b.t = 0; } }
     }
     G.bolts = G.bolts.filter(b => b.t > 0);
-    for (const s of G.shots) { s.t -= dt; s.x += s.vx * dt; s.y += s.vy * dt; if (!p.dead && hyp(s.x - p.x, s.y - p.y + 6) < s.r + 12) { hurtP(G, s.d); s.t = 0; } else { const b = bAt(G, s.x, s.y); if (solid(b)) { hurtB(G, b, s.d); s.t = 0; } } if (s.t <= 0) fx(G, 'pop', { x: s.x, y: s.y }); } G.shots = G.shots.filter(s => s.t > 0);
+    for (const s of G.shots) { s.t -= dt; s.x += s.vx * dt; s.y += s.vy * dt; if (!p.dead && hyp(s.x - p.x, s.y - p.y + 6) < s.r + 12) { hurtP(G, s.d); s.t = 0; } else { const b = bAt(G, s.x, s.y); if (solid(b)) { hurtB(G, b, s.d * (b.k === 'core' ? 0.4 : 0.7)); s.t = 0; } } if (s.t <= 0) fx(G, 'pop', { x: s.x, y: s.y }); } G.shots = G.shots.filter(s => s.t > 0);
     for (const o of G.pools) { o.t -= dt; if (o.drift) { const e = nearest(G, o.x, o.y, 400); if (e) { const l = hyp(e.x - o.x, e.y - o.y) || 1; o.x += (e.x - o.x) / l * o.drift * dt; o.y += (e.y - o.y) / l * o.drift * dt; } } if ((o.tick -= dt) <= 0) { o.tick = 0.5; for (const e of [...G.foes]) if (hyp(e.x - o.x, e.y - o.y) < o.r) { e.slow = 0.6; hit(G, e, o.d, 'poison', { quiet: rnd(G) < 0.5 }); } } } G.pools = G.pools.filter(o => o.t > 0);
     for (const z of G.zones) { z.t -= dt; if (z.t > 0) continue; if (z.meteor) blast(G, z.x, z.y, z.r, z.d, 'fire', { burn: 14 * G.st.dmg }); else { fx(G, 'root', { x: z.x, y: z.y, r: z.r }); if (hyp(p.x - z.x, p.y - z.y) < z.r + 6) hurtP(G, z.d); for (const b of [...G.blds]) if (hyp(b.x - z.x, b.y - z.y) < z.r) hurtB(G, b, z.d); } } G.zones = G.zones.filter(z => z.t > 0);
   }
@@ -725,7 +727,7 @@ const Sound = (() => {
 </script>
 <script>
 // 畫面、操作和選單。規則在 sim.js，圖在 art.js。
-const VERSION = '0.1 試玩版', D = Data, { T, MID, C } = Sim, TAU = Math.PI * 2;
+const VERSION = '0.2 試玩版', D = Data, { T, MID, C } = Sim, TAU = Math.PI * 2;
 const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const btn = (x, c, f, off) => { const b = el('button', c, x); b.type = 'button'; b.disabled = !!off; b.onclick = () => { Sound.init(); Sound.play('click'); f(); }; return b; }, img = k => { const i = el('img'); i.src = Art.url(k); i.alt = ''; i.draggable = false; return i; };
 const KEY = 'doomsurvivor', fresh = () => ({ crystal: 0, tech: {}, heroes: ['mage'], hero: 'mage', hard: 0, notes: [], best: 0, wins: 0, run: null, vol: { m: 0.5, s: 0.6 }, shake: true });
@@ -738,7 +740,9 @@ let lowRes = 0, slow = 0; // 電腦跑不動時自動降低解析度
 function size() { dpr = Math.min(lowRes ? 1 : 2, devicePixelRatio || 1) * (lowRes > 1 ? 0.7 : 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; Z = W < H ? Math.max(0.6, W / 640) : Math.max(0.62, Math.min(1.7, Math.max(W / 1350, H / 780))); dark.width = Math.ceil(W / 3); dark.height = Math.ceil(H / 3); } addEventListener('resize', size); size();
 
 // ---------- 選單 ----------
-function show(dim, ...e) { const s = $('screen'); s.className = dim ? 'dim' : ''; s.replaceChildren(...e); s.scrollTop = 0; s.querySelector('.go:enabled')?.focus({ preventScroll: true }); }
+function show(dim, ...e) { const s = $('screen'); s.className = dim ? 'dim' : ''; s.replaceChildren(...e); s.scrollTop = 0; shownAt = performance.now(); if (mode === 'pick') document.activeElement?.blur(); else s.querySelector('.go:enabled')?.focus({ preventScroll: true }); }
+// 遊戲中突然跳出的選單，前 0.35 秒不收點擊和按鍵，避免正在蓋東西時誤選
+let shownAt = 0; $('screen').addEventListener('click', e => { if (mode === 'pick' && performance.now() - shownAt < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
 const money = () => { const m = el('span', 'money'); m.append(img('crystal'), ` 源晶 ${S.crystal}`); return m; };
 function title() {
   mode = 'title'; G = null; $('hud').hidden = true; tool = sel = null; Sound.mode('title'); const t = el('div'); t.id = 'title'; const n = el('nav'); let r = null; try { r = S.run && JSON.parse(S.run); } catch {}
@@ -752,7 +756,7 @@ function heroes() {
     const c = el('canvas'), a = Art.hero(k, 0); c.width = 520; c.height = 380; const q = c.getContext('2d'), gr = q.createRadialGradient(260, 220, 10, 260, 220, 240); gr.addColorStop(0, h.c + '70'); gr.addColorStop(1, h.c + '00'); q.fillStyle = gr; q.fillRect(0, 0, 520, 380); q.drawImage(a.c, 260 - a.ox * 3.7, 5, a.w * 3.7, a.h * 3.7); if (!own) { q.globalCompositeOperation = 'source-atop'; q.fillStyle = '#0d0b14b0'; q.fillRect(0, 0, 520, 380); }
     const w = el('p'); w.append(el('em', '', '武器 '), D.WEAPONS[h.weapon].name); const p = el('p'); p.append(el('em', '', '基地 '), h.perk); const x = el('p'); x.append(el('em', '', `${h.act} `), h.actText); b.append(c, el('b', '', h.name), w, p, x); if (!own) b.append(el('p', '', S.crystal < h.cost ? `要 ${h.cost} 源晶解鎖` : `按這裡用 ${h.cost} 源晶解鎖`)); list.append(b); }
   for (const [i, x] of ['普通', '困難（源晶 1.6 倍）'].entries()) { const b = btn(x, S.hard === i ? 'go' : '', () => { S.hard = i; save(); heroes(); }); b.style.fontSize = '14px'; low.append(b); }
-  const go = btn('出發', 'go', () => { G = Sim.create({ hero: S.hero, tech: S.tech, hard: S.hard, seed: (Math.random() * 2 ** 31) | 0 }); S.run = null; save(); begin(true); }); go.style.marginLeft = 'auto'; low.append(go, btn('返回', '', title)); s.append(top, list, low); show(true, s);
+  const go = btn('出發', 'go', () => { G = Sim.create({ hero: S.hero, tech: S.tech, hard: S.hard, seed: (Math.random() * 2 ** 31) | 0 }); S.run = null; save(); begin(true); }); go.style.marginLeft = 'auto'; low.append(go, btn('返回', '', title)); s.append(top, list); if (S.run) s.append(el('p', 'lack', `按「出發」會放棄還沒玩完的那一局（第 ${JSON.parse(S.run).day} 天）。想接著玩，請返回選「繼續這一局」。`)); s.append(low); show(true, s);
 }
 function tech() {
   const s = el('div', 'sheet'), top = el('div', 'row'), list = el('div', 'tech'); top.append(el('h2', '', '永久科技'), money());
@@ -794,7 +798,7 @@ function costEl(c) { const s = el('span', 'cost'); for (const k in c) { const x 
 let resE = {}, actE = {};
 function hudInit() {
   const f = $('face').getContext('2d'), a = Art.hero(G.hero, 0); f.clearRect(0, 0, 112, 112); f.drawImage(a.c, 56 - a.ox * 3.1, -62, a.w * 3.1, a.h * 3.1); $('res').replaceChildren(...Object.keys(D.RES).map(k => { const s = el('span'); s.title = D.RES[k]; const b = el('b'); s.append(img(k), b); resE[k] = b; return s; }));
-  $('bar').replaceChildren(...BK.map((k, i) => { const b = btn('', '', () => pickTool(k)); b.append(el('kbd', '', String((i + 1) % 10)), img('b-' + k), el('b', '', D.BUILD[k].name)); b.dataset.k = k; b.onmouseenter = () => tip(k); b.onmouseleave = () => tip(tool); return b; }));
+  $('bar').replaceChildren(...BK.map((k, i) => { const b = btn('', '', () => pickTool(k)); b.append(el('kbd', '', String((i + 1) % 10)), img('b-' + k), el('b', '', D.BUILD[k].name)); b.dataset.k = k; b.onpointerenter = e => { if (e.pointerType === 'mouse') tip(k); }; b.onpointerleave = () => tip(tool); return b; }));
   $('acts').replaceChildren(...[['act', D.HEROES[G.hero].act, 'E', G.hero], ['dash', '衝刺', '空白', 'dash'], ['eat', '吃東西', 'F', 'eat'], ['fix', '全部修理', 'R', 'fix']].map(([k, n, key, ic]) => { const b = btn('', '', () => act(k)); b.title = `${n}（${key}）`; const c = el('i'); b.append(img(ic), el('b', '', n), c); actE[k] = [b, c]; return b; })); hudKit(); tip(null); $('panel').hidden = true;
 }
 function hudKit() { $('kit').replaceChildren(...G.weapons.map(w => { const s = el('span', w.evo ? 'evo' : ''); s.title = w.evo ? D.WEAPONS[w.k].evo : D.WEAPONS[w.k].name; s.append(img(w.k), el('em', '', w.evo ? '★' : w.lv)); return s; }), ...Object.entries(G.skills).map(([k, v]) => { const s = el('span'); s.title = D.SKILLS[k][0] + '：' + D.SKILLS[k][2]; s.append(img(k), el('em', '', v)); return s; })); }
@@ -802,10 +806,10 @@ const setT = (id, v) => { const e = typeof id === 'string' ? $(id) : id; if (e.t
 let hudT = 0;
 function hud(dt) {
   if ((hudT -= dt) > 0) return; hudT = 0.1; const p = G.p, c = Sim.core(G), sec = Math.max(0, Math.ceil(G.clock)), boss = G.foes.find(e => e.k === 'boss'); fill('hpI', p.hp / G.st.hp); setT('hpT', p.dead ? `${Math.ceil(p.dead)} 秒後復活` : `${Math.ceil(p.hp)} / ${Math.round(G.st.hp)}`); fill('xpI', G.xp / G.need); setT('xpT', `等級 ${G.lv}`); fill('coreI', c.hp / c.mhp); setT('coreT', `核心 ${Math.ceil(c.hp)} / ${Math.round(c.mhp)}`);
-  setT('dayT', `第 ${G.day} ${G.night ? '夜' : '天'}`); setT('dayS', G.night ? (G.day === D.DAYS ? '打倒腐化鹿王' : `離天亮 ${sec} 秒，怪物剩 ${G.foes.length + G.spawn.left}`) : `離天黑 ${sec} 秒，今晚從${G.dirs.map(i => Sim.DIRN[i]).join('、')}邊來`); $('early').hidden = G.night;
+  setT('dayT', `第 ${G.day} ${G.night ? '夜' : '天'}`); setT('dayS', G.night ? (G.day === D.DAYS ? '打倒腐化鹿王' : `離天亮 ${sec} 秒，怪物剩 ${G.foes.filter(e => e.nest == null).length + G.spawn.left}`) : `離天黑 ${sec} 秒，今晚從${G.dirs.map(i => Sim.DIRN[i]).join('、')}邊來`); $('early').hidden = G.night;
   for (const k in resE) setT(resE[k], String(Math.floor(G.res[k]))); for (const b of $('bar').children) { const k = b.dataset.k, lock = c.lv < D.BUILD[k].core; b.className = (k === tool ? 'on ' : '') + (lock ? 'lock' : Sim.afford(G, Sim.cost0(G, k)) ? '' : 'poor'); }
   const cd = (k, v, off) => { actE[k][1].style.transform = `scaleY(${Math.max(0, Math.min(1, v))})`; actE[k][0].classList.toggle('off', !!off); }; cd('act', p.cd / (D.HEROES[G.hero].cd / G.st.rate)); cd('dash', p.dashCd / 2.4); cd('eat', 0, G.res.food < 5 || p.hp >= G.st.hp); cd('fix', 0, !G.blds.some(b => b.hp < b.mhp - 1));
-  $('boss').hidden = !boss; if (boss) fill('bossI', boss.hp / boss.mhp); minimap(); if (sel) { if (!G.blds.includes(sel)) closePanel(); else { const k = panelKey(); if (k !== sel._k) panel(); placePanel(); } } if (tool) tip(tool);
+  $('boss').hidden = !boss; if (boss) fill('bossI', boss.hp / boss.mhp); minimap(); if (sel) { if (!G.blds.includes(sel)) closePanel(); else { const k = panelKey(); if (k !== sel._k && !held) panel(); placePanel(); } } if (tool) tip(tool);
 }
 let tipK = '';
 function tip(k) { const t = $('tip'), b = k && D.BUILD[k]; if (!b) { t.hidden = true; tipK = ''; return; } const key = k + JSON.stringify(G.res) + G.blds.length; if (key === tipK) return; tipK = key; t.hidden = false; const lock = Sim.core(G).lv < b.core; t.replaceChildren(el('b', '', b.name + '　'), costEl(Sim.cost0(G, k)), el('div', 'dim', lock ? `核心升到 ${b.core} 級才能蓋` : b.text)); }
@@ -819,7 +823,7 @@ function minimap() {
 function say(t, bad) { const b = $('say'); if ([...b.children].some(p => p.textContent === t)) return; const p = el('p', bad ? 'bad' : '', t); b.append(p); if (b.children.length > 3) b.firstChild.remove(); setTimeout(() => p.remove(), 3400); if (bad) Sound.play('no'); }
 let bigT; function big(a, b) { const e = $('big'); e.children[0].textContent = a; e.children[1].textContent = b || ''; e.classList.add('on'); clearTimeout(bigT); bigT = setTimeout(() => e.classList.remove('on'), 2900); }
 function pickTool(k) { if (mode !== 'play') return; closePanel(); if (tool === k) tool = null; else if (Sim.core(G).lv < D.BUILD[k].core) { say(`核心升到 ${D.BUILD[k].core} 級才能蓋${D.BUILD[k].name}`, true); return; } else tool = k; tipK = ''; tip(tool); hudT = 0; }
-function act(k) { if (mode !== 'play') return; if (k === 'act' || k === 'dash') press[k] = true; if (k === 'eat' && !Sim.eat(G)) say(G.res.food < 5 ? '食物不夠' : '生命是滿的', true); if (k === 'fix') { const n = Sim.repairAll(G); say(n ? `修好 ${n} 座建築` : G.blds.some(b => b.hp < b.mhp - 1) ? '材料不夠修理' : '建築都很完整', !n); } }
+function act(k) { if (mode !== 'play') return; if (k === 'act' || k === 'dash') press[k] = true; if (k === 'eat' && !Sim.eat(G)) say(G.res.food < 5 ? '食物不夠' : '生命是滿的', true); if (k === 'fix') { const n = Sim.repairAll(G); say(n ? `修好 ${n} 座建築` : G.blds.some(b => b.hp < b.mhp - 1) ? '材料不夠修理' : '建築都很完整', !n && G.blds.some(b => b.hp < b.mhp - 1)); } }
 
 // 點建築出現的面板
 const panelKey = () => `${sel.lv}|${Math.round(sel.hp / sel.mhp * 20)}|${JSON.stringify(G.res)}`;
@@ -830,6 +834,8 @@ function panel() {
   if (b.hp < b.mhp - 1) { const x = btn('', '', () => { const w = Sim.repair(G, b); if (w) say(w, true); if (sel) panel(); }, !Sim.afford(G, rc)); x.append('修理', costEl(rc)); e.append(x); } if (!core) e.append(btn('拆除，退回部分材料', '', () => { Sim.remove(G, b); closePanel(); })); e.hidden = false; placePanel();
 }
 function placePanel() { const e = $('panel'), x = (sel.x - cam.x) * Z + W / 2, y = (sel.y - cam.y) * Z + H / 2; e.style.left = Math.max(8, Math.min(W - 246, x + 42 * Z)) + 'px'; e.style.top = Math.max(8, Math.min(H - e.offsetHeight - 90, y - 90)) + 'px'; }
+// 按住面板的按鈕時不重畫，不然按鈕被換掉，這一下就沒反應
+let held = false; $('panel').addEventListener('pointerdown', () => { held = true; }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => setTimeout(() => { held = false; }));
 function closePanel() { sel = null; $('panel').hidden = true; }
 
 // ---------- 操作 ----------
@@ -838,14 +844,14 @@ function place(x, y, quiet) { const [a, b] = world(x, y), tx = Math.floor(a / T)
 cv.addEventListener('pointerdown', e => {
   Sound.init(); if (mode !== 'play') return; ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; if (e.button === 2) { tool = null; tip(null); closePanel(); return; }
   if (tool) { place(e.clientX, e.clientY); drag = e.pointerId; return; }
-  const [x, y] = world(e.clientX, e.clientY), b = Sim.bAt(G, x, y) || Sim.bAt(G, x, y + 26); if (b) { sel = b; panel(); return; } closePanel();
-  if (e.pointerType !== 'mouse' && touch.id === null) { touch.id = e.pointerId; touch.x = e.clientX; touch.y = e.clientY; touch.dx = touch.dy = 0; const s = $('stick'); s.hidden = false; s.style.left = touch.x + 'px'; s.style.top = touch.y + 'px'; s.firstElementChild.style.transform = ''; }
+  const [x, y] = world(e.clientX, e.clientY), b = Sim.bAt(G, x, y) || Sim.bAt(G, x, y + 26); if (b && (e.pointerType === 'mouse' || touch.id !== null)) { sel = b; panel(); return; } closePanel();
+  if (e.pointerType !== 'mouse' && touch.id === null) { touch.b = b; touch.far = false; touch.id = e.pointerId; touch.x = e.clientX; touch.y = e.clientY; touch.dx = touch.dy = 0; const s = $('stick'); s.hidden = false; s.style.left = touch.x + 'px'; s.style.top = touch.y + 'px'; s.firstElementChild.style.transform = ''; }
 });
-addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; if (e.pointerType === 'mouse') ptr.on = true; if (drag === e.pointerId && tool && mode === 'play') place(e.clientX, e.clientY, true); if (touch.id === e.pointerId) { const x = e.clientX - touch.x, y = e.clientY - touch.y, l = Math.hypot(x, y) || 1, m = Math.min(l, 48); touch.dx = x / l * m / 48; touch.dy = y / l * m / 48; $('stick').firstElementChild.style.transform = `translate(${touch.dx * 48}px,${touch.dy * 48}px)`; } });
-const up = e => { if (drag === e.pointerId) drag = null; if (touch.id === e.pointerId) { touch.id = null; touch.dx = touch.dy = 0; $('stick').hidden = true; } }; addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; if (e.pointerType === 'mouse') ptr.on = true; if (drag === e.pointerId && tool && mode === 'play') place(e.clientX, e.clientY, true); if (touch.id === e.pointerId) { const x = e.clientX - touch.x, y = e.clientY - touch.y, l = Math.hypot(x, y) || 1; if (l > 12) touch.far = true; const m = Math.min(l, 48); touch.dx = x / l * m / 48; touch.dy = y / l * m / 48; $('stick').firstElementChild.style.transform = `translate(${touch.dx * 48}px,${touch.dy * 48}px)`; } });
+const up = e => { if (drag === e.pointerId) drag = null; if (touch.id === e.pointerId) { touch.id = null; touch.dx = touch.dy = 0; $('stick').hidden = true; if (touch.b && !touch.far && mode === 'play' && G.blds.includes(touch.b)) { sel = touch.b; panel(); } } }; addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('keydown', e => {
-  Sound.init(); const c = e.code; if (mode === 'pick' && /^(Digit|Numpad)[123]$/.test(c)) { $('screen').querySelectorAll('.picks button')[+c.slice(-1) - 1]?.click(); return; } if (c === 'Escape' || c === 'KeyP') { if (mode === 'pause') resume(); else if (tool || sel) { tool = null; tip(null); closePanel(); } else pause(); return; } if (mode !== 'play') return;
-  if (/^(Arrow|Space)/.test(c)) e.preventDefault(); if (e.repeat) return; keys[c] = true; if (/^Digit\d$/.test(c)) pickTool(BK[(+c[5] + 9) % 10]); if (c === 'Space') act('dash'); if (c === 'KeyE') act('act'); if (c === 'KeyF') act('eat'); if (c === 'KeyR') act('fix'); if (c === 'KeyN') early();
+  Sound.init(); const c = e.code; keys[c] = true; if (mode === 'pick' && /^(Digit|Numpad)[123]$/.test(c)) { $('screen').querySelectorAll('.picks button')[+c.slice(-1) - 1]?.click(); return; } if (c === 'Escape' || c === 'KeyP') { if (mode === 'pause') resume(); else if (tool || sel) { tool = null; tip(null); closePanel(); } else pause(); return; } if (mode !== 'play') return;
+  if (/^(Arrow|Space)/.test(c)) e.preventDefault(); if (e.repeat) return; if (/^Digit\d$/.test(c)) pickTool(BK[(+c[5] + 9) % 10]); if (c === 'Space') act('dash'); if (c === 'KeyE') act('act'); if (c === 'KeyF') act('eat'); if (c === 'KeyR') act('fix'); if (c === 'KeyN') early();
 }); addEventListener('keyup', e => { keys[e.code] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; }); document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') pause(); });
 function early() { if (mode === 'play' && !G.night) G.clock = Math.min(G.clock, 0.05); } $('early').onclick = () => { early(); $('early').blur(); }; $('pauseB').onclick = pause;
 $('hud').addEventListener('click', e => { if (e.target.closest('button')) document.activeElement?.blur(); });
@@ -941,12 +947,12 @@ let demo = null; const scene_ = () => G || demo;
 function makeDemo() { const s = demo = Sim.create({ hero: S.hero, seed: 11 }); for (const k in s.res) s.res[k] = 99999; const c = Sim.core(s); while (Sim.upInfo(s, c)) Sim.upgrade(s, c); s.nodes = s.nodes.filter(n => Math.hypot(n.x - MID, n.y - MID) > 330 || n.k === 'crystal'); const put = (k, x, y, l = 1) => { s.nodes = s.nodes.filter(n => n.tx !== C + x || n.ty !== C + y); if (!Sim.build(s, k, C + x, C + y)) { const b = s.blds.at(-1); if (l > 1) { b.lv = l; } } }; put('lab', -3, -4, 2); for (let y = -5; y <= 5; y++) put(y === 0 ? 'spike' : 'wall', 6, y, 2 + (y % 3 === 0)); for (let x = -5; x <= 5; x++) { put('wall', x, 5, 2); put('wall', x, -5, 2); } put('arrow', 5, -3, 3); put('arrow', 5, 3, 3); put('fire', 5, -1, 2); put('thunder', 3, -3, 3); put('fire', 4, 4, 3); put('thunder', 3, 2, 2); put('farm', -4, 2, 2); put('farm', -4, 3, 2); put('repair', 0, -3, 2); Sim.calc(s); for (const b of s.blds) b.hp = b.mhp; s.night = true; s.day = 3; s.weapons = [{ k: 'staff', lv: 5, t: 0, evo: true }, { k: 'thunder', lv: 5, t: 0, evo: true }]; s.spawn = { left: 0, all: 1, t: 9e9, boss: 0, elite: 0 }; s.p.x = MID + 95; s.p.y = MID + 125; night = 1; }
 let last = performance.now(), acc = 0;
 function frame(ms) {
-  requestAnimationFrame(frame); const dt = Math.min(0.05, (ms - last) / 1000); last = ms; now += dt; if (mode === 'play' && lowRes < 2) { slow = Math.max(0, slow + (dt > 0.027 ? 1 : -1.5)); if (slow > 150) { lowRes++; slow = 0; size(); } }
+  requestAnimationFrame(frame); const gap = (ms - last) / 1000, dt = Math.min(0.05, gap); last = ms; now += dt; if (mode === 'play' && lowRes < 2 && gap < 0.25 && document.hasFocus()) { slow = Math.max(0, slow + (dt > 0.027 ? 1 : -1.5)); if (slow > 150) { lowRes++; slow = 0; size(); } }
   if (mode === 'title' || !G) { if (!demo) makeDemo(); demo.clock = 85; demo.dirs = [0]; if (demo.foes.length < 26 && Math.random() < dt * 5) { const a = R(-0.7, 0.7); Sim.foe(demo, ['slime', 'wolf', 'spore', 'beetle', 'eater', 'slime'][Math.random() * 6 | 0], MID + Math.cos(a) * 760, MID + Math.sin(a) * 700); } demo.p.inv = 9; for (const b of demo.blds) b.hp = b.mhp; Sim.step(demo, dt, {}); demo.fx = demo.fx.filter(f => ['boom', 'arc', 'die'].includes(f.k)); const v = G, q = S.shake, vs = Sound.play; G = demo; S.shake = false; Sound.play = () => {}; effects(); Sound.play = vs; S.shake = q; G = v; demo.gems.length = 0; cam.x = MID - (W > 900 ? 150 : 0) + Math.sin(now * 0.15) * 40; cam.y = MID + 10; cam.s = 0; paint(dt, demo); return; }
   if (mode === 'play') {
     const I = input(); acc = Math.min(0.1, acc + dt); let one = true; while (acc >= 1 / 60) { acc -= 1 / 60; Sim.step(G, 1 / 60, one ? I : { x: I.x, y: I.y }); one = false; } if (one && (I.dash || I.act)) press = { dash: I.dash, act: I.act };
     if (G.saveNow) { G.saveNow = false; S.run = Sim.pack(G); save(); } effects(); hud(dt); Sound.mode(G.foes.some(e => e.k === 'boss') ? 'boss' : G.night ? 'night' : 'day'); $('ver').hidden = false;
-    if (G.over) { Sound.mode(''); hudT = 0; finish(); } else if (G.read != null) { const i = G.read; G.read = null; read(i); } else if (G.altar != null) altar(); else if (G.picks > 0 && !G.p.dead) choose();
+    if (G.over) { Sound.mode(''); hudT = 0; finish(); } else if (G.read != null) { const i = G.read; G.read = null; read(i); } else if (G.altar != null) altar(); else if ((G.picks > 0 || G.choice) && !G.p.dead) choose();
   }
   if (mode === 'pause' || mode === 'pick') { cam.s = 0; paint(0, G); return; } cam.s = cam.s > 0.4 ? cam.s * (1 - 7 * dt) : 0; const k = Math.min(1, dt * 7); cam.x += (G.p.x - cam.x) * k; cam.y += (G.p.y - 20 - cam.y) * k; paint(dt, G);
 }

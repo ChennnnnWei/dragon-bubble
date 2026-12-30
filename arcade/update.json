@@ -1,7 +1,7 @@
 {
- "version": 7,
- "app": "1.6",
- "note": "平台開著時也會自動提醒更新。",
+ "version": 8,
+ "app": "1.7",
+ "note": "末日生存者 v0.2：修好誤選能力、按鈕沒反應等問題。",
  "files": [
   {
    "path": "app.js",
@@ -9,7 +9,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "422f84c7538810bd9abec2683ad805a50aaf1a9b4b44f6b5e42ab8100c200ff4"
+   "sha256": "c7abf3f2e31c438fadf5964ba4df341378dbc57f453924f826c2fbe7e678f43b"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -18,7 +18,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "4b36e7d14669ef037158f1ef0f15eaae428a00e0bdf05bfba59737938e2d0a2e"
+   "sha256": "c038948ad991366541341a3140b05eef48daa79391b2ad5180c08abecc00826c"
   },
   {
    "path": "img/doom-survivor-cover.webp",
@@ -46,7 +46,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "9bce3155d189af89f3f796f861e58c9f3567c2f8d437c36fdf90920694ff68dc"
+   "sha256": "0ceb74b1cd2a17d6dcf62f6f0ebfa4a03ebfea4bd7803272dea470014fe3d2c6"
   },
   {
    "path": "style.css",

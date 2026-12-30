@@ -6,16 +6,17 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
-self.VERSION = '1.6'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '平台開著時也會自動提醒更新。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.7'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '末日生存者 v0.2：修好誤選能力、按鈕沒反應等問題。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.GAMES = [
   {
-    id: 'doom-survivor', name: '末日生存者', version: '0.1 試玩版', url: 'doom-survivor/index.html',
+    id: 'doom-survivor', name: '末日生存者', version: '0.2 試玩版', url: 'doom-survivor/index.html',
     icon: 'img/doom-survivor-icon.webp', cover: 'img/doom-survivor-cover.webp', added: '2026-12-31',
     intro: '白天採集資源、蓋牆和砲塔，晚上抵擋怪物潮，守住源能核心。撐過 10 天，打倒腐化鹿王。',
     tags: ['單人', '生存建造', '一局約 30 分鐘'],
     progress() { const s = JSON.parse(localStorage.getItem('doomsurvivor') || 'null'); return s && ['最佳紀錄', s.wins ? `通關 ${s.wins} 次` : s.best ? `第 ${s.best} 天` : '還沒有']; },
     news: [
+      { date: '2026-12-31', title: 'v0.2 修正', text: '修好蓋東西時誤選能力、升級按鈕偶爾沒反應、巢穴獎勵出錯，以及小視窗和手機的畫面重疊。' },
       { date: '2026-12-31', title: '單人試玩版上架', text: '3 位角色、6 種武器、10 種建築和 1 隻首領。多人合作之後才會做。' },
     ],
   },
