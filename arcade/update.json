@@ -1,11 +1,11 @@
 {
- "version": 12,
- "app": "1.11",
- "note": "Windows 會換掉暫存的舊草帽圖示。",
+ "version": 13,
+ "app": "1.12",
+ "note": "開場動畫縮短到 0.5 秒。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "a73cff1948ca7728c2a074f9a5de873c0714b9103948eb3e3228bb9de1b48b1a"
+   "sha256": "38ae3b3333925cc0462830d009a6e67dfe30b7434e865a43e026f750d8d42014"
   },
   {
    "path": "doom-survivor/index.html",
@@ -18,7 +18,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "8824cc6d77c113fd3609d6742024b626798736edf0234861d353462e1f34cd67"
+   "sha256": "4b9cb07fb8069c5d2652b773e09848691354d23cd770dadfdb262714829f710f"
   },
   {
    "path": "img/doom-survivor-cover.webp",
@@ -70,11 +70,11 @@
   },
   {
    "path": "index.html",
-   "sha256": "a7a1d348efbe78ece47e86af652a5c3e9f9e12a415946ef8d68ad548c363d794"
+   "sha256": "1e3001ac774ae849f1e4dda52ad0148a683e5c3567c029cba0c5008464aa512f"
   },
   {
    "path": "style.css",
-   "sha256": "9ea6ab3d99c07451d28b2e1b2174d32c16a06219a0c743e179dc8c5e3d22b762"
+   "sha256": "5630e0708438aa0c1e072d2f70856e6f49e2126cf71892db32740f8f8a9d9e54"
   }
  ]
 }

@@ -12,20 +12,18 @@ const DESKTOP = window.chrome?.webview, HOST = DESKTOP ? Number(new URLSearchPar
 // 程式（exe）的版本：1.3 以後會自己報，之前的從網址分辨
 const ARGS = new URLSearchParams(location.search), PROGRAM = !DESKTOP ? '' : ARGS.get('app') || (HOST < 2 ? '1.0' : ARGS.has('t') ? '1.2' : '1.1'), TITLE = `幼稚園遊戲站 v${VERSION}`;
 
-// ---------- LOGO：5 種風格輪流漸變。打開桌面版時先在中間放大播一輪，按一下可以跳過 ----------
-function logos(box, wait, fade, n = 0, end) {
+// ---------- LOGO：5 種風格輪流漸變。打開桌面版時先在中間放大漸變一次 ----------
+function logos(box, wait, fade, n) {
   const im = [1, 2, 3, 4, 5].map(i => pic(`img/logo-${i}.webp`)); im[n].classList.add('on'); box.append(...im);
-  return setInterval(() => {
+  setInterval(() => {
     n = (n + 1) % 5; const old = box.querySelector('.on'), now = im[n]; old.classList.remove('on'); old.classList.add('old'); now.classList.add('on'); // 新的疊在舊的上面變清楚，中間才不會變暗
-    now.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fade, easing: 'ease-in-out' }).onfinish = () => { old.classList.remove('old'); if (n === end) end = done(); };
+    now.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fade, easing: 'ease-in-out' }).onfinish = () => old.classList.remove('old');
   }, wait);
-  function done() { box.dispatchEvent(new Event('done')); }
 }
 logos(document.querySelector('#logo .logos'), 4000, 1600, 2);
-if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) {
-  const d = $('intro'), box = d.firstChild, shutIntro = () => { if (d.classList.contains('out')) return; clearInterval(run); d.classList.add('out'); setTimeout(() => d.remove(), 450); };
-  sessionStorage.setItem('intro', 1); d.hidden = false; const run = logos(box, 750, 600, 3, 2); // 從金線開始，停在霓虹
-  box.addEventListener('done', () => setTimeout(shutIntro, 500)); d.onclick = shutIntro; addEventListener('keydown', shutIntro, { once: true });
+if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) { // 開場全部 0.5 秒：漸變一次，然後淡出
+  const d = $('intro'), im = [2, 3].map(i => pic(`img/logo-${i}.webp`, 'on')); sessionStorage.setItem('intro', 1); d.firstChild.append(...im); d.hidden = false; d.onclick = () => d.remove();
+  im[1].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-in-out' }); d.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 370, duration: 130, fill: 'forwards' }).onfinish = () => d.remove();
 } else $('intro').remove();
 const SELF = !!PROGRAM && !newer('1.7', PROGRAM); // v1.7 以後的程式會自己更新
 $('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '');
