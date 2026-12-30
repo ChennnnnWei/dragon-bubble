@@ -1,11 +1,31 @@
 {
- "version": 14,
- "app": "1.13",
- "note": "新增「紙牌/益智」分頁：接龍、連環新接龍、新接龍、踩地雷、傷心小棧。",
+ "version": 15,
+ "app": "1.14",
+ "note": "新增「棋類」分頁：象棋、暗棋、五子棋、圍棋、西洋棋等 10 款，可以跟 5 級難度的電腦下。",
  "files": [
   {
    "path": "app.js",
    "sha256": "94952458a6e7994e2a93f264684ebb99bae33773935af2c90416092b959bd772"
+  },
+  {
+   "path": "banqi/index.html",
+   "sha256": "6969a625a3847b1ba243fcd46f95199b62d127260bc26a527e6930909e47f09a"
+  },
+  {
+   "path": "checkers/index.html",
+   "sha256": "35f70e07b92ba6f276308c1a90e488d8482e95d03d3544a924be7cff71de1e72"
+  },
+  {
+   "path": "chess/index.html",
+   "sha256": "2914d22b66d948d62a9cc51f84f62c68cebadf16e8f2cae4da02424f936c61fe"
+  },
+  {
+   "path": "chinese-checkers/index.html",
+   "sha256": "63b44d0dd6a4b49317ea9606603428e52d429330079d810b84c215fdfbfd0a68"
+  },
+  {
+   "path": "connect4/index.html",
+   "sha256": "8993a88fc10ec680d37fcdc501f948a3ed1fa4d0dcdb63bbf79c2cf6a56f1e9d"
   },
   {
    "path": "doom-survivor/index.html",
@@ -22,11 +42,59 @@
   },
   {
    "path": "games.js",
-   "sha256": "eb1f639b2ad84b7b37feb36d6b9fed8a6af45f327f08c2756421f140ab9747ec"
+   "sha256": "ec2519dddc1d69908b82e9c7d2c7983970f837e9ef9518a21e2328988d0c856f"
+  },
+  {
+   "path": "go/index.html",
+   "sha256": "251fd2d85a16a298e403c2a0bd726060e2d75f7fe8046a71d90d8ad33bc751d8"
+  },
+  {
+   "path": "gomoku/index.html",
+   "sha256": "b63834d6702afcf9372d0b8ed90b6cbf6219c8f5292ede69d6d3bf1c59b2be5d"
   },
   {
    "path": "hearts/index.html",
    "sha256": "84517f18f76b427844385a29f2086d19df9135a8e447ed91ca66d77b8786e04b"
+  },
+  {
+   "path": "img/banqi-cover.webp",
+   "sha256": "73048eb945b13555e26b6aa45f46a36a0afcc2e0c8fa567c6d5a48fc09819e58"
+  },
+  {
+   "path": "img/banqi-icon.webp",
+   "sha256": "25d74a0feb7f02afa02a854a310ea01af70fc545e9947121263c141f0fad19b1"
+  },
+  {
+   "path": "img/checkers-cover.webp",
+   "sha256": "b48203fae5bb84ffee16def7d581258a601093cd964d051a87a6d0058feec7f8"
+  },
+  {
+   "path": "img/checkers-icon.webp",
+   "sha256": "45c0145d902d5b8ddc9b1d9225c4b48ac5d841cf9d22c1814782d94916c44a7a"
+  },
+  {
+   "path": "img/chess-cover.webp",
+   "sha256": "e3aea3e79a645f426db9c671053ccacc22390cc1abefd981634af1b95c8cbc93"
+  },
+  {
+   "path": "img/chess-icon.webp",
+   "sha256": "c9816ae86a8f2f75b74aeb47bfe8b58686e1533da763cf136d63e992c1abdcdf"
+  },
+  {
+   "path": "img/chinese-checkers-cover.webp",
+   "sha256": "dd759ec4db2306ae0cafb3e0450c0b9c82c21d917a71ef597284accc86294d8c"
+  },
+  {
+   "path": "img/chinese-checkers-icon.webp",
+   "sha256": "ee092b16f962e10f294b24c477919cbf2a4fbc6ab1cf3a917bb44a0c78c4a850"
+  },
+  {
+   "path": "img/connect4-cover.webp",
+   "sha256": "96fbab3e9ee3cee4a8206304674f21445bd078ec41e12ad3c23db5271262e4e2"
+  },
+  {
+   "path": "img/connect4-icon.webp",
+   "sha256": "380fd95eed10ecffcc1a6487a62e481155ccb3829a896c3d25fe3c1576182a60"
   },
   {
    "path": "img/doom-survivor-cover.webp",
@@ -53,6 +121,22 @@
    "sha256": "fd5eabd5ce3e1c12fff32997ae1a803c27582b32f7d62c881cfb5fcd312d65de"
   },
   {
+   "path": "img/go-cover.webp",
+   "sha256": "a225d5664443b9413d8111ff90d4f10ed409fcdfebbaf1d6ddfe518007f6c495"
+  },
+  {
+   "path": "img/go-icon.webp",
+   "sha256": "8e4470f7f63b1ec301c0fe46733a66ea64c0ae6ee06fc902aec67d6640adab8c"
+  },
+  {
+   "path": "img/gomoku-cover.webp",
+   "sha256": "b24dcbdd47a41381456f8fee19578820aa8d92c1d8c9327abfeefd633e7e9779"
+  },
+  {
+   "path": "img/gomoku-icon.webp",
+   "sha256": "87de7444baa33d46ee8a2d72d0638985a924044b82b3c34cc68b9656347a232d"
+  },
+  {
    "path": "img/hearts-cover.webp",
    "sha256": "c068efb6797d9b08b676e8ab51e1b2212f0681cf050dafd485a656da0d3838b1"
   },
@@ -63,6 +147,14 @@
   {
    "path": "img/icon.png",
    "sha256": "2d13cb5bd2db1e7689937f4998561b19b93eb69dff3872d8478dd215cb033fb4"
+  },
+  {
+   "path": "img/jungle-cover.webp",
+   "sha256": "183b0dcc970d482a3dc0b1bd88706f35cabbe5f40d31da35d69b6da9d85e79cb"
+  },
+  {
+   "path": "img/jungle-icon.webp",
+   "sha256": "ad0a879db622f73dc33d5c3e963ed7ad41bea92a6c27954e66739ac516beb7a4"
   },
   {
    "path": "img/logo-1.webp",
@@ -93,6 +185,14 @@
    "sha256": "8590213133cbc75cdf65e75e4247ceed62b2311aa75445a89b0fe38bb08c8f51"
   },
   {
+   "path": "img/othello-cover.webp",
+   "sha256": "7f1d0f7de1bc4f230c640d35682e95a9cf546be677d1f37c8f5208c5e98fbf72"
+  },
+  {
+   "path": "img/othello-icon.webp",
+   "sha256": "1e498e5655e5c47651e42bcbfc6076a226d06c44c1c2bc85d057f1c460441ef3"
+  },
+  {
    "path": "img/solitaire-cover.webp",
    "sha256": "e64525e5399f3f9894abcc28668dade37a1670f98530d9391aaff8e5d8a821e6"
   },
@@ -117,12 +217,28 @@
    "sha256": "61bd8eda8c1074c3059ed7a70f13ed26864de3a16672e7aafcc73f56b8d158ce"
   },
   {
+   "path": "img/xiangqi-cover.webp",
+   "sha256": "3811758efe8c5aa7db8908db1571d0df29230c055da5623ae54da273d1e720bb"
+  },
+  {
+   "path": "img/xiangqi-icon.webp",
+   "sha256": "45e4152639220c2c00df39e2c67c73f75990a94a7c35b2f70641dd8b595148f8"
+  },
+  {
    "path": "index.html",
-   "sha256": "b4fba59567f303f71b34d09a6978b4e3cde1ec1f3d59f906c03e34c818b299bc"
+   "sha256": "6431b0ff75f20f2e094d6160670fbd79cf9e5447835d4377f02f34083c4eb823"
+  },
+  {
+   "path": "jungle/index.html",
+   "sha256": "f88c40a0f219644e41bbc77cb71c143080153a121cff002ab5b359134e30bc5b"
   },
   {
    "path": "minesweeper/index.html",
    "sha256": "45ee73ab676ca696d858378079433bcef48a797f92400bf5f9e474742098c4a7"
+  },
+  {
+   "path": "othello/index.html",
+   "sha256": "b844aa03a04fb99ee944ce3abf4abfd0dd8fcf18baafd663aa5da653e4171eba"
   },
   {
    "path": "solitaire/index.html",
@@ -135,6 +251,10 @@
   {
    "path": "style.css",
    "sha256": "efb16b6778e43cd787f135c77d4e5a0e011abd5df7647060ef99d456756a8f23"
+  },
+  {
+   "path": "xiangqi/index.html",
+   "sha256": "bca2fc39c131fff9bf842e96b71c4ab184a2f2c2d89586220089bd9a3455ada7"
   }
  ]
 }
