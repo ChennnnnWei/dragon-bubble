@@ -1,9 +1,9 @@
 {
- "version": 1,
+ "version": 2,
  "files": [
   {
    "path": "app.js",
-   "sha256": "87260fbfff7628aa8edb93fb7c90626a94b677636a99899b8a5c1d5499e770aa"
+   "sha256": "7ff8fbe7e63622a9b89059de5c05726261f1b447f5946fb59cef0a241c90a953"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -12,7 +12,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "3ea44b3235af2ad13669cad04fed38d4c6a32ef0a02cecfbb182f97cbbed40e8"
+   "sha256": "ab3bc8b33737c343019daf26a4fafc73af2dedf3f46c3bf083b8a5dc3e5786cd"
   },
   {
    "path": "img/dragon-bubble-cover.webp",
@@ -23,12 +23,20 @@
    "sha256": "c79e2a076c6b4fa17250c5753a2d6adee2951e1fab15a9d90f9970c2db686cd0"
   },
   {
+   "path": "img/tad-helper-cover.webp",
+   "sha256": "f54636a9ae0977f74f37481d91aee495ada3bf581423a323546577d3cdbf85ef"
+  },
+  {
+   "path": "img/tad-helper-icon.webp",
+   "sha256": "8c8ce6fbcdf14fcdbbfc90b0c01ce4db1b3cc3b005782d7b3cc14cdac5b98f59"
+  },
+  {
    "path": "index.html",
-   "sha256": "e982537d7f75ce4b88d9636e8131b5a17ff8930fe65b01c8070553fffc3e0bb0"
+   "sha256": "d8d9b175c9655f49553493dc2afe2daf66e42c354bbb31b410a3fea17987965e"
   },
   {
    "path": "style.css",
-   "sha256": "9ccda736713a85a3ba0ab105ce8173e83ed32c6a32688681d0feb02e29c7b67d"
+   "sha256": "38980d71e8cb72c813e80e26dec6e066118ea0bdd34361760c639dedfbbca878"
   }
  ]
 }

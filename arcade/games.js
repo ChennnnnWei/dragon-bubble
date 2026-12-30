@@ -1,21 +1,29 @@
-// 遊戲清單。要加新遊戲，複製一段 { ... } 改內容，圖片放進 img 資料夾就會出現在平台上。
-//   id 英文代號（不能重複）、name 名稱、type 分類（新的分類會自動出現在左邊）
+// 平台上的東西都列在這裡。要加新遊戲，複製一段 { ... } 改內容，圖片放進 img 資料夾就會出現。
+//   id 英文代號（不能重複）、name 名稱、intro 介紹、tags 特色
 //   url 遊戲的 index.html 位置、icon 正方形圖示、cover 橫式大圖
-//   added 上架日期、updated 最近更新日期（7 天內會顯示「新」或「更新」）
-//   progress 可以不寫：讀取玩家在這台裝置上的進度，回傳一句話
+//   focus 可以不寫：大圖要對準的位置
+//   added 上架日期（7 天內會顯示「新」）
+//   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
+//   news 更新消息，新的放最上面
 self.GAMES = [
   {
-    id: 'dragon-bubble', name: '龍泡大亂鬥', type: '益智對戰',
-    url: 'dragon-bubble/index.html', icon: 'img/dragon-bubble-icon.webp', cover: 'img/dragon-bubble-cover.webp',
+    id: 'dragon-bubble', name: '龍泡大亂鬥', url: 'dragon-bubble/index.html',
+    icon: 'img/dragon-bubble-icon.webp', cover: 'img/dragon-bubble-cover.webp', added: '2026-12-30',
     intro: '湊滿 4 顆同色龍珠就會消除，接出連鎖把石頭丟給對手。有 100 關劇情、10 位可以召喚的角色，還能和朋友連線。',
-    tags: ['1 到 6 人', '可以連線', '電腦和手機'],
-    added: '2026-12-30', updated: '2026-12-30',
-    progress() { const s = JSON.parse(localStorage.getItem('dragonbubble') || 'null'); return s && `劇情過了 ${s.story?.clear || 0} 關，${s.coins ?? 300} 枚龍幣`; },
+    tags: ['1 到 6 人', '可以連線', '100 關劇情'],
+    progress() { const s = JSON.parse(localStorage.getItem('dragonbubble') || 'null'); return s && ['劇情進度', `${s.story?.clear || 0} / 100 關`]; },
+    news: [
+      { date: '2026-12-30', title: 'Q 版換成黃昏木屋的手繪風', text: '在遊戲主選單的「畫風」選「Q 版」就看得到。' },
+      { date: '2026-12-30', title: '開放 2 到 6 人連線對戰', text: '主選單按「連線對戰」，開房間後把 5 個字母的代碼傳給朋友。' },
+      { date: '2026-12-30', title: '100 關劇情上線', text: '打贏每章的大頭目，就會有新角色加入隊伍。' },
+    ],
   },
 ];
-// 更新消息，新的放最上面
-self.NEWS = [
-  { date: '2026-12-30', game: 'dragon-bubble', title: 'Q 版換成黃昏木屋的手繪風', text: '在遊戲主選單的「畫風」選「Q 版」就看得到。' },
-  { date: '2026-12-30', game: 'dragon-bubble', title: '開放 2 到 6 人連線對戰', text: '主選單按「連線對戰」，開房間後把 5 個字母的代碼傳給朋友。' },
-  { date: '2026-12-30', game: 'dragon-bubble', title: '100 關劇情上線', text: '打贏每章的大頭目，就會有新角色加入隊伍。' },
+// 小工具是電腦上的程式，由桌面版平台負責尋找、打開和更新
+self.TOOLS = [
+  {
+    id: 'tad-helper', name: 'TAD 小幫手', icon: 'img/tad-helper-icon.webp', cover: 'img/tad-helper-cover.webp', focus: '100% 85%', added: '2026-12-30',
+    intro: '幫 TASK BAR & DRAGONS 自動收蛋、開寶箱和融合寵物。更新時會保留你的設定和紀錄。',
+    tags: ['Windows 程式', '需要 Steam 版遊戲'], news: [],
+  },
 ];
