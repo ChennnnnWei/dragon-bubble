@@ -27,8 +27,10 @@ if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) { // 開場�
 } else $('intro').remove();
 const SELF = !!PROGRAM && !newer('1.7', PROGRAM); // v1.7 以後的程式會自己更新
 $('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '');
-const TABS = { games: GAMES, tools: TOOLS }, find = id => [...GAMES, ...TOOLS].find(x => x.id === id);
-let tab = 'games', picked = { games: '', tools: '' }, helper = null, playing = null;
+const kind = g => TOOLS.includes(g) ? 'tools' : g.cat || 'games'; // 遊戲放在哪個分頁：games.js 的 cat，不寫就是一般遊戲
+const TABS = { games: GAMES.filter(g => !g.cat), card: GAMES.filter(g => g.cat === 'card'), board: GAMES.filter(g => g.cat === 'board'), tools: TOOLS }, HEAD = { games: '我的遊戲', card: '紙牌與益智', board: '棋類遊戲', tools: '我的小工具' };
+const find = id => [...GAMES, ...TOOLS].find(x => x.id === id);
+let tab = 'games', picked = {}, helper = null, playing = null;
 
 // ---------- 收藏庫：最愛在最前面，再來是最近玩過的 ----------
 const sorted = t => [...TABS[t]].sort((a, b) => S.fav.includes(b.id) - S.fav.includes(a.id) || (S.last[b.id] || 0) - (S.last[a.id] || 0));
@@ -40,7 +42,7 @@ function open_(g) { pick(g); if (isGame(g)) play(g); else { const m = tool().mai
 function like(g) { S.fav = S.fav.includes(g.id) ? S.fav.filter(i => i !== g.id) : [...S.fav, g.id]; save(); draw(); }
 function list() {
   const q = $('q').value.trim().toLowerCase(), now = current(), a = sorted(tab).filter(g => !q || [g.name, ...g.tags].join(' ').toLowerCase().includes(q));
-  $('heading').textContent = tab === 'games' ? '我的遊戲' : '我的小工具'; $('find').hidden = TABS[tab].length < 8;
+  $('heading').textContent = HEAD[tab]; $('find').hidden = TABS[tab].length < 8;
   $('list').replaceChildren(...a.map(g => {
     const li = el('li'), b = button('', 'tile', () => pick(g)), box = el('span', 'pic'), tag = g.id === 'tad-helper' && outdated() ? '需要更新' : isNew(g) ? '新' : '';
     box.append(pic(g.icon)); if (tag) box.append(el('i', tag === '新' ? 'tag new' : 'tag', tag)); if (S.fav.includes(g.id)) box.append(el('i', 'heart', '★'));
@@ -81,7 +83,7 @@ function page() {
   $('newsBox').hidden = !g.news.length; $('news').replaceChildren(...g.news.map(x => { const li = el('li'); li.append(el('time', '', x.date.replaceAll('-', '/')), el('b', '', x.title), el('p', '', x.text)); return li; }));
 }
 function draw() {
-  for (const a of document.querySelectorAll('nav a')) a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false');
+  for (const a of document.querySelectorAll('nav a')) { a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'); a.hidden = !TABS[a.dataset.tab].length; } // 還沒有東西的分頁先不顯示
   $('toolDot').hidden = !outdated(); list(); page();
 }
 
@@ -149,11 +151,11 @@ setInterval(() => { if (playing && !document.hidden) { S.time[playing] = (S.time
 function route() {
   const h = location.hash.slice(1), g = h.startsWith('play=') && GAMES.find(g => g.id === h.slice(5));
   $('play').hidden = !g; if (g) $('notice').hidden = true; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
-  if (g) { S.last[g.id] = Date.now(); save(); picked.games = g.id; tab = 'games'; $('playName').textContent = g.name; document.title = `${g.name}｜${TITLE}`; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
+  if (g) { S.last[g.id] = Date.now(); save(); tab = kind(g); picked[tab] = g.id; $('playName').textContent = g.name; document.title = `${g.name}｜${TITLE}`; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
   if ($('frame').getAttribute('src')) $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停
-  document.title = TITLE; const to = TABS[h] ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice();
+  document.title = TITLE; const to = TABS[h]?.length ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice();
 }
-$('back').onclick = () => { location.hash = 'games'; };
+$('back').onclick = () => { location.hash = tab; };
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); };
 document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕'; });
 $('q').oninput = list; $('q').onkeydown = e => { if (e.key === 'Enter') document.querySelector('.tile')?.click(); };

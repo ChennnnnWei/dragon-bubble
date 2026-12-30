@@ -1,11 +1,11 @@
 {
- "version": 13,
- "app": "1.12",
- "note": "開場動畫縮短到 0.5 秒。",
+ "version": 14,
+ "app": "1.13",
+ "note": "新增「紙牌/益智」分頁：接龍、連環新接龍、新接龍、踩地雷、傷心小棧。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "38ae3b3333925cc0462830d009a6e67dfe30b7434e865a43e026f750d8d42014"
+   "sha256": "94952458a6e7994e2a93f264684ebb99bae33773935af2c90416092b959bd772"
   },
   {
    "path": "doom-survivor/index.html",
@@ -17,8 +17,16 @@
    "url": "../index.html"
   },
   {
+   "path": "freecell/index.html",
+   "sha256": "0e354d07ee242bd337143dd60589b6ad8fbed0ef71918aed794f11d5fc46f6d7"
+  },
+  {
    "path": "games.js",
-   "sha256": "4b9cb07fb8069c5d2652b773e09848691354d23cd770dadfdb262714829f710f"
+   "sha256": "eb1f639b2ad84b7b37feb36d6b9fed8a6af45f327f08c2756421f140ab9747ec"
+  },
+  {
+   "path": "hearts/index.html",
+   "sha256": "84517f18f76b427844385a29f2086d19df9135a8e447ed91ca66d77b8786e04b"
   },
   {
    "path": "img/doom-survivor-cover.webp",
@@ -35,6 +43,22 @@
   {
    "path": "img/dragon-bubble-icon.webp",
    "sha256": "28f25908e318f7b4cf3a09da1c17e583e316d1f215171ffc40dfbdf63e521748"
+  },
+  {
+   "path": "img/freecell-cover.webp",
+   "sha256": "4f789749d0da3a7590ac3bb857cb1e48251259ff5ea16c85495c5cc5bbf1c770"
+  },
+  {
+   "path": "img/freecell-icon.webp",
+   "sha256": "fd5eabd5ce3e1c12fff32997ae1a803c27582b32f7d62c881cfb5fcd312d65de"
+  },
+  {
+   "path": "img/hearts-cover.webp",
+   "sha256": "c068efb6797d9b08b676e8ab51e1b2212f0681cf050dafd485a656da0d3838b1"
+  },
+  {
+   "path": "img/hearts-icon.webp",
+   "sha256": "f1640575bef45eb9e825c9414bc0497f8d54e35569f981f7b33bb9247ca3c891"
   },
   {
    "path": "img/icon.png",
@@ -61,6 +85,30 @@
    "sha256": "6ab4f7710f557565fd4845753016402ef7512a9682e46d92044067b8c312df16"
   },
   {
+   "path": "img/minesweeper-cover.webp",
+   "sha256": "ff3271870f2736a1c5f5a840f0694f6bf948f040182e35a20911130b3fdc954d"
+  },
+  {
+   "path": "img/minesweeper-icon.webp",
+   "sha256": "8590213133cbc75cdf65e75e4247ceed62b2311aa75445a89b0fe38bb08c8f51"
+  },
+  {
+   "path": "img/solitaire-cover.webp",
+   "sha256": "e64525e5399f3f9894abcc28668dade37a1670f98530d9391aaff8e5d8a821e6"
+  },
+  {
+   "path": "img/solitaire-icon.webp",
+   "sha256": "21dbba1d4841cbf1240f3289e22e2f56cfe96d1c1ba348a43bd44ed1e82af0f1"
+  },
+  {
+   "path": "img/spider-cover.webp",
+   "sha256": "c0ace773729f94973594d1654de2e8ca9bc383ab50c050077d8822aa0a6e9e00"
+  },
+  {
+   "path": "img/spider-icon.webp",
+   "sha256": "ff19dd0aa46f359e16f92779f19ee44afd6f8c01d5da13efdc7a0e34e8bb5db6"
+  },
+  {
    "path": "img/tad-helper-cover.webp",
    "sha256": "0da3de8edf8f581496594b364ec22ad0578b4a08150bc26d4eda4386bf62c669"
   },
@@ -70,11 +118,23 @@
   },
   {
    "path": "index.html",
-   "sha256": "1e3001ac774ae849f1e4dda52ad0148a683e5c3567c029cba0c5008464aa512f"
+   "sha256": "b4fba59567f303f71b34d09a6978b4e3cde1ec1f3d59f906c03e34c818b299bc"
+  },
+  {
+   "path": "minesweeper/index.html",
+   "sha256": "45ee73ab676ca696d858378079433bcef48a797f92400bf5f9e474742098c4a7"
+  },
+  {
+   "path": "solitaire/index.html",
+   "sha256": "20d9d20ef1d8ed5cd7b54b09dcaabcb1a138fca78e06a15204ea941bea39230f"
+  },
+  {
+   "path": "spider/index.html",
+   "sha256": "6340d23e0777a1f24506a6c9096330edadbccb154f1a46c46516c61efc52ee13"
   },
   {
    "path": "style.css",
-   "sha256": "5630e0708438aa0c1e072d2f70856e6f49e2126cf71892db32740f8f8a9d9e54"
+   "sha256": "efb16b6778e43cd787f135c77d4e5a0e011abd5df7647060ef99d456756a8f23"
   }
  ]
 }
