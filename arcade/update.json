@@ -1,9 +1,9 @@
 {
- "version": 2,
+ "version": 3,
  "files": [
   {
    "path": "app.js",
-   "sha256": "7ff8fbe7e63622a9b89059de5c05726261f1b447f5946fb59cef0a241c90a953"
+   "sha256": "91c39a3d61f05a3f3a07099a557b8541f283a9e89f2a3d9ba77f93c7f762c15f"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -32,7 +32,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "d8d9b175c9655f49553493dc2afe2daf66e42c354bbb31b410a3fea17987965e"
+   "sha256": "7c97c4b80be3b2dfd1017d6786c3f968cc47c5c712d5b7b86944a5bb4011d2e6"
   },
   {
    "path": "style.css",

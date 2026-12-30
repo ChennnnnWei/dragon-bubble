@@ -1,11 +1,12 @@
 // 平台的畫面和流程，收藏庫是大圖示，操作方式像 Steam：點一下看介紹，點兩下直接打開，右鍵有選單。
 // 遊戲清單在 games.js，平常加遊戲不用改這個檔案。
+const VER = new URL(document.currentScript.src).search; // 內容版本，接在網址後面，更新後才不會讀到暫存的舊檔
 const $ = id => document.getElementById(id), KEY = 'arcade';
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 S.fav = Array.isArray(S.fav) ? S.fav : []; for (const k of ['last', 'time']) S[k] = S[k] && typeof S[k] === 'object' ? S[k] : {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-const pic = (src, cls = '') => { const i = el('img', cls); i.src = src; i.alt = ''; return i; };
+const pic = (src, cls = '') => { const i = el('img', cls); i.src = src + VER; i.alt = ''; return i; };
 const button = (text, cls, fn, off = false) => { const b = el('button', cls, text); b.type = 'button'; b.disabled = off; b.onclick = fn; return b; };
 const DESKTOP = window.chrome?.webview, HOST = DESKTOP ? Number(new URLSearchParams(location.search).get('host')) || 1 : 0; // 桌面版程式的版本，0 是一般瀏覽器
 const TABS = { games: GAMES, tools: TOOLS }, find = id => [...GAMES, ...TOOLS].find(x => x.id === id);
@@ -91,13 +92,13 @@ setInterval(watch, 15000); setInterval(askTool, 18e5); addEventListener('focus',
 
 // ---------- 開遊戲：電腦在平台裡玩，手機瀏覽器直接打開遊戲頁，畫面比較大 ----------
 function play(g) {
-  if (!DESKTOP && (innerWidth <= 700 || innerHeight <= 500)) { S.last[g.id] = Date.now(); save(); location.href = g.url; } else location.hash = 'play=' + g.id;
+  if (!DESKTOP && (innerWidth <= 700 || innerHeight <= 500)) { S.last[g.id] = Date.now(); save(); location.href = g.url + VER; } else location.hash = 'play=' + g.id;
 }
 setInterval(() => { if (playing && !document.hidden) { S.time[playing] = (S.time[playing] || 0) + 10; S.last[playing] = Date.now(); save(); } }, 10000);
 function route() {
   const h = location.hash.slice(1), g = h.startsWith('play=') && GAMES.find(g => g.id === h.slice(5));
   $('play').hidden = !g; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
-  if (g) { S.last[g.id] = Date.now(); save(); picked.games = g.id; tab = 'games'; $('playName').textContent = document.title = g.name; $('frame').src = g.url; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
+  if (g) { S.last[g.id] = Date.now(); save(); picked.games = g.id; tab = 'games'; $('playName').textContent = document.title = g.name; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
   if ($('frame').getAttribute('src')) $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停
   document.title = '幼稚園遊戲站'; const to = TABS[h] ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch();
 }
