@@ -1,7 +1,7 @@
 {
- "version": 11,
- "app": "1.10",
- "note": "以後按一下，平台和程式會一起更新。",
+ "version": 12,
+ "app": "1.11",
+ "note": "Windows 會換掉暫存的舊草帽圖示。",
  "files": [
   {
    "path": "app.js",
@@ -18,7 +18,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "5d7f60cdb33f7845c61ad03ff73ac7f2059bae75d2c19d82914b1b9f511e5b4c"
+   "sha256": "8824cc6d77c113fd3609d6742024b626798736edf0234861d353462e1f34cd67"
   },
   {
    "path": "img/doom-survivor-cover.webp",
@@ -70,7 +70,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "ef9855e16accc1f9636da102b170a532ab23b8c52d1044cab8e5707708b65938"
+   "sha256": "a7a1d348efbe78ece47e86af652a5c3e9f9e12a415946ef8d68ad548c363d794"
   },
   {
    "path": "style.css",

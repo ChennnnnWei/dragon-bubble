@@ -1,9 +1,9 @@
 {
- "version": "1.7",
+ "version": "1.8",
  "files": [
   {
    "path": "KindergartenArcade.exe",
-   "sha256": "47250fc444582189d38118d7402512f87896275df279a3ee817d4826afd08dfa"
+   "sha256": "7532558ab71d97f0ff937c889a2b9e06594922bc2ac68d4f1a8b590271fa7c29"
   },
   {
    "path": "KindergartenArcade.exe.config",
