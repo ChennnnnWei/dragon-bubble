@@ -1,11 +1,11 @@
 {
- "version": 8,
- "app": "1.7",
- "note": "末日生存者 v0.2：修好誤選能力、按鈕沒反應等問題。",
+ "version": 9,
+ "app": "1.8",
+ "note": "換上新的 LOGO，打開平台時會漸變。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "76ea99efd05c46d4d51b0685e454553f0e84808e35d59574f8b0346d031ba029"
+   "sha256": "15d385aa1951c6ea9775d031f97905d61685fa731d331180e36e887f8b8aaeac"
   },
   {
    "path": "doom-survivor/index.html",
@@ -18,7 +18,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "c038948ad991366541341a3140b05eef48daa79391b2ad5180c08abecc00826c"
+   "sha256": "0b5f795f4545abb40ee8525ef382dd1533c2ddaae6705337074ecd7c0063e939"
   },
   {
    "path": "img/doom-survivor-cover.webp",
@@ -37,6 +37,30 @@
    "sha256": "28f25908e318f7b4cf3a09da1c17e583e316d1f215171ffc40dfbdf63e521748"
   },
   {
+   "path": "img/icon.png",
+   "sha256": "47f6ffa332c5838e7e221e6d20a9dd981ddb7bdd3d18b3e813ba8a21bc835f27"
+  },
+  {
+   "path": "img/logo-1.webp",
+   "sha256": "f77c7dad5b4b88792f459090e1dfa1f9f77b2dd838b1980bf8f0021125635b31"
+  },
+  {
+   "path": "img/logo-2.webp",
+   "sha256": "05172c062c25e3d1252e86357d81f0439a5bfc94f6a14d288c96c84aad51235d"
+  },
+  {
+   "path": "img/logo-3.webp",
+   "sha256": "a18f738bdb9461f1628361016c716fedaba6ccf725c01247098d50d0fea3d211"
+  },
+  {
+   "path": "img/logo-4.webp",
+   "sha256": "bee97dfd2e1721b1afecadde3858d1ce135525126f931f7d8897cbfc41bd7811"
+  },
+  {
+   "path": "img/logo-5.webp",
+   "sha256": "6ab4f7710f557565fd4845753016402ef7512a9682e46d92044067b8c312df16"
+  },
+  {
    "path": "img/tad-helper-cover.webp",
    "sha256": "0da3de8edf8f581496594b364ec22ad0578b4a08150bc26d4eda4386bf62c669"
   },
@@ -46,11 +70,11 @@
   },
   {
    "path": "index.html",
-   "sha256": "0ceb74b1cd2a17d6dcf62f6f0ebfa4a03ebfea4bd7803272dea470014fe3d2c6"
+   "sha256": "14f7268851e4a88ab7229dab55afba4453b00f5a3546bde1bc9d18ed0e415e7c"
   },
   {
    "path": "style.css",
-   "sha256": "491f6cb34b8dfc193b4af4dd495870cd6ada378ec30c647a2c1831f1619be14d"
+   "sha256": "9ea6ab3d99c07451d28b2e1b2174d32c16a06219a0c743e179dc8c5e3d22b762"
   }
  ]
 }

@@ -6,8 +6,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
-self.VERSION = '1.7'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '末日生存者 v0.2：修好誤選能力、按鈕沒反應等問題。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.8'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '換上新的 LOGO，打開平台時會漸變。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.GAMES = [
   {
     id: 'doom-survivor', name: '末日生存者', version: '0.2 試玩版', url: 'doom-survivor/index.html',
