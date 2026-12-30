@@ -6,16 +6,16 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
-self.VERSION = '1.3'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.VERSION = '1.4'; // 平台版本，每次更新都要改，會顯示在標題旁邊
 self.GAMES = [
   {
-    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '8', url: 'dragon-bubble/index.html',
+    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '9', url: 'dragon-bubble/index.html',
     icon: 'img/dragon-bubble-icon.webp', cover: 'img/dragon-bubble-cover.webp', added: '2026-12-30',
     intro: '湊滿 4 顆同色龍珠就會消除，接出連鎖把石頭丟給對手。有 100 關劇情、10 位可以召喚的角色，還能和朋友連線。',
     tags: ['1 到 6 人', '可以連線', '100 關劇情'],
     progress() { const s = JSON.parse(localStorage.getItem('dragonbubble') || 'null'); return s && ['劇情進度', `${s.story?.clear || 0} / 100 關`]; },
     news: [
-      { date: '2026-12-30', title: 'Q 版換成黃昏木屋的手繪風', text: '在遊戲主選單的「畫風」選「Q 版」就看得到。' },
+      { date: '2026-12-31', title: 'Q 版換成粉彩果凍貓狗', text: '在遊戲主選單的「畫風」選「Q 版」就看得到。' },
       { date: '2026-12-30', title: '開放 2 到 6 人連線對戰', text: '主選單按「連線對戰」，開房間後把 5 個字母的代碼傳給朋友。' },
       { date: '2026-12-30', title: '100 關劇情上線', text: '打贏每章的大頭目，就會有新角色加入隊伍。' },
     ],
