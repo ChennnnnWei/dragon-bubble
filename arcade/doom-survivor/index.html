@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>末日生存者</title>
+<style>:root { --ink: #0d0b14; --panel: #17141fee; --edge: #4a4256; --text: #efe9dc; --dim: #a9a2b0; --gold: #dcae5a; --src: #58d4f5; --bad: #ff7a66; --good: #8fdc86; --title: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif; }
+* { box-sizing: border-box; margin: 0; } [hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--ink); color: var(--text); font: 15px/1.55 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'WenQuanYi Zen Hei', sans-serif; user-select: none; -webkit-user-select: none; touch-action: none; }
+canvas { display: block; } #cv { position: fixed; inset: 0; width: 100%; height: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--edge); background: #241f30; border-radius: 6px; padding: 6px 14px; } button:hover:not(:disabled) { border-color: var(--gold); background: #302840; } button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; } button:disabled { opacity: .45; cursor: default; }
+kbd { font: 12px/1 inherit; color: var(--gold); margin-left: 2px; }
+#ver { position: fixed; left: 8px; bottom: 6px; color: #ffffff70; font-size: 12px; pointer-events: none; }
+/* 遊戲中的資訊 */
+#hud { position: fixed; inset: 0; pointer-events: none; } #hud button, #panel { pointer-events: auto; }
+.bar { position: relative; height: 18px; background: #08060ecc; border: 1px solid #000; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px #ffffff22; } .bar i { position: absolute; inset: 0; transform-origin: 0 0; background: linear-gradient(#ff8a74, #b02a38); } .bar span { position: absolute; inset: 0; text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; text-shadow: 0 1px 2px #000; }
+.bar.xp { height: 14px; } .bar.xp i { background: linear-gradient(#a8f0ff, #2c86d8); } .bar.xp span { font-size: 11px; line-height: 12px; } .bar.core i { background: linear-gradient(#8ff0ff, #2470c8); }
+#me { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; } #face { width: 56px; height: 56px; border-radius: 8px; border: 1px solid var(--gold); background: radial-gradient(#4a3f60, #17121f); } #me > div { width: 210px; display: grid; gap: 4px; align-content: start; }
+#kit { display: flex; flex-wrap: wrap; gap: 3px; } #kit span { position: relative; width: 28px; height: 28px; background: #0d0b14b0; border-radius: 5px; border: 1px solid #ffffff20; } #kit img { width: 26px; height: 26px; } #kit em { position: absolute; right: 1px; bottom: -3px; font: 700 11px/1.3 sans-serif; text-shadow: 0 0 3px #000, 0 0 3px #000; } #kit .evo { border-color: var(--gold); background: #5a4010b0; }
+#day { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); text-align: center; width: 250px; text-shadow: 0 1px 4px #000, 0 0 10px #000; } #dayT { font: 700 22px/1.3 var(--title); display: block; } #dayS { font-size: 13px; color: #e2dccf; display: block; margin-bottom: 4px; } #early { margin-top: 6px; font-size: 13px; padding: 3px 12px; background: #241f30cc; }
+#right { position: absolute; right: 12px; top: 12px; display: grid; gap: 8px; justify-items: end; } #res { display: flex; gap: 5px; } #res span { display: flex; align-items: center; gap: 3px; min-width: 62px; background: #0d0b14c0; border-radius: 6px; padding: 2px 8px 2px 4px; font-weight: 700; font-variant-numeric: tabular-nums; } #res img { width: 24px; height: 24px; } #res .lack { color: var(--bad); }
+#map { width: 150px; height: 150px; border-radius: 8px; border: 1px solid var(--edge); background: #0d0b14d0; } #sys button { font-size: 13px; padding: 3px 12px; background: #241f30cc; }
+#bar { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; } #bar button { position: relative; width: 62px; height: 70px; padding: 2px; background: #17141fd8; } #bar img { width: 42px; height: 42px; display: block; margin: 0 auto; } #bar b { font-size: 12px; font-weight: 500; display: block; line-height: 1.3; } #bar kbd { position: absolute; left: 4px; top: 3px; } #bar .on { border-color: var(--gold); background: #4a3a1c; } #bar .poor img { opacity: .4; } #bar .lock { opacity: .5; } #bar .lock img { filter: grayscale(1) brightness(.6); }
+#tip { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 7px 14px; text-align: center; max-width: 94vw; } .cost { display: inline-flex; gap: 8px; font-weight: 700; vertical-align: middle; } .cost img { width: 20px; height: 20px; vertical-align: -5px; } .cost .lack { color: var(--bad); }
+#panel { position: absolute; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 12px; width: 236px; display: grid; gap: 7px; } #panel h3 { font: 700 17px/1.3 var(--title); } #panel p { font-size: 13px; color: var(--dim); } #panel button { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }
+#acts { position: absolute; right: 14px; bottom: 14px; display: grid; grid-template-columns: repeat(2, 66px); gap: 8px; } #acts button { position: relative; width: 66px; height: 66px; border-radius: 50%; padding: 0; overflow: hidden; background: #17141fd8; } #acts img { width: 36px; height: 36px; display: block; margin: 4px auto 0; } #acts b { font-size: 11px; display: block; line-height: 1.2; font-weight: 500; } #acts i { position: absolute; inset: 0; background: #000000a8; transform-origin: 0 100%; } #acts .off img { opacity: .4; }
+#boss { position: absolute; top: 118px; left: 50%; transform: translateX(-50%); width: min(520px, 70vw); text-align: center; text-shadow: 0 1px 4px #000; } #boss b { font: 700 18px var(--title); color: #e3c4ff; } #boss .bar i { background: linear-gradient(#d49aff, #6a20b0); }
+#say { position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); display: grid; gap: 4px; justify-items: center; } #say p { background: #0d0b14d0; padding: 4px 14px; border-radius: 6px; animation: say 3.4s forwards; white-space: nowrap; } #say .bad { color: var(--bad); } @keyframes say { 0% { opacity: 0; } 6%, 80% { opacity: 1; } to { opacity: 0; } }
+#big { position: absolute; top: 27%; width: 100%; text-align: center; opacity: 0; transition: opacity .5s; text-shadow: 0 2px 12px #000, 0 0 30px #000; } #big.on { opacity: 1; } #big b { display: block; font: 900 clamp(34px, 6vw, 58px)/1.2 var(--title); letter-spacing: .08em; } #big span { font-size: 19px; }
+#stick { position: absolute; width: 120px; height: 120px; margin: -60px; border-radius: 50%; border: 2px solid #ffffff40; background: #0000002a; } #stick i { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: #ffffff66; }
+/* 選單 */
+#screen { position: fixed; inset: 0; overflow: auto; touch-action: pan-y; display: grid; padding: 20px; } #screen:empty { display: none; } #screen.dim { background: #08060ec8; } #screen > div { margin: auto; }
+h1, h2 { font-family: var(--title); font-weight: 900; } h2 { font-size: 28px; line-height: 1.3; } .mid { text-align: center; } .dim { color: var(--dim); }
+.go { background: linear-gradient(#e8bf6c, #b57d2c); color: #20140a; border-color: #ffe2a0; font-weight: 700; font-size: 17px; padding: 9px 26px; } .go:hover:not(:disabled) { background: linear-gradient(#ffdb8c, #c88c34); border-color: #fff; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .mid .row { justify-content: center; }
+#title { width: min(560px, 92vw); margin: auto auto auto max(4vw, 10px) !important; } #title h1 { font-size: clamp(46px, 7.4vw, 88px); white-space: nowrap; line-height: 1.1; letter-spacing: .04em; text-shadow: 0 0 34px #000, 0 4px 0 #000; } #title p { margin: 8px 0 22px; font-size: 17px; text-shadow: 0 1px 6px #000; } #title nav { display: grid; gap: 9px; width: 260px; } #title nav button { padding: 9px 18px; text-align: left; background: #17141fe0; font-size: 16px; } #title nav .go { background: linear-gradient(#e8bf6c, #b57d2c); font-size: 18px; } #title nav small { display: block; font-size: 12px; opacity: .8; font-weight: 500; }
+.sheet { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 22px 24px; width: min(900px, 100%); display: grid; gap: 14px; }
+.heroes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .heroes button { padding: 10px 12px 12px; text-align: left; display: grid; gap: 3px; align-content: start; background: #201b2b; } .heroes button[aria-pressed=true] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); background: #33291f; } .heroes canvas { width: 100%; height: 190px; } .heroes b { font: 700 19px var(--title); } .heroes p { font-size: 13px; color: #d3ccd6; } .heroes em { font-style: normal; color: var(--gold); }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: min(840px, 94vw); margin: 18px auto; } .picks button { padding: 18px 14px; display: grid; justify-items: center; gap: 5px; text-align: center; align-content: start; min-height: 230px; background: linear-gradient(#2b2438, #17131f); } .picks img { width: 78px; height: 78px; } .picks b { font: 700 20px var(--title); } .picks small { color: var(--src); font-size: 13px; } .picks p { font-size: 14px; } .picks em { font-style: normal; font-size: 12px; color: var(--gold); } .picks .evo { border-color: var(--gold); background: linear-gradient(#5e4416, #241a10); box-shadow: 0 0 26px #dcae5a66; }
+.tech { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } .tech button { text-align: left; padding: 10px 12px; display: grid; gap: 2px; background: #201b2b; } .tech b { font-size: 16px; } .tech p { font-size: 13px; color: #cfc8d2; } .tech small { color: var(--gold); } .tech .pips { letter-spacing: 3px; color: var(--src); font-size: 12px; } .tech .max { border-color: #4a7a5a; }
+table { border-collapse: collapse; width: 100%; } td, th { padding: 5px 8px; border-bottom: 1px solid #ffffff18; text-align: left; vertical-align: top; } td:first-child { white-space: nowrap; color: var(--gold); } label { display: flex; gap: 12px; align-items: center; } input[type=range] { flex: 1; accent-color: var(--gold); }
+.money img { width: 24px; height: 24px; vertical-align: -6px; } .notes { display: grid; gap: 10px; } .notes div { border-left: 1px solid var(--gold); padding: 2px 14px; } .notes b { font-family: var(--title); font-size: 17px; }
+@media (max-width: 900px), (max-height: 520px) {
+  #bar { gap: 3px; bottom: 6px; } #bar button { width: 46px; height: 54px; } #bar img { width: 32px; height: 32px; } #bar b { font-size: 10px; } #bar kbd { display: none; } #tip { bottom: 66px; font-size: 13px; } #say { bottom: 112px; font-size: 13px; }
+  #map { width: 96px; height: 96px; } #res span { min-width: 0; font-size: 13px; padding: 1px 5px 1px 2px; } #res img { width: 18px; height: 18px; } #me > div { width: 130px; } #face { display: none; } #kit span { width: 22px; height: 22px; } #kit img { width: 20px; height: 20px; } #day { width: 170px; } #dayT { font-size: 17px; } #dayS { font-size: 11px; }
+  #acts { grid-template-columns: repeat(2, 54px); bottom: 70px; } #acts button { width: 54px; height: 54px; } #acts img { width: 28px; height: 28px; } #acts b { font-size: 10px; } .sheet { padding: 14px; } .heroes canvas { height: 110px; } .tech { grid-template-columns: repeat(2, 1fr); } .picks button { min-height: 0; padding: 10px 8px; } .picks img { width: 50px; height: 50px; } #boss { top: 96px; } #ver { bottom: 2px; }
+}
+@media (max-width: 640px) { #day { top: 62px; } #res { gap: 2px; } #boss { top: 160px; } #bar { width: 100%; flex-wrap: wrap; justify-content: center; } #bar button { width: 18%; } #tip { bottom: 122px; width: 94vw; } #say { bottom: 170px; } #acts { bottom: 130px; } .heroes, .picks { grid-template-columns: 1fr; } .heroes canvas { height: 90px; } .picks button { grid-template-columns: 50px 1fr; justify-items: start; text-align: left; } .picks img { grid-row: span 4; } #title { margin: auto !important; } #ver { bottom: auto; top: 160px; } }
+@media (prefers-reduced-motion: reduce) { #big { transition: none; } }
+.heroes button:disabled { opacity: .8; }
+.tech button:disabled { opacity: .75; } #panel .cost { flex-shrink: 0; white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud" hidden>
+  <div id="me"><canvas id="face" width="112" height="112"></canvas><div><div class="bar hp"><i id="hpI"></i><span id="hpT"></span></div><div class="bar xp"><i id="xpI"></i><span id="xpT"></span></div><div id="kit"></div></div></div>
+  <div id="day"><b id="dayT"></b><span id="dayS"></span><div class="bar core"><i id="coreI"></i><span id="coreT"></span></div><button id="early" type="button">提早入夜 <kbd>N</kbd></button></div>
+  <div id="right"><div id="res"></div><canvas id="map" width="340" height="340"></canvas><div id="sys"><button id="pauseB" type="button">暫停</button></div></div>
+  <div id="acts"></div>
+  <div id="panel" hidden></div>
+  <div id="tip" hidden></div>
+  <div id="bar"></div>
+  <div id="boss" hidden><b>腐化鹿王</b><div class="bar"><i id="bossI"></i></div></div>
+  <div id="say"></div>
+  <div id="big"><b></b><span></span></div>
+  <div id="stick" hidden><i></i></div>
+</div>
+<div id="screen"></div>
+<small id="ver"></small>
+<script>
+// 遊戲內容和數值都在這裡，調整平衡只要改這個檔案。
+const Data = (() => {
+  const HEROES = {
+    mage: { name: '火焰法師', hp: 100, sp: 168, weapon: 'staff', cost: 0, c: '#ff7a33', cd: 18, act: '烈焰新星', actText: '震開身邊的怪物，並讓牠們著火', perk: '火焰傷害 +20%，火焰塔傷害 +40%' },
+    engineer: { name: '機械工程師', hp: 115, sp: 160, weapon: 'ballista', cost: 30, c: '#ffc23d', cd: 25, act: '超載指令', actText: '6 秒內砲塔射速變 2.5 倍，並修好建築 20%', perk: '建築成本 -20%，砲塔射速 +20%' },
+    necro: { name: '亡靈術士', hp: 90, sp: 165, weapon: 'totem', cost: 45, c: '#67e8b0', cd: 20, act: '亡者召集', actText: '立刻叫出 6 個骷髏兵', perk: '怪物死亡時有 12% 機率變成骷髏兵' },
+  };
+  const WEAPONS = {
+    staff: { name: '火焰法杖', text: '發射會追蹤的火球，爆開後燃燒', type: 'fire', link: 'flame', evo: '隕星法杖', evoText: '火球變成從天而降的隕石' },
+    thunder: { name: '雷電核心', text: '電擊會在怪物之間跳躍', type: 'thunder', link: 'haste', evo: '風暴之心', evoText: '一次放出三道長長的連鎖閃電' },
+    blade: { name: '旋刃', text: '刀刃繞著你轉，近身防護', type: 'blade', link: 'area', evo: '血月輪', evoText: '變成內外兩圈刀刃，擊中會回血' },
+    ballista: { name: '重型弩砲', text: '箭矢可以貫穿一整排怪物', type: 'pierce', link: 'pierce', evo: '龍息弩砲', evoText: '一次射五支會爆炸的箭' },
+    poison: { name: '毒霧瓶', text: '在地上留下毒霧，並讓怪物變慢', type: 'poison', link: 'regen', evo: '瘟疫之雲', evoText: '毒霧會自己飄向怪物，毒死的怪物再產生毒霧' },
+    totem: { name: '召喚圖騰', text: '放下圖騰，自動射出靈魂彈', type: 'summon', link: 'summon', evo: '古代守衛', evoText: '叫出一個跟著你的石巨人' },
+  };
+  const SKILLS = {
+    power: ['力量', '攻擊', '所有傷害 +12%'], haste: ['急速', '攻擊', '攻擊速度 +10%'], crit: ['精準', '攻擊', '暴擊率 +8%'], critd: ['致命', '攻擊', '暴擊傷害 +35%'],
+    area: ['擴散', '攻擊', '攻擊範圍 +12%'], flame: ['烈焰強化', '攻擊', '火焰傷害 +25%，火焰塔也有效'], pierce: ['穿刺', '攻擊', '箭矢多穿 2 隻，貫穿傷害 +12%'],
+    vital: ['體魄', '防禦', '最大生命 +20'], armor: ['護甲', '防禦', '受到的傷害 -8%'], regen: ['恢復', '防禦', '每秒回復 0.8 生命'], shield: ['源能護盾', '防禦', '每 12 秒擋下一次攻擊，等級越高越快'],
+    swift: ['疾步', '探索', '移動速度 +8%'], magnet: ['磁力', '探索', '撿取範圍 +35%'], gather: ['採集好手', '探索', '採集速度 +25%'],
+    fort: ['堅固防線', '建造', '建築生命 +20%'], tower: ['塔台校準', '建造', '砲塔傷害和射速 +10%'], engi: ['工程學', '建造', '建築成本 -8%'],
+    loot: ['資源回收', '經濟', '怪物掉落資源的機率 +50%'], harvest: ['豐收', '經濟', '生產建築速度 +30%'], summon: ['召喚術', '召喚', '召喚物傷害 +25%，時間 +20%'],
+  };
+  const SKILL_MAX = 5, WEAPON_MAX = 6;
+  const FOES = {
+    slime: { name: '腐化史萊姆', hp: 16, sp: 52, dmg: 6, r: 13, xp: 1, day: 1, w: 10 },
+    wolf: { name: '腐牙狼', hp: 13, sp: 98, dmg: 7, r: 13, xp: 1, day: 2, w: 6 },
+    beetle: { name: '甲蟲', hp: 46, sp: 42, dmg: 13, r: 16, xp: 2, day: 3, w: 4, armor: 3, siege: 1 },
+    spore: { name: '孢子菇', hp: 22, sp: 44, dmg: 9, r: 13, xp: 2, day: 3, w: 3, range: 215 },
+    bat: { name: '幽影蝠', hp: 15, sp: 90, dmg: 6, r: 11, xp: 1, day: 4, w: 4, fly: 1 },
+    bomber: { name: '自爆囊', hp: 26, sp: 70, dmg: 55, r: 14, xp: 2, day: 5, w: 2.5, siege: 1, boom: 1 },
+    eater: { name: '吞噬者', hp: 95, sp: 48, dmg: 15, r: 19, xp: 5, day: 6, w: 1.2 },
+    treant: { name: '枯木巨人', hp: 420, sp: 34, dmg: 30, r: 30, xp: 22, day: 5, w: 0, armor: 2, elite: 1, siege: 1 },
+    boss: { name: '腐化鹿王', hp: 20000, sp: 62, dmg: 30, r: 42, xp: 0, day: 10, w: 0, armor: 2, elite: 1 },
+  };
+  const RES = { wood: '木材', stone: '石材', iron: '鐵礦', food: '食物', energy: '源能' };
+  // lv 的每一項：name 名稱、cost 花費、hp 生命，其他是效果。core 是需要的核心等級
+  const BUILD = {
+    wall: { name: '牆', core: 1, text: '擋住怪物，自己可以穿過去', lv: [{ name: '木牆', cost: { wood: 4 }, hp: 130 }, { name: '石牆', cost: { stone: 5 }, hp: 330 }, { name: '鐵牆', cost: { stone: 4, iron: 3 }, hp: 760 }] },
+    arrow: { name: '箭塔', core: 1, tower: 1, text: '自動射擊一隻怪物', lv: [{ name: '木製箭塔', cost: { wood: 18, stone: 6 }, hp: 140, dmg: 10, cd: 0.75, range: 225 }, { name: '強化箭塔', cost: { wood: 24, stone: 20 }, hp: 240, dmg: 19, cd: 0.65, range: 250 }, { name: '魔導弩砲', cost: { iron: 15, energy: 6 }, hp: 380, dmg: 40, cd: 0.65, range: 300, pierce: 3 }] },
+    spike: { name: '尖刺', core: 1, flat: 1, text: '刺傷並拖慢踩到的怪物，用久會壞', lv: [{ name: '尖刺陷阱', cost: { wood: 8 }, hp: 90, dmg: 9 }, { name: '鐵刺陷阱', cost: { iron: 4 }, hp: 200, dmg: 20 }, { name: '源能尖刺', cost: { iron: 5, energy: 3 }, hp: 400, dmg: 42 }] },
+    lumber: { name: '伐木場', core: 1, make: 'wood', text: '自動產生木材', lv: [{ name: '伐木場', cost: { wood: 25 }, hp: 120, every: 7 }, { name: '大伐木場', cost: { wood: 30, stone: 20 }, hp: 200, every: 5 }, { name: '自動伐木場', cost: { iron: 15, energy: 5 }, hp: 300, every: 3 }] },
+    farm: { name: '農田', core: 1, make: 'food', flat: 1, text: '自動產生食物', lv: [{ name: '農田', cost: { wood: 20 }, hp: 60, every: 15 }, { name: '灌溉農田', cost: { wood: 20, stone: 15 }, hp: 100, every: 9 }, { name: '源能農田', cost: { iron: 8, energy: 5 }, hp: 160, every: 5 }] },
+    quarry: { name: '採礦場', core: 1, make: 'stone', text: '產生石材，2 級起也產生鐵礦', lv: [{ name: '採石場', cost: { wood: 20, stone: 10 }, hp: 140, every: 8 }, { name: '採礦場', cost: { wood: 25, stone: 30 }, hp: 240, every: 5.5 }, { name: '自動採礦場', cost: { iron: 15, energy: 6 }, hp: 360, every: 3.5 }] },
+    fire: { name: '火焰塔', core: 2, tower: 1, text: '火球爆炸，傷害一整片', lv: [{ name: '火焰塔', cost: { wood: 10, stone: 25, energy: 3 }, hp: 170, dmg: 15, cd: 1.3, range: 200, area: 58 }, { name: '烈焰塔', cost: { stone: 30, energy: 5 }, hp: 270, dmg: 29, cd: 1.2, range: 220, area: 68 }, { name: '熔岩塔', cost: { iron: 18, energy: 9 }, hp: 420, dmg: 56, cd: 1.1, range: 240, area: 82 }] },
+    lab: { name: '研究所', core: 2, one: 1, text: '產生源能、提高砲塔傷害，並解鎖 3 級建築', lv: [{ name: '研究所', cost: { wood: 25, stone: 25, energy: 5 }, hp: 200, every: 22, boost: 0.1 }, { name: '高級研究所', cost: { stone: 40, iron: 12, energy: 8 }, hp: 300, every: 14, boost: 0.2 }, { name: '源能研究所', cost: { iron: 25, energy: 15 }, hp: 450, every: 9, boost: 0.35 }], make: 'energy' },
+    repair: { name: '維修站', core: 2, text: '持續修理附近的建築', lv: [{ name: '維修站', cost: { wood: 15, stone: 20, iron: 3 }, hp: 160, heal: 0.012, range: 200 }, { name: '強化維修站', cost: { stone: 25, iron: 8 }, hp: 260, heal: 0.02, range: 240 }, { name: '源能維修站', cost: { iron: 15, energy: 8 }, hp: 400, heal: 0.032, range: 290 }] },
+    thunder: { name: '雷電塔', core: 3, tower: 1, text: '閃電會在怪物之間跳躍', lv: [{ name: '雷電塔', cost: { stone: 20, iron: 12, energy: 7 }, hp: 200, dmg: 24, cd: 1.2, range: 230, chain: 5 }, { name: '連鎖雷電塔', cost: { iron: 18, energy: 9 }, hp: 320, dmg: 38, cd: 1.1, range: 250, chain: 7 }, { name: '風暴塔', cost: { iron: 28, energy: 14 }, hp: 480, dmg: 62, cd: 1, range: 280, chain: 10 }] },
+  };
+  const CORE = [{ hp: 600, reach: 6 }, { hp: 900, reach: 7, cost: { wood: 40, stone: 35, energy: 8 } }, { hp: 1350, reach: 8, cost: { wood: 70, stone: 80, iron: 15, energy: 16 } }, { hp: 1900, reach: 9, cost: { wood: 110, stone: 130, iron: 40, energy: 28 } }, { hp: 2700, reach: 10, cost: { wood: 160, stone: 180, iron: 80, energy: 45 } }];
+  const NODES = { tree: { res: 'wood', hits: 5, n: 2 }, rock: { res: 'stone', hits: 5, n: 2 }, iron: { res: 'iron', hits: 5, n: 1 }, bush: { res: 'food', hits: 2, n: 2 }, crystal: { res: 'energy', hits: 3, n: 1 } };
+  // 永久科技：[名稱, 每級效果, 最高等級, 第一級價格, 前置科技]
+  const TECH = {
+    body: ['鍛鍊', '最大生命 +10', 5, 6], might: ['銳化', '所有傷害 +6%', 5, 8, 'body'], feet: ['輕裝', '移動速度 +4%', 3, 8, 'body'], revive: ['源能回響', '復活快 2 秒，核心損失減少', 2, 15, 'might'],
+    supply: ['儲備', '開局多 20 木材、12 石材', 4, 6], wise: ['學識', '經驗 +6%', 4, 10, 'supply'], reroll: ['重新抽選', '每局多 1 次重抽技能', 3, 10, 'supply'], arms: ['軍械庫', '開局多升 1 級', 2, 25, 'wise'],
+    core: ['堅固核心', '核心生命 +12%', 4, 6], wall: ['築城', '建築生命 +12%', 4, 8, 'core'], turret: ['砲塔工藝', '砲塔傷害 +8%', 4, 10, 'core'], crew: ['維修隊', '每天早上修好建築 25%', 2, 12, 'wall'],
+  };
+  const NOTES = [
+    ['伐木工的字條', '「樹開始流出黑色的汁液。工頭說那是好東西，叫我們多砍一點。三天後，工頭自己走進了森林。」'],
+    ['源能站日誌', '「第 212 天。抽取量又加倍了。地底傳來的聲音像心跳，主管說那只是機器。」'],
+    ['孩子的圖畫', '畫上有一隻發光的大鹿站在森林裡。背面寫著：「牠以前會送迷路的人回家。」'],
+    ['研究員的信', '「我們弄錯了。源能不是礦，它是活的。我們挖走的，是這個世界的血。」'],
+    ['斷掉的廣播', '「……所有人往核心集合……核心會認人，只有適應者能啟動……不要讓光熄掉……」'],
+    ['獵人的遺言', '「我對鹿王開了一槍。牠沒有倒，只是看著我。從那一天起，黑霧就沒有散過。」'],
+  ];
+  const GROW = [[0.45, 0.24, 0.28, 60], [0.7, 0.45, 0.4, 75]]; // [普通, 困難] 每天變強：生命的一次和二次成長、傷害成長、每晚多幾隻
+  const DAYS = 10, DAY = 90, NIGHT = 90;
+  return { HEROES, WEAPONS, SKILLS, SKILL_MAX, WEAPON_MAX, FOES, RES, BUILD, CORE, NODES, TECH, NOTES, GROW, DAYS, DAY, NIGHT };
+})();
+if (typeof module !== 'undefined') module.exports = Data;
+
+</script>
+<script>
+// 遊戲規則。這個檔案不碰畫面和時間，所以可以讓電腦自動玩來測試。
+// 畫面要的特效放進 G.fx，由 view.js 取走。
+const Sim = (() => {
+  const D = typeof Data !== 'undefined' ? Data : require('./data.js');
+  const T = 48, N = 84, SIZE = T * N, C = (N >> 1), MID = (C + 0.5) * T, TAU = Math.PI * 2;
+  const { FOES, BUILD, CORE, NODES, SKILLS, WEAPONS, HEROES, TECH } = D;
+  const rnd = G => { let t = G.seed = (G.seed + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const rr = (G, a, b) => a + rnd(G) * (b - a), hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const tile = v => clamp(Math.floor(v / T), 0, N - 1), at = (x, y) => tile(y) * N + tile(x), d2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+  const fx = (G, k, o) => { if (G.fx.length < 600) G.fx.push({ k, ...o }); };
+
+  // ---------- 開局 ----------
+  function create({ hero = 'mage', tech = {}, hard = 0, seed = Date.now() | 0 } = {}) {
+    const h = HEROES[hero], tl = k => tech[k] || 0;
+    const G = { v: 1, seed, hero, tech, hard, time: 0, day: 1, night: false, clock: D.DAY, over: null, nid: 2, dirs: [], spawn: null, hungry: false,
+      p: { x: MID, y: MID + 110, hp: h.hp, shield: 0, shT: 0, inv: 0, dash: 0, dashCd: 0, dx: 1, dy: 0, face: 1, cd: 0, dead: 0, gT: 0, move: 0, blood: 0, bloodHp: 0 },
+      lv: 1, xp: 0, need: 6, picks: 0, choice: null, rerolls: 1 + tl('reroll'), weapons: [{ k: h.weapon, lv: 1, t: 0.5, evo: false }], skills: {},
+      res: { wood: 30 + 20 * tl('supply'), stone: 12 + 12 * tl('supply'), iron: 0, food: 12, energy: 0 },
+      blds: [], nodes: [], pois: [], notes: [], foes: [], shots: [], bolts: [], gems: [], pools: [], zones: [], totems: [], allies: [], over_: 0,
+      stat: { kills: 0, built: 0, ruins: 0, nests: 0, dmg: {} }, seen: new Array(21 * 21).fill(0), overload: 0, fx: [], altar: null };
+    G.blds.push({ id: 1, k: 'core', lv: 1, x: MID, y: MID, tx: C, ty: C, hp: 1, mhp: 1, t: 0 });
+    calc(G); G.p.hp = G.st.hp; G.blds[0].hp = G.blds[0].mhp;
+    for (let i = 0; i < 400; i++) scatter(G, 'tree', 7.5, 41); for (let i = 0; i < 70; i++) scatter(G, 'rock', 7.5, 18); for (let i = 0; i < 130; i++) scatter(G, 'rock', 16, 41);
+    for (let i = 0; i < 85; i++) scatter(G, 'iron', 13, 41); for (let i = 0; i < 70; i++) scatter(G, 'bush', 8, 40); for (let i = 0; i < 75; i++) scatter(G, 'crystal', 11, 41);
+    for (let i = 0; i < 9; i++) poi(G, 'chest', 12, 38); for (let i = 0; i < 6; i++) poi(G, 'ruin', 15, 38); for (let i = 0; i < 4; i++) poi(G, 'nest', 18, 36); for (let i = 0; i < 3; i++) poi(G, 'altar', 13, 34);
+    G.picks = tl('arms'); link(G); plan(G); return G;
+  }
+  function spot(G, a, b) { for (let i = 0; i < 40; i++) { const r = Math.sqrt(rr(G, a * a, b * b)), g = rnd(G) * TAU, x = Math.floor(C + 0.5 + Math.cos(g) * r), y = Math.floor(C + 0.5 + Math.sin(g) * r); if (x > 1 && y > 1 && x < N - 2 && y < N - 2) return [x, y]; } return [4, 4]; }
+  const near = (list, x, y, r) => list.some(o => hyp(o.x - x, o.y - y) < r);
+  function scatter(G, k, a, b) {
+    const [tx, ty] = spot(G, a, b), x = (tx + 0.5) * T, y = (ty + 0.5) * T;
+    if (G.nodes.some(n => n.tx === tx && n.ty === ty) || G.blds.some(o => o.tx === tx && o.ty === ty) || near(G.pois, x, y, 100)) return;
+    G.nodes.push({ k, tx, ty, x: x + rr(G, -9, 9), y: y + rr(G, -9, 9), hp: NODES[k].hits, s: rr(G, 0.85, 1.2), v: Math.floor(rnd(G) * 4) });
+  }
+  function poi(G, k, a, b) {
+    for (let i = 0; i < 20; i++) { const [tx, ty] = spot(G, a, b), x = (tx + 0.5) * T, y = (ty + 0.5) * T; if (near(G.pois, x, y, k === 'chest' ? 160 : 330)) continue; G.nodes = G.nodes.filter(n => hyp(n.x - x, n.y - y) > (k === 'chest' ? 40 : 95)); G.pois.push({ k, x, y, t: 0, state: 0 }); return; }
+  }
+  // 存檔不含格子索引，讀檔後要重建
+  function link(G) {
+    G.grid = new Int32Array(N * N); G.byId = new Map(); G.flow = new Float64Array(N * N); G.dirty = true; G.flowT = 0; G.fx = G.fx || [];
+    for (const b of G.blds) put(G, b);
+  }
+  function put(G, b) { G.byId.set(b.id, b); if (b.k === 'core') { for (let y = -1; y < 2; y++) for (let x = -1; x < 2; x++) G.grid[(C + y) * N + C + x] = 1; } else G.grid[b.ty * N + b.tx] = b.id; G.dirty = true; }
+  const solid = b => b && (b.k === 'core' || !BUILD[b.k].flat);
+  const bAt = (G, x, y) => G.byId.get(G.grid[at(x, y)]);
+
+  // ---------- 能力計算 ----------
+  function calc(G) {
+    const s = k => G.skills[k] || 0, t = k => G.tech[k] || 0, h = HEROES[G.hero], hungry = G.hungry ? 0.8 : 1;
+    const old = G.st, st = G.st = {
+      hp: h.hp + 20 * s('vital') + 10 * t('body') - G.p.bloodHp, sp: h.sp * (1 + 0.08 * s('swift') + 0.04 * t('feet')) * (G.hungry ? 0.88 : 1),
+      dmg: (1 + 0.12 * s('power') + 0.06 * t('might') + G.p.blood) * hungry, rate: 1 + 0.1 * s('haste'), crit: 0.05 + 0.08 * s('crit'), critd: 1.6 + 0.35 * s('critd'), area: 1 + 0.12 * s('area'),
+      fire: 1 + 0.25 * s('flame') + (G.hero === 'mage' ? 0.2 : 0), pierceDmg: 1 + 0.12 * s('pierce'), pierce: 2 * s('pierce'), summon: 1 + 0.25 * s('summon'), summonT: 1 + 0.2 * s('summon'),
+      armor: 1 - 0.08 * s('armor'), regen: 0.2 + 0.8 * s('regen'), shield: s('shield') ? 13 - s('shield') * 1.6 : 0, pick: 78 * (1 + 0.35 * s('magnet')), gather: 1 + 0.25 * s('gather'),
+      bhp: (1 + 0.2 * s('fort')) * (1 + 0.12 * t('wall')), tdmg: (1 + 0.1 * s('tower')) * (1 + 0.08 * t('turret')), trate: 1 + 0.1 * s('tower') + (G.hero === 'engineer' ? 0.2 : 0),
+      tfire: 1 + 0.25 * s('flame') + (G.hero === 'mage' ? 0.4 : 0), cost: (G.hero === 'engineer' ? 0.8 : 1) * (1 - 0.08 * s('engi')), loot: 1 + 0.5 * s('loot'), make: 1 + 0.3 * s('harvest'), xp: 1 + 0.06 * t('wise') };
+    if (old && st.hp > old.hp) G.p.hp += st.hp - old.hp; G.p.hp = Math.min(G.p.hp, st.hp);
+    const lab = G.blds.find(b => b.k === 'lab'); if (lab) st.tdmg *= 1 + BUILD.lab.lv[lab.lv - 1].boost;
+    for (const b of G.blds) { const m = b.k === 'core' ? CORE[b.lv - 1].hp * (1 + 0.12 * t('core')) : BUILD[b.k].lv[b.lv - 1].hp * st.bhp; if (m !== b.mhp) { b.hp = b.hp / b.mhp * m; b.mhp = m; } }
+  }
+
+  // ---------- 建造 ----------
+  const core = G => G.blds[0], reach = G => CORE[core(G).lv - 1].reach;
+  const price = (G, c) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Math.max(1, Math.ceil(v * G.st.cost))]));
+  // 同一種砲塔蓋越多越貴，鼓勵升級和混搭
+  const cost0 = (G, k) => { const n = BUILD[k].tower ? G.blds.filter(b => b.k === k).length : 0; return Object.fromEntries(Object.entries(price(G, BUILD[k].lv[0].cost)).map(([r, v]) => [r, Math.ceil(v * (1 + 0.15 * n))])); };
+  const afford = (G, c) => Object.entries(c).every(([k, v]) => G.res[k] >= v);
+  const pay = (G, c) => { for (const k in c) G.res[k] -= c[k]; };
+  function canBuild(G, k, tx, ty) {
+    const B = BUILD[k]; if (core(G).lv < B.core) return `核心要 ${B.core} 級`;
+    if (Math.max(Math.abs(tx - C), Math.abs(ty - C)) > reach(G)) return '超出核心範圍'; if (G.grid[ty * N + tx]) return '這裡有東西了';
+    if (G.nodes.some(n => n.tx === tx && n.ty === ty)) return '要先採掉這裡的資源'; if (B.one && G.blds.some(b => b.k === k)) return '只能蓋一座';
+    if (!afford(G, cost0(G, k))) return '材料不夠';
+    if (!B.flat && G.foes.some(e => !FOES[e.k].fly && Math.abs(e.x - (tx + 0.5) * T) < T / 2 + 8 && Math.abs(e.y - (ty + 0.5) * T) < T / 2 + 8)) return '怪物擋住了'; return '';
+  }
+  function build(G, k, tx, ty) {
+    const why = canBuild(G, k, tx, ty); if (why) return why; const c = cost0(G, k); pay(G, c);
+    const b = { id: G.nid++, k, lv: 1, x: (tx + 0.5) * T, y: (ty + 0.5) * T, tx, ty, mhp: BUILD[k].lv[0].hp * G.st.bhp, t: 0, spent: { ...c } }; b.hp = b.mhp; G.blds.push(b); put(G, b); if (k === 'lab') calc(G); G.stat.built++; fx(G, 'build', { x: b.x, y: b.y }); return '';
+  }
+  function upInfo(G, b) {
+    if (b.k === 'core') { const n = CORE[b.lv]; return n ? { name: `核心 ${b.lv + 1} 級`, cost: price(G, n.cost), why: '' } : null; }
+    const n = BUILD[b.k].lv[b.lv]; if (!n) return null; const lab = G.blds.some(o => o.k === 'lab');
+    return { name: n.name, cost: price(G, n.cost), why: core(G).lv < b.lv + 1 ? `核心要 ${b.lv + 1} 級` : b.lv === 2 && !lab && b.k !== 'lab' ? '要先蓋研究所' : '' };
+  }
+  function upgrade(G, b) {
+    const u = upInfo(G, b); if (!u) return '已經是最高級'; if (u.why) return u.why; if (!afford(G, u.cost)) return '材料不夠'; pay(G, u.cost); b.lv++; if (b.spent) for (const k in u.cost) b.spent[k] = (b.spent[k] || 0) + u.cost[k];
+    calc(G); b.hp = Math.min(b.mhp, b.hp + b.mhp * 0.5); G.dirty = true; fx(G, 'up', { x: b.x, y: b.y, big: b.k === 'core' }); return '';
+  }
+  // 修理費用：損失多少生命，就付建造費的一半乘上那個比例
+  function repairCost(b) { const lost = 1 - b.hp / b.mhp, src = b.k === 'core' ? { stone: 40 } : b.spent, c = {}; for (const k in src) if (k !== 'energy') { const v = Math.ceil(src[k] * lost * 0.5); if (v > 0) c[k] = v; } return c; }
+  function repair(G, b) { if (b.hp >= b.mhp - 0.5) return '不用修理'; const c = repairCost(b); if (!afford(G, c)) return '材料不夠'; pay(G, c); b.hp = b.mhp; G.dirty = true; fx(G, 'build', { x: b.x, y: b.y }); return ''; }
+  function repairAll(G) { let n = 0; for (const b of [...G.blds].sort((a, b) => a.hp / a.mhp - b.hp / b.mhp)) if (b.hp < b.mhp - 0.5 && !repair(G, b)) n++; return n; }
+  function remove(G, b, refund = true) {
+    if (b.k === 'core') return; if (refund) for (const k in b.spent) G.res[k] += Math.floor(b.spent[k] * 0.6 * b.hp / b.mhp);
+    G.blds.splice(G.blds.indexOf(b), 1); G.byId.delete(b.id); G.grid[b.ty * N + b.tx] = 0; G.dirty = true; if (b.k === 'lab') calc(G); fx(G, 'break', { x: b.x, y: b.y });
+  }
+  function hurtB(G, b, d) { b.hp -= d; b.hit = 0.15; if (b.hp > 0) return; if (b.k === 'core') { b.hp = 0; end(G, false); } else remove(G, b, false); }
+
+  // ---------- 怪物的路線：從核心往外算，牆有額外成本，所以會自己找弱點 ----------
+  const heap = []; 
+  function route(G) {
+    G.dirty = false; G.flowT = 0.4; const F = G.flow.fill(1e9); heap.length = 0;
+    const push = (i, c) => { let n = heap.length; heap.push([c, i]); while (n) { const p = (n - 1) >> 1; if (heap[p][0] <= c) break; heap[n] = heap[p]; n = p; } heap[n] = [c, i]; };
+    const pop = () => { const top = heap[0], e = heap.pop(); if (heap.length) { let n = 0; for (;;) { let c = 2 * n + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[c][0] >= e[0]) break; heap[n] = heap[c]; n = c; } heap[n] = e; } return top; };
+    for (let y = -1; y < 2; y++) for (let x = -1; x < 2; x++) { const i = (C + y) * N + C + x; F[i] = 0; push(i, 0); }
+    while (heap.length) {
+      const [c, i] = pop(); if (c > F[i]) continue; const x = i % N, y = (i / N) | 0;
+      for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) {
+        if (!dx && !dy) continue; const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue; const j = ny * N + nx, b = G.grid[j] ? G.byId.get(G.grid[j]) : null, s = solid(b);
+        if (dx && dy && (s || solid(G.byId.get(G.grid[y * N + nx])) || solid(G.byId.get(G.grid[ny * N + x])))) continue;
+        const v = c + (dx && dy ? 1.42 : 1) + (s ? 1 + b.hp / 9 : 0); if (v < F[j] - 1e-4) { F[j] = v; push(j, v); }
+      }
+    }
+  }
+  function steer(G, e) {
+    const tx = tile(e.x), ty = tile(e.y); let best = G.flow[ty * N + tx], bx = tx, by = ty;
+    for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) {
+      const x = tx + dx, y = ty + dy; if ((!dx && !dy) || x < 0 || y < 0 || x >= N || y >= N) continue;
+      if (dx && dy && (solid(G.byId.get(G.grid[ty * N + x])) || solid(G.byId.get(G.grid[y * N + tx])) || solid(G.byId.get(G.grid[y * N + x])))) continue;
+      if (G.flow[y * N + x] < best) { best = G.flow[y * N + x]; bx = x; by = y; }
+    }
+    const x = (bx + 0.5) * T - e.x + (e.jx || 0), y = (by + 0.5) * T - e.y + (e.jy || 0), l = hyp(x, y) || 1; e.vx = x / l; e.vy = y / l;
+  }
+
+  // ---------- 怪物 ----------
+  function foe(G, k, x, y, o = {}) {
+    const f = FOES[k], q = G.day - 1, m = 1 + D.GROW[G.hard][0] * q + D.GROW[G.hard][1] * q * q; if (G.foes.length > 320 && !f.elite) return null;
+    const e = { id: G.nid++, k, x: clamp(x, 20, SIZE - 20), y: clamp(y, 20, SIZE - 20), hp: f.hp * (k === 'boss' ? (G.hard ? 1.7 : 1) : m), dmg: f.dmg * (k === 'boss' ? 1 : 1 + D.GROW[G.hard][2] * q), sp: f.sp * rr(G, 0.9, 1.1), r: f.r, t: rnd(G), th: 0, vx: 0, vy: 0, jx: rr(G, -12, 12), jy: rr(G, -12, 12), slow: 0, burn: 0, burnT: 0, wob: rnd(G) * TAU, hit: 0, kx: 0, ky: 0, ...o };
+    e.mhp = e.hp; G.foes.push(e); return e;
+  }
+  function choose(G) { const a = Object.entries(FOES).filter(([, f]) => f.w && f.day <= G.day); let s = a.reduce((n, [, f]) => n + f.w, 0) * rnd(G); for (const [k, f] of a) if ((s -= f.w) <= 0) return k; return 'slime'; }
+  function plan(G) { // 今晚從哪些方向來，白天就先決定，讓玩家可以準備
+    const n = G.day <= 2 ? 1 : G.day <= 5 ? 2 : G.day <= 8 ? 3 : 4, all = [0, 1, 2, 3]; G.dirs = []; while (G.dirs.length < n) G.dirs.push(all.splice(Math.floor(rnd(G) * all.length), 1)[0]); G.dirs.sort();
+  }
+  const DIRN = ['東', '南', '西', '北'];
+  function edge(G) { const a = G.dirs[Math.floor(rnd(G) * G.dirs.length)] * Math.PI / 2 + rr(G, -0.38, 0.38), r = rr(G, 17, 20) * T; return [MID + Math.cos(a) * r, MID + Math.sin(a) * r]; }
+  function hit(G, e, d, type = '', o = {}) {
+    if (e.hp <= 0) return; const st = G.st; let c = false;
+    if (!o.raw) { if (rnd(G) < st.crit) { d *= st.critd; c = true; } d = Math.max(d * 0.3, d - (FOES[e.k].armor || 0)); } if (e.stun > 0) d *= 1.5; d *= G.dawn && e.k !== 'boss' ? 1.5 : 1;
+    e.hp -= d; e.hit = 0.1; G.stat.dmg[o.src || type] = (G.stat.dmg[o.src || type] || 0) + d; if (o.burn) { e.burn = Math.max(e.burn, o.burn); e.burnT = 3; } if (o.push && e.k !== 'boss') { const l = hyp(o.push[0], o.push[1]) || 1, p = (o.pow || 60) / (e.r > 25 ? 4 : 1); e.kx += o.push[0] / l * p; e.ky += o.push[1] / l * p; }
+    if (!o.quiet) fx(G, 'dmg', { x: e.x, y: e.y - e.r, n: d, c, type }); if (e.hp <= 0) die(G, e, type);
+  }
+  function die(G, e, type) {
+    const f = FOES[e.k]; e.dead = true; G.stat.kills++; fx(G, 'die', { x: e.x, y: e.y, r: e.r, foe: e.k }); if (e.k === 'boss') { end(G, true); return; }
+    gem(G, e.x, e.y, f.xp + (e.ate || 0)); const q = rnd(G);
+    if (f.elite) { drop(G, e.x + 20, e.y, 'energy', 6); drop(G, e.x - 20, e.y, 'iron', 6); drop(G, e.x, e.y + 20, 'heal', 30); }
+    else if (q < 0.09 * G.st.loot) drop(G, e.x, e.y, ['wood', 'wood', 'stone', 'stone', 'food', 'iron', 'energy'][Math.floor(rnd(G) * (G.day > 2 ? 7 : 5))], e.k === 'eater' ? 5 : 2); else if (q > 0.988) drop(G, e.x, e.y, 'heal', 15);
+    if (G.hero === 'necro' && rnd(G) < 0.12) ally(G, 'skel', e.x, e.y); const w = type === 'poison' && G.weapons.find(w => w.k === 'poison' && w.evo); if (w && rnd(G) < 0.35 && G.pools.length < 30) G.pools.push({ x: e.x, y: e.y, r: 55 * G.st.area, t: 2, tick: 0, d: 20 * G.st.dmg, drift: 40 });
+    if (f.boom) boom(G, e.x, e.y, 70, e.dmg * 0.4);
+    if (e.nest != null) { const p = G.pois[e.nest]; if (p && !G.foes.some(o => !o.dead && o.nest === e.nest)) { p.state = 2; G.stat.nests++; G.res.energy += 10; G.res.iron += 15; G.picks++; fx(G, 'note', { text: '清掉巢穴！源能 +10、鐵礦 +15，多選一次能力' }); } }
+  }
+  // 自爆：只傷到玩家和建築
+  function boom(G, x, y, r, d) { fx(G, 'boom', { x, y, r, c: '#b6ff4a' }); if (hyp(G.p.x - x, G.p.y - y) < r) hurtP(G, d * 0.5); for (const b of [...G.blds]) if (hyp(b.x - x, b.y - y) < r + (b.k === 'core' ? 60 : 20)) hurtB(G, b, d); }
+  function gem(G, x, y, n) { if (G.gems.length > 260) { const g = G.gems.find(g => g.k === 'xp'); if (g) { g.n += n; return; } } G.gems.push({ k: 'xp', x: x + rr(G, -8, 8), y: y + rr(G, -8, 8), n, v: 0 }); }
+  function drop(G, x, y, k, n) { G.gems.push({ k, x, y, n, v: 0 }); }
+
+  function foes(G, dt) {
+    const p = G.p, alive = !p.dead, H = new Map();
+    for (const e of G.foes) { const k = (e.x >> 5) * 1000 + (e.y >> 5), a = H.get(k); a ? a.push(e) : H.set(k, [e]); }
+    for (const e of G.foes) {
+      if (e.dead) continue; const f = FOES[e.k]; e.hit -= dt; e.slow -= dt; e.t -= dt; e.wob += dt * 6;
+      if (e.burnT > 0) { e.burnT -= dt; e.hp -= e.burn * dt; G.stat.dmg.fire = (G.stat.dmg.fire || 0) + e.burn * dt; if (e.hp <= 0) { die(G, e, 'fire'); continue; } }
+      if (G.dawn && e.k !== 'boss') { e.hp -= e.mhp * 0.12 * dt; if (e.hp <= 0) { die(G, e, 'sun'); continue; } }
+      if (e.kx || e.ky) { move(G, e, e.kx * dt * 5, e.ky * dt * 5); e.kx *= 1 - 5 * dt; e.ky *= 1 - 5 * dt; if (Math.abs(e.kx) + Math.abs(e.ky) < 2) e.kx = e.ky = 0; }
+      if (e.k === 'boss') { boss(G, e, dt); continue; }
+      const pd = alive ? hyp(p.x - e.x, p.y - e.y) : 1e9; let sp = e.sp * (e.slow > 0 ? 0.55 : 1), wall = null;
+      if ((e.th -= dt) <= 0) {
+        e.th = rr(G, 0.12, 0.25); e.aim = null;
+        if (pd < (e.nest != null ? 420 : G.night ? (f.siege ? 90 : 190) : 250) || (e.mad && pd < 700)) { e.vx = (p.x - e.x) / pd; e.vy = (p.y - e.y) / pd; e.aim = 'p'; }
+        else if (G.night && e.nest == null) {
+          let b = null; if (f.siege) { let m = 170 * 170; for (const o of G.blds) if (o.k !== 'farm' && o.k !== 'spike') { const q = d2(o, e); if (q < m) { m = q; b = o; } } }
+          if (b) { const l = hyp(b.x - e.x, b.y - e.y) || 1; e.vx = (b.x - e.x) / l; e.vy = (b.y - e.y) / l; e.aim = 'b'; }
+          else if (f.fly) { const l = hyp(MID - e.x, MID - e.y) || 1; e.vx = (MID - e.x) / l; e.vy = (MID - e.y) / l; }
+          else steer(G, e);
+        } else { e.idle = (e.idle || 0) - 0.18; if (e.idle < 0) { e.idle = rr(G, 1, 3); const a = rnd(G) * TAU, s = rnd(G) < 0.5 ? 0 : 0.35; e.vx = Math.cos(a) * s; e.vy = Math.sin(a) * s; } }
+        if (e.k === 'eater' && e.mhp < 900) for (const o of G.foes) if (!o.dead && (o.k === 'slime' || o.k === 'wolf') && d2(o, e) < 1100) { o.dead = true; e.ate = (e.ate || 0) + FOES[o.k].xp; e.mhp += o.mhp; e.hp = Math.min(e.mhp, e.hp + o.mhp * 2); e.r = Math.min(34, e.r + 1); e.dmg *= 1.04; fx(G, 'eat', { x: e.x, y: e.y }); break; }
+      }
+      if (f.range) {
+        let t = pd < f.range ? p : null; if (!t && G.night) { let m = f.range ** 2; for (const b of G.blds) { const q = d2(b, e); if (q < m) { m = q; t = b; } } }
+        if (t) { sp *= t === p && pd < 120 ? -0.6 : 0; if (e.t <= 0) { e.t = 2.2; const l = hyp(t.x - e.x, t.y - e.y) || 1; G.shots.push({ x: e.x, y: e.y - 8, vx: (t.x - e.x) / l * 190, vy: (t.y - e.y) / l * 190, d: e.dmg, r: 7, t: 2 }); } }
+      }
+      const a = H.get((e.x >> 5) * 1000 + (e.y >> 5)) || []; let sx = 0, sy = 0; for (let i = 0; i < a.length && i < 8; i++) { const o = a[i]; if (o === e) continue; const dx = e.x - o.x, dy = e.y - o.y, l = Math.abs(dx) + Math.abs(dy) || 1, m = (e.r + o.r) * 0.9; if (l < m) { sx += dx / l * (m - l); sy += dy / l * (m - l); } }
+      wall = move(G, e, (e.vx * sp + sx * 3) * dt, (e.vy * sp + sy * 3) * dt); if (e.vx) e.face = e.vx > 0 ? 1 : -1;
+      const sb = G.byId.get(G.grid[at(e.x, e.y)]);
+      if (sb && sb.k === 'spike' && !f.fly) { e.slow = Math.max(e.slow, 0.2); if (!(e.sp1 > G.time)) { e.sp1 = G.time + 0.5; hit(G, e, BUILD.spike.lv[sb.lv - 1].dmg * G.st.tdmg, 'spike', { raw: 1, quiet: 1 }); hurtB(G, sb, 1.5); if (e.dead) continue; } }
+      if (f.fly && !wall) { const b = bAt(G, e.x, e.y); if (b && b.k === 'core') wall = b; }
+      if (e.t <= 0 && !f.range) {
+        if (pd < e.r + 15) { if (f.boom) { e.dead = true; boom(G, e.x, e.y, 78, e.dmg); continue; } e.t = 0.8; hurtP(G, e.dmg); }
+        else if (wall && (G.night || e.aim)) { if (f.boom) { e.dead = true; boom(G, e.x, e.y, 78, e.dmg * 1.6); continue; } e.t = f.elite ? 1.5 : 0.9; e.lunge = 0.2; hurtB(G, wall, e.dmg * (f.siege ? 1.7 : 1)); if (f.elite) fx(G, 'boom', { x: e.x, y: e.y, r: 60, c: '#c9a56a' }); }
+      }
+      e.lunge = Math.max(0, (e.lunge || 0) - dt);
+    }
+    G.foes = G.foes.filter(e => !e.dead);
+  }
+  // 移動並回傳撞到的建築
+  function move(G, e, dx, dy) {
+    const fly = FOES[e.k].fly; let b = null; const g = e.r > 25 ? 16 : e.r * 0.7;
+    if (dx) { const nx = clamp(e.x + dx, 10, SIZE - 10), o = !fly && bAt(G, nx + Math.sign(dx) * g, e.y); if (solid(o)) b = o; else e.x = nx; }
+    if (dy) { const ny = clamp(e.y + dy, 10, SIZE - 10), o = !fly && bAt(G, e.x, ny + Math.sign(dy) * g); if (solid(o)) b = b || o; else e.y = ny; }
+    return b;
+  }
+
+  // ---------- 首領：衝撞、樹根、召喚，半血以下多一招孢子環 ----------
+  function boss(G, e, dt) {
+    const p = G.p, two = e.hp < e.mhp / 2, tgt = p.dead ? { x: MID, y: MID } : p; if (two && !e.two) { e.two = true; e.st = 'roar'; e.st_t = 1.4; fx(G, 'roar', { x: e.x, y: e.y, text: '鹿王發怒了！' }); }
+    e.stun = Math.max(0, (e.stun || 0) - dt); if (e.stun > 0) return; e.st = e.st || 'walk'; e.st_t = (e.st_t ?? 3) - dt;
+    if (e.st === 'walk') {
+      const goal = (e.n || 0) % 3 === 2 ? { x: MID, y: MID } : tgt, l = hyp(goal.x - e.x, goal.y - e.y) || 1; if (Math.abs(goal.x - e.x) > 8) e.face = goal.x > e.x ? 1 : -1;
+      if (l > 70) { const b = move(G, e, (goal.x - e.x) / l * e.sp * (two ? 1.25 : 1) * dt, (goal.y - e.y) / l * e.sp * (two ? 1.25 : 1) * dt); if (b && e.t <= 0) { e.t = 0.7; hurtB(G, b, 70); fx(G, 'boom', { x: b.x, y: b.y, r: 50, c: '#c9a56a' }); } }
+      if (!p.dead && hyp(p.x - e.x, p.y - e.y) < 62 && e.t <= 0) { e.t = 1; hurtP(G, e.dmg); }
+      if (e.st_t <= 0) {
+        e.n = (e.n || 0) + 1; const m = (two ? ['charge', 'ring', 'roots', 'charge', 'call'] : ['charge', 'roots', 'call'])[e.n % (two ? 5 : 3)];
+        if (m === 'charge') { const g = e.n % 2 ? tgt : { x: MID, y: MID }, q = hyp(g.x - e.x, g.y - e.y) || 1; e.cx = (g.x - e.x) / q; e.cy = (g.y - e.y) / q; e.face = e.cx > 0 ? 1 : -1; e.st = 'aim'; e.st_t = two ? 0.75 : 1; }
+        if (m === 'roots') { for (let i = 0; i < (two ? 9 : 6); i++) G.zones.push({ x: tgt.x + (i ? rr(G, -170, 170) : 0), y: tgt.y + (i ? rr(G, -170, 170) : 0), r: 52, t: 1.1 + i * 0.09, T: 1.1 + i * 0.09, d: 26, foe: 1 }); e.st_t = 2.2; }
+        if (m === 'call') { fx(G, 'roar', { x: e.x, y: e.y }); for (let i = 0; i < (two ? 14 : 9); i++) { const a = rnd(G) * TAU; foe(G, i % 3 ? 'wolf' : 'beetle', e.x + Math.cos(a) * 90, e.y + Math.sin(a) * 90, { mad: 1 }); } e.st_t = 3; }
+        if (m === 'ring') { for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; G.shots.push({ x: e.x, y: e.y, vx: Math.cos(a) * 150, vy: Math.sin(a) * 150, d: 16, r: 9, t: 4 }); } e.st_t = 1.8; }
+      }
+    } else if (e.st === 'aim') { if (e.st_t <= 0) { e.st = 'dash'; e.st_t = 1.05; e.hitP = false; } }
+    else if (e.st === 'dash') {
+      const b = move(G, e, e.cx * 620 * dt, e.cy * 620 * dt), rock = G.nodes.find(n => (n.k === 'rock' || n.k === 'iron') && hyp(n.x - e.x, n.y - e.y) < 48);
+      if (!e.hitP && !p.dead && hyp(p.x - e.x, p.y - e.y) < 60) { e.hitP = true; hurtP(G, 42); }
+      if (b || rock) { if (b) for (const o of [...G.blds]) if (hyp(o.x - e.x, o.y - e.y) < 95 + (o.k === 'core' ? 30 : 0)) hurtB(G, o, o.k === 'core' ? 130 : 260); if (rock) G.nodes.splice(G.nodes.indexOf(rock), 1); e.stun = 2.6; e.st = 'walk'; e.st_t = 1.2; fx(G, 'boom', { x: e.x, y: e.y, r: 120, c: '#ffe08a' }); fx(G, 'note', { text: '鹿王撞暈了，快打！' }); }
+      else if (e.st_t <= 0) { e.st = 'walk'; e.st_t = two ? 1 : 1.6; }
+    } else if (e.st_t <= 0) { e.st = 'walk'; e.st_t = 0.6; }
+  }
+
+  // ---------- 玩家 ----------
+  function hurtP(G, d) {
+    const p = G.p; if (p.dead || p.inv > 0 || G.over) return; if (p.shield) { p.shield = 0; p.shT = G.st.shield; p.inv = 0.6; fx(G, 'shield', { x: p.x, y: p.y }); return; }
+    p.hp -= d * G.st.armor; p.inv = 0.28; fx(G, 'hurt', { x: p.x, y: p.y }); if (p.hp > 0) return;
+    p.hp = 0; p.dead = 8 - 2 * (G.tech.revive || 0); fx(G, 'down', { x: p.x, y: p.y }); hurtB(G, core(G), core(G).mhp * (0.15 - 0.04 * (G.tech.revive || 0)));
+  }
+  function player(G, dt, I) {
+    const p = G.p, st = G.st; p.inv -= dt; p.dashCd -= dt; p.cd -= dt; if (p.dead) { p.dead -= dt; if (p.dead <= 0) { p.dead = 0; p.hp = st.hp * 0.7; p.x = MID; p.y = MID + 100; p.inv = 2; fx(G, 'up', { x: p.x, y: p.y }); } return; }
+    let mx = I.x || 0, my = I.y || 0; const l = hyp(mx, my); if (l > 1) { mx /= l; my /= l; } p.move = Math.min(1, l); if (l > 0.1) { p.dx = mx / (l > 1 ? 1 : l); p.dy = my / (l > 1 ? 1 : l); if (Math.abs(mx) > 0.05) p.face = mx > 0 ? 1 : -1; }
+    if (I.dash && p.dashCd <= 0) { p.dashCd = 2.4; p.dash = 0.17; p.inv = Math.max(p.inv, 0.32); fx(G, 'dash', { x: p.x, y: p.y }); } if (I.act && p.cd <= 0) active(G);
+    p.dash -= dt; const s = p.dash > 0 ? st.sp * 4.6 : st.sp; p.x = clamp(p.x + (p.dash > 0 ? p.dx : mx) * s * dt, 30, SIZE - 30); p.y = clamp(p.y + (p.dash > 0 ? p.dy : my) * s * dt, 30, SIZE - 30);
+    if (Math.max(Math.abs(p.x - MID), Math.abs(p.y - MID)) < 84) { const q = hyp(p.x - MID, p.y - MID) || 1; if (q < 66) { p.x = MID + (p.x - MID) / q * 66; p.y = MID + (p.y - MID) / q * 66; } }
+    p.hp = Math.min(st.hp, p.hp + (st.regen + (hyp(p.x - MID, p.y - MID) < 170 ? 2 : 0)) * dt); if (st.shield && !p.shield && (p.shT -= dt) <= 0) p.shield = 1;
+    // 採集：站在資源旁邊就會自動採
+    let best = null, m = 62 * 62; for (const n of G.nodes) { const q = d2(n, p); if (q < 400 && n.k !== 'bush') { const w = Math.sqrt(q) || 1; p.x += (p.x - n.x) / w * (20 - w) * 0.5; p.y += (p.y - n.y) / w * (20 - w) * 0.5; } if (q < m) { m = q; best = n; } } p.node = best ? best.tx * 100 + best.ty : 0;
+    if (best && (p.gT -= dt * st.gather) <= 0) { p.gT = 0.36; const q = NODES[best.k]; best.hp--; best.hit = 0.15; G.res[q.res] += q.n; p.swing = 0.2; fx(G, 'chop', { x: best.x, y: best.y, res: q.res, n: q.n }); if (best.hp <= 0) { G.nodes.splice(G.nodes.indexOf(best), 1); fx(G, 'fell', { x: best.x, y: best.y, node: best.k }); } } p.swing = Math.max(0, (p.swing || 0) - dt);
+    // 撿東西
+    for (const g of G.gems) { const q = hyp(g.x - p.x, g.y - p.y); if (q < st.pick || g.v) { g.v = Math.min(1500, (g.v || 120) + 900 * dt); const k = Math.min(1, g.v * dt / (q || 1)); g.x += (p.x - g.x) * k; g.y += (p.y - g.y) * k; } if (q < 20) { g.dead = 1; if (g.k === 'xp') { G.xp += g.n * st.xp; fx(G, 'xp', {}); } else if (g.k === 'heal') p.hp = Math.min(st.hp, p.hp + g.n); else { G.res[g.k] += g.n; fx(G, 'chop', { x: p.x, y: p.y - 20, res: g.k, n: g.n, soft: 1 }); } } }
+    G.gems = G.gems.filter(g => !g.dead); while (G.xp >= G.need) { G.xp -= G.need; G.lv++; G.need = Math.round(6 + G.lv * 6.5); G.picks++; fx(G, 'level', { x: p.x, y: p.y }); }
+    const sx = clamp(Math.floor(p.x / T / 4), 0, 20), sy = clamp(Math.floor(p.y / T / 4), 0, 20); for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) if (sx + x >= 0 && sy + y >= 0 && sx + x < 21 && sy + y < 21) G.seen[(sy + y) * 21 + sx + x] = 1;
+    pois(G, dt);
+  }
+  function eat(G) { if (G.p.dead || G.res.food < 5 || G.p.hp >= G.st.hp) return false; G.res.food -= 5; G.p.hp = Math.min(G.st.hp, G.p.hp + 30); fx(G, 'heal', { x: G.p.x, y: G.p.y }); return true; }
+  function active(G) {
+    const p = G.p, st = G.st; p.cd = HEROES[G.hero].cd / st.rate; fx(G, 'act', { x: p.x, y: p.y, hero: G.hero });
+    if (G.hero === 'mage') for (const e of [...G.foes]) { if (hyp(e.x - p.x, e.y - p.y) < 230 * st.area) hit(G, e, (45 + 9 * G.lv) * st.dmg * st.fire, 'fire', { burn: 12 * st.fire * st.dmg, push: [e.x - p.x, e.y - p.y], pow: 150 }); }
+    if (G.hero === 'engineer') { G.overload = 6; for (const b of G.blds) if (b.k !== 'core') b.hp = Math.min(b.mhp, b.hp + b.mhp * 0.2); }
+    if (G.hero === 'necro') for (let i = 0; i < 6; i++) ally(G, 'skel', p.x + Math.cos(i * TAU / 6) * 50, p.y + Math.sin(i * TAU / 6) * 50);
+  }
+  function pois(G, dt) {
+    const p = G.p; G.pois.forEach((o, i) => {
+      if (o.state >= 2) return; const d = hyp(o.x - p.x, o.y - p.y);
+      if (o.k === 'nest') { if (!o.state && d < 300) { o.state = 1; foe(G, G.day > 3 ? 'treant' : 'beetle', o.x, o.y, { nest: i }); for (let j = 0; j < 6 + G.day; j++) { const a = rnd(G) * TAU; foe(G, choose(G), o.x + Math.cos(a) * 70, o.y + Math.sin(a) * 70, { nest: i }); } fx(G, 'roar', { x: o.x, y: o.y, text: '驚動巢穴了！' }); } return; }
+      if (d > 60) { o.t = Math.max(0, o.t - dt); o.no = 0; return; } if (o.no) return; const need = o.k === 'chest' ? 0.5 : o.k === 'altar' ? 1 : 2.5; o.t += dt; if (o.t < need) return;
+      if (o.k === 'altar') { o.t = 0; o.no = 1; G.altar = i; return; } o.state = 2;
+      if (o.k === 'chest') { const s = 1 + G.day * 0.15, w = Math.round(12 * s), n = Math.round(10 * s), e = 3 + Math.floor(rnd(G) * 4); G.res.wood += w; G.res.stone += n; G.res.energy += e; if (G.day > 1) G.res.iron += 5; if (rnd(G) < 0.3) G.picks++; fx(G, 'chest', { x: o.x, y: o.y }); fx(G, 'note', { text: `寶箱：木材 +${w}、石材 +${n}、源能 +${e}` }); }
+      else { G.stat.ruins++; G.res.energy += 8; G.picks++; const left = D.NOTES.map((_, j) => j).filter(j => !G.notes.includes(j)); if (left.length) { const j = left[Math.floor(rnd(G) * left.length)]; G.notes.push(j); G.read = j; } fx(G, 'chest', { x: o.x, y: o.y }); }
+    });
+  }
+  function pray(G, n) { // 祭壇：0 獻血、1 獻源能、2 離開
+    const o = G.pois[G.altar]; if (!o) return ''; if (n === 1 && G.res.energy < 8) return '源能不夠'; if (n === 0) { G.p.blood += 0.18; G.p.bloodHp += 15; calc(G); } if (n === 1) { G.res.energy -= 8; const c = core(G); c.hp = Math.min(c.mhp, c.hp + c.mhp * 0.35); G.picks++; } if (n < 2) o.state = 2; G.altar = null; return '';
+  }
+
+  // ---------- 武器 ----------
+  const nearest = (G, x, y, r, skip) => { let b = null, m = r * r; for (const e of G.foes) { if (e.dead || (skip && skip.has(e.id))) continue; const q = (e.x - x) ** 2 + (e.y - y) ** 2; if (q < m) { m = q; b = e; } } return b; };
+  function blast(G, x, y, r, d, type, o = {}) { fx(G, 'boom', { x, y, r, c: o.c || '#ff8a3c' }); for (const e of [...G.foes]) if (hyp(e.x - x, e.y - y) < r + e.r * 0.6) hit(G, e, d, type, { ...o, push: [e.x - x, e.y - y], pow: 28 }); }
+  function chain(G, x, y, n, d, range, src) { const did = new Set(), pts = [[x, y]]; let cx = x, cy = y, r = range; while (n-- > 0) { const e = nearest(G, cx, cy, r, did); if (!e) break; did.add(e.id); pts.push([e.x, e.y]); cx = e.x; cy = e.y; r = 150; hit(G, e, d, 'thunder', { src }); d *= 0.93; } if (pts.length > 1) fx(G, 'arc', { pts }); return pts.length > 1; }
+  function weapons(G, dt) {
+    const p = G.p, st = G.st; if (p.dead) return;
+    for (const w of G.weapons) {
+      const L = w.lv, D0 = st.dmg; w.t -= dt * st.rate;
+      if (w.k === 'blade') {
+        w.a = ((w.a || 0) + dt * (w.evo ? 3.4 : 2.8) * st.rate) % TAU; w.hits = w.hits || {}; const n = w.evo ? 6 : 2 + (L >> 1), rings = w.evo ? [70, 125] : [78]; w.n = n; w.rings = rings.map(r => r * st.area);
+        for (const e of G.foes) { const d = hyp(e.x - p.x, e.y - p.y); if (d > 170 * st.area || w.hits[e.id] > G.time) continue; for (const R of w.rings) { if (Math.abs(d - R) > 18 + e.r) continue; const a = Math.atan2(e.y - p.y, e.x - p.x) - w.a * (R === w.rings[0] ? 1 : -1), q = ((a % (TAU / n)) + TAU / n) % (TAU / n), off = Math.min(q, TAU / n - q) * R; if (off < 20 + e.r) { w.hits[e.id] = G.time + 0.42; hit(G, e, (w.evo ? 46 : 9 + 4.5 * L) * D0, 'blade', { push: [e.x - p.x, e.y - p.y], pow: 45 }); if (w.evo) p.hp = Math.min(st.hp, p.hp + 0.25); break; } } }
+        if (w.t < -8) { w.t = 0; w.hits = {}; } continue;
+      }
+      if (w.k === 'totem' && w.evo) { if (!G.allies.some(a => a.k === 'golem')) ally(G, 'golem', p.x + 40, p.y); }
+      if (w.t > 0) continue;
+      if (w.k === 'staff') {
+        if (w.evo) { const a = G.foes.filter(e => hyp(e.x - p.x, e.y - p.y) < 430); if (!a.length) continue; w.t = 1.25; for (let i = 0; i < 4; i++) { const e = a[Math.floor(rnd(G) * a.length)]; G.zones.push({ x: e.x + rr(G, -20, 20), y: e.y + rr(G, -20, 20), r: 88 * st.area, t: 0.45 + i * 0.12, T: 0.6, d: 62 * D0 * st.fire, meteor: 1 }); } }
+        else { const e = nearest(G, p.x, p.y, 400); if (!e) continue; w.t = 1.15 - 0.05 * L; const n = 1 + (L >= 3) + (L >= 5), a = Math.atan2(e.y - p.y, e.x - p.x); for (let i = 0; i < n; i++) G.bolts.push({ k: 'fire', x: p.x, y: p.y - 14, a: a + (i - (n - 1) / 2) * 0.4, v: 330, t: 1.8, d: (13 + 5 * L) * D0 * st.fire, area: (44 + 4 * L) * st.area, home: 5, burn: (3 + L) * D0 * st.fire, tg: e.id }); fx(G, 'cast', { type: 'fire' }); }
+      }
+      if (w.k === 'thunder') { let ok = false; for (let i = 0; i < (w.evo ? 3 : 1); i++) { const a = rnd(G) * TAU; ok = chain(G, p.x + (w.evo ? Math.cos(a) * 90 : 0), p.y - 14 + (w.evo ? Math.sin(a) * 90 : 0), w.evo ? 12 : 2 + L, (w.evo ? 44 : 12 + 5 * L) * D0, 300 * st.area) || ok; } if (ok) { w.t = w.evo ? 0.95 : 1.3 - 0.04 * L; fx(G, 'cast', { type: 'thunder' }); } }
+      if (w.k === 'ballista') { const e = nearest(G, p.x, p.y, 460); if (!e) continue; w.t = w.evo ? 1.15 : 1.25 - 0.05 * L; const n = w.evo ? 5 : 1 + (L >= 4), a = Math.atan2(e.y - p.y, e.x - p.x); for (let i = 0; i < n; i++) G.bolts.push({ k: w.evo ? 'dragon' : 'arrow', x: p.x, y: p.y - 10, a: a + (i - (n - 1) / 2) * 0.17, v: 620, t: 0.95, d: (w.evo ? 58 : 20 + 9 * L) * D0 * st.pierceDmg, pierce: 3 + L + st.pierce, did: [], area: w.evo ? 40 * st.area : 0, big: 1 }); fx(G, 'cast', { type: 'arrow' }); }
+      if (w.k === 'poison') { const e = nearest(G, p.x, p.y, 330); if (!e) continue; w.t = w.evo ? 1.7 : 2.5 - 0.1 * L; const n = 1 + (L >= 4) + (w.evo ? 1 : 0); for (let i = 0; i < n; i++) G.pools.push({ x: e.x + (i ? rr(G, -90, 90) : 0), y: e.y + (i ? rr(G, -90, 90) : 0), r: (w.evo ? 105 : 56 + 6 * L) * st.area, t: w.evo ? 5 : 4, tick: 0, d: (w.evo ? 24 : 6 + 3 * L) * D0, drift: w.evo ? 55 : 0 }); fx(G, 'cast', { type: 'poison' }); }
+      if (w.k === 'totem') { if (!nearest(G, p.x, p.y, 430)) continue; w.t = 6.5; G.totems.push({ x: p.x, y: p.y + 10, t: (6 + L * 0.6) * st.summonT, a: 0, d: (9 + 4.5 * L) * D0 * st.summon, cd: 0.62 - 0.04 * L, n: 1 + (L >= 4) }); fx(G, 'cast', { type: 'summon' }); }
+    }
+  }
+  function ally(G, k, x, y) { if (k === 'skel' && G.allies.filter(a => a.k === 'skel').length >= 14) return; G.allies.push({ id: G.nid++, k, x, y, t: k === 'golem' ? 1e9 : 14 * G.st.summonT, a: 0, face: 1, w: rnd(G) * 6 }); fx(G, 'raise', { x, y }); }
+  function helpers(G, dt) {
+    const st = G.st, p = G.p;
+    for (const a of G.allies) { a.t -= dt; a.a -= dt; a.w += dt * 8; a.hitT = Math.max(0, (a.hitT || 0) - dt); const g = a.k === 'golem', e = nearest(G, a.x, a.y, 320); let q = e; if (g && hyp(a.x - p.x, a.y - p.y) > 420) q = null; if (!q) q = hyp(a.x - p.x, a.y - p.y) > 70 ? p : null; if (!q) continue; const l = hyp(q.x - a.x, q.y - a.y) || 1, R = g ? 46 : 26; a.face = q.x > a.x ? 1 : -1; if (l > R) { a.x += (q.x - a.x) / l * (g ? 135 : 125) * dt; a.y += (q.y - a.y) / l * (g ? 135 : 125) * dt; } else if (q === e && a.a <= 0) { a.a = g ? 1.1 : 0.7; a.hitT = 0.2; if (g) blast(G, a.x, a.y + 10, 95 * st.area, 85 * st.dmg * st.summon, 'summon', { c: '#7ff5c4' }); else hit(G, e, (8 + G.lv * 1.1) * st.dmg * st.summon, 'summon'); } }
+    G.allies = G.allies.filter(a => a.t > 0);
+    for (const t of G.totems) { t.t -= dt; t.a -= dt; if (t.a > 0) continue; const did = new Set(); for (let i = 0; i < t.n; i++) { const e = nearest(G, t.x, t.y, 310, did); if (!e) break; did.add(e.id); t.a = t.cd; G.bolts.push({ k: 'soul', x: t.x, y: t.y - 30, a: Math.atan2(e.y - t.y, e.x - t.x), v: 380, t: 1.2, d: t.d, home: 7, tg: e.id }); } }
+    G.totems = G.totems.filter(t => t.t > 0);
+  }
+  function shoot(G, dt) {
+    const p = G.p;
+    for (const b of G.bolts) {
+      b.t -= dt; if (b.home) { let e = G.foes.find(e => e.id === b.tg && !e.dead); if (!e) { e = nearest(G, b.x, b.y, 220); b.tg = e ? e.id : 0; } if (e) { let q = Math.atan2(e.y - b.y, e.x - b.x) - b.a; q = Math.atan2(Math.sin(q), Math.cos(q)); b.a += clamp(q, -b.home * dt, b.home * dt); } }
+      const s = b.v * dt; b.x += Math.cos(b.a) * s; b.y += Math.sin(b.a) * s;
+      for (const e of G.foes) { if (e.dead || b.t <= 0 || (e.x - b.x) ** 2 + (e.y - b.y) ** 2 > (e.r + (b.big ? 13 : 8)) ** 2 || (b.did && b.did.includes(e.id))) continue;
+        const type = b.type || (b.k === 'fire' ? 'fire' : b.k === 'soul' ? 'summon' : 'pierce');
+        if (b.k === 'fire') { blast(G, b.x, b.y, b.area, b.d, 'fire', { burn: b.burn, src: b.src }); b.t = 0; }
+        else { hit(G, e, b.d, type, { push: [Math.cos(b.a), Math.sin(b.a)], pow: 30, src: b.src }); if (b.area) blast(G, b.x, b.y, b.area, b.d * 0.4, 'fire', { c: '#ffb13c' }); if (b.did) b.did.push(e.id); if (!b.did || b.did.length > b.pierce) b.t = 0; } }
+    }
+    G.bolts = G.bolts.filter(b => b.t > 0);
+    for (const s of G.shots) { s.t -= dt; s.x += s.vx * dt; s.y += s.vy * dt; if (!p.dead && hyp(s.x - p.x, s.y - p.y + 6) < s.r + 12) { hurtP(G, s.d); s.t = 0; } else { const b = bAt(G, s.x, s.y); if (solid(b)) { hurtB(G, b, s.d); s.t = 0; } } if (s.t <= 0) fx(G, 'pop', { x: s.x, y: s.y }); } G.shots = G.shots.filter(s => s.t > 0);
+    for (const o of G.pools) { o.t -= dt; if (o.drift) { const e = nearest(G, o.x, o.y, 400); if (e) { const l = hyp(e.x - o.x, e.y - o.y) || 1; o.x += (e.x - o.x) / l * o.drift * dt; o.y += (e.y - o.y) / l * o.drift * dt; } } if ((o.tick -= dt) <= 0) { o.tick = 0.5; for (const e of [...G.foes]) if (hyp(e.x - o.x, e.y - o.y) < o.r) { e.slow = 0.6; hit(G, e, o.d, 'poison', { quiet: rnd(G) < 0.5 }); } } } G.pools = G.pools.filter(o => o.t > 0);
+    for (const z of G.zones) { z.t -= dt; if (z.t > 0) continue; if (z.meteor) blast(G, z.x, z.y, z.r, z.d, 'fire', { burn: 14 * G.st.dmg }); else { fx(G, 'root', { x: z.x, y: z.y, r: z.r }); if (hyp(p.x - z.x, p.y - z.y) < z.r + 6) hurtP(G, z.d); for (const b of [...G.blds]) if (hyp(b.x - z.x, b.y - z.y) < z.r) hurtB(G, b, z.d); } } G.zones = G.zones.filter(z => z.t > 0);
+  }
+
+  // ---------- 建築運作 ----------
+  function buildings(G, dt) {
+    const st = G.st; G.overload = Math.max(0, G.overload - dt);
+    for (const b of G.blds) {
+      if (b.hit > 0) b.hit -= dt; if (b.k === 'core') continue; const B = BUILD[b.k], L = B.lv[b.lv - 1]; b.t -= dt;
+      if (B.make) { b.w = (b.w || 0) + dt * st.make; if (b.w >= L.every) { b.w = 0; G.res[B.make]++; if (b.k === 'quarry' && b.lv > 1 && (b.i = (b.i || 0) + 1) % 3 === 0) G.res.iron++; fx(G, 'chop', { x: b.x, y: b.y, res: B.make, n: 1, soft: 1, quiet: 1 }); } }
+      if (b.k === 'repair' && b.t <= 0) { b.t = 0.5; for (const o of G.blds) if (o.hp < o.mhp && d2(o, b) < L.range ** 2) o.hp = Math.min(o.mhp, o.hp + o.mhp * L.heal * 0.5 * (o.k === 'core' ? 0.4 : 1)); }
+      if (B.tower && b.t <= 0) {
+        const e = nearest(G, b.x, b.y, L.range); if (!e) { b.t = 0.1; continue; } b.t = L.cd / (st.trate * (G.overload > 0 ? 2.5 : 1)); b.a = Math.atan2(e.y - b.y, e.x - b.x); b.kick = 0.15;
+        if (b.k === 'arrow') G.bolts.push({ k: 'dart', type: 'tower', src: 'tower', x: b.x, y: b.y - 22, a: Math.atan2(e.y - b.y + 22, e.x - b.x), v: 560, t: 0.8, d: L.dmg * st.tdmg, home: 6, tg: e.id, ...(L.pierce ? { did: [], pierce: L.pierce, home: 0, big: 1 } : {}) });
+        if (b.k === 'fire') G.bolts.push({ k: 'fire', src: 'tower', x: b.x, y: b.y - 24, a: b.a, v: 320, t: 1.2, d: L.dmg * st.tdmg * st.tfire, area: L.area, burn: L.dmg * 0.3 * st.tfire, home: 6, tg: e.id });
+        if (b.k === 'thunder') chain(G, b.x, b.y - 30, L.chain, L.dmg * st.tdmg, L.range + 30, 'tower');
+      }
+      if (b.kick > 0) b.kick -= dt;
+    }
+  }
+
+  // ---------- 升級選項 ----------
+  function options(G) {
+    const a = [], own = k => G.weapons.find(w => w.k === k), full = G.weapons.length >= 4;
+    for (const w of G.weapons) if (!w.evo && w.lv >= 5 && G.skills[WEAPONS[w.k].link]) return pick3(G, a.concat(pool(G)), { type: 'evo', k: w.k });
+    return pick3(G, pool(G));
+    function pool(G) {
+      const o = []; for (const k in WEAPONS) { const w = own(k); if (w) { if (!w.evo && w.lv < D.WEAPON_MAX) o.push([{ type: 'weapon', k, lv: w.lv + 1 }, 3]); } else if (!full) o.push([{ type: 'weapon', k, lv: 1 }, G.weapons.length < 2 ? 2.4 : 1.1]); }
+      for (const k in SKILLS) { const s = G.skills[k] || 0; if (s < D.SKILL_MAX && !(k === 'flame' && !own('staff') && !G.blds.some(b => b.k === 'fire')) && !(k === 'pierce' && !own('ballista')) && !(k === 'summon' && !own('totem') && G.hero !== 'necro')) o.push([{ type: 'skill', k, lv: s + 1 }, own(Object.keys(WEAPONS).find(w => WEAPONS[w].link === k)) && !s ? 2 : 1]); } return o;
+    }
+  }
+  function pick3(G, o, first) { const r = first ? [first] : []; while (r.length < 3 && o.length) { let s = o.reduce((n, x) => n + x[1], 0) * rnd(G), i = 0; while (i < o.length - 1 && (s -= o[i][1]) > 0) i++; r.push(o.splice(i, 1)[0][0]); } return r; }
+  function offer(G) { if (!G.choice && G.picks > 0) { G.picks--; G.choice = options(G); if (!G.choice.length) { G.choice = null; G.res.energy += 5; } } return G.choice; }
+  function take(G, i) { const c = G.choice?.[i]; if (!c) return; if (c.type === 'skill') G.skills[c.k] = c.lv; else { const w = G.weapons.find(w => w.k === c.k); if (c.type === 'evo') { w.evo = true; w.t = 0; fx(G, 'evo', { x: G.p.x, y: G.p.y }); } else if (w) w.lv = c.lv; else G.weapons.push({ k: c.k, lv: 1, t: 0.2, evo: false }); } G.choice = null; calc(G); }
+  function reroll(G) { if (G.rerolls < 1 || !G.choice) return; G.rerolls--; G.choice = options(G); }
+
+  // ---------- 日夜 ----------
+  function dusk(G) {
+    G.night = true; G.clock = D.NIGHT; G.dawn = false; G.day === D.DAYS ? fx(G, 'phase', { text: '最後一夜', sub: '腐化鹿王來了' }) : fx(G, 'phase', { text: `第 ${G.day} 夜`, sub: `怪物從${G.dirs.map(i => DIRN[i]).join('、')}邊來` }); const n = 26 + D.GROW[G.hard][3] * G.day; G.spawn = { left: n, all: n, t: 0, boss: G.day === D.DAYS ? 6 : 0, elite: G.day >= 5 ? Math.floor((G.day - 3) / 2) : 0 };
+  }
+  function morning(G) {
+    G.night = false; G.dawn = true; G.dawnT = 9; G.day++; G.clock = D.DAY; G.spawn = null; plan(G); for (const g of G.gems) g.v = 300; const need = 4 + G.day * 2; G.hungry = G.res.food < need; G.ate = Math.min(G.res.food, need); G.res.food = Math.max(0, G.res.food - need); if (!G.hungry) G.p.hp = Math.min(G.st.hp, G.p.hp + 40);
+    const c = 0.25 * (G.tech.crew || 0); for (const b of G.blds) b.hp = Math.min(b.mhp, b.hp + b.mhp * (b.k === 'core' ? 0.1 : c)); calc(G);
+    for (let i = 0; i < 60; i++) scatter(G, 'tree', 9, 41); for (let i = 0; i < 28; i++) scatter(G, 'rock', 9, 41); for (let i = 0; i < 14; i++) scatter(G, 'iron', 13, 41); for (let i = 0; i < 16; i++) scatter(G, 'bush', 9, 40); for (let i = 0; i < 14; i++) scatter(G, 'crystal', 12, 41);
+    for (let i = 0; i < 2; i++) poi(G, 'chest', 13, 38); G.saveNow = true; fx(G, 'phase', { text: `第 ${G.day} 天`, sub: G.hungry ? '食物不夠！今天攻擊和速度下降' : `大家吃掉 ${need} 份食物` });
+  }
+  function clock(G, dt) {
+    G.clock -= dt; if (G.dawn && !G.night && (G.dawnT -= dt) <= 0) G.dawn = false;
+    if (!G.night) {
+      if (!G.dawn && G.foes.length < 8 + G.day * 2 && rnd(G) < dt * 1.2) { const a = rnd(G) * TAU, r = rr(G, 480, 720), x = G.p.x + Math.cos(a) * r, y = G.p.y + Math.sin(a) * r; if (x > 40 && y > 40 && x < SIZE - 40 && y < SIZE - 40 && hyp(x - MID, y - MID) > 13 * T) { const k = choose(G); for (let i = 0; i < (k === 'wolf' ? 3 : 1); i++) foe(G, k, x + i * 22, y); } }
+      if (G.clock <= 0) dusk(G); return;
+    }
+    const s = G.spawn; s.t -= dt; if (s.boss > 0 && (s.boss -= dt) <= 0) { s.boss = 0; const [x, y] = edge(G); foe(G, 'boss', x, y); fx(G, 'roar', { x, y, text: '腐化鹿王現身' }); }
+    if (s.left > 0 && s.t <= 0) { const wave = Math.min(s.left, 3 + Math.floor(G.day * 0.8)); s.t = (D.NIGHT - 18) / (s.all / wave); const [x, y] = edge(G); for (let i = 0; i < wave; i++) foe(G, choose(G), x + rr(G, -70, 70), y + rr(G, -70, 70)); s.left -= wave; if (s.elite && s.left < s.all * 0.6 * s.elite / 3) { s.elite--; const [a, b] = edge(G); foe(G, 'treant', a, b); fx(G, 'note', { text: '枯木巨人來了！' }); } }
+    if (G.day === D.DAYS) { G.clock = Math.max(G.clock, 0); if (s.left <= 0 && G.foes.length < 40) { s.left = s.all = 45; } return; } // 打倒首領才會天亮
+    if (G.clock <= 0 || (s.left <= 0 && !G.foes.some(e => e.nest == null) && G.clock < D.NIGHT - 20)) morning(G);
+  }
+  function crystals(G) { const s = G.stat; return Math.round(((G.day - 1) * 5 + s.kills / 45 + s.ruins * 3 + s.nests * 4 + (G.over === 'win' ? 60 : 0) + 3) * (G.hard ? 1.6 : 1)); }
+  function end(G, win) { if (G.over) return; G.over = win ? 'win' : 'lose'; fx(G, win ? 'win' : 'lose', { x: MID, y: MID }); }
+
+  function step(G, dt, I = {}) {
+    if (G.over) return; G.time += dt; G.flowT -= dt; if (G.dirty && G.flowT <= 0) route(G);
+    player(G, dt, I); weapons(G, dt); buildings(G, dt); helpers(G, dt); shoot(G, dt); foes(G, dt); if (!G.over) clock(G, dt);
+  }
+  // ---------- 存檔：只在早上存 ----------
+  function pack(G) { const { grid, byId, flow, fx, st, ...o } = G; return JSON.stringify({ ...o, foes: [], shots: [], bolts: [], zones: [], pools: [] }); }
+  function unpack(s) { const G = JSON.parse(s); G.fx = []; for (const p of G.pois) if (p.k === 'nest' && p.state === 1) p.state = 0; link(G); calc(G); return G; }
+  return { T, N, SIZE, C, MID, DIRN, create, step, build, canBuild, cost0, upgrade, upInfo, repair, repairAll, repairCost, remove, price, afford, reach, core, offer, take, reroll, eat, pray, dusk, crystals, pack, unpack, calc, bAt, foe, steer, route, solid };
+})();
+if (typeof module !== 'undefined') module.exports = Sim;
+
+</script>
+<script>
+// 所有圖都用程式畫：先畫形狀，再統一加上深色外框、光影、筆觸和邊光，做出手繪感。
+const Art = (() => {
+  const K = 2.6, TAU = Math.PI * 2, cache = {}, INK = '#0d0a14';
+  let sd = 7; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + R() * (b - a);
+  const cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+  // 平滑的封閉形狀
+  function blob(g, p, fill) { g.beginPath(); const n = p.length, m = i => [(p[i % n][0] + p[(i + 1) % n][0]) / 2, (p[i % n][1] + p[(i + 1) % n][1]) / 2]; g.moveTo(...m(0)); for (let i = 1; i <= n; i++) g.quadraticCurveTo(...p[i % n], ...m(i)); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } }
+  function poly(g, p, fill) { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } }
+  function line(g, p, c, w) { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(); }
+  function curve(g, a, b, c, col, w) { g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(...b, ...c); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.stroke(); }
+  function dot(g, x, y, r, c, ry = r) { g.beginPath(); g.ellipse(x, y, r, ry, 0, 0, TAU); g.fillStyle = c; g.fill(); }
+  function lg(g, x0, y0, x1, y1, ...c) { const q = g.createLinearGradient(x0, y0, x1, y1); c.forEach((k, i) => q.addColorStop(i / (c.length - 1), k)); return q; }
+  function rg(g, x, y, r, ...c) { const q = g.createRadialGradient(x, y, 0, x, y, r); c.forEach((k, i) => q.addColorStop(i / (c.length - 1), k)); return q; }
+  function glow(g, x, y, r, c, a = 1) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; dot(g, x, y, r, rg(g, x, y, r, c, c + '55', c + '00')); g.restore(); }
+  const tint = (c, col) => { const o = cv(c.width, c.height), g = o.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, o.width, o.height); return o; };
+  // 做一張圖：w、h 是範圍，(ox, oy) 是腳底位置。lit 是最後才加、不受光影影響的發光部分
+  function make(w, h, ox, oy, draw, { rim = '#9fb4ff', ink = 1.5, k = K, lit, rough = 1, shade = 0.5 } = {}) {
+    const W = w * k, H = h * k, base = cv(W, H), b = base.getContext('2d'); b.setTransform(k, 0, 0, k, ox * k, oy * k); draw(b); b.setTransform(1, 0, 0, 1, 0, 0);
+    const mask = tint(base, '#fff'); b.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < w * h / 26 * rough; i++) { const x = R() * W, y = R() * H, l = rr(3, 9) * k / 2, a = rr(-0.5, 0.5) + 1.1; line(b, [[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]], R() < 0.5 ? 'rgba(255,240,220,.07)' : 'rgba(5,0,20,.12)', rr(1, 3.2)); }
+    b.fillStyle = lg(b, W * 0.25, 0, W * 0.7, H, 'rgba(255,240,215,.2)', 'rgba(20,10,40,0)', `rgba(8,4,24,${shade})`); b.fillRect(0, 0, W, H);
+    const rimC = tint(mask, rim), rc = rimC.getContext('2d'); rc.globalCompositeOperation = 'destination-out'; rc.drawImage(mask, -1.1 * k, 0.9 * k); b.globalAlpha = 0.55; b.drawImage(rimC, 0, 0); b.globalAlpha = 1;
+    const out = cv(W, H), g = out.getContext('2d'), dark = tint(mask, INK); if (ink) for (let i = 0; i < 12; i++) g.drawImage(dark, Math.cos(i / 12 * TAU) * ink * k, Math.sin(i / 12 * TAU) * ink * k); g.drawImage(base, 0, 0);
+    if (lit) { g.setTransform(k, 0, 0, k, ox * k, oy * k); lit(g); }
+    return { c: out, w, h, ox, oy, get white() { return this._w || (this._w = tint(out, '#fff')); } };
+  }
+  const once = (key, f) => cache[key] || (cache[key] = (sd = [...key].reduce((n, c) => n * 31 + c.charCodeAt(0) | 0, 7) & 0xffffff | 1, f()));
+
+  // ---------- 英雄 ----------
+  const HERO = {
+    mage: { robe: ['#a63a2a', '#4a1220'], trim: '#f0a348', hood: ['#7c2324', '#38101c'], skin: '#f1c9a5', hair: '#ffb35c', rim: '#ffb27a' },
+    engineer: { robe: ['#7d5a38', '#3a2618'], trim: '#d9a441', hood: ['#5b4632', '#2c2018'], skin: '#e9bd97', hair: '#5a3422', rim: '#ffd894' },
+    necro: { robe: ['#2f4a48', '#101a24'], trim: '#69e0a8', hood: ['#22333a', '#0b1219'], skin: '#dfe6d8', hair: '#cfe8dc', rim: '#7dffc8' },
+  };
+  function hero(k, f) { return once(`hero-${k}-${f}`, () => {
+    const c = HERO[k], s = [0, 1, 0, -1][f], y = f % 2 ? -1.5 : 0;
+    return make(80, 100, 36, 92, g => {
+      // 披風、腳、袍子
+      blob(g, [[-7, -44 + y], [8, -44 + y], [13, -22], [15 - s * 2, -4], [2, -2], [-17 - s * 3, -5], [-14, -22]], lg(g, 0, -44, 0, 0, c.hood[0], c.hood[1]));
+      blob(g, [[-8 + s * 5, -12], [-1 + s * 5, -12], [1 + s * 6, 0], [-9 + s * 6, 0]], '#1c1420'); blob(g, [[2 - s * 5, -12], [8 - s * 5, -12], [12 - s * 6, 0], [2 - s * 6, 0]], '#251a28');
+      blob(g, [[-8, -42 + y], [8, -42 + y], [11, -26], [13, -8], [5, -5], [0, -9], [-6, -5], [-13, -8], [-11, -26]], lg(g, 0, -44, 0, -4, ...c.robe));
+      poly(g, [[-2, -40 + y], [3, -40 + y], [4, -8], [-3, -8]], c.trim + 'bb'); line(g, [[-9, -23], [10, -23]], '#1a1016', 3.4); dot(g, 1, -23, 2.4, c.trim);
+      line(g, [[-12, -9], [-5, -6], [0, -10], [5, -6], [12, -9]], c.trim, 1.3);
+      // 頭：縮小一點，比例比較修長
+      g.save(); g.translate(0.5, -43 + y); g.scale(0.8, 0.8); g.translate(0, 43 - y);
+      blob(g, [[-7, -57 + y], [0, -62 + y], [8, -57 + y], [8, -47 + y], [1, -42 + y], [-6, -46 + y]], c.skin);
+      if (k === 'mage') { blob(g, [[-11, -50 + y], [-10, -62 + y], [0, -70 + y], [11, -62 + y], [9, -53 + y], [4, -60 + y], [-3, -58 + y], [-6, -46 + y], [-9, -42 + y]], lg(g, 0, -70, 0, -44, '#ffd07a', '#c84a22')); blob(g, [[9, -58 + y], [12, -52 + y], [9, -44 + y], [7, -52 + y]], '#d8662c'); }
+      if (k === 'engineer') { blob(g, [[-9, -52 + y], [-9, -63 + y], [0, -68 + y], [9, -63 + y], [9, -56 + y], [0, -59 + y], [-6, -55 + y]], c.hair); line(g, [[-9, -59 + y], [9, -59 + y]], '#2b1c14', 3); dot(g, -1, -60 + y, 3.6, '#c08a35'); dot(g, 6, -60 + y, 3.6, '#c08a35'); dot(g, -1, -60 + y, 2.1, '#8feaff'); dot(g, 6, -60 + y, 2.1, '#8feaff'); blob(g, [[-5, -47 + y], [7, -47 + y], [5, -42 + y], [0, -40 + y]], c.hair); }
+      if (k === 'necro') { blob(g, [[-11, -44 + y], [-12, -60 + y], [1, -73 + y], [12, -60 + y], [11, -45 + y], [7, -56 + y], [0, -61 + y], [-6, -56 + y], [-7, -44 + y]], lg(g, 0, -72, 0, -44, '#38525a', '#0c141c')); blob(g, [[-5, -56 + y], [1, -60 + y], [7, -56 + y], [6, -49 + y], [1, -45 + y], [-4, -49 + y]], '#e4e6d2'); dot(g, -1.5, -53 + y, 2, '#0b1a18'); dot(g, 4.5, -53 + y, 2, '#0b1a18'); line(g, [[0, -47 + y], [3, -47 + y]], '#5a5e50', 1); }
+      if (k !== 'necro') { line(g, [[-1.8, -52.4 + y], [1, -51 + y]], '#2a1410', 1.7); line(g, [[4, -51 + y], [6.8, -52.4 + y]], '#2a1410', 1.7); }
+      if (k === 'mage') for (const [a, b] of [[-9, -66], [-2, -76], [6, -73], [12, -66]]) poly(g, [[a * 0.5 - 4, -61 + y], [a, b + y], [a * 0.5 + 4, -61 + y]], '#f09a44');
+      g.restore();
+      // 肩甲、手、武器
+      blob(g, [[-13, -40 + y], [-6, -45 + y], [-2, -39 + y], [-7, -33 + y], [-13, -34 + y]], lg(g, 0, -44, 0, -33, c.trim, '#4a3020')); blob(g, [[4, -42 + y], [10, -44 + y], [14, -38 + y], [11, -33 + y], [5, -36 + y]], lg(g, 0, -44, 0, -33, c.trim, '#4a3020'));
+      if (k === 'engineer') { line(g, [[10, -37 + y], [16, -28 + y]], '#8a6a45', 6); poly(g, [[8, -32 + y], [32, -32 + y], [32, -27 + y], [8, -26 + y]], '#6b4a2c'); line(g, [[28, -42 + y], [33, -30 + y], [28, -17 + y]], '#c9ccd6', 2.6); line(g, [[28, -42 + y], [15, -29 + y], [28, -17 + y]], '#efe6cc', 0.8); dot(g, 14, -27 + y, 3.6, '#b9853a'); }
+      else { line(g, [[10, -37 + y], [17, -29 + y]], c.robe[0], 6.5); line(g, [[18, -66 + y], [18, -4]], '#5b4030', 2.8); dot(g, 18, -29 + y, 3.1, c.skin); if (k === 'mage') { curve(g, [18, -64 + y], [10, -70 + y], [15, -77 + y], '#c89038', 2.4); curve(g, [18, -64 + y], [27, -70 + y], [22, -77 + y], '#c89038', 2.4); } else { blob(g, [[13, -72 + y], [18, -76 + y], [23, -72 + y], [22, -66 + y], [18, -63 + y], [14, -66 + y]], '#ddd9c0'); dot(g, 16.5, -70 + y, 1.6, '#0b1a18'); dot(g, 20.5, -70 + y, 1.6, '#0b1a18'); } }
+    }, { rim: c.rim, lit: g => { if (k === 'mage') { glow(g, 18.5, -73 + y, 11, '#ff7a2c'); dot(g, 18.5, -73 + y, 3.6, '#fff0b0'); } if (k === 'necro') { glow(g, 18, -70 + y, 10, '#3dffa8', 0.7); glow(g, -0.7, -51 + y, 3.2, '#5dffb8'); glow(g, 4.1, -51 + y, 3.2, '#5dffb8'); } if (k === 'engineer') glow(g, 14, -27 + y, 6, '#58d8ff', 0.8); } });
+  }); }
+
+  // ---------- 怪物 ----------
+  const eye = (g, x, y, r = 2, c = '#ff4a3a') => { glow(g, x, y, r * 2.6, c); dot(g, x, y, r * 0.8, '#fff2c8'); };
+  const F = {
+    slime: f => { const q = [0, 2, 0, -2][f]; return make(50, 46, 25, 38, g => { blob(g, [[-17 - q, 0], [-18, -10], [-10, -25 + q * 1.5], [2, -30 + q * 1.5], [13, -22 + q], [19 + q, -8], [17, 0], [0, 3]], rg(g, -4, -16, 26, '#a05fd0', '#5a2a86', '#2a1248')); blob(g, [[-10, -4], [-8, -14], [0, -18], [8, -12], [8, -3], [0, -1]], 'rgba(20,4,40,.5)'); dot(g, -7, -21 + q, 4, 'rgba(255,230,255,.55)', 2.4); dot(g, 6, -8, 2.4, 'rgba(210,140,255,.5)'); line(g, [[-6, -6], [-2, -4], [3, -5], [7, -7]], '#14041e', 2); }, { rim: '#e3a8ff', lit: g => { eye(g, -5, -12 + q * 0.5, 2.3, '#ffd23c'); eye(g, 6, -13 + q * 0.5, 2, '#ffd23c'); } }); },
+    wolf: f => { const s = [6, 2, -6, -2][f], y = f % 2 ? -2 : 0; return make(74, 52, 36, 44, g => { for (const [x, d] of [[-16, s], [-11, -s], [13, -s], [18, s]]) line(g, [[x, -16 + y], [x + d * 0.4 - 2, -8], [x + d, -1]], d === s ? '#241c2c' : '#3a2e40', 4.6);
+      curve(g, [-20, -20 + y], [-32, -26 + y], [-33, -13 + y], '#3a2e42', 7); blob(g, [[-22, -16 + y], [-20, -26 + y], [-6, -28 + y], [8, -33 + y], [18, -30 + y], [20, -18 + y], [8, -12 + y], [-10, -11 + y]], lg(g, 0, -34, 0, -10, '#6e5c74', '#2a2030')); for (let i = 0; i < 7; i++) poly(g, [[-16 + i * 5, -26 + y - i * 0.6], [-17 + i * 5, -34 + y - i * 0.9], [-11 + i * 5, -27 + y - i * 0.6]], '#4c3a54');
+      blob(g, [[12, -34 + y], [20, -39 + y], [28, -34 + y], [36, -28 + y], [34, -23 + y], [24, -21 + y], [14, -23 + y]], lg(g, 0, -38, 0, -20, '#7a6780', '#352a3c')); poly(g, [[17, -36 + y], [17, -47 + y], [23, -37 + y]], '#4c3a54'); poly(g, [[24, -25 + y], [35, -26 + y], [28, -21 + y]], '#5a1020'); for (const x of [26, 30, 33]) poly(g, [[x, -26 + y], [x + 2, -26 + y], [x + 1, -21.5 + y]], '#fff3d8'); }, { rim: '#c8b2e8', lit: g => eye(g, 25, -31 + y, 2.1) }); },
+    beetle: f => { const s = [3, 0, -3, 0][f]; return make(72, 48, 32, 40, g => { for (const x of [-14, -3, 8]) line(g, [[x, -8], [x - 5 + s, -4], [x - 4 + s, 1]], '#1c1a22', 3.4); for (const x of [-8, 4, 14]) line(g, [[x, -8], [x + 4 - s, -4], [x + 5 - s, 1]], '#2c2830', 3.4); blob(g, [[-21, -8], [-20, -20], [-8, -31], [8, -30], [17, -18], [16, -6], [0, -3]], rg(g, -6, -24, 30, '#5c8a78', '#24463f', '#0f1f22')); curve(g, [-4, -31], [2, -18], [0, -4], '#0c1618', 2); for (const [x, y] of [[-12, -18], [-9, -10], [8, -20], [9, -11]]) dot(g, x, y, 2.8, '#c8923a'); blob(g, [[13, -17], [22, -18], [26, -11], [21, -5], [13, -6]], '#33302f'); curve(g, [23, -14], [34, -20], [31, -27], '#cdb98a', 3.6); curve(g, [23, -8], [33, -6], [33, -13], '#cdb98a', 3); }, { rim: '#8ff0d0', lit: g => eye(g, 21, -12, 1.8) }); },
+    spore: f => { const q = [0, 1.5, 0, -1.5][f]; return make(54, 58, 27, 50, g => { blob(g, [[-8, 0], [-9, -14], [-6, -24], [7, -24], [9, -13], [9, 0], [0, 3]], lg(g, 0, -24, 0, 0, '#d8c4a0', '#6b5646')); line(g, [[-9, 0], [-13, 2]], '#6b5646', 4); line(g, [[9, 0], [13, 2]], '#6b5646', 4); blob(g, [[-22, -20 + q], [-20, -34 + q], [-6, -45 + q], [9, -44 + q], [21, -32 + q], [22, -20 + q], [8, -23 + q], [-8, -23 + q]], rg(g, -5, -36, 30, '#e0603c', '#8c1f3a', '#3a0c26')); for (const [x, y, r] of [[-11, -31, 4], [3, -37, 4.6], [13, -28, 3], [-2, -28, 2.4]]) dot(g, x, y + q, r, '#ffe6b0', r * 0.8); line(g, [[-4, -8], [0, -6], [4, -8]], '#2a1410', 2); }, { rim: '#ffb090', lit: g => { eye(g, -4, -14, 1.8, '#b6ff4a'); eye(g, 4.5, -14, 1.8, '#b6ff4a'); } }); },
+    bat: f => { const w = [-12, 0, 10, 0][f]; return make(74, 54, 37, 46, g => { for (const s of [-1, 1]) blob(g, [[s * 4, -26], [s * 16, -36 + w], [s * 33, -30 + w * 1.4], [s * 27, -21 + w], [s * 20, -22 + w * 0.6], [s * 13, -14 + w * 0.4], [s * 5, -16]], lg(g, 0, -40, 0, -8, '#6d4a86', '#231436')); blob(g, [[-9, -18], [-8, -30], [0, -34], [8, -30], [9, -18], [0, -10]], '#3b2850'); poly(g, [[-8, -29], [-10, -41], [-2, -32]], '#3b2850'); poly(g, [[8, -29], [10, -41], [2, -32]], '#3b2850'); poly(g, [[-4, -17], [-1, -17], [-2.5, -12]], '#fff'); poly(g, [[1, -17], [4, -17], [2.5, -12]], '#fff'); }, { rim: '#d6a0ff', lit: g => { eye(g, -4, -24, 2.1); eye(g, 4, -24, 2.1); } }); },
+    bomber: f => { const q = [0, 2, 0, 2][f], s = [3, 0, -3, 0][f]; return make(54, 58, 27, 50, g => { line(g, [[-6, -8], [-8 + s, 0]], '#3a4020', 5); line(g, [[6, -8], [8 - s, 0]], '#3a4020', 5); blob(g, [[-18 - q, -18], [-13, -36 - q], [0, -42 - q], [14, -35 - q], [19 + q, -18], [11, -5], [-10, -5]], rg(g, -4, -26, 28, '#d8e86a', '#74902c', '#2c3a18')); for (const [x, y, r] of [[-9, -29, 4.5], [8, -31, 3.6], [11, -16, 4.4], [-11, -14, 3.4], [0, -21, 3]]) { dot(g, x, y, r, '#3c4a1a'); dot(g, x - 1, y - 1, r * 0.65, '#f4ff9c'); } line(g, [[-6, -12], [-2, -9], [3, -9], [7, -12]], '#1a2008', 2.6); }, { rim: '#f2ffa0', lit: g => { glow(g, 0, -22, 20 + q * 2, '#9cff3c', 0.4); eye(g, -5, -19, 2, '#ff6a2c'); eye(g, 6, -19, 2, '#ff6a2c'); } }); },
+    eater: f => { const q = [0, 2, 0, -2][f]; return make(76, 66, 38, 56, g => { for (const [x, d] of [[-24, 3], [-14, -2], [12, 2], [23, -3]]) curve(g, [x, -8], [x + d * 2, -2], [x + d * 3 + q, 1], '#2a1428', 6); blob(g, [[-30, -10], [-29, -30], [-14, -46 + q], [8, -48 + q], [27, -34], [31, -12], [14, -2], [-14, -2]], rg(g, -8, -34, 44, '#8a3a56', '#4a1838', '#180a1c')); blob(g, [[-18, -20], [-8, -32 - q], [10, -33 - q], [21, -20], [11, -7 + q], [-9, -7 + q]], '#120410'); for (let i = 0; i < 6; i++) { poly(g, [[-14 + i * 5.6, -28 - q * 0.7], [-9 + i * 5.6, -29 - q * 0.7], [-11.5 + i * 5.6, -20]], '#f0dfc0'); poly(g, [[-13 + i * 5.4, -9 + q], [-8.5 + i * 5.4, -8 + q], [-11 + i * 5.4, -16 + q]], '#d8c4a0'); } }, { rim: '#ff9ab8', lit: g => { for (const [x, y] of [[-14, -38], [-3, -41], [9, -40], [18, -34]]) eye(g, x, y + q * 0.6, 1.9, '#ffae2c'); glow(g, 1, -18, 13, '#ff3a6a', 0.35); } }); },
+    treant: f => { const s = [6, 0, -6, 0][f], y = f % 2 ? -3 : 0; return make(130, 170, 65, 160, g => { const bark = lg(g, -20, -100, 20, 0, '#7a5c40', '#2c1e18'); for (const d of [-1, 1]) { line(g, [[d * 13, -40 + y], [d * 17 + s * d, -20], [d * 18 + s * d, -3]], '#3f2c20', 17); for (const e of [-9, 0, 9]) line(g, [[d * 18 + s * d, -4], [d * 18 + s * d + e, 0]], '#2c1e18', 5); }
+      blob(g, [[-26, -36 + y], [-29, -72 + y], [-20, -100 + y], [0, -108 + y], [21, -99 + y], [30, -70 + y], [25, -36 + y], [0, -28 + y]], bark); for (const d of [-1, 1]) { line(g, [[d * 24, -84 + y], [d * 42, -66 + y - s * d], [d * 44, -38 + y - s * d]], '#5b4230', 13); for (const e of [-8, 0, 8]) line(g, [[d * 44, -38 + y - s * d], [d * 45 + e, -24 + y - s * d]], '#3a2820', 4.4); curve(g, [d * 10, -104 + y], [d * 26, -118 + y], [d * 21, -136 + y], '#4a3426', 6); curve(g, [d * 20, -122 + y], [d * 36, -124 + y], [d * 40, -134 + y], '#4a3426', 4); }
+      for (let i = 0; i < 12; i++) curve(g, [rr(-22, 22), rr(-98, -70) + y], [rr(-24, 24), rr(-70, -56) + y], [rr(-20, 20), rr(-54, -36) + y], 'rgba(20,10,8,.55)', 1.8); for (let i = 0; i < 14; i++) dot(g, rr(-26, 26), rr(-108, -90) + y, rr(4, 8), ['#40562c', '#2c4024', '#567034'][i % 3]); blob(g, [[-12, -62 + y], [0, -58 + y], [13, -62 + y], [8, -48 + y], [-6, -48 + y]], '#140a08'); }, { rim: '#c8e09a', lit: g => { eye(g, -10, -76 + y, 3.6, '#ff7a1c'); eye(g, 11, -76 + y, 3.6, '#ff7a1c'); glow(g, 0, -54 + y, 12, '#ff5a1c', 0.6); } }); },
+    boss: f => { const s = [9, 3, -9, -3][f], y = f % 2 ? -3 : 0; return make(230, 236, 105, 224, g => { for (const [x, d] of [[-46, s], [-34, -s], [30, -s], [42, s]]) { line(g, [[x, -70 + y], [x + d * 0.4 - 4, -38], [x + d, -6]], d === s ? '#1c1622' : '#2e2434', 12); line(g, [[x + d, -6], [x + d + 3, -1]], '#0c0810', 11); }
+      curve(g, [-56, -86 + y], [-78, -88 + y], [-76, -60 + y], '#4a4054', 9); blob(g, [[-60, -74 + y], [-60, -100 + y], [-28, -112 + y], [10, -114 + y], [40, -120 + y], [56, -96 + y], [46, -66 + y], [10, -58 + y], [-34, -58 + y]], lg(g, 0, -120, 0, -56, '#6a5a72', '#1c1424')); blob(g, [[28, -76 + y], [34, -112 + y], [50, -146 + y], [68, -148 + y], [70, -118 + y], [56, -78 + y]], lg(g, 0, -146, 0, -76, '#756680', '#2a2030'));
+      for (let i = 0; i < 18; i++) { const x = rr(22, 56), q = rr(-116, -90) + y; line(g, [[x, q], [x + rr(-5, 5), q + rr(18, 34)]], ['#9a8ca4', '#51455a', '#c5b8c8'][i % 3], 3); } for (let i = 0; i < 9; i++) blob(g, [[-52 + i * 11, -104 + y], [-46 + i * 11, -115 + y - (i % 2) * 5], [-39 + i * 11, -106 + y]], '#3c5432');
+      blob(g, [[50, -146 + y], [60, -160 + y], [76, -156 + y], [98, -136 + y], [100, -124 + y], [84, -122 + y], [62, -126 + y]], lg(g, 0, -160, 0, -120, '#e4dcc6', '#8a7c74')); dot(g, 74, -144 + y, 6, '#180a14', 5); dot(g, 95, -130 + y, 2.4, '#180a14'); for (let i = 0; i < 5; i++) line(g, [[80 + i * 4, -124 + y], [80 + i * 4, -120 + y]], '#4a4040', 1.4); poly(g, [[52, -148 + y], [38, -160 + y], [56, -156 + y]], '#51455a');
+      for (const [d, c] of [[0, '#4a3a34'], [14, '#6d584a']]) { const X = 52 + d; curve(g, [X, -156 + y], [X - 26, -170 + y], [X - 22, -200 + y], c, 7); curve(g, [X - 16, -172 + y], [X - 36, -174 + y], [X - 42, -190 + y], c, 5); curve(g, [X - 21, -186 + y], [X - 10, -192 + y], [X - 8, -204 + y], c, 4); curve(g, [X + 6, -156 + y], [X + 26, -172 + y], [X + 20, -202 + y], c, 7); curve(g, [X + 18, -174 + y], [X + 34, -180 + y], [X + 38, -196 + y], c, 5); } }, { rim: '#b09aff', ink: 2, lit: g => { eye(g, 74, -144 + y, 4.4, '#a44aff'); for (const [x, q] of [[-36, -88], [-14, -80], [8, -92], [26, -78]]) { line(g, [[x, q + y], [x + 7, q + 8 + y], [x + 3, q + 17 + y]], '#c07aff', 1.6); glow(g, x + 4, q + 8 + y, 13, '#8a3aff', 0.6); } for (const [x, q] of [[30, -200], [72, -202], [10, -190], [90, -196]]) glow(g, x, q + y, 11, '#a45aff', 0.8); } }); },
+    skel: f => { const s = [4, 0, -4, 0][f]; return make(46, 58, 21, 50, g => { line(g, [[-3, -16], [-4 + s, 0]], '#cfd2bc', 3); line(g, [[3, -16], [5 - s, 0]], '#e6e6d0', 3); line(g, [[0, -31], [0, -15]], '#e6e6d0', 3); for (const y of [-28, -24, -20]) line(g, [[-6, y], [6, y]], '#d6d8c2', 2); blob(g, [[-8, -38], [-6, -47], [3, -49], [9, -42], [7, -34], [0, -31], [-5, -33]], '#ecebd6'); dot(g, 0, -40, 2, '#0b1a18'); dot(g, 5.5, -40, 2, '#0b1a18'); line(g, [[5, -27], [12, -24]], '#e6e6d0', 2.6); line(g, [[10, -18], [20, -36]], '#9aa6b0', 3); line(g, [[9, -25], [15, -21]], '#7a5a34', 2.4); }, { rim: '#7dffc8', lit: g => { glow(g, 0, -40, 4, '#3dffa8'); glow(g, 5.5, -40, 4, '#3dffa8'); } }); },
+    golem: f => { const s = [4, 0, -4, 0][f]; return make(96, 96, 46, 88, g => { const st = lg(g, 0, -80, 0, 0, '#8a96a0', '#363c48'); for (const d of [-1, 1]) { poly(g, [[d * 4, -38], [d * 21, -38], [d * 22 + s * d, 0], [d * 5 + s * d, 0]], '#4a525e'); blob(g, [[d * 22, -64], [d * 38, -58], [d * 41, -34 - s * d], [d * 38, -16 - s * d], [d * 26, -18 - s * d], [d * 26, -40]], '#5e6874'); } blob(g, [[-24, -30], [-28, -60], [-14, -74], [14, -74], [28, -60], [24, -30], [0, -22]], st); blob(g, [[-11, -68], [-10, -82], [0, -87], [11, -82], [11, -68], [0, -63]], '#97a3ac'); for (let i = 0; i < 8; i++) line(g, [[rr(-22, 22), rr(-68, -34)], [rr(-22, 22), rr(-68, -34)]], 'rgba(20,24,34,.5)', 1.5); for (let i = 0; i < 6; i++) dot(g, rr(-24, 24), rr(-74, -62), rr(3, 6), '#4d6a44'); }, { rim: '#a8ffe0', lit: g => { eye(g, -4, -75, 2, '#3dffb0'); eye(g, 5, -75, 2, '#3dffb0'); glow(g, 0, -48, 14, '#3dffb0', 0.8); dot(g, 0, -48, 3.4, '#e8fff6'); } }); },
+  };
+  const foe = (k, f) => once(`foe-${k}-${f}`, () => F[k](f));
+
+  // ---------- 地圖上的東西 ----------
+  const NODE = {
+    tree: v => make(120, 160, 60, 148, g => { const h = 92 + v * 9, lean = [-6, 4, 8, -3][v]; for (const e of [-15, -6, 8, 16]) curve(g, [0, -10], [e * 0.6, -3], [e, 1], '#2e221e', 5); poly(g, [[-8, 0], [-5, -h * 0.6], [lean - 3, -h], [lean + 4, -h], [6, -h * 0.55], [9, 0]], lg(g, -8, 0, 8, 0, '#6b5444', '#2a1e1c'));
+      if (v === 3) { for (const [d, y, l] of [[-1, 0.45, 34], [1, 0.58, 38], [-1, 0.72, 28], [1, 0.86, 22], [-1, 0.95, 18]]) { curve(g, [lean * y, -h * y], [d * l * 0.6, -h * y - 6], [d * l, -h * y - 24], '#3f302a', 5 - y * 2.5); curve(g, [d * l * 0.6, -h * y - 10], [d * l * 0.7, -h * y - 24], [d * l * 0.5, -h * y - 34], '#3f302a', 2.4); } return; }
+      const col = [['#4d6b3c', '#2a4030', '#152420'], ['#5b6a34', '#2f3f26', '#17231c'], ['#3c6250', '#1f3c38', '#10201f']][v]; for (let i = 0; i < 4; i++) { const y = -h * 0.42 - i * 23, w = 41 - i * 8.5, x = lean * (0.4 + i * 0.2), p = [[x, y - 40]]; for (let j = 0; j <= 6; j++) p.push([x + w - j * w / 3, y + (j % 2 ? -5 : 5) + Math.abs(j - 3) * -2]); poly(g, p, lg(g, x - w, y - 36, x + w * 0.6, y + 6, col[0], col[1], col[2])); for (let j = 0; j < 9; j++) { const a = rr(-w * 0.7, w * 0.5), b = y - rr(0, 16); line(g, [[x + a, b], [x + a - 3, b + 6]], col[0] + '99', 1.6); } } }, { rim: '#a8d8c0', rough: 0.6 }),
+    rock: v => make(66, 54, 33, 46, g => { const q = [[-24, 0], [-26 + v * 2, -14], [-13, -30 - v * 2], [4, -34 + v * 3], [21, -22], [26, -5], [18, 2], [-10, 3]]; poly(g, q, lg(g, -20, -34, 18, 2, '#98a0ac', '#4c5260', '#23263a')); poly(g, [[-13, -30 - v * 2], [4, -34 + v * 3], [7, -17], [-9, -13]], 'rgba(225,235,250,.2)'); line(g, [[7, -17], [4, 2]], 'rgba(10,10,24,.5)', 1.5); line(g, [[7, -17], [22, -20]], 'rgba(10,10,24,.4)', 1.4); for (let i = 0; i < 5; i++) dot(g, rr(-20, 6), rr(-30, -24), rr(2, 4), '#4a6038'); }, {}),
+    iron: v => make(66, 56, 33, 48, g => { poly(g, [[-25, 0], [-23, -17], [-9, -34], [8, -30], [23, -19], [26, 0], [0, 4]], lg(g, -20, -34, 18, 2, '#6e6468', '#3a3240', '#1b1826')); for (const [x, y, r] of [[-12, -20, 6], [4, -23, 5], [13, -10, 6.4], [-6, -7, 5]]) { poly(g, [[x - r, y], [x - r * 0.2, y - r], [x + r, y - r * 0.3], [x + r * 0.5, y + r * 0.8], [x - r * 0.6, y + r * 0.7]], lg(g, x - r, y - r, x + r, y + r, '#ffcfa2', '#c8703a', '#6a2c1c')); } }, { rim: '#ffc09a' }),
+    bush: v => make(56, 46, 28, 39, g => { for (let i = 0; i < 15; i++) { const a = R() * TAU, r = rr(2, 14); dot(g, Math.cos(a) * r * 1.2, -13 + Math.sin(a) * r * 0.7, rr(5, 9), ['#3d6034', '#557a3c', '#2a4a30'][i % 3]); } for (let i = 0; i < 9; i++) { const x = rr(-15, 15), y = rr(-22, -5); dot(g, x, y, 2.8, '#d8303c'); dot(g, x - 0.8, y - 0.9, 1, '#ffd0c0'); } }, { rim: '#c8f0a0' }),
+    crystal: v => make(64, 76, 32, 66, g => { dot(g, 0, -1, 20, '#2a2a44', 6); for (const [x, h, w, a] of [[-10, 30, 6, -0.35], [10, 34, 7, 0.3], [0, 52, 9, 0.02 + v * 0.03], [16, 20, 5, 0.6], [-17, 18, 5, -0.6]]) { g.save(); g.translate(x, 0); g.rotate(a); poly(g, [[-w, 0], [-w, -h * 0.75], [0, -h], [w, -h * 0.7], [w, 0]], lg(g, -w, 0, w, 0, '#aef6ff', '#3cb0e8', '#2350a8')); poly(g, [[-w, 0], [-w, -h * 0.75], [0, -h], [-w * 0.2, 0]], 'rgba(255,255,255,.28)'); g.restore(); } }, { rim: '#e8ffff', lit: g => glow(g, 0, -24, 28, '#2cc8ff', 0.45) }),
+  };
+  const node = (k, v) => once(`node-${k}-${v}`, () => NODE[k](v));
+  const POI = {
+    chest: s => make(56, 50, 28, 42, g => { if (s) { poly(g, [[-20, -16], [20, -16], [22, -34], [-18, -34]], '#3c2418'); } poly(g, [[-20, 0], [-21, -18], [21, -18], [20, 0]], lg(g, 0, -18, 0, 0, '#8a5a30', '#40240f')); if (!s) blob(g, [[-22, -16], [-20, -32], [0, -36], [20, -32], [22, -16]], lg(g, 0, -36, 0, -16, '#a86c38', '#5a3418')); for (const x of [-13, 13]) line(g, [[x, s ? -17 : -32], [x, -1]], '#d8a83c', 3); if (!s) { line(g, [[-20, -17], [20, -17]], '#d8a83c', 3); dot(g, 0, -15, 4, '#ffe08a'); dot(g, 0, -15, 1.6, '#3c2008', 2.4); } }, { rim: '#ffe0a0', lit: g => s || glow(g, 0, -16, 22, '#ffb83c', 0.35) }),
+    ruin: s => make(170, 150, 85, 128, g => { const st = lg(g, 0, -100, 0, 10, '#8c93a2', '#343848'); dot(g, 0, 0, 62, '#3c4050', 17); for (const [x, h] of [[-50, 92], [-22, 58], [24, 104], [52, 44]]) { poly(g, [[x - 9, 2], [x - 8, -h], [x - 2, -h - 6], [x + 4, -h + 4], [x + 9, -h - 2], [x + 10, 2]], st); for (let y = 14; y < h; y += 15) line(g, [[x - 8, -y], [x + 9, -y + 1]], 'rgba(10,10,26,.42)', 1.5); poly(g, [[x - 13, 5], [x - 12, -4], [x + 13, -4], [x + 14, 5]], '#5a6070'); } line(g, [[-58, -96], [-14, -90]], '#7d8494', 9); for (let i = 0; i < 12; i++) curve(g, [-56 + i * 10, rr(-92, -50)], [-58 + i * 10, -40], [-54 + i * 10, rr(-30, -8)], '#3c5a38', 2); }, { rim: '#c0d0ff', lit: g => s || (glow(g, 0, -14, 34, '#6ae0ff', 0.6), poly(g, [[0, -34], [7, -20], [0, -6], [-7, -20]], '#d8fbff')) }),
+    nest: s => make(170, 110, 85, 84, g => { dot(g, 0, 0, 66, s ? '#241c28' : '#2e1230', 26); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; curve(g, [Math.cos(a) * 58, Math.sin(a) * 22], [Math.cos(a) * 70, Math.sin(a) * 24 - 24], [Math.cos(a) * 42, Math.sin(a) * 15 - rr(26, 46)], s ? '#38303c' : '#5c2a4c', 6); } if (!s) for (const [x, y, r] of [[-22, -6, 13], [4, -12, 17], [26, 0, 12], [-2, 8, 11]]) { dot(g, x, y, r, rg(g, x - 3, y - 5, r * 1.3, '#e88aa8', '#8a2c58', '#3a0f2c'), r * 1.15); } }, { rim: '#ff9ac8', lit: g => s || (glow(g, 4, -12, 26, '#ff4a8a', 0.4), glow(g, -22, -6, 18, '#ff4a8a', 0.3)) }),
+    altar: s => make(90, 100, 45, 86, g => { poly(g, [[-34, 4], [-30, -8], [30, -8], [34, 4]], '#4a4a5c'); poly(g, [[-24, -8], [-20, -30], [20, -30], [24, -8]], lg(g, 0, -30, 0, -8, '#7a7a90', '#34344a')); poly(g, [[-28, -28], [-26, -37], [26, -37], [28, -28]], '#8c8ca4'); for (const d of [-1, 1]) curve(g, [d * 24, -37], [d * 40, -56], [d * 22, -78], '#c8bc9c', 6); }, { rim: '#ffb0b0', lit: g => s || (glow(g, 0, -52, 26, '#ff3a3a', 0.8), poly(g, [[0, -68], [8, -52], [0, -36], [-8, -52]], '#ffb8a0')) }),
+  };
+  const poi = (k, s) => once(`poi-${k}-${s ? 1 : 0}`, () => POI[k](s));
+
+  // ---------- 建築 ----------
+  const brick = (g, x, y, w, h, c) => { for (let j = 0; j * 9 < h; j++) for (let i = -1; i * 15 < w; i++) { const a = Math.max(x, x + i * 15 + (j % 2) * 7), b = Math.min(x + w, x + i * 15 + 14 + (j % 2) * 7); if (b > a + 1) { g.fillStyle = c[Math.floor(R() * c.length)]; g.fillRect(a, y + j * 9, b - a, Math.min(8, h - j * 9)); } } };
+  const STONE = ['#7b8290', '#69707f', '#8b92a0', '#5d6473'], STEEL = ['#59667c', '#6d7b92', '#4c586e', '#7e8da5'];
+  const gem = (g, x, y, r, c) => { glow(g, x, y, r * 3.4, c, 0.8); poly(g, [[x, y - r * 1.5], [x + r, y], [x, y + r * 1.5], [x - r, y]], '#f4ffff'); };
+  const base = (g, l) => { if (l === 1) { for (const x of [-15, 15]) line(g, [[x, 20], [x * 0.7, -22]], '#6d4a2c', 6); line(g, [[-14, 8], [13, -10]], '#52361f', 4); line(g, [[14, 8], [-13, -10]], '#5d3f26', 4); } else { g.fillStyle = '#4a5060'; poly(g, [[-21, 21], [-17, -22], [17, -22], [21, 21]], '#4a5060'); g.save(); poly(g, [[-20, 20], [-16, -21], [16, -21], [20, 20]]); g.clip(); brick(g, -21, -22, 42, 44, l === 2 ? STONE : STEEL); g.restore(); if (l === 3) for (const x of [-14, 14]) line(g, [[x, -20], [x * 1.25, 19]], '#d9a441', 2.4); } };
+  const BLD = {
+    wall: l => make(56, 74, 28, 48, g => { if (l === 1) { for (let i = 0; i < 5; i++) { const x = -20 + i * 10, h = 30 + (i % 2) * 5; poly(g, [[x - 5, 22], [x - 5, -h + 8], [x, -h], [x + 5, -h + 8], [x + 5, 22]], lg(g, x - 5, 0, x + 5, 0, '#9a6c40', '#4c3018')); } line(g, [[-23, -8], [23, -9]], '#3f2814', 5); line(g, [[-23, 10], [23, 9]], '#3f2814', 5); for (let i = 0; i < 5; i++) dot(g, -20 + i * 10, -8.5, 1.5, '#b8bcc4'); } else { brick(g, -24, -26, 48, 49, l === 2 ? STONE : STEEL); for (const x of [-24, -7, 10]) { g.fillStyle = l === 2 ? '#8d94a2' : '#72819a'; g.fillRect(x, -36, 14, 12); } if (l === 3) { line(g, [[-23, -20], [23, -20]], '#d9a441', 3); line(g, [[-23, 16], [23, 16]], '#d9a441', 3); for (const x of [-15, 0, 15]) poly(g, [[x - 4, -34], [x, -44], [x + 4, -34]], '#c8d2e2'); } } }, { ink: 1.2 }),
+    arrow: l => make(80, 100, 40, 76, g => { base(g, l); poly(g, [[-22, -22], [-20, -31], [20, -31], [22, -22]], l === 1 ? '#7c5532' : '#5a6272'); for (let i = 0; i < 4; i++) { g.fillStyle = l === 1 ? '#8d6238' : '#79818f'; g.fillRect(-21 + i * 11.6, -39, 8, 9); } }, { lit: g => l === 3 && gem(g, 0, 0, 5, '#4ad8ff') }),
+    fire: l => make(80, 110, 40, 86, g => { base(g, 2); poly(g, [[-17, -22], [-22, -38], [22, -38], [17, -22]], l === 3 ? '#8a5a2c' : '#4b3a3a'); for (const x of [-20, 0, 20]) poly(g, [[x - 4, -36], [x, -47 - l * 2], [x + 4, -36]], '#c8923a'); line(g, [[-15, -2], [15, -2]], '#ff7a2c', 1.6); }, { rim: '#ffb27a', lit: g => { glow(g, 0, -44, 24 + l * 3, '#ff6a1c', 0.8); glow(g, 0, 6, 10, '#ff6a1c', 0.7); } }),
+    thunder: l => make(80, 122, 40, 98, g => { base(g, 3); line(g, [[0, -22], [0, -62]], '#a8b4c8', 7); for (const y of [-32, -43, -54]) dot(g, 0, y, 15 - (y + 60) * -0.22 - 5, '#c08a35', 4); dot(g, 0, -66, 9 + l, rg(g, -3, -69, 13, '#e8f4ff', '#7a9ae8', '#38408c')); }, { rim: '#b8d0ff', lit: g => glow(g, 0, -66, 24 + l * 3, '#6a8cff', 0.8) }),
+    spike: l => make(56, 50, 28, 27, g => { poly(g, [[-21, 20], [-20, -18], [20, -18], [21, 20]], l === 1 ? '#3f2c1c' : '#343a48'); for (const [x, y] of [[-13, -6], [0, -10], [13, -6], [-13, 14], [0, 10], [13, 14]]) poly(g, [[x - 5, y], [x + (l - 1), y - 15 - l * 2], [x + 5, y]], lg(g, x - 5, y, x + 5, y, l === 1 ? '#c89a68' : '#e4ebf4', l === 1 ? '#5d3f26' : '#69758a')); }, { ink: 1.1, lit: g => { if (l === 3) for (const x of [-13, 0, 13]) glow(g, x, 2, 9, '#b45aff', 0.8); } }),
+    lumber: l => make(80, 86, 40, 62, g => { poly(g, [[-20, 21], [-20, -12], [20, -12], [20, 21]], '#6b4a2c'); for (let i = 0; i < 4; i++) line(g, [[-20, -6 + i * 8], [20, -6 + i * 8]], '#4a3018', 1.6); poly(g, [[-26, -8], [0, -34], [26, -8]], lg(g, 0, -34, 0, -8, l > 1 ? '#586a4a' : '#8a5c34', '#3a2616')); g.fillStyle = '#1c1210'; g.fillRect(-7, 2, 13, 19); for (const [x, y] of [[13, 17], [21, 17], [17, 10]]) { dot(g, x, y, 5, '#b98350'); dot(g, x, y, 2.6, '#e8c08a'); } if (l > 1) { dot(g, -19, 6, 10, '#aab4c0'); dot(g, -19, 6, 3, '#59606e'); } }, { lit: g => { glow(g, 0, 10, 9, '#ffb24a', 0.7); if (l === 3) gem(g, 0, -20, 4, '#4ad8ff'); } }),
+    quarry: l => make(80, 86, 40, 62, g => { poly(g, [[-24, 21], [-23, -8], [-9, -25], [11, -23], [23, -7], [24, 21]], lg(g, -20, -25, 20, 20, '#8a8f9c', '#363a4a')); blob(g, [[-11, 22], [-11, 3], [0, -6], [11, 3], [11, 22]], '#120e16'); line(g, [[-12, 21], [-11, 0], [11, 0], [12, 21]], '#7c5532', 4); line(g, [[-22, -26], [2, -40], [22, -26]], '#6d4a2c', 4); if (l > 1) for (const [x, y] of [[-17, 6], [17, 2], [15, 14]]) poly(g, [[x - 4, y], [x, y - 5], [x + 5, y], [x, y + 4]], '#e08a4c'); }, { lit: g => { glow(g, 0, 10, 8, '#ffa23a', 0.6); if (l === 3) gem(g, 1, -34, 4, '#4ad8ff'); } }),
+    farm: l => make(56, 56, 28, 31, g => { poly(g, [[-22, 21], [-22, -20], [22, -20], [22, 21]], '#3c281c'); for (let j = 0; j < 4; j++) { line(g, [[-20, -14 + j * 10], [20, -14 + j * 10]], '#5a3e2a', 4); for (let i = 0; i < 5; i++) { const x = -16 + i * 8, y = -13 + j * 10; curve(g, [x, y], [x - 3, y - 4], [x - 4, y - 8], '#6d9a3c', 2); curve(g, [x, y], [x + 3, y - 4], [x + 3, y - 9], '#88b84a', 2); if (l > 1) dot(g, x, y - 8, 2, '#f0c44a'); } } }, { ink: 1.1, lit: g => l === 3 && glow(g, 0, 0, 22, '#7affa0', 0.4) }),
+    lab: l => make(84, 112, 42, 88, g => { g.fillStyle = '#4a5060'; g.fillRect(-20, -16, 40, 37); brick(g, -20, -16, 40, 37, STONE); blob(g, [[-23, -12], [-20, -34], [0, -46], [20, -34], [23, -12]], lg(g, -20, -40, 20, -14, '#6a86b8', '#28365c')); line(g, [[0, -44], [14, -66]], '#c8923a', 7); dot(g, 15, -68, 6, '#e0b45a'); g.fillStyle = '#17131f'; g.fillRect(-6, 3, 12, 18); for (const x of [-13, 13]) dot(g, x, 0, 4, '#1c2a44'); }, { rim: '#b0d0ff', lit: g => { for (const x of [-13, 13]) glow(g, x, 0, 9, '#58d8ff'); glow(g, 0, -28, 14 + l * 4, '#58d8ff', 0.5); } }),
+    repair: l => make(80, 100, 40, 76, g => { poly(g, [[-20, 21], [-18, -14], [18, -14], [20, 21]], lg(g, 0, -14, 0, 21, '#6a7282', '#343a4a')); poly(g, [[-24, -12], [-14, -30], [14, -30], [24, -12]], '#a04a34'); line(g, [[0, -30], [0, -56]], '#8a93a4', 4); g.save(); g.translate(0, -56); g.rotate(0.6); line(g, [[0, 9], [0, -7]], '#d6dce6', 5); poly(g, [[-9, -13], [9, -13], [9, -6], [-9, -6]], '#e8b84a'); g.restore(); g.fillStyle = '#17131f'; g.fillRect(-8, 2, 16, 19); }, { lit: g => { glow(g, 0, 10, 12, '#5dff9a', 0.7); glow(g, 0, -56, 12 + l * 4, '#5dff9a', 0.45); } }),
+    core: l => make(210, 230, 105, 160, g => { const st = lg(g, -60, -10, 60, 60, '#7d8498', '#2a2e42'); poly(g, [[-72, 62], [-86, 20], [-62, -22], [62, -22], [86, 20], [72, 62]], '#3a3f52'); poly(g, [[-62, 48], [-72, 16], [-52, -18], [52, -18], [72, 16], [62, 48]], st); poly(g, [[-44, 30], [-50, 10], [-36, -14], [36, -14], [50, 10], [44, 30]], '#59607a'); for (const [x, y] of [[-62, 34], [62, 34], [-54, -14], [54, -14]]) { const h = 46 + l * 7; poly(g, [[x - 9, y + 8], [x - 6, y - h], [x + x * -0.12, y - h - 14], [x + 7, y - h], [x + 9, y + 8]], lg(g, x - 9, 0, x + 9, 0, '#98a0b8', '#3a4058')); line(g, [[x - 7, y - h + 8], [x + 7, y - h + 8]], '#d9a441', 3); line(g, [[x - 8, y - 6], [x + 8, y - 6]], '#d9a441', 3); } }, { rim: '#a8f0ff', ink: 2, lit: g => { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; line(g, [[Math.cos(a) * 26, 8 + Math.sin(a) * 11], [Math.cos(a) * 42, 8 + Math.sin(a) * 18]], '#5ae4ff', 2.2); } glow(g, 0, 6, 58, '#2cc8ff', 0.6); } }),
+  };
+  const bld = (k, l) => once(`bld-${k}-${l}`, () => BLD[k](l));
+  // 漂浮在核心上的源能水晶，另外畫才能上下動
+  const heart = () => once('heart', () => make(80, 120, 40, 60, g => { poly(g, [[0, -52], [24, -10], [16, 26], [0, 48], [-16, 26], [-24, -10]], lg(g, -24, -40, 24, 40, '#e8ffff', '#4cc8f8', '#2048b8')); poly(g, [[0, -52], [-24, -10], [-6, -4]], 'rgba(255,255,255,.55)'); poly(g, [[-6, -4], [0, 48], [-16, 26], [-24, -10]], 'rgba(255,255,255,.2)'); poly(g, [[0, -52], [-6, -4], [24, -10]], 'rgba(255,255,255,.25)'); }, { rim: '#fff', ink: 1.4, shade: 0.15 }));
+  const totem = () => once('totem', () => make(50, 80, 25, 72, g => { poly(g, [[-9, 0], [-10, -46], [10, -46], [9, 0]], lg(g, -9, 0, 9, 0, '#8a6844', '#38241a')); blob(g, [[-15, -40], [-15, -60], [0, -68], [15, -60], [15, -40], [0, -34]], '#d9d5bc'); dot(g, -6, -52, 3.6, '#0b1a18'); dot(g, 6, -52, 3.6, '#0b1a18'); line(g, [[-8, -22], [0, -17], [8, -22]], '#69e0a8', 2.4); }, { rim: '#7dffc8', lit: g => { glow(g, -6, -52, 7, '#3dffa8'); glow(g, 6, -52, 7, '#3dffa8'); } }));
+
+  // ---------- 地面 ----------
+  function ground() { return once('ground', () => { const S = 1024, c = cv(S, S), g = c.getContext('2d'); g.fillStyle = '#39443a'; g.fillRect(0, 0, S, S);
+    const wrap = (x, y, r, f) => { for (const a of [-S, 0, S]) for (const b of [-S, 0, S]) if (x + a > -r && x + a < S + r && y + b > -r && y + b < S + r) { g.save(); g.translate(x + a, y + b); f(); g.restore(); } };
+    for (let i = 0; i < 130; i++) { const r = rr(50, 150), col = ['#46523f', '#2f3b38', '#40443a', '#333b33', '#4b4a3a'][i % 5], a = rr(0.18, 0.4); wrap(R() * S, R() * S, r, () => { g.globalAlpha = a; dot(g, 0, 0, r, rg(g, 0, 0, r, col, col, col + '00')); }); }
+    for (let i = 0; i < 1500; i++) { const col = ['#5c6c46', '#4a5c40', '#2b362c', '#6b7450'][i % 4], n = 3, d = [rr(-4, 4), rr(-4, 4), rr(-4, 4)], h = rr(4, 11); wrap(R() * S, R() * S, 14, () => { g.globalAlpha = 0.5; for (let j = 0; j < n; j++) curve(g, [j * 3 - 3, 0], [j * 3 - 3 + d[j] * 0.3, -h * 0.6], [j * 3 - 3 + d[j], -h], col, 1.5); }); }
+    for (let i = 0; i < 260; i++) { const col = ['#7c5a34', '#8a4a30', '#6d6a42', '#59606a'][i % 4], a = R() * TAU, r = rr(2, 5); wrap(R() * S, R() * S, 10, () => { g.rotate(a); g.globalAlpha = 0.55; dot(g, 0, 0, r, col, r * 0.5); }); }
+    for (let i = 0; i < 36; i++) { const pts = [[0, 0]]; let a = R() * TAU; for (let j = 0; j < 6; j++) { a += rr(-0.7, 0.7); const p = pts.at(-1); pts.push([p[0] + Math.cos(a) * 15, p[1] + Math.sin(a) * 11]); } wrap(R() * S, R() * S, 110, () => { g.globalAlpha = 0.34; line(g, pts, '#1c1626', 4); g.globalAlpha = 0.3; line(g, pts, '#8a4ac8', 1.3); }); }
+    return { c }; }); }
+  // 核心周圍的石板地
+  function plaza() { return once('plaza', () => { const S = 720, c = cv(S, S), g = c.getContext('2d'); g.translate(S / 2, S / 2); for (let r = 9; r > 0; r--) { const n = r * 6 + 4; for (let i = 0; i < n; i++) { if (r > 5 && R() < (r - 5) * 0.2) continue; const a0 = i / n * TAU + r, a1 = (i + 1) / n * TAU + r - 3 / (r * 36), r0 = r * 36, r1 = r0 + 32, v = Math.floor(rr(58, 84)); g.globalAlpha = r > 6 ? 0.55 : 0.85; poly(g, [[Math.cos(a0) * r0, Math.sin(a0) * r0], [Math.cos(a1) * r0, Math.sin(a1) * r0], [Math.cos(a1) * r1, Math.sin(a1) * r1], [Math.cos(a0) * r1, Math.sin(a0) * r1]], `rgb(${v},${v + 4},${v + 18})`); g.globalAlpha *= 0.4; line(g, [[Math.cos(a0) * r1, Math.sin(a0) * r1], [Math.cos(a1) * r1, Math.sin(a1) * r1]], '#a8b0c8', 1.4); } } return { c }; }); }
+  const light = (col) => col.length === 4 ? light('#' + [...col.slice(1)].map(c => c + c).join('')) : once('light-' + col, () => { const c = cv(256, 256), g = c.getContext('2d'); g.fillStyle = rg(g, 128, 128, 128, col, col + '88', col + '2c', col + '00'); g.fillRect(0, 0, 256, 256); return { c }; });
+
+  // ---------- 圖示 ----------
+  const ICON = {
+    wood: g => { for (const [x, y] of [[-6, 6], [6, 6], [0, -4]]) { dot(g, x, y, 7.5, '#7c5230'); dot(g, x, y, 5, '#d8a86c'); dot(g, x, y, 2, '#a87844'); } }, stone: g => { poly(g, [[-13, 9], [-11, -5], [1, -12], [12, -4], [13, 9]], lg(g, -10, -10, 10, 10, '#c0c8d4', '#5a6274')); line(g, [[1, -12], [3, 0], [13, 3]], 'rgba(10,10,30,.4)', 1.4); },
+    iron: g => { poly(g, [[-14, 8], [-8, -6], [9, -6], [14, 8]], lg(g, 0, -6, 0, 8, '#f2b48a', '#9a4c2c')); poly(g, [[-8, -6], [-5, -10], [7, -10], [9, -6]], '#ffdcc0'); }, food: g => { blob(g, [[-10, 2], [-7, -9], [4, -11], [12, -2], [7, 9], [-5, 11]], '#d84038'); dot(g, -3, -4, 3, 'rgba(255,255,255,.5)'); curve(g, [1, -9], [2, -14], [7, -15], '#5a8a34', 3); },
+    energy: g => { poly(g, [[0, -14], [9, -3], [5, 12], [-5, 12], [-9, -3]], lg(g, -9, -10, 9, 10, '#e8ffff', '#38b0f0', '#2048b8')); poly(g, [[0, -14], [-9, -3], [-2, 0]], 'rgba(255,255,255,.6)'); }, crystal: g => { poly(g, [[0, -14], [11, -4], [0, 14], [-11, -4]], lg(g, -9, -10, 9, 10, '#ffe8ff', '#c05af0', '#5a1fb0')); poly(g, [[0, -14], [-11, -4], [0, -3]], 'rgba(255,255,255,.55)'); },
+    staff: g => { line(g, [[-9, 13], [5, -5]], '#8a5c38', 4); curve(g, [3, -3], [-2, -11], [5, -14], '#e0a848', 3); curve(g, [6, -3], [14, -5], [12, -12], '#e0a848', 3); glow(g, 8, -9, 10, '#ff6a1c'); dot(g, 8, -9, 3.4, '#fff0a8'); }, thunder: g => { poly(g, [[3, -15], [-9, 2], [-1, 2], [-4, 15], [9, -3], [1, -3]], lg(g, 0, -15, 0, 15, '#fffbd0', '#6a9cff')); },
+    blade: g => { for (let i = 0; i < 3; i++) { g.save(); g.rotate(i * TAU / 3); blob(g, [[0, -2], [9, -7], [7, -15], [-3, -13], [2, -8]], lg(g, 0, -14, 6, 0, '#fff', '#8a9cc0')); g.restore(); } dot(g, 0, 0, 3.4, '#d9a441'); }, ballista: g => { line(g, [[-12, 12], [10, -10]], '#8a5c38', 4); poly(g, [[14, -14], [4, -11], [11, -4]], '#e8eef8'); curve(g, [-6, -10], [10, -10], [10, 7], '#c8a060', 3.4); line(g, [[-6, -10], [-4, 4], [10, 7]], '#fff3d8', 1); },
+    poison: g => { blob(g, [[-10, 6], [-8, -3], [-3, -7], [3, -7], [8, -3], [10, 6], [5, 13], [-5, 13]], 'rgba(200,255,220,.35)'); blob(g, [[-8, 6], [-7, 1], [7, 0], [8, 6], [4, 11], [-4, 11]], '#8ade3c'); poly(g, [[-3, -6], [-3, -12], [3, -12], [3, -6]], '#c8d8d0'); dot(g, 0, -13, 3.4, '#8a5c38'); dot(g, -2, 6, 2, '#e4ff9c'); }, totem: g => { g.save(); g.scale(0.42, 0.42); g.translate(0, 34); g.drawImage(totem().c, -25, -72, 50, 80); g.restore(); },
+    power: g => { poly(g, [[-4, 13], [-4, 5], [-10, 5], [-10, 1], [-3, 1], [-4, -10], [0, -15], [4, -10], [3, 1], [10, 1], [10, 5], [4, 5], [4, 13]], lg(g, -8, -10, 8, 10, '#ffe0c0', '#d84a38')); }, haste: g => { for (const x of [-9, -1, 7]) line(g, [[x - 3, -10], [x + 5, 0], [x - 3, 10]], '#ffe27a', 4); }, crit: g => { g.beginPath(); g.arc(0, 0, 10, 0, TAU); g.strokeStyle = '#ff9a7a'; g.lineWidth = 3; g.stroke(); for (let i = 0; i < 4; i++) { g.save(); g.rotate(i * TAU / 4); line(g, [[0, -14], [0, -6]], '#ffe0c0', 3); g.restore(); } dot(g, 0, 0, 2.6, '#ff4a3a'); },
+    critd: g => { blob(g, [[-10, -2], [-8, -12], [0, -14], [8, -12], [10, -2], [6, 5], [5, 12], [-5, 12], [-6, 5]], '#f0ead0'); dot(g, -4, -3, 3, '#a01c2c'); dot(g, 4, -3, 3, '#a01c2c'); for (const x of [-2.5, 0, 2.5]) line(g, [[x, 7], [x, 12]], '#6a5a4a', 1); }, area: g => { for (const r of [4, 9, 14]) { g.beginPath(); g.arc(0, 0, r, 0, TAU); g.strokeStyle = r === 4 ? '#fff' : r === 9 ? '#9ad8ff' : '#4a90e0'; g.lineWidth = 2.6; g.stroke(); } }, flame: g => { blob(g, [[-9, 8], [-8, -3], [-2, -8], [0, -17], [7, -7], [10, 4], [5, 13], [-4, 14]], lg(g, 0, -14, 0, 13, '#ff4a1c', '#ffc23c')); blob(g, [[-4, 9], [-2, 1], [2, -4], [5, 6], [1, 12]], '#fff3b0'); },
+    pierce: g => { line(g, [[-13, 5], [10, -4]], '#d8b07a', 3); poly(g, [[15, -6], [5, -8], [9, 1]], '#fff'); g.beginPath(); g.ellipse(0, 1, 4, 12, 0.3, 0, TAU); g.strokeStyle = '#8ab0ff'; g.lineWidth = 2.4; g.stroke(); }, vital: g => { blob(g, [[0, 14], [-13, 1], [-12, -10], [-5, -12], [0, -5], [5, -12], [12, -10], [13, 1]], lg(g, 0, -12, 0, 12, '#ff7a7a', '#a01838')); dot(g, -6, -6, 2.6, 'rgba(255,255,255,.6)'); }, armor: g => { blob(g, [[-12, -10], [0, -16], [12, -10], [11, 3], [0, 18], [-11, 3]], lg(g, -10, -10, 10, 10, '#d8e2f0', '#4c5a78')); line(g, [[0, -10], [0, 9]], '#d9a441', 3); line(g, [[-7, -3], [7, -3]], '#d9a441', 3); },
+    regen: g => { poly(g, [[-4, -13], [4, -13], [4, -4], [13, -4], [13, 4], [4, 4], [4, 13], [-4, 13], [-4, 4], [-13, 4], [-13, -4], [-4, -4]], lg(g, 0, -13, 0, 13, '#c8ffb0', '#3aa04a')); }, shield: g => { glow(g, 0, 0, 16, '#3cc8ff', 0.8); g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(Math.sin(i * TAU / 6) * 12, Math.cos(i * TAU / 6) * 12); g.closePath(); g.strokeStyle = '#c8f8ff'; g.lineWidth = 3; g.stroke(); }, swift: g => { poly(g, [[-9, -13], [1, -13], [2, 3], [13, 7], [13, 12], [-9, 12]], '#a86c40'); for (const y of [-8, -2, 4]) curve(g, [-9, y], [-14, y - 1], [-16, y - 5], '#e8f4ff', 2.4); line(g, [[-9, 12], [13, 12]], '#4a2c1c', 3.4); },
+    magnet: g => { g.beginPath(); g.arc(0, 2, 9, 0, Math.PI); g.strokeStyle = '#e04848'; g.lineWidth = 7; g.stroke(); line(g, [[-9, 2], [-9, -5]], '#e04848', 7); line(g, [[9, 2], [9, -5]], '#e04848', 7); g.fillStyle = '#eef2fa'; g.fillRect(-12.5, -13, 7, 6); g.fillRect(5.5, -13, 7, 6); }, gather: g => { line(g, [[-10, 13], [6, -8]], '#9a6a40', 4); curve(g, [-6, -11], [8, -14], [14, 3], '#c8d2e2', 5); }, fort: g => { brick(g, -13, -5, 26, 18, STONE); g.fillStyle = '#9aa2b2'; for (const x of [-13, -4, 5]) g.fillRect(x, -12, 8, 8); },
+    tower: g => { g.drawImage(bld('arrow', 3).c, -15, -19, 30, 37); }, engi: g => { for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * TAU / 8); g.fillStyle = '#d9a441'; g.fillRect(-3, -14, 6, 7); g.restore(); } dot(g, 0, 0, 10, '#c08a35'); dot(g, 0, 0, 4, '#2a1c14'); }, loot: g => { blob(g, [[-10, 12], [-12, 0], [-4, -7], [4, -7], [12, 0], [10, 12]], '#a87440'); poly(g, [[-5, -7], [-8, -14], [8, -14], [5, -7]], '#c89058'); line(g, [[-6, -7], [6, -7]], '#ffe08a', 3); dot(g, 0, 4, 4, '#ffd25a'); }, harvest: g => { for (const [x, a] of [[-6, -0.3], [0, 0], [6, 0.3]]) { g.save(); g.rotate(a); line(g, [[0, 14], [0, -8]], '#b89040', 2); for (let i = 0; i < 4; i++) { dot(g, -3, -2 - i * 4, 2.6, '#ffd25a', 3.4); dot(g, 3, -2 - i * 4, 2.6, '#f0b83c', 3.4); } g.restore(); } }, summon: g => { g.drawImage(F.skel(0).c, -12, -17, 27, 34); },
+    dash: g => { for (const [x, a] of [[-8, 0.3], [0, 0.6], [8, 1]]) { g.globalAlpha = a; line(g, [[x - 5, -9], [x + 4, 0], [x - 5, 9]], '#c8f4ff', 4); } }, eat: g => ICON.food(g), fix: g => { g.rotate(0.7); line(g, [[0, 13], [0, -5]], '#a87848', 4.4); poly(g, [[-10, -13], [10, -13], [10, -4], [-10, -4]], '#c8d2e2'); }, moon: g => { g.beginPath(); g.arc(0, 0, 12, 0.6, 5.2); g.arc(5, -3, 9, 4.6, 1.1, true); g.closePath(); g.fillStyle = '#ffe8a8'; g.fill(); },
+    mage: g => ICON.flame(g), engineer: g => ICON.engi(g), necro: g => ICON.critd(g),
+  };
+  const icon = k => once('icon-' + k, () => { const b = k.startsWith('b-'); if (b) k = k.slice(2); return b ? make(36, 36, 18, 18, g => { const s = bld(k, 1), m = Math.min(32 / s.w, 32 / s.h); g.drawImage(s.c, -s.w * m / 2, -s.h * m / 2, s.w * m, s.h * m); }, { ink: 0, rough: 0, shade: 0, k: 3 }) : make(36, 36, 18, 18, ICON[k], { ink: 1.3, rough: 0.3, k: 3, shade: 0.25 }); });
+  const url = k => (icon(k).u ||= icon(k).c.toDataURL());
+  return { hero, foe, node, poi, bld, heart, totem, ground, plaza, light, icon, url, HERO, F, NODE, POI, BLD };
+})();
+
+</script>
+<script>
+// 音效和背景音樂都用程式合成，沒有音檔。白天安靜，晚上有鼓。
+const Sound = (() => {
+  let ac, out, mus, sfx, noise, vol = { m: 0.5, s: 0.6 }, mode = '', next = 0, n = 0; const last = {};
+  function init() {
+    if (ac) { ac.resume(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
+    out = ac.createDynamicsCompressor(); out.connect(ac.destination); mus = ac.createGain(); sfx = ac.createGain(); mus.connect(out); sfx.connect(out); set(vol);
+    noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; next = ac.currentTime + 0.1; setInterval(tick, 120);
+  }
+  function set(v) { vol = v; if (ac) { mus.gain.value = v.m * 0.5; sfx.gain.value = v.s * 0.7; } }
+  function tone(f, t, l, g, type = 'sine', to = f, dst = sfx, att = 0.005) { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + l); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + att); a.gain.exponentialRampToValueAtTime(0.0005, t + l); o.connect(a).connect(dst); o.start(t); o.stop(t + l + 0.05); }
+  function hiss(t, l, g, f, type = 'bandpass', dst = sfx) { const s = ac.createBufferSource(), q = ac.createBiquadFilter(), a = ac.createGain(); s.buffer = noise; q.type = type; q.frequency.value = f; a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(0.0005, t + l); s.connect(q).connect(a).connect(dst); s.start(t, Math.random() * 0.5, l + 0.05); }
+  const S = {
+    chop: [70, t => { hiss(t, 0.06, 0.35, 1100); tone(190, t, 0.07, 0.25, 'triangle', 90); }], dmg: [45, t => hiss(t, 0.04, 0.1, 2400)], die: [40, t => { tone(210, t, 0.12, 0.12, 'triangle', 60); hiss(t, 0.09, 0.1, 700); }],
+    boom: [70, t => { hiss(t, 0.28, 0.32, 260, 'lowpass'); tone(110, t, 0.22, 0.28, 'sine', 38); }], arc: [90, t => { hiss(t, 0.1, 0.2, 4200); tone(1300, t, 0.09, 0.05, 'sawtooth', 260); }], xp: [35, t => tone(880 + Math.random() * 320, t, 0.07, 0.045)],
+    level: [100, t => [523, 659, 784, 1046].forEach((f, i) => tone(f, t + i * 0.07, 0.3, 0.13, 'triangle'))], evo: [100, t => [392, 523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, t + i * 0.08, 0.5, 0.14, 'triangle'))], build: [60, t => { hiss(t, 0.07, 0.35, 800); tone(150, t, 0.1, 0.35, 'square', 80); }], up: [100, t => [330, 440, 660].forEach((f, i) => tone(f, t + i * 0.08, 0.25, 0.14, 'triangle'))],
+    break: [90, t => { hiss(t, 0.3, 0.4, 480); tone(90, t, 0.25, 0.3, 'square', 40); }], hurt: [150, t => { tone(170, t, 0.16, 0.3, 'sawtooth', 70); hiss(t, 0.08, 0.2, 600); }], down: [500, t => tone(300, t, 1, 0.35, 'sawtooth', 45)], dash: [100, t => hiss(t, 0.16, 0.28, 1700)], act: [200, t => { hiss(t, 0.5, 0.4, 420, 'lowpass'); tone(220, t, 0.5, 0.25, 'sawtooth', 880); }],
+    chest: [200, t => [659, 880, 1318].forEach((f, i) => tone(f, t + i * 0.09, 0.35, 0.12, 'triangle'))], roar: [400, t => { tone(95, t, 1.3, 0.5, 'sawtooth', 42); tone(142, t, 1.1, 0.3, 'sawtooth', 55); hiss(t, 1, 0.3, 320); }], phase: [500, t => { tone(98, t, 2.2, 0.4, 'triangle', 96); tone(147, t, 2, 0.22, 'triangle', 146); }], heal: [100, t => [523, 784].forEach((f, i) => tone(f, t + i * 0.08, 0.2, 0.12))], shield: [100, t => tone(980, t, 0.25, 0.16, 'triangle', 490)], no: [150, t => tone(140, t, 0.14, 0.2, 'square', 110)], click: [40, t => tone(620, t, 0.05, 0.09, 'triangle', 420)],
+    raise: [120, t => tone(160, t, 0.3, 0.12, 'triangle', 420)], root: [80, t => { hiss(t, 0.2, 0.3, 350); tone(80, t, 0.2, 0.3, 'square', 45); }], win: [900, t => [392, 523, 659, 784, 1046].forEach((f, i) => tone(f, t + i * 0.16, 1, 0.18, 'triangle'))], lose: [900, t => [330, 294, 247, 165].forEach((f, i) => tone(f, t + i * 0.28, 0.9, 0.2, 'triangle'))],
+  };
+  function play(k) { if (!ac || !vol.s || !S[k]) return; const now = performance.now(); if (now - (last[k] || 0) < S[k][0]) return; last[k] = now; S[k][1](ac.currentTime); }
+  const hz = m => 440 * 2 ** ((m - 69) / 12), CH = [[45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [40, 47, 52, 56]], TUNE = [69, 72, 76, 74, 72, 71, 69, 67, 65, 69, 72, 71, 68, 71, 76, 74];
+  function tick() { // 提早一點排好後面的音
+    if (!mode || !vol.m) { next = ac.currentTime + 0.1; return; } const step = mode === 'day' ? 0.42 : mode === 'boss' ? 0.165 : 0.2;
+    if (next < ac.currentTime) next = ac.currentTime + 0.05; while (next < ac.currentTime + 0.35) { const t = next, c = CH[(n >> 4) % 4], i = n % 16;
+      if (mode === 'day' || mode === 'title') { if (i === 0) for (const m of c) tone(hz(m), t, step * 17, 0.055, 'triangle', hz(m), mus, 1.4); if (i % 4 === 0 || (i % 8 === 6 && n % 64 > 30)) tone(hz(TUNE[(n >> 2) % 16]), t, 1.5, 0.05, 'sine', hz(TUNE[(n >> 2) % 16]), mus, 0.03); if (i % 8 === 3) tone(hz(c[3] + 12), t, 0.8, 0.022, 'triangle', hz(c[3] + 12), mus); }
+      else { if (i % 8 === 0 || i === 11 || (mode === 'boss' && i % 4 === 2)) { tone(105, t, 0.2, 0.42, 'sine', 40, mus); hiss(t, 0.04, 0.12, 300, 'lowpass', mus); } if (i % 8 === 4) hiss(t, 0.13, 0.13, 1500, 'bandpass', mus); if (i % 2 === 0) { hiss(t, 0.03, 0.035, 7000, 'highpass', mus); tone(hz(c[0] - 12 + (i % 8 === 6 ? 7 : 0)), t, step * 1.8, 0.13, 'sawtooth', hz(c[0] - 12), mus); } if (i === 0) for (const m of c) tone(hz(m), t, step * 15, 0.035, 'sawtooth', hz(m), mus, 0.3); if (n % 64 > 31 && i % 4 === 0) tone(hz(TUNE[(n >> 2) % 16]), t, 0.5, 0.055, 'triangle', hz(TUNE[(n >> 2) % 16]), mus); }
+      n++; next += step; }
+  }
+  return { init, set, play, mode: m => { if (m !== mode) { mode = m; n = 0; } } };
+})();
+
+</script>
+<script>
+// 畫面、操作和選單。規則在 sim.js，圖在 art.js。
+const VERSION = '0.1 試玩版', D = Data, { T, MID, C } = Sim, TAU = Math.PI * 2;
+const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const btn = (x, c, f, off) => { const b = el('button', c, x); b.type = 'button'; b.disabled = !!off; b.onclick = () => { Sound.init(); Sound.play('click'); f(); }; return b; }, img = k => { const i = el('img'); i.src = Art.url(k); i.alt = ''; i.draggable = false; return i; };
+const KEY = 'doomsurvivor', fresh = () => ({ crystal: 0, tech: {}, heroes: ['mage'], hero: 'mage', hard: 0, notes: [], best: 0, wins: 0, run: null, vol: { m: 0.5, s: 0.6 }, shake: true });
+let S = fresh(); try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {} const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+Sound.set(S.vol); $('ver').textContent = '末日生存者 v' + VERSION; document.title = '末日生存者 v' + VERSION;
+const cv = $('cv'), g = cv.getContext('2d'), dark = document.createElement('canvas'), dg = dark.getContext('2d');
+let G = null, mode = 'title', W = 0, H = 0, Z = 1, dpr = 1, cam = { x: MID, y: MID, s: 0 }, parts = [], nums = [], arcs = [], rings = [], tool = null, sel = null, drag = null, now = 0, night = 0, noteQ = 0;
+const keys = {}, ptr = { x: 0, y: 0, on: false }, touch = { id: null, x: 0, y: 0, dx: 0, dy: 0 }; let press = {};
+let lowRes = 0, slow = 0; // 電腦跑不動時自動降低解析度
+function size() { dpr = Math.min(lowRes ? 1 : 2, devicePixelRatio || 1) * (lowRes > 1 ? 0.7 : 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; Z = W < H ? Math.max(0.6, W / 640) : Math.max(0.62, Math.min(1.7, Math.max(W / 1350, H / 780))); dark.width = Math.ceil(W / 3); dark.height = Math.ceil(H / 3); } addEventListener('resize', size); size();
+
+// ---------- 選單 ----------
+function show(dim, ...e) { const s = $('screen'); s.className = dim ? 'dim' : ''; s.replaceChildren(...e); s.scrollTop = 0; s.querySelector('.go:enabled')?.focus({ preventScroll: true }); }
+const money = () => { const m = el('span', 'money'); m.append(img('crystal'), ` 源晶 ${S.crystal}`); return m; };
+function title() {
+  mode = 'title'; G = null; $('hud').hidden = true; tool = sel = null; Sound.mode('title'); const t = el('div'); t.id = 'title'; const n = el('nav'); let r = null; try { r = S.run && JSON.parse(S.run); } catch {}
+  if (r) { const b = btn('繼續這一局', 'go', () => { try { G = Sim.unpack(S.run); } catch { S.run = null; save(); title(); return; } begin(); }); b.append(el('small', '', `${D.HEROES[r.hero].name}，第 ${r.day} 天早上`)); n.append(b); }
+  n.append(btn('新的一局', r ? '' : 'go', heroes), btn(`永久科技（源晶 ${S.crystal}）`, '', tech), btn(`故事紀錄 ${S.notes.length} / ${D.NOTES.length}`, '', notes), btn('玩法說明', '', () => help(title)), btn('設定', '', () => settings(title)));
+  t.append(el('h1', '', '末日生存者'), el('p', '', '白天採集和蓋基地，晚上守住源能核心。撐過 10 天，打倒腐化鹿王。'), n); show(false, t);
+}
+function heroes() {
+  const s = el('div', 'sheet'), list = el('div', 'heroes'), top = el('div', 'row'), low = el('div', 'row'); top.append(el('h2', '', '選擇倖存者'), money()); if (!S.heroes.includes(S.hero)) S.hero = 'mage';
+  for (const k in D.HEROES) { const h = D.HEROES[k], own = S.heroes.includes(k), b = btn('', '', () => { if (!own) { if (S.crystal < h.cost) { heroes(); return; } S.crystal -= h.cost; S.heroes.push(k); } S.hero = k; save(); heroes(); }, !own && S.crystal < h.cost); b.setAttribute('aria-pressed', S.hero === k);
+    const c = el('canvas'), a = Art.hero(k, 0); c.width = 520; c.height = 380; const q = c.getContext('2d'), gr = q.createRadialGradient(260, 220, 10, 260, 220, 240); gr.addColorStop(0, h.c + '70'); gr.addColorStop(1, h.c + '00'); q.fillStyle = gr; q.fillRect(0, 0, 520, 380); q.drawImage(a.c, 260 - a.ox * 3.7, 5, a.w * 3.7, a.h * 3.7); if (!own) { q.globalCompositeOperation = 'source-atop'; q.fillStyle = '#0d0b14b0'; q.fillRect(0, 0, 520, 380); }
+    const w = el('p'); w.append(el('em', '', '武器 '), D.WEAPONS[h.weapon].name); const p = el('p'); p.append(el('em', '', '基地 '), h.perk); const x = el('p'); x.append(el('em', '', `${h.act} `), h.actText); b.append(c, el('b', '', h.name), w, p, x); if (!own) b.append(el('p', '', S.crystal < h.cost ? `要 ${h.cost} 源晶解鎖` : `按這裡用 ${h.cost} 源晶解鎖`)); list.append(b); }
+  for (const [i, x] of ['普通', '困難（源晶 1.6 倍）'].entries()) { const b = btn(x, S.hard === i ? 'go' : '', () => { S.hard = i; save(); heroes(); }); b.style.fontSize = '14px'; low.append(b); }
+  const go = btn('出發', 'go', () => { G = Sim.create({ hero: S.hero, tech: S.tech, hard: S.hard, seed: (Math.random() * 2 ** 31) | 0 }); S.run = null; save(); begin(true); }); go.style.marginLeft = 'auto'; low.append(go, btn('返回', '', title)); s.append(top, list, low); show(true, s);
+}
+function tech() {
+  const s = el('div', 'sheet'), top = el('div', 'row'), list = el('div', 'tech'); top.append(el('h2', '', '永久科技'), money());
+  for (const [k, [name, text, max, base, req]] of Object.entries(D.TECH)) { const lv = S.tech[k] || 0, cost = base * (lv + 1), lock = req && !S.tech[req], full = lv >= max, b = btn('', full ? 'max' : '', () => { S.crystal -= cost; S.tech[k] = lv + 1; save(); Sound.play('up'); tech(); }, lock || full || S.crystal < cost); b.append(el('b', '', name), el('span', 'pips', '◆'.repeat(lv) + '◇'.repeat(max - lv)), el('p', '', text), el('small', '', full ? '已升滿' : lock ? `先升級「${D.TECH[req][0]}」` : `${cost} 源晶`)); list.append(b); }
+  const low = el('div', 'row'); low.append(btn('返回', 'go', title)); s.append(top, el('p', 'dim', '每局結束都會得到源晶。撐得越久、打越多怪，拿到越多。下一局才會生效。'), list, low); show(true, s);
+}
+function notes() { const s = el('div', 'sheet'), l = el('div', 'notes'); D.NOTES.forEach(([a, b], i) => { const d = el('div'), on = S.notes.includes(i); d.append(el('b', '', on ? a : '還沒找到'), el('p', on ? '' : 'dim', on ? b : '探索地圖上的遺跡，可以找到災變前的紀錄。')); l.append(d); }); s.append(el('h2', '', '故事紀錄'), l, btn('返回', 'go', title)); show(true, s); }
+function help(back) {
+  const s = el('div', 'sheet'), t = el('table'); for (const [a, b] of [['移動', 'WASD 或方向鍵。手機在畫面左半邊滑動'], ['攻擊', '武器會自動攻擊'], ['採集', '站在樹、石頭、礦、果叢或水晶旁邊，會自動採'], ['衝刺', '空白鍵，衝刺時不會受傷'], ['主動技能', 'E，每個角色不同'], ['吃東西', 'F，用 5 份食物補 30 生命'], ['蓋東西', '數字鍵 1 到 0 選建築，再點地上的格子。牆可以按住拖曳。右鍵或 Esc 取消'], ['升級、修理、拆除', '點一下建築。R 一次修好全部'], ['核心', '點核心可以升級，範圍變大，也會解鎖新建築'], ['探索', '小地圖上的黃點是寶箱，藍點是遺跡，粉紅點是巢穴，紅點是祭壇'], ['武器進化', '武器 5 級以上，再加上對應的技能，升級時就會出現進化'], ['每天早上', '會吃掉食物並自動存檔。食物不夠，當天會變弱']]) { const r = el('tr'); r.append(el('td', '', a), el('td', '', b)); t.append(r); }
+  s.append(el('h2', '', '玩法說明'), t, btn('知道了', 'go', back)); show(true, s);
+}
+function settings(back) {
+  const s = el('div', 'sheet'); s.style.width = 'min(460px,100%)'; s.append(el('h2', '', '設定')); for (const [k, n] of [['m', '音樂'], ['s', '音效']]) { const l = el('label', '', n), i = el('input'); i.type = 'range'; i.min = 0; i.max = 1; i.step = 0.05; i.value = S.vol[k]; i.oninput = () => { S.vol[k] = +i.value; Sound.init(); Sound.set(S.vol); save(); }; l.append(i); s.append(l); }
+  const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = S.shake; c.onchange = () => { S.shake = c.checked; save(); }; l.append(c, '畫面震動'); s.append(l, btn('返回', 'go', back)); show(true, s);
+}
+function pause() { if (!G || G.over || (mode !== 'play' && mode !== 'pause')) return; mode = 'pause'; const s = el('div', 'sheet mid'), r = el('div', 'row'); s.style.width = 'min(460px,100%)'; r.append(btn('繼續', 'go', resume), btn('玩法說明', '', () => help(pause)), btn('設定', '', () => settings(pause)), btn('回主選單', '', title)); s.append(el('h2', '', '暫停'), el('p', 'dim', S.run ? `離開後可以從第 ${JSON.parse(S.run).day} 天早上繼續。` : '第 2 天早上才會第一次存檔，現在離開會從頭開始。'), r); show(true, s); }
+function resume() { mode = 'play'; show(false); $('screen').replaceChildren(); last = performance.now(); }
+function begin(first) { cam.x = G.p.x; cam.y = G.p.y; parts = []; nums = []; arcs = []; rings = []; night = 0; tool = sel = null; $('hud').hidden = false; hudInit(); resume(); big(`第 ${G.day} 天`, first ? '先砍樹、採石頭，天黑前蓋好箭塔和牆' : ''); }
+
+// ---------- 升級、祭壇、字條、結算 ----------
+function choose() {
+  const c = Sim.offer(G); if (!c) return; mode = 'pick'; const d = el('div', 'mid'), p = el('div', 'picks');
+  c.forEach((o, i) => { const w = o.type !== 'skill' ? D.WEAPONS[o.k] : null, s = w ? null : D.SKILLS[o.k], b = btn('', o.type === 'evo' ? 'evo' : '', () => { Sim.take(G, i); hudKit(); Sound.play(o.type === 'evo' ? 'evo' : 'up'); resume(); }); b.append(img(o.k), el('b', '', o.type === 'evo' ? w.evo : w ? w.name : s[0]), el('small', '', o.type === 'evo' ? '武器進化' : w ? (o.lv === 1 ? '新武器' : `武器 ${o.lv} 級`) : `${s[1]}技能 ${o.lv} / ${D.SKILL_MAX}`), el('p', '', o.type === 'evo' ? w.evoText : w ? (o.lv === 1 ? w.text : '傷害提高，部分等級會增加數量或範圍') : s[2]));
+    if (w && o.type === 'weapon') b.append(el('em', '', `進化需要：${D.SKILLS[w.link][0]}`)); else if (s) { const l = G.weapons.find(x => D.WEAPONS[x.k].link === o.k && !x.evo); if (l) b.append(el('em', '', `可以讓${D.WEAPONS[l.k].name}進化`)); } p.append(b); });
+  const r = el('div', 'row'); r.append(btn(`重抽（剩 ${G.rerolls} 次）`, '', () => { Sim.reroll(G); mode = 'play'; choose(); }, G.rerolls < 1)); d.append(el('h2', '', `等級 ${G.lv}，選一項能力`), p, r); show(true, d);
+}
+function altar() { mode = 'pick'; const s = el('div', 'sheet mid'), r = el('div', 'row'), f = i => () => { const w = Sim.pray(G, i); if (w) return say(w, true); G.altar = null; resume(); }; s.style.width = 'min(520px,100%)'; r.append(btn('獻血：最大生命 -15，傷害 +18%', '', f(0), G.st.hp < 50), btn('獻 8 源能：核心修復 35%，多選一次能力', '', f(1), G.res.energy < 8), btn('離開', 'go', f(2))); s.append(el('h2', '', '源能祭壇'), el('p', 'dim', '石頭裡的光像在呼吸。它在等你給它一點東西。每座祭壇只能用一次。'), r); show(true, s); }
+function read(i) { if (!S.notes.includes(i)) { S.notes.push(i); save(); } mode = 'pick'; const s = el('div', 'sheet'); s.style.width = 'min(520px,100%)'; s.append(el('h2', '', D.NOTES[i][0]), el('p', '', D.NOTES[i][1]), el('p', 'dim', '在遺跡找到 8 源能，還可以多選一次能力。'), btn('收好', 'go', resume)); show(true, s); }
+function finish() {
+  mode = 'end'; const c = Sim.crystals(G), win = G.over === 'win', s = el('div', 'sheet mid'), t = el('table'), r = el('div', 'row'); S.crystal += c; S.run = null; S.best = Math.max(S.best, G.day); if (win) S.wins++; save(); s.style.width = 'min(520px,100%)'; $('panel').hidden = $('tip').hidden = true;
+  const total = Object.entries(G.stat.dmg).reduce((n, [, v]) => n + v, 0) || 1, nm = { fire: '火焰', thunder: '雷電', blade: '旋刃', pierce: '弩箭', poison: '毒霧', summon: '召喚物', tower: '砲塔', spike: '尖刺' }, best = Object.entries(G.stat.dmg).sort((a, b) => b[1] - a[1]).filter(x => nm[x[0]]).slice(0, 3).map(([k, v]) => `${nm[k]} ${Math.round(v / total * 100)}%`).join('、');
+  for (const [a, b] of [['撐到', `第 ${G.day} 天`], ['等級', G.lv], ['打倒怪物', `${G.stat.kills} 隻`], ['蓋了', `${G.stat.built} 座建築`], ['主要傷害', best || '無'], ['得到源晶', `+${c}`]]) { const q = el('tr'); q.append(el('td', '', a), el('td', '', String(b))); t.append(q); }
+  r.append(btn('再玩一局', 'go', heroes), btn('升級永久科技', '', tech), btn('回主選單', '', title)); s.append(el('h2', '', win ? '天亮了' : '核心熄滅了'), el('p', '', win ? '鹿王倒下時，黑霧散開了一點。森林深處，礦坑的方向亮起了新的光。' : '你帶著源晶逃進黑霧。下一次，你會準備得更好。'), t, r); setTimeout(() => { if (mode === 'end') show(true, s); }, win ? 1800 : 1200);
+}
+
+// ---------- 遊戲中的資訊 ----------
+const BK = Object.keys(D.BUILD);
+function costEl(c) { const s = el('span', 'cost'); for (const k in c) { const x = el('span', G.res[k] < c[k] ? 'lack' : ''); x.append(img(k), String(c[k])); s.append(x); } return s; }
+let resE = {}, actE = {};
+function hudInit() {
+  const f = $('face').getContext('2d'), a = Art.hero(G.hero, 0); f.clearRect(0, 0, 112, 112); f.drawImage(a.c, 56 - a.ox * 3.1, -62, a.w * 3.1, a.h * 3.1); $('res').replaceChildren(...Object.keys(D.RES).map(k => { const s = el('span'); s.title = D.RES[k]; const b = el('b'); s.append(img(k), b); resE[k] = b; return s; }));
+  $('bar').replaceChildren(...BK.map((k, i) => { const b = btn('', '', () => pickTool(k)); b.append(el('kbd', '', String((i + 1) % 10)), img('b-' + k), el('b', '', D.BUILD[k].name)); b.dataset.k = k; b.onmouseenter = () => tip(k); b.onmouseleave = () => tip(tool); return b; }));
+  $('acts').replaceChildren(...[['act', D.HEROES[G.hero].act, 'E', G.hero], ['dash', '衝刺', '空白', 'dash'], ['eat', '吃東西', 'F', 'eat'], ['fix', '全部修理', 'R', 'fix']].map(([k, n, key, ic]) => { const b = btn('', '', () => act(k)); b.title = `${n}（${key}）`; const c = el('i'); b.append(img(ic), el('b', '', n), c); actE[k] = [b, c]; return b; })); hudKit(); tip(null); $('panel').hidden = true;
+}
+function hudKit() { $('kit').replaceChildren(...G.weapons.map(w => { const s = el('span', w.evo ? 'evo' : ''); s.title = w.evo ? D.WEAPONS[w.k].evo : D.WEAPONS[w.k].name; s.append(img(w.k), el('em', '', w.evo ? '★' : w.lv)); return s; }), ...Object.entries(G.skills).map(([k, v]) => { const s = el('span'); s.title = D.SKILLS[k][0] + '：' + D.SKILLS[k][2]; s.append(img(k), el('em', '', v)); return s; })); }
+const setT = (id, v) => { const e = typeof id === 'string' ? $(id) : id; if (e.textContent !== v) e.textContent = v; }, fill = (id, v) => { $(id).style.transform = `scaleX(${Math.max(0, Math.min(1, v))})`; };
+let hudT = 0;
+function hud(dt) {
+  if ((hudT -= dt) > 0) return; hudT = 0.1; const p = G.p, c = Sim.core(G), sec = Math.max(0, Math.ceil(G.clock)), boss = G.foes.find(e => e.k === 'boss'); fill('hpI', p.hp / G.st.hp); setT('hpT', p.dead ? `${Math.ceil(p.dead)} 秒後復活` : `${Math.ceil(p.hp)} / ${Math.round(G.st.hp)}`); fill('xpI', G.xp / G.need); setT('xpT', `等級 ${G.lv}`); fill('coreI', c.hp / c.mhp); setT('coreT', `核心 ${Math.ceil(c.hp)} / ${Math.round(c.mhp)}`);
+  setT('dayT', `第 ${G.day} ${G.night ? '夜' : '天'}`); setT('dayS', G.night ? (G.day === D.DAYS ? '打倒腐化鹿王' : `離天亮 ${sec} 秒，怪物剩 ${G.foes.length + G.spawn.left}`) : `離天黑 ${sec} 秒，今晚從${G.dirs.map(i => Sim.DIRN[i]).join('、')}邊來`); $('early').hidden = G.night;
+  for (const k in resE) setT(resE[k], String(Math.floor(G.res[k]))); for (const b of $('bar').children) { const k = b.dataset.k, lock = c.lv < D.BUILD[k].core; b.className = (k === tool ? 'on ' : '') + (lock ? 'lock' : Sim.afford(G, Sim.cost0(G, k)) ? '' : 'poor'); }
+  const cd = (k, v, off) => { actE[k][1].style.transform = `scaleY(${Math.max(0, Math.min(1, v))})`; actE[k][0].classList.toggle('off', !!off); }; cd('act', p.cd / (D.HEROES[G.hero].cd / G.st.rate)); cd('dash', p.dashCd / 2.4); cd('eat', 0, G.res.food < 5 || p.hp >= G.st.hp); cd('fix', 0, !G.blds.some(b => b.hp < b.mhp - 1));
+  $('boss').hidden = !boss; if (boss) fill('bossI', boss.hp / boss.mhp); minimap(); if (sel) { if (!G.blds.includes(sel)) closePanel(); else { const k = panelKey(); if (k !== sel._k) panel(); placePanel(); } } if (tool) tip(tool);
+}
+let tipK = '';
+function tip(k) { const t = $('tip'), b = k && D.BUILD[k]; if (!b) { t.hidden = true; tipK = ''; return; } const key = k + JSON.stringify(G.res) + G.blds.length; if (key === tipK) return; tipK = key; t.hidden = false; const lock = Sim.core(G).lv < b.core; t.replaceChildren(el('b', '', b.name + '　'), costEl(Sim.cost0(G, k)), el('div', 'dim', lock ? `核心升到 ${b.core} 級才能蓋` : b.text)); }
+function minimap() {
+  const m = $('map').getContext('2d'), k = 340 / Sim.SIZE; m.fillStyle = '#2b352f'; m.fillRect(0, 0, 340, 340); for (const n of G.nodes) { m.fillStyle = { tree: '#4a6a48', rock: '#7a8290', iron: '#d08050', bush: '#c04a50', crystal: '#4cc8f0' }[n.k]; m.fillRect(n.x * k - 1.5, n.y * k - 1.5, 3, 3); }
+  const q = 340 / 21; m.fillStyle = '#0d0b14'; for (let i = 0; i < 441; i++) if (!G.seen[i] && Math.hypot(i % 21 - 10, (i / 21 | 0) - 10) > 2.6) m.fillRect((i % 21) * q - 0.5, (i / 21 | 0) * q - 0.5, q + 1, q + 1);
+  for (const o of G.pois) if (o.state < 2 && G.seen[(o.y / T / 4 | 0) * 21 + (o.x / T / 4 | 0)]) { m.fillStyle = { chest: '#ffd25a', ruin: '#7ae8ff', nest: '#ff6ab0', altar: '#ff4a3a' }[o.k]; m.beginPath(); m.arc(o.x * k, o.y * k, 5.5, 0, TAU); m.fill(); }
+  const r = (Sim.reach(G) + 0.5) * T * k; m.strokeStyle = '#58d4f5aa'; m.lineWidth = 1.5; m.strokeRect(MID * k - r, MID * k - r, r * 2, r * 2); m.fillStyle = '#58d4f5'; m.fillRect(MID * k - 6, MID * k - 6, 12, 12); m.fillStyle = '#ff5a4a'; for (const e of G.foes) if (G.night || Math.hypot(e.x - G.p.x, e.y - G.p.y) < 600) { const z = e.k === 'boss' ? 12 : 4; m.fillRect(e.x * k - z / 2, e.y * k - z / 2, z, z); }
+  if (!G.night) for (const d of G.dirs) { const a = d * TAU / 4, x = MID * k + Math.cos(a) * 156, y = MID * k + Math.sin(a) * 156; m.save(); m.translate(x, y); m.rotate(a + Math.PI); m.beginPath(); m.moveTo(12, 0); m.lineTo(-7, -9); m.lineTo(-7, 9); m.fill(); m.restore(); } m.fillStyle = '#fff'; m.beginPath(); m.arc(G.p.x * k, G.p.y * k, 5, 0, TAU); m.fill(); m.lineWidth = 2; m.strokeStyle = '#000'; m.stroke();
+}
+function say(t, bad) { const b = $('say'); if ([...b.children].some(p => p.textContent === t)) return; const p = el('p', bad ? 'bad' : '', t); b.append(p); if (b.children.length > 3) b.firstChild.remove(); setTimeout(() => p.remove(), 3400); if (bad) Sound.play('no'); }
+let bigT; function big(a, b) { const e = $('big'); e.children[0].textContent = a; e.children[1].textContent = b || ''; e.classList.add('on'); clearTimeout(bigT); bigT = setTimeout(() => e.classList.remove('on'), 2900); }
+function pickTool(k) { if (mode !== 'play') return; closePanel(); if (tool === k) tool = null; else if (Sim.core(G).lv < D.BUILD[k].core) { say(`核心升到 ${D.BUILD[k].core} 級才能蓋${D.BUILD[k].name}`, true); return; } else tool = k; tipK = ''; tip(tool); hudT = 0; }
+function act(k) { if (mode !== 'play') return; if (k === 'act' || k === 'dash') press[k] = true; if (k === 'eat' && !Sim.eat(G)) say(G.res.food < 5 ? '食物不夠' : '生命是滿的', true); if (k === 'fix') { const n = Sim.repairAll(G); say(n ? `修好 ${n} 座建築` : G.blds.some(b => b.hp < b.mhp - 1) ? '材料不夠修理' : '建築都很完整', !n); } }
+
+// 點建築出現的面板
+const panelKey = () => `${sel.lv}|${Math.round(sel.hp / sel.mhp * 20)}|${JSON.stringify(G.res)}`;
+function panel() {
+  const b = sel, e = $('panel'), core = b.k === 'core', B = core ? null : D.BUILD[b.k], L = core ? null : B.lv[b.lv - 1], u = Sim.upInfo(G, b), rc = Sim.repairCost(b), stat = []; b._k = panelKey(); stat.push(`生命 ${Math.ceil(b.hp)} / ${Math.round(b.mhp)}`); if (core) stat.push(`建造範圍 ${Sim.reach(G)} 格`); else { if (L.dmg) stat.push(`傷害 ${Math.round(L.dmg * G.st.tdmg * (b.k === 'fire' ? G.st.tfire : 1))}`); if (L.range) stat.push(`範圍 ${L.range}`); if (L.every) stat.push(`每 ${(L.every / G.st.make).toFixed(1)} 秒產生 1 份${D.RES[B.make]}`); }
+  e.replaceChildren(el('h3', '', core ? `源能核心 ${b.lv} 級` : L.name), el('p', '', stat.join('，')));
+  if (u) { const x = btn('', '', () => { const w = Sim.upgrade(G, b); w ? say(w, true) : Sound.play('up'); if (sel) panel(); }, !!u.why || !Sim.afford(G, u.cost)); x.append(el('span', '', `升級：${u.name}`), costEl(u.cost)); e.append(x); if (u.why) e.append(el('p', '', u.why)); if (core && !u.why) { const n = BK.filter(k => D.BUILD[k].core === b.lv + 1).map(k => D.BUILD[k].name); e.append(el('p', '', n.length ? `解鎖：${n.join('、')}` : '建築可以升到更高級，範圍也變大')); } } else e.append(el('p', '', '已經是最高級'));
+  if (b.hp < b.mhp - 1) { const x = btn('', '', () => { const w = Sim.repair(G, b); if (w) say(w, true); if (sel) panel(); }, !Sim.afford(G, rc)); x.append('修理', costEl(rc)); e.append(x); } if (!core) e.append(btn('拆除，退回部分材料', '', () => { Sim.remove(G, b); closePanel(); })); e.hidden = false; placePanel();
+}
+function placePanel() { const e = $('panel'), x = (sel.x - cam.x) * Z + W / 2, y = (sel.y - cam.y) * Z + H / 2; e.style.left = Math.max(8, Math.min(W - 246, x + 42 * Z)) + 'px'; e.style.top = Math.max(8, Math.min(H - e.offsetHeight - 90, y - 90)) + 'px'; }
+function closePanel() { sel = null; $('panel').hidden = true; }
+
+// ---------- 操作 ----------
+const world = (x, y) => [(x - W / 2) / Z + cam.x, (y - H / 2) / Z + cam.y];
+function place(x, y, quiet) { const [a, b] = world(x, y), tx = Math.floor(a / T), ty = Math.floor(b / T), w = tx < 0 || ty < 0 || tx >= Sim.N || ty >= Sim.N ? '超出核心範圍' : Sim.build(G, tool, tx, ty); if (w && !quiet) say(w, true); return !w; }
+cv.addEventListener('pointerdown', e => {
+  Sound.init(); if (mode !== 'play') return; ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; if (e.button === 2) { tool = null; tip(null); closePanel(); return; }
+  if (tool) { place(e.clientX, e.clientY); drag = e.pointerId; return; }
+  const [x, y] = world(e.clientX, e.clientY), b = Sim.bAt(G, x, y) || Sim.bAt(G, x, y + 26); if (b) { sel = b; panel(); return; } closePanel();
+  if (e.pointerType !== 'mouse' && touch.id === null) { touch.id = e.pointerId; touch.x = e.clientX; touch.y = e.clientY; touch.dx = touch.dy = 0; const s = $('stick'); s.hidden = false; s.style.left = touch.x + 'px'; s.style.top = touch.y + 'px'; s.firstElementChild.style.transform = ''; }
+});
+addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; if (e.pointerType === 'mouse') ptr.on = true; if (drag === e.pointerId && tool && mode === 'play') place(e.clientX, e.clientY, true); if (touch.id === e.pointerId) { const x = e.clientX - touch.x, y = e.clientY - touch.y, l = Math.hypot(x, y) || 1, m = Math.min(l, 48); touch.dx = x / l * m / 48; touch.dy = y / l * m / 48; $('stick').firstElementChild.style.transform = `translate(${touch.dx * 48}px,${touch.dy * 48}px)`; } });
+const up = e => { if (drag === e.pointerId) drag = null; if (touch.id === e.pointerId) { touch.id = null; touch.dx = touch.dy = 0; $('stick').hidden = true; } }; addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => {
+  Sound.init(); const c = e.code; if (mode === 'pick' && /^(Digit|Numpad)[123]$/.test(c)) { $('screen').querySelectorAll('.picks button')[+c.slice(-1) - 1]?.click(); return; } if (c === 'Escape' || c === 'KeyP') { if (mode === 'pause') resume(); else if (tool || sel) { tool = null; tip(null); closePanel(); } else pause(); return; } if (mode !== 'play') return;
+  if (/^(Arrow|Space)/.test(c)) e.preventDefault(); if (e.repeat) return; keys[c] = true; if (/^Digit\d$/.test(c)) pickTool(BK[(+c[5] + 9) % 10]); if (c === 'Space') act('dash'); if (c === 'KeyE') act('act'); if (c === 'KeyF') act('eat'); if (c === 'KeyR') act('fix'); if (c === 'KeyN') early();
+}); addEventListener('keyup', e => { keys[e.code] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; }); document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') pause(); });
+function early() { if (mode === 'play' && !G.night) G.clock = Math.min(G.clock, 0.05); } $('early').onclick = () => { early(); $('early').blur(); }; $('pauseB').onclick = pause;
+$('hud').addEventListener('click', e => { if (e.target.closest('button')) document.activeElement?.blur(); });
+function input() { const k = (...a) => a.some(c => keys[c]) ? 1 : 0, I = { x: k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft') + touch.dx, y: k('KeyS', 'ArrowDown') - k('KeyW', 'ArrowUp') + touch.dy, ...press }; press = {}; return I; }
+
+// ---------- 特效 ----------
+const R = (a, b) => a + Math.random() * (b - a);
+function puff(x, y, n, c, o = {}) { for (let i = 0; i < n && parts.length < 520; i++) { const a = R(0, TAU), v = R(0.3, 1) * (o.v || 90); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (o.up || 0), t: 0, l: R(0.6, 1) * (o.l || 0.5), r: R(0.6, 1.3) * (o.r || 4), c: Array.isArray(c) ? c[i % c.length] : c, g: o.g || 0, add: o.add }); } }
+const FOEC = { slime: ['#a05fd0', '#5a2a86'], wolf: ['#6e5c74', '#8a2030'], beetle: ['#5c8a78', '#c8923a'], spore: ['#e0603c', '#ffe6b0'], bat: ['#6d4a86', '#3b2850'], bomber: ['#d8e86a', '#74902c'], eater: ['#8a3a56', '#ff3a6a'], treant: ['#7a5c40', '#567034'], boss: ['#c07aff', '#e4dcc6'] };
+const quake = n => { if (S.shake) cam.s = Math.max(cam.s, n); };
+function effects() {
+  for (const f of G.fx) { switch (f.k) {
+    case 'dmg': if (nums.length < 70) nums.push({ x: f.x + R(-8, 8), y: f.y, t: 0, s: String(Math.max(1, Math.round(f.n))), c: f.c ? '#ffd84a' : { fire: '#ffb27a', thunder: '#b8d0ff', poison: '#c0f07a', summon: '#9affd0' }[f.type] || '#fff', b: f.c }); Sound.play('dmg'); break;
+    case 'die': puff(f.x, f.y - f.r * 0.6, 8 + f.r / 3, FOEC[f.foe], { v: 60 + f.r * 4, r: 3 + f.r / 8, g: 160 }); Sound.play('die'); if (f.r > 25) quake(7); break;
+    case 'boom': rings.push({ x: f.x, y: f.y, r: f.r, t: 0, l: 0.32, c: f.c }); puff(f.x, f.y, 9, [f.c, '#fff2c8', '#5a4038'], { v: f.r * 2.4, r: 5, l: 0.45, add: 1 }); Sound.play('boom'); if (f.r > 80) quake(4); break;
+    case 'arc': arcs.push({ pts: f.pts, t: 0 }); for (const p of f.pts.slice(1)) puff(p[0], p[1] - 10, 2, '#cfe0ff', { v: 70, r: 2.4, l: 0.25, add: 1 }); Sound.play('arc'); break;
+    case 'chop': if (!f.soft) puff(f.x, f.y - 14, 5, { wood: ['#b98350', '#6b4a2c'], stone: ['#a8b0bc', '#6a7282'], iron: ['#f0a070', '#6a7282'], food: ['#5a8a3c', '#d8303c'], energy: ['#aef6ff', '#3cb0e8'] }[f.res], { v: 80, r: 2.6, g: 260, up: 60 }); if (!f.quiet) { nums.push({ x: f.x, y: f.y - 30, t: 0, s: `+${f.n}`, c: '#fff', ic: f.res }); Sound.play('chop'); } break;
+    case 'fell': puff(f.x, f.y - 26, 16, f.node === 'tree' ? ['#4d6b3c', '#6b4a2c', '#2a4030'] : ['#8a92a0', '#5a6272'], { v: 120, r: 5, g: 200, l: 0.7 }); break;
+    case 'build': puff(f.x, f.y + 14, 10, ['#b8b0a0', '#8a8478'], { v: 80, r: 5, l: 0.5 }); Sound.play('build'); break;
+    case 'up': rings.push({ x: f.x, y: f.y, r: f.big ? 190 : 60, t: 0, l: 0.7, c: '#58d4f5' }); puff(f.x, f.y, 18, ['#aef6ff', '#58d4f5'], { v: 90, up: 70, r: 3, l: 0.8, add: 1 }); Sound.play('up'); break;
+    case 'break': puff(f.x, f.y, 20, ['#8a8478', '#5a5048', '#b98350'], { v: 150, r: 6, g: 260, l: 0.7, up: 60 }); Sound.play('break'); quake(5); break;
+    case 'level': rings.push({ x: f.x, y: f.y, r: 110, t: 0, l: 0.6, c: '#ffe08a' }); Sound.play('level'); break; case 'evo': rings.push({ x: f.x, y: f.y, r: 260, t: 0, l: 0.9, c: '#ffd25a' }); puff(f.x, f.y, 40, ['#ffe9a8', '#ffb83c'], { v: 260, r: 4, l: 0.9, add: 1 }); break;
+    case 'act': { const c = D.HEROES[f.hero].c; rings.push({ x: f.x, y: f.y, r: 240, t: 0, l: 0.6, c }, { x: f.x, y: f.y, r: 170, t: 0, l: 0.45, c: '#fff' }); puff(f.x, f.y, 46, [c, '#fff2c8'], { v: 380, r: 6, l: 0.6, add: 1 }); Sound.play('act'); quake(8); break; }
+    case 'hurt': puff(f.x, f.y - 24, 8, ['#ff5a4a', '#a01c2c'], { v: 120, r: 3, g: 200 }); Sound.play('hurt'); quake(6); break; case 'down': puff(f.x, f.y - 20, 30, ['#58d4f5', '#fff'], { v: 160, r: 4, l: 1, add: 1 }); Sound.play('down'); say('你倒下了，核心正在讓你復活', true); break;
+    case 'dash': puff(f.x, f.y, 10, '#cfe8ff', { v: 60, r: 5, l: 0.35, add: 1 }); Sound.play('dash'); break; case 'shield': rings.push({ x: f.x, y: f.y - 24, r: 50, t: 0, l: 0.4, c: '#58d4f5' }); Sound.play('shield'); break; case 'heal': puff(f.x, f.y - 24, 12, '#8fdc86', { v: 40, up: 60, r: 3, l: 0.8, add: 1 }); Sound.play('heal'); break;
+    case 'root': rings.push({ x: f.x, y: f.y, r: f.r, t: 0, l: 0.35, c: '#c07aff' }); parts.push({ x: f.x, y: f.y, vx: 0, vy: 0, t: 0, l: 0.6, r: f.r, root: 1 }); Sound.play('root'); break; case 'chest': puff(f.x, f.y - 20, 26, ['#ffe08a', '#fff'], { v: 150, up: 90, r: 3, l: 0.9, g: 160, add: 1 }); Sound.play('chest'); break; case 'raise': puff(f.x, f.y, 10, ['#3dffa8', '#1a6a50'], { v: 50, up: 60, r: 4, l: 0.6, add: 1 }); Sound.play('raise'); break;
+    case 'roar': Sound.play('roar'); quake(12); rings.push({ x: f.x, y: f.y, r: 320, t: 0, l: 0.9, c: '#c07aff' }); if (f.text) big(f.text); break; case 'note': say(f.text); break; case 'phase': big(f.text, f.sub); Sound.play('phase'); break; case 'eat': puff(f.x, f.y, 8, '#ff3a6a', { v: 60, r: 3 }); break; case 'pop': puff(f.x, f.y, 4, '#b6ff4a', { v: 50, r: 3, l: 0.3 }); break;
+    case 'xp': case 'win': case 'lose': Sound.play(f.k); if (f.k === 'win') quake(16); break; } }
+  G.fx.length = 0;
+}
+
+// ---------- 畫面 ----------
+const draw = (s, x, y, f = 1, z = 1, a = 0, sy = 1) => { g.save(); g.translate(x, y); if (a) g.rotate(a); g.scale(f * z, z * sy); g.drawImage(s.c, -s.ox, -s.oy, s.w, s.h); g.restore(); };
+const shade = (x, y, r) => { g.fillStyle = 'rgba(4,2,12,.38)'; g.beginPath(); g.ellipse(x, y, r, r * 0.4, 0, 0, TAU); g.fill(); };
+const gl = (x, y, r, c, a = 1) => { g.globalAlpha = a; g.drawImage(Art.light(c).c, x - r, y - r, r * 2, r * 2); };
+const lights = [];
+function paint(dt, scene) {
+  const p = scene.p; night += ((scene.night ? 1 : Math.max(0, 1 - scene.clock / 12) * 0.6) - night) * Math.min(1, dt * 1.2); const t = now;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingQuality = lowRes ? "low" : "medium"; const sx = cam.s ? R(-cam.s, cam.s) : 0, sy = cam.s ? R(-cam.s, cam.s) : 0; g.translate(W / 2 + sx, H / 2 + sy); g.scale(Z, Z); g.translate(-cam.x, -cam.y); const vw = W / Z / 2 + 90, vh = H / Z / 2 + 170, on = (o, m = 0) => Math.abs(o.x - cam.x) < vw + m && Math.abs(o.y - cam.y) < vh + m;
+  const gd = Art.ground().c, gs = 1024; for (let y = Math.floor((cam.y - vh) / gs); y * gs < cam.y + vh; y++) for (let x = Math.floor((cam.x - vw) / gs); x * gs < cam.x + vw; x++) g.drawImage(gd, x * gs, y * gs, gs + 1, gs + 1);
+  if (Math.abs(cam.x) < vw || Math.abs(cam.x - Sim.SIZE) < vw || Math.abs(cam.y) < vh || Math.abs(cam.y - Sim.SIZE) < vh) { g.fillStyle = '#0a0812e8'; g.fillRect(cam.x - vw, cam.y - vh, vw * 2, vh - cam.y); g.fillRect(cam.x - vw, Sim.SIZE, vw * 2, 2000); g.fillRect(cam.x - vw, 0, vw - cam.x, Sim.SIZE); g.fillRect(Sim.SIZE, 0, 2000, Sim.SIZE); }
+  g.drawImage(Art.plaza().c, MID - 360, MID - 345); lights.length = 0; const L = (x, y, r, c, a) => { if (Math.abs(x - cam.x) < vw + r && Math.abs(y - cam.y) < vh + r) lights.push([x, y, r, c, a]); };
+  if (tool) { const r = (Sim.reach(scene) + 0.5) * T; g.strokeStyle = '#58d4f566'; g.lineWidth = 1; g.beginPath(); for (let i = -r; i <= r + 1; i += T) { g.moveTo(MID + i, MID - r); g.lineTo(MID + i, MID + r); g.moveTo(MID - r, MID + i); g.lineTo(MID + r, MID + i); } g.globalAlpha = 0.45; g.stroke(); g.globalAlpha = 1; g.lineWidth = 2; g.strokeStyle = '#58d4f5'; g.strokeRect(MID - r, MID - r, r * 2, r * 2); }
+  for (const o of scene.pools) { if (!on(o, 60)) continue; g.globalAlpha = Math.min(1, o.t) * 0.55; for (let i = 0; i < 4; i++) { const a = t * 0.7 + i * TAU / 4; g.drawImage(Art.light(i % 2 ? '#7ac83c' : '#3c8a3c').c, o.x + Math.cos(a) * o.r * 0.3 - o.r * 0.85, o.y + Math.sin(a) * o.r * 0.22 - o.r * 0.75, o.r * 1.7, o.r * 1.5); } g.globalAlpha = 1; if (Math.random() < 0.2) puff(o.x + R(-o.r, o.r) * 0.6, o.y + R(-o.r, o.r) * 0.5, 1, '#b8f06a', { v: 8, up: 26, r: 3, l: 0.8 }); L(o.x, o.y, o.r * 1.3, '#7ac83c', 0.35); }
+  for (const z of scene.zones) { const q = 1 - z.t / z.T; g.beginPath(); g.ellipse(z.x, z.y, z.r, z.r * 0.8, 0, 0, TAU); g.fillStyle = z.meteor ? 'rgba(255,120,40,.16)' : 'rgba(255,50,70,.22)'; g.fill(); if (!z.meteor) { g.strokeStyle = '#ff5a5a'; g.lineWidth = 2; g.stroke(); g.beginPath(); g.ellipse(z.x, z.y, z.r * q, z.r * 0.8 * q, 0, 0, TAU); g.fill(); } }
+  const boss = scene.foes.find(e => e.k === 'boss'); if (boss && boss.st === 'aim') { g.save(); g.translate(boss.x, boss.y - 10); g.rotate(Math.atan2(boss.cy, boss.cx)); g.fillStyle = `rgba(255,60,60,${0.2 + 0.12 * Math.sin(t * 24)})`; g.fillRect(0, -46, 650, 92); g.strokeStyle = '#ff6a5a'; g.lineWidth = 2; g.strokeRect(0, -46, 650, 92); g.restore(); }
+  const list = [];
+  for (const b of scene.blds) if (on(b, 120)) { if (b.k !== 'core' && D.BUILD[b.k].flat) drawB(b, t, L); else list.push([b.y + 20, () => drawB(b, t, L)]); }
+  for (const n of scene.nodes) if (on(n)) list.push([n.y, () => { const s = Art.node(n.k, n.v), w = n.k === 'tree' ? Math.sin(t * 0.9 + n.x) * 0.012 : 0; shade(n.x, n.y, n.k === 'tree' ? 26 : 20); if (n.k === 'tree' && scene.p && Math.abs(p.x - n.x) < 34 && p.y < n.y && p.y > n.y - 105) g.globalAlpha = 0.45; draw(s, n.x + (n.hit > 0 ? R(-2, 2) : 0), n.y, n.v % 2 ? -1 : 1, n.s, w); g.globalAlpha = 1; if (n.hit > 0) n.hit -= dt; if (n.k === 'crystal') L(n.x, n.y - 20, 90, '#2cc8ff', 0.5); }]);
+  for (const o of scene.pois) if (on(o, 60)) list.push([o.y, () => { draw(Art.poi(o.k, o.state >= 2 || (o.k === 'nest' && o.state)), o.x, o.y); if (o.state < 2) L(o.x, o.y - 20, 130, { chest: '#ffb83c', ruin: '#6ae0ff', nest: '#ff4a8a', altar: '#ff3a3a' }[o.k], 0.6); if (o.t > 0 && o.state < 2) { const n = o.k === 'chest' ? 0.5 : o.k === 'altar' ? 1 : 2.5; g.strokeStyle = '#ffe08a'; g.lineWidth = 5; g.beginPath(); g.arc(p.x, p.y - 84, 12, -TAU / 4, -TAU / 4 + TAU * o.t / n); g.stroke(); } }]);
+  for (const o of scene.totems) list.push([o.y, () => { shade(o.x, o.y, 16); draw(Art.totem(), o.x, o.y, 1, Math.min(1, o.t * 3)); L(o.x, o.y - 40, 120, '#3dffa8', 0.6); }]);
+  for (const a of scene.allies) list.push([a.y, () => { shade(a.x, a.y, a.k === 'golem' ? 28 : 11); draw(Art.foe(a.k, Math.floor(a.w) % 4), a.x + (a.hitT > 0 ? a.face * 6 : 0), a.y, a.face, Math.min(1, a.t)); }]);
+  for (const e of scene.foes) if (on(e, 60)) list.push([e.y, () => {
+    const s = Art.foe(e.k, Math.floor(e.wob * (e.k === 'boss' ? (e.st === 'dash' ? 3 : 1) : e.sp / 60)) % 4), fly = D.FOES[e.k].fly ? 22 + Math.sin(e.wob) * 4 : 0, z = e.k === 'eater' ? e.r / 19 : 1, f = (e.face || 1) * 1, x = e.x + (e.lunge > 0 ? e.vx * 7 : 0), y = e.y + e.r * 0.5; shade(e.x, y, e.r * 1.1); draw(s, x, y - fly, f, z, e.stun > 0 ? Math.sin(t * 20) * 0.05 : 0);
+    if (e.hit > 0) { g.globalAlpha = e.k === 'boss' ? 0.22 : Math.min(0.75, e.hit * 7); g.save(); g.translate(x, y - fly); g.scale(f * z, z); g.drawImage(s.white, -s.ox, -s.oy, s.w, s.h); g.restore(); g.globalAlpha = 1; } if (e.burnT > 0) { if (Math.random() < 0.25) puff(e.x + R(-e.r, e.r), e.y - R(0, e.r), 1, ['#ff8a2c', '#ffd25a'], { v: 10, up: 50, r: 4, l: 0.4, add: 1 }); L(e.x, e.y, 60, '#ff7a2c', 0.4); }
+    if (e.stun > 0) for (let i = 0; i < 4; i++) { const a = t * 5 + i * TAU / 4; g.fillStyle = '#ffe08a'; g.beginPath(); g.arc(e.x + Math.cos(a) * 34, e.y - 190 + Math.sin(a) * 10, 5, 0, TAU); g.fill(); } if ((e.k === 'treant' || e.k === 'eater') && e.hp < e.mhp) hpBar(e.x, y - s.oy * z - 4, 50, e.hp / e.mhp, '#ff6a5a'); if (e.k === 'boss') L(e.x, e.y - 90, 260, '#8a3aff', 0.6); }]);
+  if (p && !p.dead) list.push([p.y, () => { shade(p.x, p.y, 17); const m = p.move > 0.1, s = Art.hero(scene.hero, m ? Math.floor(t * 9) % 4 : 0); if (p.inv > 0.3 && Math.floor(t * 20) % 2) g.globalAlpha = 0.5; draw(s, p.x, p.y, p.face, 1, (p.swing > 0 ? p.face * 0.14 : 0) + (p.dash > 0 ? p.face * 0.22 : 0), m ? 1 : 1 + Math.sin(t * 2.4) * 0.012); g.globalAlpha = 1; if (p.dash > 0) puff(p.x, p.y - 24, 1, D.HEROES[scene.hero].c, { v: 10, r: 8, l: 0.3, add: 1 }); L(p.x, p.y - 20, 230, '#ffe2b0', 0.5); if (p.shield) { g.strokeStyle = '#7ae8ffaa'; g.lineWidth = 2; g.beginPath(); g.ellipse(p.x, p.y - 30, 27, 40, 0, 0, TAU); g.stroke(); } }]);
+  list.sort((a, b) => a[0] - b[0]); for (const q of list) q[1]();
+  // 旋刃
+  if (p && !p.dead) for (const w of scene.weapons) if (w.k === 'blade' && w.rings) w.rings.forEach((r, j) => { for (let i = 0; i < w.n; i++) { const a = w.a * (j ? -1 : 1) + i * TAU / w.n, x = p.x + Math.cos(a) * r, y = p.y - 10 + Math.sin(a) * r; g.save(); g.translate(x, y); g.rotate(t * 16 * (j ? -1 : 1)); const s = Art.icon('blade'), z = w.evo ? 46 : 36; g.drawImage(s.c, -z / 2, -z / 2, z, z); g.restore(); L(x, y, 50, w.evo ? '#ff3a4a' : '#a8c8ff', 0.5); } g.globalAlpha = 0.25; g.strokeStyle = w.evo ? '#ff5a5a' : '#c8dcff'; g.lineWidth = 5; for (let i = 0; i < w.n; i++) { const a = w.a * (j ? -1 : 1) + i * TAU / w.n; g.beginPath(); j ? g.arc(p.x, p.y - 10, r, a + 0.15, a + 0.5) : g.arc(p.x, p.y - 10, r, a - 0.5, a - 0.15); g.stroke(); } g.globalAlpha = 1; });
+  for (const o of scene.gems) if (on(o)) { const y = o.y + Math.sin(t * 4 + o.x) * 2; if (o.k === 'xp') { const z = o.n > 15 ? 9 : o.n > 4 ? 7 : 5; g.fillStyle = o.n > 15 ? '#ff9ae8' : o.n > 4 ? '#8affb0' : '#6adcff'; g.beginPath(); g.moveTo(o.x, y - z * 1.4); g.lineTo(o.x + z, y); g.lineTo(o.x, y + z * 1.4); g.lineTo(o.x - z, y); g.fill(); g.strokeStyle = '#0d1430'; g.lineWidth = 1.2; g.stroke(); g.fillStyle = '#ffffffb0'; g.beginPath(); g.moveTo(o.x, y - z * 1.2); g.lineTo(o.x - z * 0.8, y); g.lineTo(o.x, y); g.fill(); L(o.x, y, 20, '#3cb8ff', 0.6); } else { const s = Art.icon(o.k === 'heal' ? 'vital' : o.k); g.drawImage(s.c, o.x - 14, y - 14, 28, 28); L(o.x, y, 34, '#ffe08a', 0.5); } }
+  for (const b of scene.bolts) { g.save(); g.translate(b.x, b.y); g.rotate(b.a); if (b.k === 'arrow' || b.k === 'dragon' || b.k === 'dart') { const z = b.k === 'dart' && !b.big ? 0.62 : 1; g.scale(z, z); g.fillStyle = b.k === 'dragon' ? '#ff8a3c66' : '#ffffff33'; g.beginPath(); g.moveTo(-46, 0); g.lineTo(0, -4); g.lineTo(0, 4); g.fill(); g.strokeStyle = '#8a5c38'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-18, 0); g.lineTo(10, 0); g.stroke(); g.fillStyle = b.k === 'dragon' ? '#ffd25a' : '#eef4ff'; g.beginPath(); g.moveTo(20, 0); g.lineTo(8, -6); g.lineTo(8, 6); g.fill(); } g.restore(); if (b.k === 'fire') { puff(b.x, b.y, 1, ['#ff7a2c', '#ffc23c'], { v: 16, r: 5, l: 0.3, add: 1 }); L(b.x, b.y, 100, '#ff7a2c', 0.8); } if (b.k === 'dragon') L(b.x, b.y, 60, '#ff8a3c', 0.6); if (b.k === 'soul') { puff(b.x, b.y, 1, '#3dffa8', { v: 8, r: 4, l: 0.25, add: 1 }); L(b.x, b.y, 50, '#3dffa8', 0.8); } }
+  for (const z of scene.zones) if (z.meteor && z.t < 0.35) { const k = z.t / 0.35, x = z.x + k * 170, y = z.y - k * 420; puff(x, y, 2, ['#ff7a2c', '#ffd25a', '#7a3018'], { v: 24, r: 9, l: 0.35, add: 1 }); g.fillStyle = '#5a2c1c'; g.beginPath(); g.arc(x, y, 13, 0, TAU); g.fill(); L(x, y, 170, '#ff7a2c', 0.9); }
+  // 粒子
+  for (const q of parts) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += q.g * dt; q.vx *= 1 - 2 * dt; const k = 1 - q.t / q.l; if (k <= 0) continue; if (q.root) { g.fillStyle = '#4a3426'; for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, h = Math.sin(Math.min(1, k * 1.6) * Math.PI / 2) * 46, x = q.x + Math.cos(a) * q.r * 0.6, y = q.y + Math.sin(a) * q.r * 0.45; g.beginPath(); g.moveTo(x - 7, y); g.quadraticCurveTo(x - 5, y - h * 0.6, x + 6, y - h); g.quadraticCurveTo(x + 7, y - h * 0.4, x + 7, y); g.fill(); } continue; } g.globalAlpha = Math.min(1, k * 1.6); g.fillStyle = q.c; g.beginPath(); g.arc(q.x, q.y, q.r * (0.4 + k * 0.6), 0, TAU); g.fill(); } g.globalAlpha = 1; parts = parts.filter(q => q.t < q.l);
+  // 夜色：整片變暗，再把有光的地方擦亮
+  if (night > 0.01) { const z = dark.width / W; dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-over'; dg.clearRect(0, 0, dark.width, dark.height); dg.fillStyle = `rgba(8,9,32,${0.84 * night})`; dg.fillRect(0, 0, dark.width, dark.height); dg.globalCompositeOperation = 'destination-out'; dg.translate(dark.width / 2 + sx * z, dark.height / 2 + sy * z); dg.scale(Z * z, Z * z); dg.translate(-cam.x, -cam.y); const wl = Art.light('#ffffff').c; for (const [x, y, r, , a] of lights) { dg.globalAlpha = Math.min(1, a); dg.drawImage(wl, x - r * 1.15, y - r * 1.15, r * 2.3, r * 2.3); } dg.globalAlpha = 1; g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.drawImage(dark, 0, 0, W, H); g.restore(); }
+  g.save(); g.globalCompositeOperation = 'lighter'; const dim = 0.12 + night * 0.2; for (const [x, y, r, c, a] of lights) if (c !== '#ffe2b0') gl(x, y, r, c, a * dim);
+  for (const s of scene.shots) { gl(s.x, s.y, 26, s.d > 15 && s.r > 8 ? '#c05aff' : '#a8ff3a', 0.9); } for (const b of scene.bolts) if (b.k === 'fire' || b.k === 'soul') gl(b.x, b.y, 26, b.k === 'fire' ? '#ffb04a' : '#5dffc0', 1);
+  for (const q of rings) { q.t += dt; const k = q.t / q.l; if (k > 1) continue; g.globalAlpha = 1 - k; g.strokeStyle = q.c; g.lineWidth = 12 * (1 - k) + 1; g.beginPath(); g.ellipse(q.x, q.y, q.r * (0.3 + 0.7 * Math.sqrt(k)), q.r * 0.86 * (0.3 + 0.7 * Math.sqrt(k)), 0, 0, TAU); g.stroke(); gl(q.x, q.y, q.r * 1.1, q.c, (1 - k) * 0.7); } rings = rings.filter(q => q.t < q.l);
+  for (const a of arcs) { a.t += dt; const k = 1 - a.t / 0.2; if (k <= 0) continue; for (const [w, c, o] of [[9, '#4a6aff', 0.35], [2.4, '#eef4ff', 1]]) { g.globalAlpha = k * o; g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); a.pts.forEach(([x, y], i) => { y -= i ? 10 : 0; if (!i) { g.moveTo(x, y); return; } const [u, v] = a.pts[i - 1]; for (let j = 1; j < 5; j++) g.lineTo(u + (x - u) * j / 5 + R(-9, 9), v + (y - v) * j / 5 + R(-9, 9)); g.lineTo(x, y); }); g.stroke(); } } arcs = arcs.filter(a => a.t < 0.2); g.restore(); g.globalAlpha = 1;
+  for (const s of scene.shots) { g.fillStyle = '#1c2408'; g.beginPath(); g.arc(s.x, s.y, s.r, 0, TAU); g.fill(); g.fillStyle = s.r > 8 ? '#e0a8ff' : '#d8ff7a'; g.beginPath(); g.arc(s.x, s.y, s.r - 2.4, 0, TAU); g.fill(); }
+  // 建造預覽、選取、血條
+  if (tool && ptr.on && mode === 'play') { const [x, y] = world(ptr.x, ptr.y), tx = Math.floor(x / T), ty = Math.floor(y / T), why = Sim.canBuild(scene, tool, Math.max(0, Math.min(Sim.N - 1, tx)), Math.max(0, Math.min(Sim.N - 1, ty))), B = D.BUILD[tool].lv[0], cx = (tx + 0.5) * T, cy = (ty + 0.5) * T; g.fillStyle = why ? '#ff4a3a55' : '#58f59a44'; g.fillRect(tx * T, ty * T, T, T); g.globalAlpha = 0.75; draw(Art.bld(tool, 1), cx, cy); g.globalAlpha = 1; if (B.range) { g.strokeStyle = why ? '#ff7a66aa' : '#ffffff88'; g.lineWidth = 1.6; g.beginPath(); g.arc(cx, cy, B.range, 0, TAU); g.stroke(); } if (why && why !== '材料不夠') { g.font = `600 14px sans-serif`; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#000c'; g.strokeText(why, cx, cy - 46); g.fillStyle = '#ffb0a0'; g.fillText(why, cx, cy - 46); } }
+  if (sel) { const r = sel.k === 'core' ? 78 : 26; g.strokeStyle = '#ffe08a'; g.lineWidth = 2; g.strokeRect(sel.x - r, sel.y - r, r * 2, r * 2); const q = sel.k !== 'core' && D.BUILD[sel.k].lv[sel.lv - 1].range; if (q) { g.beginPath(); g.arc(sel.x, sel.y, q, 0, TAU); g.stroke(); } }
+  for (const b of scene.blds) if (b.hp < b.mhp - 1 && b.k !== 'core' && on(b)) hpBar(b.x, b.y + 25, 36, b.hp / b.mhp, b.hp < b.mhp * 0.35 ? '#ff6a5a' : '#8fdc86');
+  g.textAlign = 'center'; for (const n of nums) { n.t += dt; const k = n.t / 0.75; if (k >= 1) continue; g.globalAlpha = Math.min(1, (1 - k) * 2.4); g.font = `${n.b ? 800 : 700} ${n.b ? 21 : 15}px 'Microsoft JhengHei',sans-serif`; const y = n.y - 30 * Math.sqrt(k); g.lineWidth = 3.4; g.strokeStyle = '#0d0a14'; g.strokeText(n.s, n.x, y); g.fillStyle = n.c; g.fillText(n.s, n.x, y); if (n.ic) g.drawImage(Art.icon(n.ic).c, n.x - 32, y - 15, 20, 20); } g.globalAlpha = 1; nums = nums.filter(n => n.t < 0.75);
+  // 畫面邊緣：四角變暗，受傷時變紅
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.hypot(W, H) * 0.56), low = p && !p.dead ? Math.max(0, 0.35 - p.hp / scene.st.hp) * 1.6 : 0; vg.addColorStop(0, '#0000'); vg.addColorStop(1, low ? `rgba(140,10,20,${0.35 + low * (0.7 + 0.3 * Math.sin(t * 6))})` : 'rgba(5,3,14,.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  if (scene === G && G.night && mode !== 'end') { const m = {}; for (const e of G.foes) { if (on(e, -140)) continue; const a = Math.round(Math.atan2(e.y - cam.y, e.x - cam.x) / TAU * 16); m[a] = (m[a] || 0) + (e.k === 'boss' ? 30 : 1); } for (const a in m) { const q = a / 16 * TAU, r = Math.min(W / 2 / Math.max(0.01, Math.abs(Math.cos(q))), H / 2 / Math.max(0.01, Math.abs(Math.sin(q)))) - 40; g.save(); g.translate(W / 2 + Math.cos(q) * r, H / 2 + Math.sin(q) * r); g.rotate(q); g.globalAlpha = Math.min(0.9, 0.3 + m[a] / 20); g.fillStyle = '#ff5a4a'; g.beginPath(); g.moveTo(15, 0); g.lineTo(-7, -11); g.lineTo(-2, 0); g.lineTo(-7, 11); g.fill(); g.restore(); } }
+}
+function hpBar(x, y, w, v, c) { g.fillStyle = '#0d0a14'; g.fillRect(x - w / 2 - 1, y - 1, w + 2, 6); g.fillStyle = c; g.fillRect(x - w / 2, y, w * Math.max(0, v), 4); }
+function drawB(b, t, L) {
+  if (b.k === 'core') { draw(Art.bld('core', b.lv), b.x, b.y); const h = Art.heart(), y = b.y - 38 + Math.sin(t * 1.6) * 5, low = b.hp / b.mhp; draw(h, b.x, y, 1, 0.92 + b.lv * 0.06); if (b.hit > 0) { g.globalAlpha = 0.6; g.save(); g.translate(b.x, y); g.drawImage(h.white, -h.ox, -h.oy, h.w, h.h); g.restore(); g.globalAlpha = 1; } L(b.x, y, 240 + b.lv * 25 + Math.sin(t * 2) * 10, low < 0.35 ? '#ff5a4a' : '#2cc8ff', 0.8); if (Math.random() < 0.15) puff(b.x + R(-40, 40), b.y + R(-10, 30), 1, '#aef6ff', { v: 6, up: 40, r: 2.6, l: 1.2, add: 1 }); return; }
+  const s = Art.bld(b.k, b.lv), sh = b.hit > 0 ? R(-2, 2) : 0; if (!D.BUILD[b.k].flat) shade(b.x + 4, b.y + 20, 27); draw(s, b.x + sh, b.y, 1, 1, 0, b.kick > 0 ? 0.96 : 1);
+  if (b.k === 'arrow') { const y = b.y - 40; g.save(); g.translate(b.x, y); g.rotate(b.a || 0); const k = b.kick > 0 ? -4 : 0, z = 0.85 + b.lv * 0.13; g.scale(z, z); g.lineCap = 'round'; g.strokeStyle = '#0d0a14'; g.lineWidth = 8; g.beginPath(); g.moveTo(-13 + k, 0); g.lineTo(17 + k, 0); g.stroke(); g.strokeStyle = b.lv === 3 ? '#7a90b0' : '#8a5c38'; g.lineWidth = 5; g.stroke(); g.strokeStyle = '#0d0a14'; g.lineWidth = 5.4; g.beginPath(); g.moveTo(4 + k, -17); g.quadraticCurveTo(17 + k, 0, 4 + k, 17); g.stroke(); g.strokeStyle = b.lv === 1 ? '#c89a60' : b.lv === 2 ? '#c8d2e2' : '#ffd25a'; g.lineWidth = 3; g.stroke(); g.fillStyle = b.lv === 3 ? '#7ae8ff' : '#eef4ff'; g.beginPath(); g.moveTo(26 + k, 0); g.lineTo(16 + k, -4.5); g.lineTo(16 + k, 4.5); g.fill(); g.restore(); L(b.x, b.y - 20, 110, b.lv === 3 ? '#4ad8ff' : '#ffc27a', 0.4); }
+  if (b.k === 'fire') { puff(b.x + R(-12, 12), b.y - 46, Math.random() < 0.4 ? 1 : 0, ['#ff7a2c', '#ffd25a'], { v: 10, up: 46, r: 5, l: 0.55, add: 1 }); L(b.x, b.y - 40, 190, '#ff7a2c', 0.75); } if (b.k === 'thunder') L(b.x, b.y - 64, 170, '#6a8cff', 0.75); if (b.k === 'lab') L(b.x, b.y - 10, 120, '#58d8ff', 0.5); if (b.k === 'repair') L(b.x, b.y - 30, 120, '#5dff9a', 0.45); if (b.k === 'lumber' || b.k === 'quarry') L(b.x, b.y + 6, 90, '#ffb24a', 0.45);
+  if (scene_().overload > 0 && D.BUILD[b.k].tower && Math.random() < 0.3) puff(b.x + R(-16, 16), b.y - R(0, 50), 1, '#ffd25a', { v: 20, up: 60, r: 3, l: 0.4, add: 1 });
+}
+
+// ---------- 標題畫面的背景：一座晚上的基地 ----------
+let demo = null; const scene_ = () => G || demo;
+function makeDemo() { const s = demo = Sim.create({ hero: S.hero, seed: 11 }); for (const k in s.res) s.res[k] = 99999; const c = Sim.core(s); while (Sim.upInfo(s, c)) Sim.upgrade(s, c); s.nodes = s.nodes.filter(n => Math.hypot(n.x - MID, n.y - MID) > 330 || n.k === 'crystal'); const put = (k, x, y, l = 1) => { s.nodes = s.nodes.filter(n => n.tx !== C + x || n.ty !== C + y); if (!Sim.build(s, k, C + x, C + y)) { const b = s.blds.at(-1); if (l > 1) { b.lv = l; } } }; put('lab', -3, -4, 2); for (let y = -5; y <= 5; y++) put(y === 0 ? 'spike' : 'wall', 6, y, 2 + (y % 3 === 0)); for (let x = -5; x <= 5; x++) { put('wall', x, 5, 2); put('wall', x, -5, 2); } put('arrow', 5, -3, 3); put('arrow', 5, 3, 3); put('fire', 5, -1, 2); put('thunder', 3, -3, 3); put('fire', 4, 4, 3); put('thunder', 3, 2, 2); put('farm', -4, 2, 2); put('farm', -4, 3, 2); put('repair', 0, -3, 2); Sim.calc(s); for (const b of s.blds) b.hp = b.mhp; s.night = true; s.day = 3; s.weapons = [{ k: 'staff', lv: 5, t: 0, evo: true }, { k: 'thunder', lv: 5, t: 0, evo: true }]; s.spawn = { left: 0, all: 1, t: 9e9, boss: 0, elite: 0 }; s.p.x = MID + 95; s.p.y = MID + 125; night = 1; }
+let last = performance.now(), acc = 0;
+function frame(ms) {
+  requestAnimationFrame(frame); const dt = Math.min(0.05, (ms - last) / 1000); last = ms; now += dt; if (mode === 'play' && lowRes < 2) { slow = Math.max(0, slow + (dt > 0.027 ? 1 : -1.5)); if (slow > 150) { lowRes++; slow = 0; size(); } }
+  if (mode === 'title' || !G) { if (!demo) makeDemo(); demo.clock = 85; demo.dirs = [0]; if (demo.foes.length < 26 && Math.random() < dt * 5) { const a = R(-0.7, 0.7); Sim.foe(demo, ['slime', 'wolf', 'spore', 'beetle', 'eater', 'slime'][Math.random() * 6 | 0], MID + Math.cos(a) * 760, MID + Math.sin(a) * 700); } demo.p.inv = 9; for (const b of demo.blds) b.hp = b.mhp; Sim.step(demo, dt, {}); demo.fx = demo.fx.filter(f => ['boom', 'arc', 'die'].includes(f.k)); const v = G, q = S.shake, vs = Sound.play; G = demo; S.shake = false; Sound.play = () => {}; effects(); Sound.play = vs; S.shake = q; G = v; demo.gems.length = 0; cam.x = MID - (W > 900 ? 150 : 0) + Math.sin(now * 0.15) * 40; cam.y = MID + 10; cam.s = 0; paint(dt, demo); return; }
+  if (mode === 'play') {
+    const I = input(); acc = Math.min(0.1, acc + dt); let one = true; while (acc >= 1 / 60) { acc -= 1 / 60; Sim.step(G, 1 / 60, one ? I : { x: I.x, y: I.y }); one = false; } if (one && (I.dash || I.act)) press = { dash: I.dash, act: I.act };
+    if (G.saveNow) { G.saveNow = false; S.run = Sim.pack(G); save(); } effects(); hud(dt); Sound.mode(G.foes.some(e => e.k === 'boss') ? 'boss' : G.night ? 'night' : 'day'); $('ver').hidden = false;
+    if (G.over) { Sound.mode(''); hudT = 0; finish(); } else if (G.read != null) { const i = G.read; G.read = null; read(i); } else if (G.altar != null) altar(); else if (G.picks > 0 && !G.p.dead) choose();
+  }
+  if (mode === 'pause' || mode === 'pick') { cam.s = 0; paint(0, G); return; } cam.s = cam.s > 0.4 ? cam.s * (1 - 7 * dt) : 0; const k = Math.min(1, dt * 7); cam.x += (G.p.x - cam.x) * k; cam.y += (G.p.y - 20 - cam.y) * k; paint(dt, G);
+}
+title(); requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>

@@ -1,9 +1,13 @@
 {
- "version": 5,
+ "version": 6,
  "files": [
   {
    "path": "app.js",
    "sha256": "1e9773cd28423363db0b0ea45a702bc093871acc9cb792e88f958f48b859f2b3"
+  },
+  {
+   "path": "doom-survivor/index.html",
+   "sha256": "422f84c7538810bd9abec2683ad805a50aaf1a9b4b44f6b5e42ab8100c200ff4"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -12,7 +16,15 @@
   },
   {
    "path": "games.js",
-   "sha256": "b4ba0549855354b598b16f52644fe3164f4e44125c300800db93bc1d3df8ba51"
+   "sha256": "aef9261b288c76cf398d4187343b38acc9369cd3634b9a0f65d27bf4c214a0ea"
+  },
+  {
+   "path": "img/doom-survivor-cover.webp",
+   "sha256": "f3316fc8d8774c7212cd4e5db1201471d94dc65fb1a4f10a86a06dab5f2b0409"
+  },
+  {
+   "path": "img/doom-survivor-icon.webp",
+   "sha256": "39ad15b247bcea140a4e193e44cf1e984973e9a963e910b8e036e828f8116606"
   },
   {
    "path": "img/dragon-bubble-cover.webp",
@@ -32,7 +44,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "81f3b4e10449ee596b555dd5b4eee09c7d24170ca21032a7848cd94ee4d509a0"
+   "sha256": "377131773c75917fb47da7f1363d6eb2fade4a6ac0956d89b2c1d6c4385f6556"
   },
   {
    "path": "style.css",

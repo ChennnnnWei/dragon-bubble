@@ -6,8 +6,18 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
-self.VERSION = '1.4'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.VERSION = '1.5'; // 平台版本，每次更新都要改，會顯示在標題旁邊
 self.GAMES = [
+  {
+    id: 'doom-survivor', name: '末日生存者', version: '0.1 試玩版', url: 'doom-survivor/index.html',
+    icon: 'img/doom-survivor-icon.webp', cover: 'img/doom-survivor-cover.webp', added: '2026-12-31',
+    intro: '白天採集資源、蓋牆和砲塔，晚上抵擋怪物潮，守住源能核心。撐過 10 天，打倒腐化鹿王。',
+    tags: ['單人', '生存建造', '一局約 30 分鐘'],
+    progress() { const s = JSON.parse(localStorage.getItem('doomsurvivor') || 'null'); return s && ['最佳紀錄', s.wins ? `通關 ${s.wins} 次` : s.best ? `第 ${s.best} 天` : '還沒有']; },
+    news: [
+      { date: '2026-12-31', title: '單人試玩版上架', text: '3 位角色、6 種武器、10 種建築和 1 隻首領。多人合作之後才會做。' },
+    ],
+  },
   {
     id: 'dragon-bubble', name: '龍泡大亂鬥', version: '9', url: 'dragon-bubble/index.html',
     icon: 'img/dragon-bubble-icon.webp', cover: 'img/dragon-bubble-cover.webp', added: '2026-12-30',
