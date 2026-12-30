@@ -1,11 +1,11 @@
 {
- "version": 9,
- "app": "1.8",
- "note": "換上新的 LOGO，打開平台時會漸變。",
+ "version": 10,
+ "app": "1.9",
+ "note": "程式有新版時，平台也會提醒。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "15d385aa1951c6ea9775d031f97905d61685fa731d331180e36e887f8b8aaeac"
+   "sha256": "47af965c2df833f66f943bea1f6ff191667eb3f0603ff486d3baeef1103367de"
   },
   {
    "path": "doom-survivor/index.html",
@@ -18,7 +18,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "0b5f795f4545abb40ee8525ef382dd1533c2ddaae6705337074ecd7c0063e939"
+   "sha256": "afbd913f730d5f8ba440ad8c10c9f68ad6d3da77a64ec0159e25611d7d8f3d61"
   },
   {
    "path": "img/doom-survivor-cover.webp",
@@ -38,7 +38,7 @@
   },
   {
    "path": "img/icon.png",
-   "sha256": "47f6ffa332c5838e7e221e6d20a9dd981ddb7bdd3d18b3e813ba8a21bc835f27"
+   "sha256": "2d13cb5bd2db1e7689937f4998561b19b93eb69dff3872d8478dd215cb033fb4"
   },
   {
    "path": "img/logo-1.webp",
@@ -70,7 +70,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "14f7268851e4a88ab7229dab55afba4453b00f5a3546bde1bc9d18ed0e415e7c"
+   "sha256": "2f1cbb92c1082f1fe80ac0c49da0cd350b7ec8f8e21731495292ae8545266d58"
   },
   {
    "path": "style.css",

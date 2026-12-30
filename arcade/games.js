@@ -6,8 +6,10 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
-self.VERSION = '1.8'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '換上新的 LOGO，打開平台時會漸變。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.9'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '程式有新版時，平台也會提醒。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.PROGRAM_NEW = '1.6'; // 最新的程式（exe）版本，出新程式時要改，舊程式會跳提醒
+self.PROGRAM_NOTE = '標題列和工作列會換成新的 LOGO。'; // 新程式多了什麼
 self.GAMES = [
   {
     id: 'doom-survivor', name: '末日生存者', version: '0.2 試玩版', url: 'doom-survivor/index.html',

@@ -27,7 +27,7 @@ if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) {
   sessionStorage.setItem('intro', 1); d.hidden = false; const run = logos(box, 750, 600, 3, 2); // 從金線開始，停在霓虹
   box.addEventListener('done', () => setTimeout(shutIntro, 500)); d.onclick = shutIntro; addEventListener('keydown', shutIntro, { once: true });
 } else $('intro').remove();
-$('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (PROGRAM && newer('1.4', PROGRAM) ? '（有新程式 v1.4，換了就不用重開也能更新）' : '');
+$('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '');
 const TABS = { games: GAMES, tools: TOOLS }, find = id => [...GAMES, ...TOOLS].find(x => x.id === id);
 let tab = 'games', picked = { games: '', tools: '' }, helper = null, playing = null;
 
@@ -88,6 +88,7 @@ function draw() {
 
 // ---------- 小幫手：找檔案、查版本和更新由桌面版程式做，這裡只負責顯示 ----------
 const askTool = () => HOST >= 2 && DESKTOP.postMessage('tool-status');
+function oldProgram() { return !!PROGRAM && newer(PROGRAM_NEW, PROGRAM); }
 function newer(a, b) { const [x, y] = [a, b].map(v => v.split('.').map(Number)); return (x[0] - y[0] || x[1] - y[1]) > 0; }
 function outdated() { return !!(helper?.have && helper.latest && newer(helper.latest, helper.have)); }
 function tool() {
@@ -119,7 +120,11 @@ async function look() {
   } catch {} // 沒有網路，下次再試
 }
 function notice() {
-  if (!ready && !(latest && !PULL)) return;
+  if (!ready && !(latest && !PULL)) { // 平台沒有新版，再看程式是不是舊的
+    if (!oldProgram() || playing || S.program === PROGRAM_NEW) { $('notice').hidden = true; return; }
+    $('noticeTitle').textContent = `程式有新版 v${PROGRAM_NEW}`; $('noticeText').textContent = `${PROGRAM_NOTE}你的程式是 v${PROGRAM}，要重新下載才會換。下載檔在雲端的「幼稚園遊戲站」資料夾。`;
+    $('noticeGo').hidden = true; $('noticeNo').textContent = '知道了'; $('notice').hidden = false; $('noticeNo').onclick = () => { S.program = PROGRAM_NEW; save(); $('notice').hidden = true; }; return;
+  }
   const id = `${ready}${latest?.version || ''}`; $('update').hidden = !ready; $('playNew').hidden = false;
   $('noticeTitle').textContent = latest?.app ? `平台有新版 v${latest.app}` : '平台有新版'; $('noticeText').textContent = [latest?.note, ready ? '' : '請關掉平台再打開，就會下載新版。'].filter(Boolean).join(' ');
   $('noticeGo').hidden = !ready; $('noticeNo').textContent = ready ? '晚點' : '知道了'; $('notice').hidden = !!playing || later === id; $('noticeNo').onclick = () => { later = id; $('notice').hidden = true; };
