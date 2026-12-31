@@ -1,7 +1,7 @@
 {
- "version": 43,
- "app": "1.42",
- "note": "「雀友茶樓」移到「遊戲」分頁：台灣 16 張麻將，可以開房間和朋友連線。",
+ "version": 44,
+ "app": "1.43",
+ "note": "「末日生存者」v1.0：倖存者模式湊齊 5 關，新增月蝕荒原和鹿王巢穴。",
  "files": [
   {
    "path": "app.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "004cee654a02348c421f93918169d663ca731d46bb8a50f7fcf21f5615c9bfd4"
+   "sha256": "8d0b9a74d2b671b5996e5c48c2310a7a1c0df78ea1079eb97bc128d08aba9337"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "ab8277a585475d3bba213612f501d45a75152227e84f08f4e5c686fda3e733b3"
+   "sha256": "894732ee01be167727af2a2e23087d12fe5bb30e6c640e8a7544042577de1f33"
   },
   {
    "path": "go/index.html",
@@ -274,7 +274,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "12f52967445bb223af8936f4fd704f59a89669a2996125e4aa0db27d65b2b769"
+   "sha256": "7d15e6fb35a81ca8ad36e86b5b00bf93799a1005d48602ca2dcbcb6dc15c2a83"
   },
   {
    "path": "jungle/index.html",
