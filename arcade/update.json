@@ -1,7 +1,7 @@
 {
- "version": 32,
- "app": "1.31",
- "note": "末日生存者新增「銅礦場」，後期蓋建築不再卡銅塊。",
+ "version": 33,
+ "app": "1.32",
+ "note": "接龍改成只發有解的牌，不會再一開局就注定輸。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "5aee3db3c15caffc8fac29983a9c786cc3998354573a23a9de6f408f2caf8646"
+   "sha256": "51d1e03edb8798a8da398c01a183ce83f464cc6f929ca4426545e6fb959e254c"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "7f1a9466d5bd44b8f36c60c3e3f6e9384496e6d045dff0d9e6dedb7aa6175fe6"
+   "sha256": "5569429b148b15a78ce489799e4760bbfb2e85a68ff56616025494c914b3e6c7"
   },
   {
    "path": "jungle/index.html",
@@ -262,7 +262,7 @@
   },
   {
    "path": "solitaire/index.html",
-   "sha256": "c5f5207ee12de264b2a8ab3d98d43df07761f4bfa1b119b4a4372fba571d497a"
+   "sha256": "7ae80cbdf6a4b47a86e9d5cce7bddbdd3cf2dd952f202d4368b9aa6683f43a49"
   },
   {
    "path": "spider/index.html",

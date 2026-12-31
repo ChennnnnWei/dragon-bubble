@@ -275,16 +275,85 @@ var Rules = (() => {
 if (typeof module !== 'undefined') module.exports = Rules;
 </script>
 <script>
+// 試解：電腦看得到所有的牌，在限定步數內找一條能走到底的路。找得到才發這副牌
+// 發牌堆攤平成翻牌順序 w，n 是已經翻開幾張，所以不用一張一張試翻
+var Solver = (() => {
+  const up = v => v & 1, R = v => v >> 3, S = v => (v >> 1) % 4, red = v => S(v) === 1 || S(v) === 2;
+  // 回傳走法：'s' 是按一下發牌堆，[從哪堆, 第幾張, 到哪堆]；找不到是 null
+  function solve(st, o, budget = 1500) {
+    const cols = st.p.slice(6).map(a => [...a]), home = [0, 0, 0, 0], where = [2, 3, 4, 5], w = [...st.p[1], ...[...st.p[0]].reverse()].map(v => v | 1), path = [], seen = new Set(), max = Rules.limit(o); let left = budget;
+    const fits = (c, t) => { const a = cols[t], b = a[a.length - 1]; return b === undefined ? R(c) === 12 : R(b) === R(c) + 1 && red(b) !== red(c); }, homeOk = c => home[S(c)] === R(c);
+    // 兩種異色的牌都收到差不多了，這張收上去一定不吃虧
+    const safe = c => R(c) < 2 || (red(c) ? Math.min(home[0], home[3]) : Math.min(home[1], home[2])) >= R(c);
+    function go(n, pass) {
+      if (home[0] + home[1] + home[2] + home[3] === 52) return true; if (left-- <= 0) return false;
+      const key = home.join() + '|' + n + '|' + (max === Infinity ? '' : pass) + '|' + w.join() + '|' + cols.map(a => a.join()).sort().join('/'); if (seen.has(key)) return false; seen.add(key);
+      const out = []; // [分數, 種類, 從, 第幾張, 到, 翻幾次]
+      for (let f = 0; f < 7; f++) {
+        const a = cols[f], k = a.length; if (!k) continue; const c = a[k - 1], first = a.findIndex(up);
+        if (homeOk(c)) { if (safe(c)) { out.length = 0; out.push([99, 0, f, k - 1, -1]); break; } out.push([first === k - 1 && k > 1 ? 9 : 6, 0, f, k - 1, -1]); }
+        for (let i = first; i < k; i++) { let empty = false; for (let t = 0; t < 7; t++) { if (t === f || !fits(a[i], t)) continue; if (!cols[t].length) { if (i === 0 || empty) continue; empty = true; } if (i === first) { if (i > 0) out.push([8 + first * .1, 1, f, i, t]); else if (cols[t].length) out.push([5, 1, f, i, t]); } else if (homeOk(a[i - 1])) out.push([4, 1, f, i, t]); else out.push([.5, 1, f, i, t]); } }
+      }
+      if (out[0]?.[0] !== 99) { // 發牌堆翻得到的每一張
+        let at = n, p = pass, taps = 0; const got = new Set();
+        for (;;) { if (at > 0 && !got.has(at)) { got.add(at); const c = w[at - 1]; if (homeOk(c)) out.push([safe(c) ? 8.500 : 5.500, 2, at, taps, -1, p]); let empty = false; for (let t = 0; t < 7; t++) if (fits(c, t)) { if (!cols[t].length) { if (empty) continue; empty = true; } out.push([(cols[t].length ? 3 : 7) - taps * .01, 2, at, taps, t, p]); } } else if (at > 0 && p > pass) break; if (at < w.length) at = Math.min(w.length, at + o.draw); else { if (!w.length || p >= max || p > pass + 1) break; at = 0; p++; } taps++; }
+      }
+      out.sort((a, b) => b[0] - a[0]);
+      for (const [, kind, f, i, t, p] of out) {
+        const mark = path.length; let c, un, cut, flip = false;
+        if (kind === 2) { for (let k = 0; k < i; k++) path.push('s'); c = w.splice(f - 1, 1)[0]; path.push([1, f - 1, t < 0 ? where[S(c)] : 6 + t]); if (t < 0) home[S(c)]++; else cols[t].push(c); if (go(f - 1, p)) return true; if (t < 0) home[S(c)]--; else cols[t].pop(); w.splice(f - 1, 0, c); }
+        else { const a = cols[f]; cut = a.splice(i); path.push([6 + f, i, t < 0 ? where[S(cut[0])] : 6 + t]); if (a.length && !up(a[a.length - 1])) { a[a.length - 1] |= 1; flip = true; } if (t < 0) home[S(cut[0])]++; else cols[t].push(...cut); if (go(n, pass)) return true; if (t < 0) home[S(cut[0])]--; else cols[t].length -= cut.length; if (flip) a[a.length - 1] &= ~1; a.push(...cut); }
+        path.length = mark; if (left <= 0) return false;
+      } return false;
+    }
+    return go(st.p[1].length, st.pass) ? path : null;
+  }
+  // 照真正的規則從頭走一遍，走得完才算數
+  function proven(st, o, path) { const s = JSON.parse(JSON.stringify(st)); for (const m of path) { if (m === 's') { if (!Rules.stock(s, o)) return false; } else { if (!Rules.pick(s, o, m[0], m[1]) || !Rules.drop(s, o, ...m)) return false; Rules.move(s, o, ...m); } } return Rules.won(s); }
+  // 模擬一個普通玩家：看到能走的就走，沒得走才翻牌，不會往後想
+  function play(st, o) {
+    const s = { ...st, p: st.p.map(a => [...a]) }, P = s.p; let idle = 0;
+    for (let n = 0; n < 400; n++) {
+      const m = []; for (let f = 6; f < 13; f++) { const i = P[f].findIndex(up); if (i < 0) continue; for (let t = 6; t < 13; t++) if (Rules.drop(s, o, f, i, t) && (i > 0 || P[t].length && P[f][i] >> 3 !== 12)) m.push([f, i, t], [f, i, t]); }
+      for (let f = 6; f < 13; f++) { const h = Rules.toHome(s, o, f); if (h) m.push(h, h, h); }
+      if (P[1].length) { const h = Rules.toHome(s, o, 1); if (h) m.push(h, h); for (let t = 6; t < 13; t++) if (Rules.drop(s, o, 1, P[1].length - 1, t)) m.push([1, P[1].length - 1, t]); }
+      if (m.length) { Rules.move(s, o, ...m[Math.floor(Math.random() * m.length)]); idle = 0; if (Rules.won(s)) return true; }
+      else { if (idle++ > (P[0].length + P[1].length) * 2 / o.draw + 3 || !Rules.stock(s, o)) return false; }
+    } return false;
+  }
+  // 普通玩家玩 16 次會贏幾次。太常贏就是太簡單，一次都沒贏就是太難
+  const TRIES = 16, wins = (st, o) => { let n = 0; for (let k = 0; k < TRIES; k++) if (play(st, o)) n++; return n; };
+  // 賭城翻牌輪數有限，有解的牌很少，所以用事先找好的牌庫，再換花色變出不同的牌
+  const BANK = { 1: [1000109,1000146,1000180,1000808,1001094,1001488,1001916,1002029,1002616,1002946,1002970,1003107,1003152,1003797,1004096,1004252,1004507,1004783,1005341,1005603,1005817,1005860,1006014,1006071,1006625,1006768,1007137,2000071,2000957,2001334,2001439,2001898,2002183,2002684,2002782,2003078,2003095,2003407,2003775,2003941,2003971,2004266,2004427,2005040,2005183,2005293,2005351,2005380,2005387,2005409,2006092,2006171,3000178,3000814,3001355,3001927,3001971,3002072,3002328,3002516,3002961,3003117,3003623,3004001,3004888,3005214,3005285,3006233,3006376,3006446,3006824,3006834,3006855,3007069,4000058,4000153,4000762,4000821,4000964,4001475,4003356,4003360,4003431,4003713,4004449,4006175,4006394,4006693,4006773,5000310,5000507,5000533,5000712,5001265,5002246,5002273,5003247,5003253,5003532,5003893,5004495,5005116,5005404,5005411,5005864,5005876,5006092,6000177,6000234,6001078,6001454,6001559,6001614,6001779,6001798,6001827,6001881,6002020,6002121,6002510,6002582,6002636,6003192,6003842,6003904,6004004,6004331,6004333,6004729,6004773,6004856,6005008,6005233,6005234,6005350,6005755,6005945,6006121,6006684,6006748,6006853,7000002,7000398,7001176,7001942,7002216,7002555,7003513,7003866,7004231,7004311,7005644,7005779,7005859,7005907,7006269,7006513,7006539,7006854,8000434,8000784,8002158,8002296,8002359,8002658,8003576,8004530,8004663,8005287,8005785,8006798], 3: [1000116,1000130,1000244,1000255,1000333,1000377,1000587,1000628,1000631,1000647,1000650,1000688,1001061,1001076,1001111,1001124,1001212,1001243,1001295,1001314,1001321,1001332,1001365,1001372,1001436,1001526,1001527,1001553,1001607,1001648,1001650,1001652,1001749,1001784,1001790,1001807,1001853,1001887,1001909,1001916,1002119,1002183,1002231,1002282,1002345,1002391,1002439,1002458,1002541,1002567,1002635,1002645,1002659,1002721,1002832,1002881,1002930,1002938,1002970,1003018,1003029,1003104,1003134,1003152,1003158,1003201,1003370,1003499,1003555,1003569,1003574,1003589,1003671,1003673,1003674,2000156,2000164,2000223,2000310,2000360,2000371,2000489,2000685,2000702,2000705,2000802,2000968,2001027,2001034,2001201,2001211,2001269,2001342,2001352,2001574,2001632,2001673,2001675,2001690,2001695,2001781,2001794,2001814,2001816,2001840,2001860,2001890,2001927,2002031,2002076,2002099,2002105,2002145,2002179,2002237,2002290,2002294,2002347,2002396,2002412,2002469,2002508,2002745,2002917,2002931,2002966,2003078,2003135,2003161,2003248,2003297,2003298,2003394,2003479,2003507,2003516,2003530,2003537,2003576,2003613,2003737,2003762,2003775,2003810] }, SWAP = [[0, 1, 2, 3], [3, 1, 2, 0], [0, 2, 1, 3], [3, 2, 1, 0], [1, 0, 3, 2], [2, 0, 3, 1], [1, 3, 0, 2], [2, 3, 0, 1]];
+  function vegas(o) { const seed = BANK[o.draw][Math.floor(Math.random() * BANK[o.draw].length)], s = SWAP[Math.floor(Math.random() * 8)]; let st; for (const q of [s, SWAP[0]]) { st = Rules.deal(o, a => shuffle(a, seeded(seed)).map(c => c - c % 4 + q[c % 4])); const path = solve(st, o); if (path && proven(st, o, path)) { st.sure = 1; break; } } return st; }
+  // 提示：記住整條能贏的走法，才不會來回兜圈
+  let plan = new Map(); const mark = s => s.pass + '|' + s.p.map(a => a.join()).join('|');
+  function hint(st, o) { let m = plan.get(mark(st)); if (m) return m; const path = solve(st, o, 6000); if (!path?.length || !proven(st, o, path)) return null; plan = new Map(); const s = JSON.parse(JSON.stringify(st)); for (const q of path) { plan.set(mark(s), q === 's' ? 'stock' : q); q === 's' ? Rules.stock(s, o) : Rules.move(s, o, ...q); } return plan.get(mark(st)); }
+  // 發一副一定有解、又要動點腦的牌。時間到了就給找到的裡面最剛好的
+  const LOW = 1, HIGH = 5;
+  function deal(o, shuffle, ms = 900) {
+    if (o.score === 'vegas') return vegas(o); const end = Date.now() + ms; let best = null, gap = 99, st;
+    do { st = Rules.deal(o, shuffle); const path = solve(st, o); if (!path || !proven(st, o, path)) continue; st.sure = 1; const n = wins(st, o), d = n < LOW ? 2 : n > HIGH ? n - HIGH : 0; if (!d) return st; if (d < gap) { gap = d; best = st; } } while (Date.now() < end || !best && Date.now() < end + 1500);
+    return best || st;
+  }
+  return { solve, proven, deal, wins, play, hint, BANK };
+})();
+if (typeof module !== 'undefined') module.exports = Solver;
+</script>
+<script>
 // 接龍的版面、選項和說明
 const topRow = (W, H, cols, rows, gapX = .16) => { const w = Math.floor(Math.min((W - 16) / (cols + (cols - 1) * gapX), (H - 20) / rows / 1.400, 190)), gap = Math.min(w * .34, (W - 16 - cols * w) / (cols - 1)), x0 = (W - cols * w - (cols - 1) * gap) / 2; return { w, h: w * 1.400, x: k => x0 + k * (w + gap), y: Math.max(8, Math.min(20, H * .02)) }; };
 const GAME = {
-  id: 'solitaire', title: '接龍', version: '1.1', opt: { draw: 1, score: 'std' }, modes: { d1: '一次翻 1 張', d3: '一次翻 3 張' }, mode: o => 'd' + o.draw,
-  form: [{ key: 'draw', label: '翻牌', choices: [[1, '一次翻 1 張', '比較簡單'], [3, '一次翻 3 張', '比較難']] }, { key: 'score', label: '計分', choices: [['std', '標準'], ['vegas', '賭城', '先付 52 分，每收一張得 5 分，翻牌輪數有限'], ['none', '不計分']] }],
+  id: 'solitaire', title: '接龍', version: '1.2', opt: { draw: 1, deal: 'sure', score: 'std' }, modes: { d1: '一次翻 1 張', d3: '一次翻 3 張' }, mode: o => 'd' + o.draw,
+  form: [{ key: 'draw', label: '翻牌', choices: [[1, '一次翻 1 張', '比較簡單'], [3, '一次翻 3 張', '比較難']] }, { key: 'deal', label: '發牌', choices: [['sure', '一定有解，要動點腦'], ['any', '完全隨機', '有的會贏不了']] }, { key: 'score', label: '計分', choices: [['std', '標準'], ['vegas', '賭城', '先付 52 分，每收一張得 5 分，翻牌輪數有限'], ['none', '不計分']] }],
+  // 平常只發有解的牌，提示也照能贏的走法
+  start: (o, sh) => o.deal === 'any' ? Rules.deal(o, sh) : Solver.deal(o, sh),
+  hint: (st, o) => st.sure && Solver.hint(st, o) || Rules.hint(st, o),
   deal: o => [o, shuffle], columns: [6, 7, 8, 9, 10, 11, 12], homes: [2, 3, 4, 5], home: t => t > 1 && t < 6, sweep: [1, 6, 7, 8, 9, 10, 11, 12], topOnly: f => f < 6,
   slot: i => i === 0 ? '<svg viewBox="0 0 100 100"><path d="M82 50a32 32 0 1 1-9-22M75 8v22H53"/></svg>' : i > 1 && i < 6 ? '<span>A</span>' : '',
   layout(W, H) { const q = topRow(W, H, 7, 3.700), p = []; p[0] = { x: q.x(0), y: q.y }; p[1] = { x: q.x(1), y: q.y, fan: 'waste', hide: true }; for (let k = 0; k < 4; k++) p[2 + k] = { x: q.x(3 + k), y: q.y }; for (let k = 0; k < 7; k++) p[6 + k] = { x: q.x(k), y: q.y + q.h * 1.140, fan: 'down' }; return { ...q, p, bottom: H - 10, from: [q.x(0), q.y] }; },
   status: st => st.o.score === 'none' ? [] : [['分數', st.score]], scored: o => o.score === 'std', bonus: (st, s) => st.o.score === 'std' && s >= 30 ? Math.round(20000 / s) * 35 : 0, show: () => [...Array(52).keys()].reverse(), empty: '翻牌的輪數用完了。',
-  help: `<h3>目標</h3><p>把 52 張牌收到右上角的四格，每一格同一種花色，從 A 收到 K。</p><h3>怎麼移動</h3><ul><li>下面七排要「紅黑交錯、數字遞減」，例如黑 7 可以放在紅 8 上。</li><li>可以拖一整串翻開的牌。空的那排只能放 K。</li><li>按左上角的牌堆翻新牌，翻完了再按一下會重新來過。</li></ul><h3>小技巧</h3><ul><li>牌上點兩下，會自動放到可以放的地方。</li><li>在牌桌上按滑鼠右鍵，會把能收的牌一次收完。</li><li>卡住時按 H 看提示，按 Ctrl+Z 復原。</li></ul>`,
+  help: `<h3>目標</h3><p>把 52 張牌收到右上角的四格，每一格同一種花色，從 A 收到 K。</p><h3>怎麼移動</h3><ul><li>下面七排要「紅黑交錯、數字遞減」，例如黑 7 可以放在紅 8 上。</li><li>可以拖一整串翻開的牌。空的那排只能放 K。</li><li>按左上角的牌堆翻新牌，翻完了再按一下會重新來過。</li></ul><h3>小技巧</h3><ul><li>牌上點兩下，會自動放到可以放的地方。</li><li>在牌桌上按滑鼠右鍵，會把能收的牌一次收完。</li><li>卡住時按 H 看提示，按 Ctrl+Z 復原。</li></ul><h3>發牌</h3><p>平常發的牌一定有解，太簡單的會跳過，要動點腦才會贏。走錯還是會卡住，按「復原」或「重玩這一局」就好。要完全隨機的牌，可以到「選項」改。</p>`,
 };
 </script>
 <script>
@@ -301,7 +370,7 @@ const GAME = {
   // ---------- 開局 ----------
   async function fresh(extra) {
     if (touched && !over && !await dialog('開新遊戲', '<p>這一局還沒結束，開新的一局會算輸。</p>', [['開新遊戲', true], ['繼續玩這局', false]])) return;
-    lose(); begin(Rules.deal(...G.deal(D.opt, extra)), G.deal.opt || D.opt);
+    lose(); begin((G.start || Rules.deal)(...G.deal(D.opt, extra)), G.deal.opt || D.opt);
   }
   function lose() { if (touched && !over) { Stats.end(D, G.mode(st.o), false, undefined, S.time.s); touched = false; } }
   async function restart() { if (!over && !await dialog('重玩這一局', '<p>從頭開始玩同一副牌。這次會算輸。</p>', [['重玩', true], ['取消', false]])) return; lose(); const q = JSON.parse(first), opt = st.o; begin(q, opt); }
@@ -338,19 +407,19 @@ const GAME = {
     const before = snap(), seen = st.p.flat().filter(v => Rules.up(v)).length; if (fn() === false) return false; hist.push(before); if (!touched) { touched = true; S.time.on = true; } S.time.on = true; if (hist.length > 1000) hist.shift(); $('toast').hidden = true;
     const delay = new Map(); let m, n = 0; while ((m = Rules.auto(st, st.o))) { const g = st.p[m[0]].slice(m[1]); Rules.move(st, st.o, ...m); g.reverse().forEach(v => delay.set(v >> 1, 90 + n++ * 38)); }
     const wait = draw(delay); n ? Sound.home() : st.p.flat().filter(v => Rules.up(v)).length > seen ? Sound.flip() : Sound.card();
-    if (Rules.won(st)) win(wait); else { keep(); if (Rules.stuck(st, st.o)) toast('看起來沒有能走的步了。可以按「復原」退回去，或開新遊戲。', 9000); } return true;
+    if (Rules.won(st)) win(wait); else { keep(); if (Rules.stuck(st, st.o)) toast(st.sure ? '這副牌一定有解。可以按「復原」退回去，或從選單選「重玩這一局」。' : '看起來沒有能走的步了。可以按「復原」退回去，或開新遊戲。', 9000); } return true;
   }
   function go(f, i, t) { const home = G.home(t); const ok = act(() => Rules.move(st, st.o, f, i, t)); if (ok && home) Sound.home(); }
   function stock() { if (over) return; const why = Rules.blocked?.(st, st.o); if (why) { toast(why); Sound.bad(); return; } const n = st.p[0].length; if (!act(() => Rules.stock(st, st.o))) { Sound.bad(); toast(G.empty || '沒有牌可以發了。'); } else if (G.id === 'spider' && n) { const d = new Map(); G.columns.forEach((c, k) => { const a = st.p[c]; if (a.length) d.set(a.at(-1) >> 1, k * 30); }); Sound.deal(10); } }
   function undo() { if (over || !hist.length) return; back_(hist.pop()); Sound.card(); draw(); keep(); }
   function flash(list) { for (const e of T.querySelectorAll('.glow')) e.classList.remove('glow'); T.offsetWidth; list.forEach(e => e && e.classList.add('glow')); setTimeout(() => list.forEach(e => e && e.classList.remove('glow')), 1300); }
   const topEl = t => st.p[t].length ? cards.get(st.p[t].at(-1) >> 1) : slots[t];
-  function hint() { if (over) return; const h = Rules.hint(st, st.o); if (!h) { toast('找不到有用的步了。可以復原，或開新遊戲。'); return; } if (h === 'stock') { flash([topEl(0)]); return; } flash(st.p[h[0]].slice(h[1]).map(v => cards.get(v >> 1))); setTimeout(() => !over && flash([topEl(h[2])]), 650); }
+  function hint() { if (over) return; const h = (G.hint || Rules.hint)(st, st.o); if (!h) { toast('找不到有用的步了。可以復原，或開新遊戲。'); return; } if (h === 'stock') { flash([topEl(0)]); return; } flash(st.p[h[0]].slice(h[1]).map(v => cards.get(v >> 1))); setTimeout(() => !over && flash([topEl(h[2])]), 650); }
   function win(wait) {
     over = true; S.time.on = false; const bonus = G.bonus?.(st, S.time.s) || 0; st.score = (st.score || 0) + bonus; const score = G.scored?.(st.o) === false || G.score === false ? undefined : st.score, r = Stats.end(D, G.mode(st.o), true, score, S.time.s); touched = false; keep(); info();
     finish = setTimeout(() => { Sound.win(); const f = G.homes.map(i => [L.p[i].x, Math.min(L.p[i].y, 20)]); cascade(f, L.w, L.h, G.show(st)); finish = setTimeout(async () => { const a = await dialog('你贏了！', `<p class="big">恭喜，全部收好了！</p><table>${score !== undefined ? `<tr><td>分數${bonus ? `（含時間獎勵 ${bonus}）` : ''}</td><td>${score}${r.score ? '，新紀錄' : ''}</td></tr>` : ''}<tr><td>時間</td><td>${clock(S.time.s)}${r.time ? '，新紀錄' : ''}</td></tr><tr><td>步數</td><td>${st.moves}</td></tr></table>`, [['再玩一局', true], ['看牌桌', false]]); fxStop(); if (a) fresh(); }, 2600); }, wait + 350);
   }
-  async function options() { const [b, v] = form(G.form, D.opt); if (!await dialog('選項', b, [['確定', true], ['取消', false]])) return; const ch = G.form.some(g => v[g.key] !== D.opt[g.key]); if (!ch) return; const was = { ...D.opt }; Object.assign(D.opt, v); S.save(); if (touched && !over && !await dialog('選項', '<p>新的選項要開新遊戲才會用到。現在就開嗎？目前這局會算輸。</p>', [['開新遊戲', true], ['下一局再用', false]])) return; lose(); begin(Rules.deal(...G.deal(D.opt)), D.opt); void was; }
+  async function options() { const [b, v] = form(G.form, D.opt); if (!await dialog('選項', b, [['確定', true], ['取消', false]])) return; const ch = G.form.some(g => v[g.key] !== D.opt[g.key]); if (!ch) return; const was = { ...D.opt }; Object.assign(D.opt, v); S.save(); if (touched && !over && !await dialog('選項', '<p>新的選項要開新遊戲才會用到。現在就開嗎？目前這局會算輸。</p>', [['開新遊戲', true], ['下一局再用', false]])) return; lose(); begin((G.start || Rules.deal)(...G.deal(D.opt)), D.opt); void was; }
 
   // ---------- 滑鼠和觸控 ----------
   const find = k => { for (let f = 0; f < st.p.length; f++) { const i = st.p[f].findIndex(v => v >> 1 === k); if (i >= 0) return [f, i]; } };

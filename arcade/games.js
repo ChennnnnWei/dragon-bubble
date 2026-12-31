@@ -7,8 +7,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
-self.VERSION = '1.31'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '末日生存者新增「銅礦場」，後期蓋建築不再卡銅塊。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.32'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '接龍改成只發有解的牌，不會再一開局就注定輸。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -63,12 +63,13 @@ self.GAMES = [
     ],
   },
   {
-    id: 'solitaire', name: '接龍', version: '1.1', url: 'solitaire/index.html', cat: 'card',
+    id: 'solitaire', name: '接龍', version: '1.2', url: 'solitaire/index.html', cat: 'card',
     icon: 'img/solitaire-icon.webp', cover: 'img/solitaire-cover.webp', added: '2026-12-31',
     intro: '把牌從 A 收到 K。一次翻 1 張或 3 張，可以復原、看提示，贏了會有整桌彈跳的牌。',
     tags: ['單人', '紙牌', '一局約 5 分鐘'],
     progress() { return wins('solitaire'); },
     news: [
+      { date: '2026-12-31', title: 'v1.2 不會再發無解的牌', text: '每副牌發出來之前都先試過，一定有辦法贏。太簡單的牌會跳過，要動點腦。提示會照著能贏的走法帶你。想要什麼牌都發，可以到「選項」改成完全隨機。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
