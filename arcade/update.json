@@ -1,7 +1,7 @@
 {
- "version": 33,
- "app": "1.32",
- "note": "接龍改成只發有解的牌，不會再一開局就注定輸。",
+ "version": 34,
+ "app": "1.33",
+ "note": "桌邊毛絨探險隊 v1.6：Boss 變強了，血量和攻擊都是原本的 2.5 倍。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "51d1e03edb8798a8da398c01a183ce83f464cc6f929ca4426545e6fb959e254c"
+   "sha256": "c9f08e4a79fe1cc257da05a468587875ee3d84b8460e40a7d7e334ee2719e932"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "5569429b148b15a78ce489799e4760bbfb2e85a68ff56616025494c914b3e6c7"
+   "sha256": "47dcccd3fee015a72cc7599b02efeb1f60165b21451e4157842aabd390e746f2"
   },
   {
    "path": "jungle/index.html",
@@ -258,7 +258,7 @@
   },
   {
    "path": "plush-expedition/index.html",
-   "sha256": "fed7b2182f3a282db65be54a1b4bb7d7e98b8203775f92ff6103e42ae202b70f"
+   "sha256": "745291fbb7c41b38478551b0d73f2e7e4f1a2085e5f92c6584c55f0c2a747a6d"
   },
   {
    "path": "solitaire/index.html",

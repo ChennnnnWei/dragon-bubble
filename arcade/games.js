@@ -7,8 +7,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
-self.VERSION = '1.32'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '接龍改成只發有解的牌，不會再一開局就注定輸。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.33'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '桌邊毛絨探險隊 v1.6：Boss 變強了，血量和攻擊都是原本的 2.5 倍。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -19,12 +19,13 @@ const wins = id => { const a = Object.values(JSON.parse(localStorage.getItem('ca
 const beat = id => { const r = JSON.parse(localStorage.getItem('board-' + id) || '{}').rec || [], n = r.findLastIndex(x => x[0] > 0); return ['打贏過', n < 0 ? '還沒有' : ['幼幼班', '小班', '中班', '大班', '園長'][n]]; };
 self.GAMES = [
   {
-    id: 'plush-expedition', name: '桌邊毛絨探險隊', version: '1.5', url: 'plush-expedition/index.html',
+    id: 'plush-expedition', name: '桌邊毛絨探險隊', version: '1.6', url: 'plush-expedition/index.html',
     icon: 'img/plush-expedition-icon.webp', cover: 'img/plush-expedition-cover.webp', focus: '100% 90%', added: '2026-12-31',
     intro: '帶著毛絨夥伴逛台灣夜市、爬山路，慢慢走完 170 里。選 3 位夥伴出發，他們會自己探索和打怪，回來再挑一張新卡。新加入會送新手大禮包，沒有體力，也沒有每日任務。',
     tags: ['單人', '放置卡牌', '6 位夥伴、18 張卡'],
     progress() { const s = JSON.parse(localStorage.getItem('plush-expedition-save-v1') || 'null'); return s && ['夜行旅程', s.finaleDone ? '已走完' : `${Math.round((s.miles || 0) * 10) / 10} / 170 里`]; },
     news: [
+      { date: '2026-12-31', title: 'v1.6 Boss 變強了', text: 'Boss 的血量和攻擊都是原本的 2.5 倍，打起來更有挑戰。第一次打夜市 Boss 還是有新手保護。' },
       { date: '2026-12-31', title: 'v1.5 新年限定夥伴「團團」', text: '招財綿羊團團會發紅包，撿到金幣也幫全隊補體力。領取序號：團團賀歲G9VJ。按平台上方的「輸入序號」就能領，到 1 月 31 日為止，限前 100 位，領到後永久使用。' },
       { date: '2026-12-31', title: 'v1.4 一鍵升級', text: '按一下就把出發中的夥伴一起升級，會先升等級最低的，花費和單獨升級一樣。' },
       { date: '2026-12-31', title: 'v1.3 稀有度有差別了', text: '三選一每格的機率改成普通 50%、稀有 35%、史詩 15%，史詩卡也變強。穩穩前進、雨夜慢行和山路捷徑升星後會變強。' },

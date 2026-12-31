@@ -333,7 +333,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 
   <p class="footer-note">
-    無體力、無每日任務 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.4<br>
+    無體力、無每日任務 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.6<br>
     <button id="journalBtn" style="display:none">重看夜行旅記</button>
     <button id="resetBtn">重新開始新旅程（清除存檔）</button>
   </p>
@@ -1189,13 +1189,14 @@ function startExpedition(mode){
     : "小隊出發前往<span class='gold'>"+r.name+"</span>，這趟走"+len.name+" "+len.miles+" 里，提燈的光在前面晃呀晃。");
   nextStep();
 }
+var BOSS_POWER=2.5; /* Boss 血量和攻擊的倍率，Chen 2026-12-31 選「適中」 */
 function spawnEnemy(){
   var r=REGIONS[battle.regionKey], e=effects();
   var scale=1+(S.regionMiles[battle.regionKey]||0)*.006;
   if(battle.mode==="boss"){
     var firstBoss = battle.regionKey==="night" && !S.firstBossDone;
     battle.enemy={name:r.bossName, art:r.bossArt, boss:true,
-      hp:Math.round(r.enemyHp*4.2*scale), atk:Math.round(r.enemyAtk*1.5*(firstBoss?.55:1)),
+      hp:Math.round(r.enemyHp*4.2*BOSS_POWER*scale), atk:Math.round(r.enemyAtk*1.5*BOSS_POWER*(firstBoss?.55:1)),
       firstBoss:firstBoss};
   }else{
     var base=pick(r.enemies);
