@@ -3,7 +3,8 @@
 const VER = new URL(document.currentScript.src).search; // 內容版本，接在網址後面，更新後才不會讀到暫存的舊檔
 const $ = id => document.getElementById(id), KEY = 'arcade';
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-S.fav = Array.isArray(S.fav) ? S.fav : []; for (const k of ['last', 'time']) S[k] = S[k] && typeof S[k] === 'object' ? S[k] : {};
+S.fav = Array.isArray(S.fav) ? S.fav : []; S.open = Array.isArray(S.open) ? S.open : []; S.claim = S.claim && typeof S.claim === 'object' ? S.claim : {}; // open 是用序號開啟的專區，claim 是還沒領完的序號
+ for (const k of ['last', 'time']) S[k] = S[k] && typeof S[k] === 'object' ? S[k] : {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const pic = (src, cls = '') => { const i = el('img', cls); i.src = src + VER; i.alt = ''; return i; };
@@ -33,7 +34,8 @@ if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) { // 開場�
 const SELF = !!PROGRAM && !newer('1.7', PROGRAM); // v1.7 以後的程式會自己更新
 $('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '');
 const kind = g => TOOLS.includes(g) ? 'tools' : g.cat || 'games'; // 遊戲放在哪個分頁：games.js 的 cat，不寫就是一般遊戲
-const TABS = { games: GAMES.filter(g => !g.cat), card: GAMES.filter(g => g.cat === 'card'), board: GAMES.filter(g => g.cat === 'board'), tools: TOOLS }, HEAD = { games: '我的遊戲', card: '紙牌與益智', board: '棋類遊戲', tools: '我的小工具' };
+const TABS = { games: GAMES.filter(g => !g.cat), card: GAMES.filter(g => g.cat === 'card'), board: GAMES.filter(g => g.cat === 'board'), vip: GAMES.filter(g => g.cat === 'vip'), tools: TOOLS }, HEAD = { games: '我的遊戲', card: '紙牌與益智', board: '棋類遊戲', vip: '秘密專區', tools: '我的小工具' };
+const shown = t => t === 'vip' ? S.open.includes('vip') : !!TABS[t]?.length, allowed = g => g.cat !== 'vip' || shown('vip'); // 秘密專區要用序號開啟才看得到
 const find = id => [...GAMES, ...TOOLS].find(x => x.id === id);
 let tab = 'games', picked = {}, helper = null, playing = null;
 
@@ -102,7 +104,7 @@ function feedback() {
   act.append(button('填寫回報', 'go', () => report()), see); $('page').replaceChildren(txt, act);
 }
 function report(g) { // g 是正在玩的遊戲，會先幫忙選好
-  if (!$('rGame').options.length) $('rGame').append(new Option('請選擇', ''), ...['平台問題', ...[...GAMES, ...TOOLS].map(x => x.name)].map(n => new Option(n)));
+  if (!$('rGame').options.length) $('rGame').append(new Option('請選擇', ''), ...['平台問題', ...[...GAMES.filter(allowed), ...TOOLS].map(x => x.name)].map(n => new Option(n)));
   if (g) $('rGame').value = g.name; if (!$('rName').value) $('rName').value = S.nick || '';
   if (!sending) say(''); $('report').showModal(); $('rType').focus();
 }
@@ -140,10 +142,43 @@ $('reportNo').onclick = () => $('report').close(); $('report').addEventListener(
 $('playReport').onclick = () => report(find(playing)); $('rPick').onclick = () => $('rFile').click(); $('rFile').onchange = () => { addShots([...$('rFile').files]); $('rFile').value = ''; };
 $('report').addEventListener('paste', e => { const f = [...e.clipboardData.files]; if (f.length) { e.preventDefault(); addShots(f); } });
 $('report').addEventListener('dragover', e => e.preventDefault()); $('report').addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); addShots([...e.dataTransfer.files]); } });
+// ---------- 輸入序號：Google 小程式檢查序號、標成已使用，這裡把東西加進遊戲的存檔 ----------
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, num = (v, d) => v >= 0 ? Math.floor(v) : d;
+function add(key, field, n, base = 0, extra) { const s = load(key); s[field] = num(s[field], base) + n; if (extra) for (const k in extra) s[k] ??= extra[k]; localStorage.setItem(key, JSON.stringify(s)); }
+const HERO = ['炎龍騎士', '海龍騎士', '森龍射手', '聖龍騎士', '冥龍領主', '炎龍女帝', '冰龍魔導', '森龍戰王', '雷龍劍聖', '影龍刺客'];
+// 代號要跟 Google 小程式的 ITEMS 一樣。發完回傳要給玩家看的話
+const GIFTS = {
+  'dragon-coin': n => { add('dragonbubble', 'coins', n, 300); return `龍泡大亂鬥的龍幣 ${n.toLocaleString()} 枚`; },
+  'plush-coin': n => { add('plush-expedition-save-v1', 'coins', n, 0, { miles: 0 }); return `桌邊毛絨探險隊的金幣 ${n.toLocaleString()} 枚`; },
+  'plush-cotton': n => { add('plush-expedition-save-v1', 'cotton', n, 0, { miles: 0 }); return `桌邊毛絨探險隊的星星棉花 ${n.toLocaleString()} 個`; },
+  'doom-crystal': n => { add('doomsurvivor', 'crystal', n); return `末日生存者的源晶 ${n.toLocaleString()} 個`; },
+  'area-vip': () => { if (!S.open.includes('vip')) S.open.push('vip'); return '秘密專區的使用權，上面的選單會多一個分頁'; },
+};
+HERO.forEach((name, i) => { if (i) GIFTS['dragon-hero-' + i] = () => {
+  const s = load('dragonbubble'), own = Array.isArray(s.owned) ? s.owned : []; if (own.includes(i) || s.hero === i) { add('dragonbubble', 'coins', 100, 300); return `龍幣 100 枚（你已經有${name}了）`; }
+  s.owned = [...own, i]; localStorage.setItem('dragonbubble', JSON.stringify(s)); return `龍泡大亂鬥的角色「${name}」`;
+}; });
+let redeeming = false;
+function codeSay(t, bad = false) { $('cMsg').textContent = t; $('cMsg').classList.toggle('bad', bad); }
+$('redeem').onclick = () => { if (!redeeming) codeSay(''); if (!$('cName').value) $('cName').value = S.nick || ''; $('code').showModal(); $('cCode').focus(); };
+$('codeNo').onclick = () => $('code').close();
+$('codeForm').onsubmit = async e => {
+  e.preventDefault(); if (redeeming) return; const code = $('cCode').value.normalize('NFKC').toUpperCase().replace(/[\s-]/g, ''); if (!code) { codeSay('請輸入序號。', true); return; }
+  redeeming = true; $('cSend').disabled = true; $('cSend').textContent = '檢查中…'; codeSay(''); S.nick = $('cName').value.trim();
+  const id = S.claim[code] ||= Date.now().toString(36) + Math.random().toString(36).slice(2); save(); // 領到一半斷線，用同一個代號重試就領得回來
+  try {
+    const r = await (await fetch(FEEDBACK.api, { method: 'POST', body: JSON.stringify({ act: 'redeem', id, code, name: S.nick, can: Object.keys(GIFTS) }), signal: AbortSignal.timeout(6e4) })).json();
+    if (r.ok && GIFTS[r.item]) { const got = GIFTS[r.item](r.n); delete S.claim[code]; save(); $('cCode').value = ''; codeSay(`領到了！${got}。`); if (!playing) draw(); }
+    else { if (/沒有這組|已經用過|不能用了|過期/.test(r.error)) { delete S.claim[code]; save(); } codeSay(r.error || '沒有領成功，請再試一次。', true); }
+  } catch { codeSay('沒有領成功，請檢查網路再按一次。序號不會白白用掉。', true); }
+  redeeming = false; $('cSend').disabled = false; $('cSend').textContent = '領取';
+};
 function draw() {
-  const fb = tab === 'feedback'; $('shelf').hidden = fb;
-  for (const a of document.querySelectorAll('nav a')) { a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'); a.hidden = a.dataset.tab !== 'feedback' && !TABS[a.dataset.tab].length; } // 還沒有東西的分頁先不顯示
-  $('toolDot').hidden = !outdated(); if (fb) { $('newsBox').hidden = true; feedback(); return; } list(); page();
+  const fb = tab === 'feedback', empty = tab === 'vip' && !TABS.vip.length; $('shelf').hidden = fb || empty;
+  for (const a of document.querySelectorAll('nav a')) { a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'); a.hidden = a.dataset.tab !== 'feedback' && !shown(a.dataset.tab); } // 還沒有東西的分頁先不顯示
+  $('toolDot').hidden = !outdated(); if (fb) { $('newsBox').hidden = true; feedback(); return; }
+  if (empty) { const t = el('div', 'txt'); t.append(el('h1', '', '秘密專區'), el('p', '', '你已經開啟秘密專區。新內容準備好就會出現在這裡。')); $('newsBox').hidden = true; $('page').replaceChildren(t); return; }
+  list(); page();
 }
 
 // ---------- 小幫手：找檔案、查版本和更新由桌面版程式做，這裡只負責顯示 ----------
@@ -208,11 +243,11 @@ function play(g) {
 }
 setInterval(() => { if (playing && !document.hidden) { S.time[playing] = (S.time[playing] || 0) + 10; S.last[playing] = Date.now(); save(); } }, 10000);
 function route() {
-  const h = location.hash.slice(1), g = h.startsWith('play=') && GAMES.find(g => g.id === h.slice(5));
+  const h = location.hash.slice(1), g = h.startsWith('play=') && GAMES.find(g => g.id === h.slice(5) && allowed(g));
   $('play').hidden = !g; if (g) $('notice').hidden = true; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
   if (g) { S.last[g.id] = Date.now(); save(); tab = kind(g); picked[tab] = g.id; $('playName').textContent = g.name; document.title = `${g.name}｜${TITLE}`; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
   if ($('frame').getAttribute('src')) $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停
-  document.title = TITLE; const to = h === 'feedback' || TABS[h]?.length ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice();
+  document.title = TITLE; const to = h === 'feedback' || shown(h) ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice();
 }
 $('back').onclick = () => { location.hash = tab; };
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); };

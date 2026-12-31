@@ -1,11 +1,11 @@
 {
- "version": 27,
- "app": "1.26",
- "note": "更新消息改成卡片，標題是版本號和日期，點一下就能展開看內容。",
+ "version": 28,
+ "app": "1.27",
+ "note": "新增「輸入序號」：用序號可以領遊戲裡的東西，或開啟秘密專區。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "7d5aa6a91b8a4ffafc17424d73528b7323eb0824b28878cba4a01f2d46c4fa0c"
+   "sha256": "90707d3472862ea11ce5784c945e7015b14046152fc39e7b958bb696b30811f4"
   },
   {
    "path": "banqi/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "ad9639601dae972c6d5579b97151301b6871275c9360665076299788e1098cf2"
+   "sha256": "73b691cd9b05cd238b80dc00e9d7fa4626b1a71ed206a0201a9860008cc015a0"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "d43f52382c2de1f4de0c2d47dd6722ad13c7b4c8daa75a9645ec360dbeaa45bc"
+   "sha256": "3a9bde3d63084eb278492cd0cdedaa1a2ed41d38be509a6874c9cf3d16572ad0"
   },
   {
    "path": "jungle/index.html",
@@ -270,7 +270,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "5151a0b01b509e010bf5363d82ae4992a16e07aa418e7ccd9813a7d1e52c6eb0"
+   "sha256": "f27a2eeca05adc1aac2468d44a63d8147e13902f82c6888fde62fd014af10792"
   },
   {
    "path": "xiangqi/index.html",
