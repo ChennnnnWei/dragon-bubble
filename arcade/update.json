@@ -1,7 +1,7 @@
 {
- "version": 34,
- "app": "1.33",
- "note": "桌邊毛絨探險隊 v1.6：Boss 變強了，血量和攻擊都是原本的 2.5 倍。",
+ "version": 35,
+ "app": "1.34",
+ "note": "接龍新增古箏音樂和四張古風背景。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "c9f08e4a79fe1cc257da05a468587875ee3d84b8460e40a7d7e334ee2719e932"
+   "sha256": "07cacbc21161bdba3f03d95eb817407f9d8b5de8c337d053c334fcfa94c5a18a"
   },
   {
    "path": "go/index.html",
@@ -209,6 +209,22 @@
    "sha256": "b97e2a2252641fc6793a685a5eb85e25abc7513363adc309195e5b4d3d893a74"
   },
   {
+   "path": "img/solitaire-bg1.webp",
+   "sha256": "722042ecde1ef1dc1e0bc7e9d8c7cd042f034d4c32ac439f544a8f5d74e95cdc"
+  },
+  {
+   "path": "img/solitaire-bg2.webp",
+   "sha256": "7bd9b1e820643b7474ef6387732160a745907b7042bbc5bfbeb617ea908aef48"
+  },
+  {
+   "path": "img/solitaire-bg3.webp",
+   "sha256": "b619e2318618bec714a8221d8b4a0c422cca00bdc5beb5d0bd39fb996fff3139"
+  },
+  {
+   "path": "img/solitaire-bg4.webp",
+   "sha256": "6fafdfac39aad7bc688c4406e264b7652ce99347c04896fe8e09c380c5cd951f"
+  },
+  {
    "path": "img/solitaire-cover.webp",
    "sha256": "af1dcf73a77167561da0a5cc84c35b4e2529d0c4039516dfad0be80ec0ae8422"
   },
@@ -242,7 +258,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "47dcccd3fee015a72cc7599b02efeb1f60165b21451e4157842aabd390e746f2"
+   "sha256": "eaae4178d20ec4f1785454a9328b272902f5ed5580a3fdb422b0e8f9d6c1761e"
   },
   {
    "path": "jungle/index.html",
@@ -262,7 +278,7 @@
   },
   {
    "path": "solitaire/index.html",
-   "sha256": "7ae80cbdf6a4b47a86e9d5cce7bddbdd3cf2dd952f202d4368b9aa6683f43a49"
+   "sha256": "1aea0f75b4d878061f11b927f018d83affb45f72ee8d2c4e749de4a47da7dde2"
   },
   {
    "path": "spider/index.html",
