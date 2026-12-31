@@ -1,7 +1,7 @@
 {
- "version": 22,
- "app": "1.21",
- "note": "桌邊毛絨探險隊 v1.2：敵人不再消失，按鈕和文字不再重疊，自動續走不會卡住。",
+ "version": 23,
+ "app": "1.22",
+ "note": "桌邊毛絨探險隊 v1.3：卡片稀有度有差別了，史詩卡比較少見，也比較強。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "98230d04b47c3b434a8ccf3c080d11ad7eea8b6366762b7f332ff62ff865bd6c"
+   "sha256": "9570bd665d63c3e58694dfe5ed6c740100cd83de2f9278052f8e53307d141885"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "e216d9bf978fd853d32251434326de8eb99b74c5d9706612242f907c46e1ae02"
+   "sha256": "f01edabdc0f71f55e59728b10268eb1138be4197ad3edb6e3dd9b01b6e4af690"
   },
   {
    "path": "jungle/index.html",
@@ -258,7 +258,7 @@
   },
   {
    "path": "plush-expedition/index.html",
-   "sha256": "da14978208a6393f38fa29e03659d8af173b4a051bdbd73b91f11f2055d9869f"
+   "sha256": "093f73da7bca9ba56c5234e04cab51480c72be544c7ea686608b9eb14311d854"
   },
   {
    "path": "solitaire/index.html",

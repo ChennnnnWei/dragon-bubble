@@ -320,7 +320,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <!-- right: cards -->
     <section class="panel">
       <h2>卡牌收藏 <span id="collectionCount" style="color:var(--gold)"></span></h2>
-      <p class="sub">探索回來有機會三選一拿新卡；重複卡自動升星，效果直接生效，不用另外裝備。</p>
+      <p class="sub">探索回來有機會三選一拿新卡；重複卡自動升星，效果直接生效。每格出現機率：普通 50%、稀有 35%、史詩 15%。</p>
       <div class="collection-bar"><i id="collectionBar" style="width:0%"></i></div>
       <div class="card-grid" id="cardGrid"></div>
       <h2 style="margin-top:18px">組合招式</h2>
@@ -330,7 +330,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 
   <p class="footer-note">
-    無體力、無每日任務、無限時絕版 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.2<br>
+    無體力、無每日任務、無限時絕版 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.3<br>
     <button id="journalBtn" style="display:none">重看夜行旅記</button>
     <button id="resetBtn">重新開始新旅程（清除存檔）</button>
   </p>
@@ -598,12 +598,12 @@ var PARTNERS = [
   {id:"huhu", name:"呼呼", species:"雲朵小熊", role:"治療保護", atk:9, hp:135, skill:"呼呼晚安", desc:"像一朵會走路的雲，抱一下就把傷痛都吹散。"}
 ];
 var CARDS = [
-  {id:"c_adeng", name:"燈光追擊", type:"partner", partner:"adeng", rarity:"epic", desc:"阿燈在隊時攻擊 +25%，暴擊時追加燈火傷害。", eff:{partnerAtk:["adeng",.25]}},
-  {id:"c_mochi", name:"麻糬護身", type:"partner", partner:"mochi", rarity:"epic", desc:"麻糬在隊時全隊生命 +18%，並替隊友分擔傷害。", eff:{teamHp:.18}},
+  {id:"c_adeng", name:"燈光追擊", type:"partner", partner:"adeng", rarity:"epic", desc:"阿燈在隊時攻擊 +45%，暴擊時追加燈火傷害。", eff:{partnerAtk:["adeng",.45]}},
+  {id:"c_mochi", name:"麻糬護身", type:"partner", partner:"mochi", rarity:"epic", desc:"麻糬在隊時全隊生命 +28%，並替隊友分擔傷害。", eff:{teamHp:.28}},
   {id:"c_doupi", name:"豆皮尋寶", type:"partner", partner:"doupi", rarity:"rare", desc:"豆皮在隊時戰利品 +35%，更容易遇到三選一。", eff:{loot:.35}},
-  {id:"c_alang", name:"浪花連打", type:"partner", partner:"alang", rarity:"epic", desc:"阿浪在隊時有 35% 機率連打一次。", eff:{doubleHit:.35}},
+  {id:"c_alang", name:"浪花連打", type:"partner", partner:"alang", rarity:"epic", desc:"阿浪在隊時攻擊 +15%，有 35% 機率連打一次。", eff:{doubleHit:.35, partnerAtk:["alang",.15]}},
   {id:"c_shanli", name:"栗刺反擊", type:"partner", partner:"shanli", rarity:"rare", desc:"山栗在隊時反彈 30% 受到的傷害。", eff:{reflect:.30}},
-  {id:"c_huhu", name:"呼呼晚安", type:"partner", partner:"huhu", rarity:"epic", desc:"呼呼在隊時每回合治療全隊。", eff:{healTurn:14}},
+  {id:"c_huhu", name:"呼呼晚安", type:"partner", partner:"huhu", rarity:"epic", desc:"呼呼在隊時，每兩回合幫全隊回復 22 生命。", eff:{healTurn:22}},
   {id:"c_fast", name:"快速出擊", type:"common", rarity:"common", desc:"全隊攻擊 +8%。", eff:{atk:.08}},
   {id:"c_hug", name:"守護抱抱", type:"common", rarity:"common", desc:"全隊生命 +10%。", eff:{teamHp:.10}},
   {id:"c_snack", name:"暖心點心", type:"common", rarity:"rare", desc:"每場戰鬥結束回復 25% 生命。", eff:{healAfter:.25}},
@@ -611,11 +611,11 @@ var CARDS = [
   {id:"c_charge", name:"一起衝呀", type:"common", rarity:"rare", desc:"全隊攻擊 +14%。", eff:{atk:.14}},
   {id:"c_bounce", name:"柔軟反彈", type:"common", rarity:"common", desc:"受到傷害 -12%。", eff:{armor:.12}},
   {id:"c_lucky", name:"幸運撿拾", type:"common", rarity:"rare", desc:"戰利品 +20%。", eff:{loot:.20}},
-  {id:"c_steady", name:"穩穩前進", type:"common", rarity:"common", desc:"探索步數 +1，獎勵也多一份。", eff:{extraStep:1}},
+  {id:"c_steady", name:"穩穩前進", type:"common", rarity:"common", desc:"探索步數 +1，戰利品 +5%。", eff:{extraStep:1, loot:.05}},
   {id:"j_food", name:"夜市加菜", type:"journey", rarity:"rare", desc:"旅途卡：戰利品 +30%，中途吃點心回復。", eff:{loot:.30, snack:true}},
   {id:"j_rain", name:"雨夜慢行", type:"journey", rarity:"rare", desc:"旅途卡：星星棉花掉落翻倍，敵人稍弱。", eff:{cottonX2:true, enemyWeak:.12}},
-  {id:"j_shortcut", name:"山路捷徑", type:"journey", rarity:"epic", desc:"旅途卡：少走 2 步直達深處，獎勵不打折。", eff:{shortcut:2}},
-  {id:"j_camp", name:"露營休息", type:"journey", rarity:"epic", desc:"旅途卡：全隊生命 +25%，每步回復。", eff:{teamHp:.25, healStep:10}}
+  {id:"j_shortcut", name:"山路捷徑", type:"journey", rarity:"epic", desc:"旅途卡：少走 2 步就到家，戰利品 +35%。", eff:{shortcut:2, loot:.35}},
+  {id:"j_camp", name:"露營休息", type:"journey", rarity:"epic", desc:"旅途卡：全隊生命 +30%，每步回復。", eff:{teamHp:.30, healStep:10}}
 ];
 var COMBOS = [
   {pair:["adeng","mochi"], name:"燈下守護", desc:"阿燈＋麻糬：麻糬擋傷時阿燈追擊。"},
@@ -744,7 +744,7 @@ function effects(){
     if(f.extraStep)e.extraStep+=f.extraStep;
     if(f.partnerAtk)e.partnerAtk[f.partnerAtk[0]]=(e.partnerAtk[f.partnerAtk[0]]||0)+f.partnerAtk[1]*mult;
     if(f.cottonX2)e.cottonX2=true;
-    if(f.enemyWeak)e.enemyWeak+=f.enemyWeak;
+    if(f.enemyWeak)e.enemyWeak+=f.enemyWeak*mult;
     if(f.shortcut)e.shortcut+=f.shortcut;
     if(f.healStep)e.healStep+=f.healStep*mult;
     if(f.snack)e.snack=true;
@@ -952,7 +952,7 @@ function renderCards(){
       +'<div class="c-top">'+rarityTag(c.rarity)+(lv?'<span class="c-lv">★'+lv+'</span>':"")+'</div>'
       +'<div class="c-type t-'+c.type+'"><span class="c-kind">'+typeIcon(c.type)+TYPE_LABEL[c.type]+'</span></div>'
       +'<div class="c-name">'+(lv?c.name:"？？？")+'</div>'
-      +'<div class="c-desc">'+(lv?c.desc:"尚未收集，探索或開信箱有機會獲得。")+'</div>'
+      +'<div class="c-desc">'+(lv?c.desc+(lv>1?"（★"+lv+" 效果 ×"+(1+(Math.min(lv,5)-1)*.5)+"）":""):"尚未收集，探索或開信箱有機會獲得。")+'</div>'
       +'</div>';
   }).join("");
 }
@@ -1559,25 +1559,28 @@ function afterLoot(key,mode,won){
     log("<span class='teal'>終章開放了！</span>呼呼加入小隊，帶上最有感情的組合完成夜行歸途。");
   renderAll();
 }
+var RARITY_ODDS={common:50, rare:35, epic:15}; /* 三選一每一格的出現機率（%） */
 function drawChoices(guaranteedId){
   var pool=CARDS.filter(function(c){
     if(cardLevel(c.id)>=5) return false; /* ★5 滿星不再出現 */
     if(c.type==="partner" && S.unlocked.indexOf(c.partner)<0 && cardLevel(c.id)===0) return false;
     return true;
   });
-  var weighted=[];
-  pool.forEach(function(c){
-    var w=c.rarity==="common"?5:c.rarity==="rare"?3.4:1.8;
-    if(cardLevel(c.id)===0) w*=1.7; /* 新卡優先，讓收集有進度感 */
-    weighted.push({c:c,w:w});
-  });
+  /* 每一格先抽稀有度，再從那個稀有度裡抽卡；某個稀有度抽完了，就由剩下的分 */
   var chosen=[];
   if(guaranteedId && cardLevel(guaranteedId)===0) chosen.push(cardById(guaranteedId));
-  var guard=0;
-  while(chosen.length<3 && guard++<80){
-    var total=weighted.reduce(function(s,x){return s+x.w;},0), roll=Math.random()*total, acc=0, picked=null;
-    for(var i=0;i<weighted.length;i++){ acc+=weighted[i].w; if(roll<=acc){picked=weighted[i].c;break;} }
-    if(picked && chosen.indexOf(picked)<0) chosen.push(picked);
+  function roll(list,weight){
+    var x=Math.random()*list.reduce(function(sum,i){return sum+weight(i);},0);
+    for(var i=0;i<list.length;i++){ x-=weight(list[i]); if(x<0) return list[i]; }
+    return list[list.length-1];
+  }
+  while(chosen.length<3){
+    var left=pool.filter(function(c){return chosen.indexOf(c)<0;});
+    if(!left.length) break;
+    var tiers=Object.keys(RARITY_ODDS).filter(function(k){return left.some(function(c){return c.rarity===k;});});
+    var tier=roll(tiers,function(k){return RARITY_ODDS[k];});
+    chosen.push(roll(left.filter(function(c){return c.rarity===tier;}),
+      function(c){return cardLevel(c.id)?1:1.7;})); /* 新卡優先，讓收集有進度感 */
   }
   return chosen;
 }
