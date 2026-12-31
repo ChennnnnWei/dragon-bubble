@@ -1,7 +1,7 @@
 {
- "version": 47,
- "app": "1.46",
- "note": "「連環新接龍」平常發的牌一定有解，提示會照能贏的走法帶你。",
+ "version": 48,
+ "app": "1.47",
+ "note": "所有遊戲都能用左右滑桿調整音量，拉到最左邊就是靜音。",
  "files": [
   {
    "path": "app.js",
@@ -9,23 +9,23 @@
   },
   {
    "path": "banqi/index.html",
-   "sha256": "b5b9bc4253b88ab0a4f5100db124d8216d58787f5a0531f795c065c7efb019f8"
+   "sha256": "c28f1681a7b9d1e9ddf0907acc6b9d3f4eecdc8f541af0a7a5d34808803906f2"
   },
   {
    "path": "checkers/index.html",
-   "sha256": "5f46b398a6e17bc8efad02f2b5d0b9bded47b0d1ddbe170dcfd1557d91002576"
+   "sha256": "49aee01bf26db8023baf6842bf16d0964ac8f206179b72d69032c3590201cd86"
   },
   {
    "path": "chess/index.html",
-   "sha256": "109b0de67a1330c7aa83e63f446261693df643689131c1ed189adc3c2d16f44b"
+   "sha256": "4fb1dc7ef2b82ca3cc8dde819cb6a68945fb363d452cef84537553f7712825e2"
   },
   {
    "path": "chinese-checkers/index.html",
-   "sha256": "c04a5e2a047f5ac4ed9ae6f53fdac6e322e3ae911a82cd466fd3c5cd7ef0ff7d"
+   "sha256": "909328a9cba05a8c74f656cd02124694e6f5842ff3176f791a83f76d23fe49f8"
   },
   {
    "path": "connect4/index.html",
-   "sha256": "71f9a65df8a1d38e38a122315695e37cb2c7e627925e98fee884dbe8e64273b0"
+   "sha256": "24de99f759dc718c0fff434e0f5892a10ee53f0031dbd45bc0dee5a16f243d6c"
   },
   {
    "path": "doom-survivor/index.html",
@@ -33,7 +33,7 @@
   },
   {
    "path": "dragon-bubble/index.html",
-   "sha256": "480ca049071284be6e98edf373ef07b489add9362b4f8ea47bd0df868c402bd4",
+   "sha256": "d193542c106ca2254ab8d0f54c2fe7267e131dccc7398b7d4d17b9cf2b7331ef",
    "url": "../index.html"
   },
   {
@@ -46,23 +46,23 @@
   },
   {
    "path": "freecell/index.html",
-   "sha256": "7d3a7616a422928d40b6bb9aa55ee103dfe8a06f55fdb93f4ada51ba980f569c"
+   "sha256": "34ff3770c2207eb75e8530a111b7dd7e06568beac3f23a85e4b1dd6066af89db"
   },
   {
    "path": "games.js",
-   "sha256": "0626ce99ed142d77c749ba98d0512da09ba1f6e4ec8d5c26292d58e8bdd2a61b"
+   "sha256": "fbf55abb12770a73b4993f1674d2c8295131f9aaf8b0549c76b11d3db93b1695"
   },
   {
    "path": "go/index.html",
-   "sha256": "1eadc77d0c53a1449c1c4b779b2527b49b171c7cc23af4f941dc2adf000b0f17"
+   "sha256": "cec0f4034f87fae0926cb284e76c51460b7ff2787429728d525bce7ae295432a"
   },
   {
    "path": "gomoku/index.html",
-   "sha256": "6d8fa35aef28d3e6edc76005dcd0a531be44e432b1e00ae92740db4fc23de59a"
+   "sha256": "9a9ab4b2cc3894c4942619ed41e573302742fcc38117e167595eda34ca798a34"
   },
   {
    "path": "hearts/index.html",
-   "sha256": "a4289baf24583a5d1cf2d88bb910113f6292ad021cb2f73ca61f7fcfbc36952b"
+   "sha256": "a66c05919cefb130ae4450b9ee8e2839ed860dfc2439b3c8d4aef9303b70c36e"
   },
   {
    "path": "img/banqi-cover.webp",
@@ -274,11 +274,11 @@
   },
   {
    "path": "index.html",
-   "sha256": "ec68e0bf686d76edd05fb3df91b12f1c2b81c1f8de379eb4c527939b13a4ae78"
+   "sha256": "ec81430f483c6ce128c2e54b3d4c5c9586e66407e16986e6661fddcad45e2f68"
   },
   {
    "path": "jungle/index.html",
-   "sha256": "85d5d69ad4d540f1f50bca404e9a55c5908fd2cf52889a247d8d27116d5a396d"
+   "sha256": "53012d833c845caccd2f64b2b37a062171ca9ea6ab517e3add5493f41966f916"
   },
   {
    "path": "mahjong/art/baishuang-ny.webp",
@@ -338,11 +338,11 @@
   },
   {
    "path": "mahjong/game.js",
-   "sha256": "360543333213494bee30581a340fb7633321a65a623c4e117538a8f9ef37382d"
+   "sha256": "77b4430d7e649df5d11ad11a1530217cb67c8abe382d36612281611b6cca17cf"
   },
   {
    "path": "mahjong/index.html",
-   "sha256": "076bb9f6b176cbdd3e0972496415ab4655b16c991a6e4027539130e0751927e0"
+   "sha256": "5640c7226f19772848a3925fb0598d4821e42c106b91b712db5cfcdf3994e332"
   },
   {
    "path": "mahjong/skins.js",
@@ -662,23 +662,23 @@
   },
   {
    "path": "minesweeper/index.html",
-   "sha256": "8697623ede97e441821da124baadf52b249ac5a2931dee60e3d8adbd513d499b"
+   "sha256": "b2a2f42da2795e4e995a8ff2e590af8bf7fbbfd9bb1da17736cdacebb8806f59"
   },
   {
    "path": "othello/index.html",
-   "sha256": "dba47edfafea452d35e986571ee443313ccba217f05b6605daad2210aaf965ce"
+   "sha256": "6c6f5ff95090f53d384f1687a8e1152e5f87bfbbf73d0376fb1b6ce847a04cca"
   },
   {
    "path": "plush-expedition/index.html",
-   "sha256": "745291fbb7c41b38478551b0d73f2e7e4f1a2085e5f92c6584c55f0c2a747a6d"
+   "sha256": "3cce88e2e91fffa839581a8aaa8b8971c7e414c13d23c74228e50c571dffcea3"
   },
   {
    "path": "solitaire/index.html",
-   "sha256": "0ad03c41f5bdcd72af8ce8f414a8f61d71f89430128a3c304a6f8bbf9496ac44"
+   "sha256": "bfdb52cd827c419aa0045bea6e74ad265df6e48b66938911a67cc716238623cc"
   },
   {
    "path": "spider/index.html",
-   "sha256": "a1d635fbaa56eef7d6362d50e42328980567e3dd3af58f8b2f8877635dce7513"
+   "sha256": "886bc9821429a6fc27541ca2b9fb3bdf63524dc0800f6f704f53fdab2884cd67"
   },
   {
    "path": "style.css",
@@ -686,11 +686,11 @@
   },
   {
    "path": "sudoku/index.html",
-   "sha256": "f0f00878b1408e1cc7984165467c05ea466faca59c46d3c7776497e0142d6225"
+   "sha256": "eebcbb8c6a4d840963fe62ca61a1a1426abd15f75ed300373cc47eadfbdd0104"
   },
   {
    "path": "xiangqi/index.html",
-   "sha256": "52aebd869ade4c1108944424a3c27ff1a669983814a9985100876583dbb2422b"
+   "sha256": "537a5d0cc8b8562069a9c05641049f4289a48d80c88ccc5a15ac885201c46ab2"
   }
  ]
 }

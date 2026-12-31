@@ -155,7 +155,8 @@ small{display:block;margin-top:6px;font-size:16px;color:#cdbfae}
 .cute #howto,.cute #copy,.cute #toMenu,.cute #keep,.cute .sheet>button:not(.go),.cute #joinForm button{background:#ece0ff}
 .cute #cutin{background:#ffe6b0}.cute .card img{border-radius:18px}
 @media(max-width:700px){.cute #setup{margin-top:78px;padding:0 14px 14px}.cute #next,.cute #info{border-radius:12px}.cute #chap{margin:-20px -22px 10px}#tools{gap:10px}#skin span{padding:0 12px}}
-/* 上方按鈕（音樂、音效）在任何視窗打開時都要按得到，所以視窗從按鈕下方開始 */
+#volBox{position:absolute;top:100%;right:16px;width:min(380px,calc(100vw - 20px));padding:8px 18px;background:#17131a;border:2px solid var(--gold);border-radius:10px}#volBox label{display:flex;align-items:center;gap:14px;min-height:56px;font-weight:800}#volBox input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--gold);cursor:pointer}#volBox output{width:2.2em;text-align:right;font-variant-numeric:tabular-nums}.cute #volBox{background:#fff;color:#4b3a78}
+/* 上方的音量按鈕在任何視窗打開時都要按得到，所以視窗從按鈕下方開始 */
 header{position:relative;z-index:4}#talk{z-index:5}
 .cover{top:60px;padding-top:2px}.cover.dim{box-shadow:0 -60px 0 #0d0a10b8}.cute .cover.dim{box-shadow:0 -60px 0 #6a55a8b8}
 @media(max-width:700px){.cover{top:56px}.cute #setup{margin-top:46px}}
@@ -173,9 +174,9 @@ h1 #ver{font:600 16px Round,"Microsoft JhengHei",sans-serif;letter-spacing:0;opa
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <header>
-  <h1>龍泡大亂鬥 <small id="ver">v11</small></h1>
-  <button id="music" type="button" aria-pressed="true">音樂 開</button>
-  <button id="sound" type="button" aria-pressed="true">音效 開</button>
+  <h1>龍泡大亂鬥 <small id="ver">v12</small></h1>
+  <button id="volBtn" type="button" aria-expanded="false" aria-controls="volBox">音量</button>
+  <div id="volBox" role="group" aria-label="音量" hidden><label>音樂<input id="music" type="range" min="0" max="100" step="5"><output></output></label><label>音效<input id="sound" type="range" min="0" max="100" step="5"><output></output></label></div>
   <button id="pause" type="button" hidden>暫停</button>
 </header>
 
@@ -1598,8 +1599,8 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let saved = {}; try { saved = JSON.parse(localStorage.getItem('dragonbubble') || '{}') || {}; } catch {}
 let hero = HEROES[saved.hero] ? saved.hero : 0, cast5 = [];
 let owned = new Set([0, hero, ...(Array.isArray(saved.owned) ? saved.owned : []).filter(i => HEROES[i])]);
-let coins = saved.coins >= 0 ? Math.floor(saved.coins) : 300, musicOn = saved.music !== false;
-let foes = saved.foes >= 1 && saved.foes <= 5 ? saved.foes : 1, level = LEVELS[saved.level] ? saved.level : 1, soundOn = saved.sound !== false;
+let coins = saved.coins >= 0 ? Math.floor(saved.coins) : 300, vol = (n, on) => n >= 0 && n <= 100 ? n : on === false ? 0 : 100, musicVol = vol(saved.musicVol, saved.music), soundVol = vol(saved.soundVol, saved.sound), musicOn = musicVol > 0; // 音量 0 到 100
+let foes = saved.foes >= 1 && saved.foes <= 5 ? saved.foes : 1, level = LEVELS[saved.level] ? saved.level : 1, soundOn = soundVol > 0;
 const wins = new Set(Array.isArray(saved.wins) ? saved.wins : []); // 哪些難度已拿過首勝獎勵
 let story = saved.story && saved.story.clear >= 0 ? saved.story : { clear: 0, lost: {} }, stage = null; // 劇情進度、目前的劇情關卡
 let nick = typeof saved.nick === 'string' ? saved.nick.slice(0, 8) : '';
@@ -1607,23 +1608,23 @@ let games = saved.games >= 0 ? saved.games : 0, helped = !!saved.helped;
 const FIRST = 150;
 let match = null, ais = [], views = [], mode = 'menu', acc = 0, last = 0;
 Skin.set(saved.skin); T = PAPER[Skin.name];
-const save = () => { try { localStorage.setItem('dragonbubble', JSON.stringify({ skin: Skin.name, hero, foes, level, sound: soundOn, music: musicOn, owned: [...owned], coins, wins: [...wins], games, helped, story, nick })); } catch {} };
+const save = () => { try { localStorage.setItem('dragonbubble', JSON.stringify({ skin: Skin.name, hero, foes, level, sound: soundOn, music: musicOn, soundVol, musicVol, owned: [...owned], coins, wins: [...wins], games, helped, story, nick })); } catch {} };
 
 // ---------- 音效 ----------
-let ac = null, bus = null, voices = 0;
+let ac = null, bus = null, sbus = null, voices = 0; const loud = v => (v / 100) ** 1.6; // sbus 是音效專用的音量
 function tone(f, len = .12, type = 'triangle', vol = .12, to = f, at = 0) {
   if (!soundOn || !ac || voices >= (vol < .05 ? 12 : 28)) return; // 對手的小聲音先讓位
   voices++;
   const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
   o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len);
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
-  o.connect(g).connect(bus); o.onended = () => voices--; o.start(t); o.stop(t + len);
+  o.connect(g).connect(sbus); o.onended = () => voices--; o.start(t); o.stop(t + len);
 }
 const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760];
-function wake() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); bus = bus || Music.master(ac); ac.resume(); tune(); } catch {} }
+function wake() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); bus = bus || Music.master(ac); if (!sbus) { sbus = ac.createGain(); sbus.connect(bus); } sbus.gain.value = loud(soundVol); ac.resume(); tune(); } catch {} }
 function tune() { // 選單和暫停時小聲一點
   if (!ac) return;
-  if (musicOn && !document.hidden) { Music.start(ac, bus); Music.volume(mode === 'play' ? .8 : .35); } else Music.stop();
+  if (musicOn && !document.hidden) { Music.start(ac, bus); Music.volume((mode === 'play' ? .8 : .35) * loud(musicVol)); } else Music.stop();
 }
 
 // ---------- 版面 ----------
@@ -1886,7 +1887,7 @@ function onEvent(type, p, e) {
   if (type === 'attack' && e.to.id === 0) tone(320, .18, 'sawtooth', .035, 160);
   if (type === 'skill') {
     const h = cast5[p.id]; v.cut = 50; if (me) cutIn(0); v.text = { s: h.sn, x: v.w / 2, y: v.h0 * .45, t: -20, big: 1.05 };
-    if (soundOn && ac) Music.motif(ac, bus, cast5[p.id].v, me ? .11 : .035); tone(90, .5, 'sine', me ? .2 : .07, 40);
+    if (soundOn && ac) Music.motif(ac, sbus, cast5[p.id].v, me ? .11 : .035); tone(90, .5, 'sine', me ? .2 : .07, 40);
     if (me) $('live').textContent = '發動' + h.sn;
   }
   if (type === 'block') v.text = { s: '擋下攻擊', x: v.w / 2, y: v.h0 * .5, t: 0, big: .9 };
@@ -1975,6 +1976,7 @@ function press(k) {
 }
 function release(k) { held.delete(k); if (k === 'down' && match) match.players[0].input('softOff'); }
 addEventListener('keydown', e => {
+  if (!$('volBox').hidden) { if (e.code === 'Escape') { volShow(false); return; } if (e.target.type === 'range' && e.code.startsWith('Arrow')) return; }
   if (e.code === 'KeyP' || e.code === 'Escape') { if (mode === 'play') pause(true); else if (mode === 'pause') resume(); return; }
   const k = KEYS[e.code]; if (!k || mode !== 'play' || e.ctrlKey || e.metaKey) return;
   e.preventDefault(); if (!e.repeat) press(k);
@@ -2017,10 +2019,16 @@ addEventListener('blur', () => { if (match?.net) { held.clear(); match.players[0
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); tune(); });
 addEventListener('resize', () => { layout(); lineup(); });
 $('pause').onclick = () => pause(true);
-const label = () => { $('sound').textContent = '音效 ' + (soundOn ? '開' : '關'); $('sound').setAttribute('aria-pressed', soundOn); };
-$('sound').onclick = e => { soundOn = !soundOn; wake(); label(); save(); e.currentTarget.blur(); };
-const mlabel = () => { $('music').textContent = '音樂 ' + (musicOn ? '開' : '關'); $('music').setAttribute('aria-pressed', musicOn); };
-$('music').onclick = e => { musicOn = !musicOn; wake(); tune(); mlabel(); save(); e.currentTarget.blur(); };
+// 音量滑桿：拉到最左邊就是沒有聲音。用滑鼠或手指拉完就放開焦點，方向鍵才會回到遊戲
+const volShow = on => { $('volBox').hidden = !on; $('volBtn').setAttribute('aria-expanded', on); };
+$('volBtn').onclick = e => { volShow($('volBox').hidden); e.currentTarget.blur(); };
+for (const [id, now, set] of [['music', musicVol, v => { musicVol = v; musicOn = v > 0; }], ['sound', soundVol, v => { soundVol = v; soundOn = v > 0; }]]) {
+  const i = $(id), o = i.nextElementSibling; i.value = o.value = now;
+  i.oninput = () => { o.value = i.value; set(+i.value); wake(); save(); };
+  i.onchange = () => { if (id === 'sound') tone(784, .15, 'triangle', .12); };
+  i.onpointerup = () => i.blur();
+}
+addEventListener('pointerdown', e => { if (!e.target.closest?.('#volBox,#volBtn')) volShow(false); }, true);
 $('skillBox').onclick = e => { press('skill'); release('skill'); e.currentTarget.blur(); };
 $('setup').onsubmit = e => { e.preventDefault(); wake(); mode === 'pause' ? resume() : begin(); };
 
@@ -2126,7 +2134,7 @@ $('spGo').onclick = () => { if (match.net) $('spause').hidden = true; else resum
 // 給 campaign.js 用的接口
 self.Game = { begin, showResult, wake, save, tone, choose, home() { mode = 'menu'; stage = null; $('stage').hidden = $('pause').hidden = $('pad').hidden = true; cover('單機對戰', '四顆同色相連就會消除，連鎖越多，丟給對手的石頭越多。', '開始對戰'); },
   setMode(m) { mode = m; tune(); }, get mode() { return mode; }, get story() { return story; }, get owned() { return owned; }, get hero() { return hero; }, get stage() { return stage; }, get match() { return match; }, get nick() { return nick; }, set nick(v) { nick = v; save(); }, get coins() { return coins; }, addCoins(n) { coins += n; save(); } };
-label(); mlabel(); roster(); scene(); lineup(); requestAnimationFrame(frame);
+roster(); scene(); lineup(); requestAnimationFrame(frame);
 }
 
 </script>
@@ -2193,7 +2201,7 @@ const turn = d => { at += d; pick = Math.min(at * 10 + 9, Math.max(at * 10, Math
 $('chapL').onclick = () => turn(-1); $('chapR').onclick = () => turn(1);
 function go(i) { Game.wake(); $('map').hidden = $('result').hidden = true; const L = levels[i], play = () => Game.begin(stageOf(L)); talk(L, L.before, play); }
 $('lvlGo').onclick = () => go(pick);
-$('mapOut').onclick = () => { $('map').hidden = true; Game.home(); label(); };
+$('mapOut').onclick = () => { $('map').hidden = true; Game.home(); };
 $('toStory').onclick = () => { Game.wake(); map(); };
 
 // ---------- 過關 ----------
@@ -2208,14 +2216,14 @@ function done(win) {
       if (Game.owned.has(c.join)) { gain += 100; note = '你已經擁有這位角色，改送 100 枚龍幣。'; } else { Game.owned.add(c.join); note = `可以用${h.n}出戰了。技能：${h.sn}，${h.d}。`; }
     }
   }
-  Game.addCoins(gain); label();
+  Game.addCoins(gain); 
   const last = L.i === levels.length - 1, show = () => Game.showResult({ win, h, name, title: win ? (last ? '全劇終' : '過關') : '挑戰失敗', gain, note: last && win ? '恭喜通關 100 關！' : note,
     a: win && !last ? ['下一關', () => { $('result').hidden = true; $('stage').hidden = true; Game.setMode('menu'); go(L.i + 1); }] : ['再挑戰', () => Game.begin(stageOf(L))], b: ['關卡地圖', () => map(win && !last ? L.i + 1 : L.i)] });
   $('pad').hidden = $('pause').hidden = true;
   if (win) talk(L, L.after, show); else show();
 }
 function label() { const n = S().clear; $('storyAt').textContent = n >= levels.length ? '100 關全部完成' : `第 ${Math.floor(n / 10) + 1} 章 ${chapters[Math.floor(n / 10)].name}，第 ${n + 1} 關`; }
-label();
+
 self.Story = { map, done, stageOf, go };
 }
 

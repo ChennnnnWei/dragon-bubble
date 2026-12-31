@@ -7,8 +7,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
-self.VERSION = '1.46'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '「連環新接龍」平常發的牌一定有解，提示會照能贏的走法帶你。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.47'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '所有遊戲都能用左右滑桿調整音量，拉到最左邊就是靜音。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -19,12 +19,13 @@ const wins = id => { const a = Object.values(JSON.parse(localStorage.getItem('ca
 const beat = id => { const r = JSON.parse(localStorage.getItem('board-' + id) || '{}').rec || [], n = r.findLastIndex(x => x[0] > 0); return ['打贏過', n < 0 ? '還沒有' : ['幼幼班', '小班', '中班', '大班', '園長'][n]]; };
 self.GAMES = [
   {
-    id: 'plush-expedition', name: '桌邊毛絨探險隊', version: '1.6', url: 'plush-expedition/index.html',
+    id: 'plush-expedition', name: '桌邊毛絨探險隊', version: '1.7', url: 'plush-expedition/index.html',
     icon: 'img/plush-expedition-icon.webp', cover: 'img/plush-expedition-cover.webp', focus: '100% 90%', added: '2026-12-31',
     intro: '帶著毛絨夥伴逛台灣夜市、爬山路，慢慢走完 170 里。選 3 位夥伴出發，他們會自己探索和打怪，回來再挑一張新卡。新加入會送新手大禮包，沒有體力，也沒有每日任務。',
     tags: ['單人', '放置卡牌', '6 位夥伴、18 張卡'],
     progress() { const s = JSON.parse(localStorage.getItem('plush-expedition-save-v1') || 'null'); return s && ['夜行旅程', s.finaleDone ? '已走完' : `${Math.round((s.miles || 0) * 10) / 10} / 170 里`]; },
     news: [
+      { date: '2027-01-01', title: 'v1.7 音量改成滑桿', text: '按上方的「音量」，可以分開調整音樂和音效，拉到最左邊就是靜音。設定會記住，下次打開不用重調。' },
       { date: '2026-12-31', title: 'v1.6 Boss 變強了', text: 'Boss 的血量和攻擊都是原本的 2.5 倍，打起來更有挑戰。第一次打夜市 Boss 還是有新手保護。' },
       { date: '2026-12-31', title: 'v1.5 新年限定夥伴「團團」', text: '招財綿羊團團會發紅包，撿到金幣也幫全隊補體力。領取序號：團團賀歲G9VJ。按平台上方的「輸入序號」就能領，到 1 月 31 日為止，限前 100 位，領到後永久使用。' },
       { date: '2026-12-31', title: 'v1.4 一鍵升級', text: '按一下就把出發中的夥伴一起升級，會先升等級最低的，花費和單獨升級一樣。' },
@@ -56,12 +57,13 @@ self.GAMES = [
   },
   {
     // 網頁版的遊戲放在儲存庫最外層，桌面版才在 dragon-bubble 資料夾
-    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '11', url: self.chrome?.webview ? 'dragon-bubble/index.html' : '../index.html',
+    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '12', url: self.chrome?.webview ? 'dragon-bubble/index.html' : '../index.html',
     icon: 'img/dragon-bubble-icon.webp', cover: 'img/dragon-bubble-cover.webp', added: '2026-12-30',
     intro: '湊滿 4 顆同色龍珠就會消除，接出連鎖把石頭丟給對手。有 100 關劇情、10 位可以召喚的角色，還能和朋友連線。',
     tags: ['1 到 6 人', '可以連線', '100 關劇情'],
     progress() { const s = JSON.parse(localStorage.getItem('dragonbubble') || 'null'); return s && ['劇情進度', `${s.story?.clear || 0} / 100 關`]; },
     news: [
+      { date: '2027-01-01', title: 'v12 音量改成滑桿', text: '按右上角的「音量」，可以分開調整音樂和音效，拉到最左邊就是靜音。對戰中也能調。' },
       { date: '2026-12-31', title: 'v11 新年限定角色「瑞羊女帝」', text: '技能會炸光自己盤面的石頭，再送給對手至少 6 顆。領取序號：瑞羊賀歲DFQK。按平台上方的「輸入序號」就能領，到 1 月 31 日為止，限前 100 位，領到後永久使用。連線對戰要大家都更新才能一起玩。' },
       { date: '2026-12-31', title: 'v10 換成圓潤大字', text: '選單、對戰畫面和劇情對白的字都變大、變圓，更容易看清楚。' },
       { date: '2026-12-31', title: 'v9 Q 版換成粉彩果凍貓狗', text: '在遊戲主選單的「畫風」選「Q 版」就看得到。' },
@@ -69,31 +71,34 @@ self.GAMES = [
     ],
   },
   {
-    id: 'mahjong', name: '雀友茶樓', version: '1.1', url: 'mahjong/index.html',
+    id: 'mahjong', name: '雀友茶樓', version: '1.2', url: 'mahjong/index.html',
     icon: 'img/mahjong-icon.webp', cover: 'img/mahjong-cover.webp', focus: '50% 20%', added: '2027-01-01',
     intro: '台灣 16 張麻將。挑一位雀士上桌，和電腦打，或開房間把代碼傳給朋友一起打。',
     tags: ['可以連線，1 到 4 人', '電腦 5 級難度', '造型可以換'],
     progress() { const s = JSON.parse(localStorage.getItem('mahjong') || '{}').stats; return ['戰績', s?.n ? `打 ${s.n} 場，第一名 ${s.rank[0]} 次` : '還沒有']; },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '「設定」裡的音效、角色語音和背景音樂，都能左右拉動調整大小，拉到最左邊就是靜音。' },
       { date: '2027-01-01', title: 'v1.1 配音和新牌桌', text: '六位雀士都有自己的聲音，吃碰槓、聽牌和胡牌時會說話，設定裡可以關掉（聲音由 AI 產生，不是模仿真人）。牌桌改成深色，牌面換成毛筆字，預設牌背改成琥珀色，想用原本的綠色可以在「造型」換回來。' },
       { date: '2027-01-01', title: 'v1.0 上架', text: '台灣 16 張規則，有花牌、報聽、連莊拉莊和完整台數表。開房間就能和朋友連線，人不夠由電腦補。6 位雀士各有平常和新春兩套服裝，還有牌背、桌布和頭像框可以換。斷線會自動連回來，單人打到一半離開可以接著打。' }],
   },
   {
-    id: 'sudoku', name: '數獨', version: '1.0', url: 'sudoku/index.html', cat: 'card',
+    id: 'sudoku', name: '數獨', version: '1.1', url: 'sudoku/index.html', cat: 'card',
     icon: 'img/sudoku-icon.webp', cover: 'img/sudoku-cover.webp', added: '2026-12-31',
     intro: '每排、每宮的數字都不能重複，把空格填滿就贏。卡住了按提示，會告訴你下一格填什麼，還有為什麼。',
     tags: ['單人', '益智', '5 種難度'],
     progress() { return wins('sudoku'); },
     news: [
+      { date: '2027-01-01', title: 'v1.1 音量改成滑桿', text: '選單「遊戲」裡的「音量」可以左右拉動調整大小，拉到最左邊就是靜音。紙牌和益智遊戲共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班是 6×6 的小盤面，小班到園長是 9×9。每一題都只有一個答案，不用猜就解得開。可以寫筆記、復原和看提示，提示會說明理由。玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'solitaire', name: '接龍', version: '1.4', url: 'solitaire/index.html', cat: 'card',
+    id: 'solitaire', name: '接龍', version: '1.5', url: 'solitaire/index.html', cat: 'card',
     icon: 'img/solitaire-icon.webp', cover: 'img/solitaire-cover.webp', added: '2026-12-31',
     intro: '把牌從 A 收到 K。一次翻 1 張或 3 張，可以復原、看提示，贏了會有整桌彈跳的牌。',
     tags: ['單人', '紙牌', '一局約 5 分鐘'],
     progress() { return wins('solitaire'); },
     news: [
+      { date: '2027-01-01', title: 'v1.5 音樂和音效都有滑桿', text: '選單「遊戲」裡的「音量」可以分開調整音樂和音效，拉到最左邊就是靜音。' },
       { date: '2026-12-31', title: 'v1.4 變更外觀更好找', text: '「變更外觀」移到最上面，在「遊戲」和「說明」中間，按一下就能換背景、牌背和音樂大小聲。F7 一樣可以用。' },
       { date: '2026-12-31', title: 'v1.3 古箏音樂和古風背景', text: '選單「遊戲」可以播放古箏和洞簫的背景音樂，跟音效分開開關。按 F7「變更外觀」可以換成雲海仙山、竹林月夜、荷塘晨霧、雪山紅梅四張背景，也能調音樂大小聲。預設還是原本的桌面，音樂要自己打開。' },
       { date: '2026-12-31', title: 'v1.2 不會再發無解的牌', text: '每副牌發出來之前都先試過，一定有辦法贏。太簡單的牌會跳過，要動點腦。提示會照著能贏的走法帶你。想要什麼牌都發，可以到「選項」改成完全隨機。' },
@@ -101,147 +106,161 @@ self.GAMES = [
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'spider', name: '連環新接龍', version: '1.3', url: 'spider/index.html', cat: 'card',
+    id: 'spider', name: '連環新接龍', version: '1.4', url: 'spider/index.html', cat: 'card',
     icon: 'img/spider-icon.webp', cover: 'img/spider-cover.webp', added: '2026-12-31',
     intro: '把同花色從 K 排到 A，收滿 8 組就贏。難度分成 1 種、2 種和 4 種花色。',
     tags: ['單人', '紙牌', '3 種難度'],
     progress() { return wins('spider'); },
     news: [
+      { date: '2027-01-01', title: 'v1.4 音量改成滑桿', text: '選單「遊戲」裡的「音量」可以左右拉動調整大小，拉到最左邊就是靜音。紙牌和益智遊戲共用同一個設定。' },
       { date: '2027-01-01', title: 'v1.3 不會再發無解的牌', text: '三種難度平常發的牌都一定有解。提示會照著能贏的走法帶你，走岔了會重新找路，找不到就建議你按「復原」。想要什麼牌都發，可以到「選項」改成完全隨機。' },
       { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'freecell', name: '新接龍', version: '1.2', url: 'freecell/index.html', cat: 'card',
+    id: 'freecell', name: '新接龍', version: '1.3', url: 'freecell/index.html', cat: 'card',
     icon: 'img/freecell-icon.webp', cover: 'img/freecell-cover.webp', added: '2026-12-31',
     intro: '所有牌一開始就看得到，靠四個暫放格慢慢解。選同一個局數，就能和朋友比同一副牌。',
     tags: ['單人', '紙牌', '100 萬種牌局'],
     progress() { return wins('freecell'); },
     news: [
+      { date: '2027-01-01', title: 'v1.3 音量改成滑桿', text: '選單「遊戲」裡的「音量」可以左右拉動調整大小，拉到最左邊就是靜音。紙牌和益智遊戲共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'minesweeper', name: '踩地雷', version: '1.2', url: 'minesweeper/index.html', cat: 'card',
+    id: 'minesweeper', name: '踩地雷', version: '1.3', url: 'minesweeper/index.html', cat: 'card',
     icon: 'img/minesweeper-icon.webp', cover: 'img/minesweeper-cover.webp', added: '2026-12-31',
     intro: '看數字找地雷，第一下一定安全。有初級、中級、高級和自訂，還能換成花園主題。',
     tags: ['單人', '益智', '比速度'],
     progress() { return wins('minesweeper'); },
     news: [
+      { date: '2027-01-01', title: 'v1.3 音量改成滑桿', text: '選單「遊戲」裡的「音量」可以左右拉動調整大小，拉到最左邊就是靜音。紙牌和益智遊戲共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'hearts', name: '傷心小棧', version: '1.2', url: 'hearts/index.html', cat: 'card',
+    id: 'hearts', name: '傷心小棧', version: '1.3', url: 'hearts/index.html', cat: 'card',
     icon: 'img/hearts-icon.webp', cover: 'img/hearts-cover.webp', added: '2026-12-31',
     intro: '和三位電腦對手比誰分數低，小心黑桃 Q。難度有 5 級：幼幼班、小班、中班、大班、園長。',
     tags: ['和電腦對戰', '紙牌', '5 種難度'],
     progress() { return wins('hearts'); },
     news: [
+      { date: '2027-01-01', title: 'v1.3 音量改成滑桿', text: '選單「遊戲」裡的「音量」可以左右拉動調整大小，拉到最左邊就是靜音。紙牌和益智遊戲共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'xiangqi', name: '象棋', version: '1.1', url: 'xiangqi/index.html', cat: 'board',
+    id: 'xiangqi', name: '象棋', version: '1.2', url: 'xiangqi/index.html', cat: 'board',
     icon: 'img/xiangqi-icon.webp', cover: 'img/xiangqi-cover.webp', added: '2026-12-31',
     intro: '將死對方的將就贏。車馬砲一起進攻，也要顧好自己的帥。',
     tags: ['跟電腦下，5 級難度', '也能跟朋友下'],
     progress() { return beat('xiangqi'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'banqi', name: '暗棋', version: '1.1', url: 'banqi/index.html', cat: 'board',
+    id: 'banqi', name: '暗棋', version: '1.2', url: 'banqi/index.html', cat: 'board',
     icon: 'img/banqi-icon.webp', cover: 'img/banqi-cover.webp', added: '2026-12-31',
     intro: '棋子全部蓋著，翻到什麼就用什麼。台灣規則，大的吃小的，卒可以吃將。',
     tags: ['跟電腦下，5 級難度', '一局約 10 分鐘'],
     progress() { return beat('banqi'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'gomoku', name: '五子棋', version: '1.1', url: 'gomoku/index.html', cat: 'board',
+    id: 'gomoku', name: '五子棋', version: '1.2', url: 'gomoku/index.html', cat: 'board',
     icon: 'img/gomoku-icon.webp', cover: 'img/gomoku-cover.webp', added: '2026-12-31',
     intro: '輪流放棋子，先連成 5 顆就贏。規則簡單，但要一直算對方的下一步。',
     tags: ['跟電腦下，5 級難度', '一局約 5 分鐘'],
     progress() { return beat('gomoku'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'go', name: '圍棋', version: '1.1', url: 'go/index.html', cat: 'board',
+    id: 'go', name: '圍棋', version: '1.2', url: 'go/index.html', cat: 'board',
     icon: 'img/go-icon.webp', cover: 'img/go-cover.webp', added: '2026-12-31',
     intro: '圍住比較多地盤的人贏。有 9 路、13 路和 19 路棋盤，結束時電腦會幫忙數子。',
     tags: ['跟電腦下，5 級難度', '3 種棋盤'],
     progress() { return beat('go'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'chess', name: '西洋棋', version: '1.1', url: 'chess/index.html', cat: 'board',
+    id: 'chess', name: '西洋棋', version: '1.2', url: 'chess/index.html', cat: 'board',
     icon: 'img/chess-icon.webp', cover: 'img/chess-cover.webp', added: '2026-12-31',
     intro: '將死國王就贏。王車易位、吃過路兵和升變都有，兵走到底還能選要變成什麼。',
     tags: ['跟電腦下，5 級難度', '也能跟朋友下'],
     progress() { return beat('chess'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'othello', name: '黑白棋', version: '1.1', url: 'othello/index.html', cat: 'board',
+    id: 'othello', name: '黑白棋', version: '1.2', url: 'othello/index.html', cat: 'board',
     icon: 'img/othello-icon.webp', cover: 'img/othello-cover.webp', added: '2026-12-31',
     intro: '把對方的棋夾在中間，全部翻成你的顏色。最後棋子多的人贏。',
     tags: ['跟電腦下，5 級難度', '一局約 5 分鐘'],
     progress() { return beat('othello'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'chinese-checkers', name: '跳棋', version: '1.1', url: 'chinese-checkers/index.html', cat: 'board',
+    id: 'chinese-checkers', name: '跳棋', version: '1.2', url: 'chinese-checkers/index.html', cat: 'board',
     icon: 'img/chinese-checkers-icon.webp', cover: 'img/chinese-checkers-cover.webp', added: '2026-12-31',
     intro: '一路連跳，把 10 顆彈珠送到對面。可以 2 人、3 人或 6 人一起玩，空位由電腦補。',
     tags: ['跟電腦下，5 級難度', '2、3 或 6 人', '一局約 10 分鐘'],
     progress() { return beat('chinese-checkers'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'checkers', name: '西洋跳棋', version: '1.1', url: 'checkers/index.html', cat: 'board',
+    id: 'checkers', name: '西洋跳棋', version: '1.2', url: 'checkers/index.html', cat: 'board',
     icon: 'img/checkers-icon.webp', cover: 'img/checkers-cover.webp', added: '2026-12-31',
     intro: '斜著走，跳過去就吃掉。能吃一定要吃，走到底會變成王。',
     tags: ['跟電腦下，5 級難度', '一局約 10 分鐘'],
     progress() { return beat('checkers'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'jungle', name: '鬥獸棋', version: '1.1', url: 'jungle/index.html', cat: 'board',
+    id: 'jungle', name: '鬥獸棋', version: '1.2', url: 'jungle/index.html', cat: 'board',
     icon: 'img/jungle-icon.webp', cover: 'img/jungle-cover.webp', added: '2026-12-31',
     intro: '大象吃獅子，老鼠吃大象。跳過河、閃開陷阱，先走進對方獸穴就贏。',
     tags: ['跟電腦下，5 級難度', '一局約 10 分鐘'],
     progress() { return beat('jungle'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
-    id: 'connect4', name: '四子棋', version: '1.1', url: 'connect4/index.html', cat: 'board',
+    id: 'connect4', name: '四子棋', version: '1.2', url: 'connect4/index.html', cat: 'board',
     icon: 'img/connect4-icon.webp', cover: 'img/connect4-cover.webp', added: '2026-12-31',
     intro: '棋子從上面掉下來，先連成 4 顆就贏。',
     tags: ['跟電腦下，5 級難度', '一局約 3 分鐘'],
     progress() { return beat('connect4'); },
     news: [
+      { date: '2027-01-01', title: 'v1.2 音量改成滑桿', text: '按「音量」就能左右拉動調整大小，拉到最左邊就是靜音。10 款棋類共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },

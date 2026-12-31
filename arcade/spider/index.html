@@ -44,6 +44,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}b,th{font-weight:8
 .dlg{display:flex;flex-direction:column;width:min(560px,100%);max-height:100%;background:var(--paper)}.dlg.wide{width:min(760px,100%)}
 .dlg header{display:flex;align-items:center;height:58px;flex:none;padding-left:26px;background:var(--mark);font-weight:900;font-size:26px}.dlg header button{margin-left:auto;width:66px;height:100%;border:0;background:none;font-weight:900;font-size:34px;line-height:1}.dlg header button:hover{background:var(--red);color:#fff}
 .dlg .in{overflow:auto;padding:22px 26px}.dlg .in h3{margin:18px 0 4px;font-size:23px;font-weight:800}.dlg .in>:first-child{margin-top:0}.dlg .in p{margin:0 0 10px}.dlg .in ul{margin:0;padding-left:24px}.dlg .in li{margin-bottom:4px}
+.vol{display:flex;align-items:center;gap:18px;min-height:60px;font-weight:800;font-size:22px}.vol input{flex:1;min-width:0;height:48px;margin:0;accent-color:var(--key,#0f5a45);cursor:pointer}.vol output{width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
 .dlg footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;padding:4px 26px 24px}.btn{min-width:124px;min-height:54px;padding:2px 24px}.btn.main,.btn.main:hover:enabled{background:#0f5a45;color:#fff}.btn.main:hover:enabled{background:#0a4334}
 fieldset{min-width:0;margin:0 0 18px;padding:0;border:0}legend{padding:0 0 4px;font-size:23px;font-weight:800}fieldset label{display:flex;align-items:center;gap:12px;min-height:44px}fieldset input{width:22px;height:22px;flex:none;margin:0;accent-color:#0f5a45}fieldset input[type=number]{width:110px;height:48px;padding:0 10px;border:2px solid var(--ink);border-radius:8px;background:#fff}fieldset small{font-size:17px;color:var(--soft)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px 8px;border-bottom:2px solid #eadfbf;text-align:right}th:first-child,td:first-child{text-align:left}
@@ -110,6 +111,7 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 const clone = x => JSON.parse(JSON.stringify(x));
 const LOOK_KEY = 'cards-look', load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const Look = { back: 0, table: 0, mute: false, ...load(LOOK_KEY) };
+Look.sfx ??= Look.mute ? 0 : 100; // 音效大小 0 到 100，0 就是沒有聲音
 const TABLES = ['黑板綠', '海軍藍', '酒紅', '墨黑'];
 // 難度名稱和棋類遊戲一樣
 const LEVELS = ['幼幼班', '小班', '中班', '大班', '園長'];
@@ -117,9 +119,9 @@ const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(
 
 // ---------- 音效：用程式合成 ----------
 const Sound = (() => {
-  let ac; const on = () => { if (Look.mute) return null; try { ac = ac || new AudioContext(); if (ac.state === 'suspended') ac.resume(); } catch { return null; } return ac; };
-  const tone = (f, at, len, vol = .12, type = 'sine', to) => { const a = on(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(a.destination); o.start(t); o.stop(t + len); };
-  const noise = (at, len, vol, freq) => { const a = on(); if (!a) return; const n = a.sampleRate * len | 0, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = .8; g.gain.value = vol; s.buffer = b; s.connect(f).connect(g).connect(a.destination); s.start(a.currentTime + at); };
+  let ac, out; const on = () => { if (!Look.sfx) return null; try { if (!ac) { ac = new AudioContext(); out = ac.createGain(); out.connect(ac.destination); } out.gain.value = (Look.sfx / 100) ** 1.6; if (ac.state === 'suspended') ac.resume(); } catch { return null; } return ac; };
+  const tone = (f, at, len, vol = .12, type = 'sine', to) => { const a = on(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len); };
+  const noise = (at, len, vol, freq) => { const a = on(); if (!a) return; const n = a.sampleRate * len | 0, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = .8; g.gain.value = vol; s.buffer = b; s.connect(f).connect(g).connect(out); s.start(a.currentTime + at); };
   return {
     card: () => noise(0, .07, .5, 2600), flip: () => { noise(0, .05, .4, 3800); }, deal: (n = 10) => { for (let k = 0; k < n; k++) noise(k * .045, .045, .28, 2200 + Math.random() * 1200); }, bad: () => tone(170, 0, .16, .12, 'triangle', 120), home: () => { tone(880, 0, .16, .07); tone(1320, .05, .2, .06); },
     click: () => noise(0, .03, .4, 1800), flag: () => tone(620, 0, .08, .08, 'triangle', 820), boom: () => { noise(0, .7, 1.4, 160); noise(.03, .4, .7, 600); tone(110, 0, .6, .3, 'sine', 35); }, win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .11, .35, .1, 'triangle')), lose: () => [392, 349, 311, 262].forEach((f, i) => tone(f, i * .17, .4, .09, 'triangle')), sting: () => { tone(330, 0, .3, .1, 'triangle', 220); tone(233, .12, .4, .1, 'triangle', 150); },
@@ -155,7 +157,11 @@ function Shell(cfg) {
   document.title = cfg.title; const save = () => store(key, D);
   $('ver').textContent = `${cfg.title} v${cfg.version}`;
   const paint = () => { document.body.className = 't' + Look.table; cfg.repaint?.(); };
-  const setSound = () => { Look.mute = !Look.mute; store(LOOK_KEY, Look); if (!Look.mute) Sound.card(); };
+  async function volume() { // 音量滑桿，拉到最左邊就是沒有聲音
+    const box = el('div'); const row = (name, v, set) => { const r = el('label', 'vol', name), i = el('input'), o = el('output', '', v); i.type = 'range'; i.min = 0; i.max = 100; i.step = 5; i.value = v; i.oninput = () => { o.textContent = i.value; set(Number(i.value)); }; r.append(i, o); box.append(r); return i; };
+    row('音效', Look.sfx, v => { Look.sfx = v; Look.mute = !v; store(LOOK_KEY, Look); }).onchange = () => Sound.card();
+    await dialog('音量', box);
+  }
   async function looks() {
     const box = el('div'), row = (name, names, k, pic) => { box.append(el('h3', '', name)); const p = el('div', 'picks'); names.forEach((n, i) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', Look[k] === i); const c = el('i'); pic(c, i); b.append(c, n); b.onclick = () => { Look[k] = i; for (const o of p.children) o.setAttribute('aria-pressed', o === b); store(LOOK_KEY, Look); paint(); }; p.append(b); }); box.append(p); };
     if (cfg.looks) cfg.looks(row); else { row('牌背', BACKS.map(b => b[0]), 'back', (c, i) => c.style.backgroundImage = `url("${back(i)}")`); row('桌面', TABLES, 'table', (c, i) => { c.className = `sq t${i}`; }); }
@@ -163,7 +169,7 @@ function Shell(cfg) {
   }
   const about = () => dialog('關於' + cfg.title, `<p class="big">${cfg.title}</p><p>版本 ${cfg.version}</p><p>幼稚園遊戲站的遊戲。人頭牌是公有領域的傳統英式牌面（Byron Knoll 繪製），字型是昭源環方（SIL OFL 授權），其他都是自己做的。</p>`);
   const help = () => dialog(cfg.title + '怎麼玩', cfg.help, [['知道了', true]], true);
-  const menus = { '遊戲': [...cfg.menu, '-', ['變更外觀', 'F7', looks], [() => Look.mute ? '打開音效' : '關閉音效', '', setSound]], '說明': [['怎麼玩', 'F1', help], ['關於' + cfg.title, '', about]] };
+  const menus = { '遊戲': [...cfg.menu, '-', ['變更外觀', 'F7', looks], ['音量', '', volume]], '說明': [['怎麼玩', 'F1', help], ['關於' + cfg.title, '', about]] };
   const bar = $('menubar'), shut = () => { for (const b of bar.querySelectorAll('.drop')) b.remove(); for (const b of bar.querySelectorAll('[aria-expanded]')) b.setAttribute('aria-expanded', 'false'); };
   for (const [name, items] of Object.entries(menus).reverse()) {
     const w = el('div'), b = el('button', '', name); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'menu');
@@ -323,7 +329,7 @@ if (typeof module !== 'undefined') module.exports = Solver;
 <script>
 // 連環新接龍的版面、選項和說明
 const GAME = {
-  id: 'spider', title: '連環新接龍', version: '1.3', opt: { suits: 1, deal: 'sure' }, modes: { s1: '初級', s2: '中級', s4: '高級' }, mode: o => 's' + o.suits,
+  id: 'spider', title: '連環新接龍', version: '1.4', opt: { suits: 1, deal: 'sure' }, modes: { s1: '初級', s2: '中級', s4: '高級' }, mode: o => 's' + o.suits,
   form: [{ key: 'suits', label: '難度', choices: [[1, '初級', '1 種花色'], [2, '中級', '2 種花色'], [4, '高級', '4 種花色']] }, { key: 'deal', label: '發牌', choices: [['sure', '一定有解'], ['any', '完全隨機', '有的會贏不了']] }],
   // 平常只發有解的牌，提示也照能贏的走法
   start: (o, sh) => o.deal === 'any' ? Rules.deal(o, sh) : Solver.deal(o, sh),

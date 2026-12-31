@@ -148,6 +148,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .overlay{position:fixed;inset:0;background:rgba(12,6,28,.78);backdrop-filter:blur(4px);z-index:50;display:none;place-items:center;padding:16px;overflow-y:auto}
 .overlay.show{display:grid}
 .modal{background:linear-gradient(180deg,#3a2670,#2a1a52);border:2px solid #5d439c;border-radius:24px;padding:26px;max-width:640px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.55);text-align:center;margin:auto}
+.vol{display:flex;align-items:center;gap:16px;min-height:60px;font-size:20px;font-weight:800}.vol input{flex:1;min-width:0;height:48px;margin:0;accent-color:var(--gold);cursor:pointer}.vol output{width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
 .modal h2{margin:0 0 8px;font-size:26px}
 .modal .lead{color:var(--muted);line-height:1.7;margin:0 0 18px;font-size:15px}
 .chest-wrap{position:relative;width:210px;height:190px;margin:6px auto 4px}
@@ -284,7 +285,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
       <span class="res"><span class="dot" style="background:#ff7aa8"></span><span id="resCotton">0</span> 星星棉花</span>
       <span class="res"><span class="dot" style="background:#5ce0c3"></span>戰力 <span id="resPower">0</span></span>
       <button class="icon-btn" id="mailBtn">每日信箱<span class="badge" id="mailBadge" style="display:none">0</span></button>
-      <button class="icon-btn" id="musicBtn">音樂：關</button>
+      <button class="icon-btn" id="musicBtn">音量</button>
     </div>
   </header>
 
@@ -333,7 +334,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 
   <p class="footer-note">
-    無體力、無每日任務 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.6<br>
+    無體力、無每日任務 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.7<br>
     <button id="journalBtn" style="display:none">重看夜行旅記</button>
     <button id="resetBtn">重新開始新旅程（清除存檔）</button>
   </p>
@@ -369,6 +370,16 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <h2 id="eventTitle">路上小插曲</h2>
     <p class="lead" id="eventLead"></p>
     <div class="choice-row" id="eventChoices" style="grid-template-columns:1fr 1fr"></div>
+  </div>
+</div>
+
+<!-- volume overlay -->
+<div class="overlay" id="volOverlay">
+  <div class="modal">
+    <h2>音量</h2>
+    <label class="vol">音樂<input id="volM" type="range" min="0" max="100" step="5"><output></output></label>
+    <label class="vol">音效<input id="volS" type="range" min="0" max="100" step="5"><output></output></label>
+    <button class="btn btn-teal" id="volCloseBtn" style="margin:12px 4px 0">好了</button>
   </div>
 </div>
 
@@ -834,10 +845,24 @@ var Music = {
     boss:[220,220,262,220,196,196,247,196, 220,220,262,294,262,247,220,0]
   },
   bass:{ night:[131,0,196,0,147,0,196,0], mountain:[98,0,147,0,110,0,147,0], boss:[55,55,0,55,49,49,0,62] },
-  toggle:function(){
-    if(this.on){ this.stop(); return false; }
-    if(!this.ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; this.ctx=new AC(); }
+  /* 音量 0 到 100，0 就是沒有聲音。m 音樂、s 音效 */
+  vol:null, out:null,
+  load:function(fresh){
+    try{ this.vol=JSON.parse(localStorage.getItem("plush-expedition-volume")); }catch(e){}
+    if(!this.vol) this.vol = fresh ? {m:100,s:100} : {m:0,s:0}; /* 以前每次打開都是安靜的，老玩家維持安靜 */
+  },
+  /* 瀏覽器要玩家先按一下才准出聲 */
+  wake:function(){
+    if(!this.ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      this.ctx=new AC(); this.mOut=this.ctx.createGain(); this.sOut=this.ctx.createGain();
+      this.mOut.connect(this.ctx.destination); this.sOut.connect(this.ctx.destination); }
     if(this.ctx.state==="suspended") this.ctx.resume();
+    this.mOut.gain.value=Math.pow(this.vol.m/100,1.6); this.sOut.gain.value=Math.pow(this.vol.s/100,1.6);
+    if(this.vol.m>0) this.play(); else this.stop();
+  },
+  set:function(k,v){ this.vol[k]=v; try{ localStorage.setItem("plush-expedition-volume",JSON.stringify(this.vol)); }catch(e){} this.wake(); },
+  play:function(){
+    if(this.on) return true;
     this.on=true; this.step=0;
     var self=this;
     this.timer=setInterval(function(){self.playStep();}, this.theme==="boss"?210:300);
@@ -855,11 +880,12 @@ var Music = {
     o.type=type; o.frequency.value=freq;
     g.gain.setValueAtTime(vol,time);
     g.gain.exponentialRampToValueAtTime(.0001,time+dur);
-    o.connect(g); g.connect(this.ctx.destination);
+    o.connect(g); g.connect(this.out);
     o.start(time); o.stop(time+dur+.05);
   },
   playStep:function(){
     if(!this.ctx) return;
+    this.out=this.mOut;
     var t=this.ctx.currentTime+.02, s=this.step;
     var mel=this.notes[this.theme], bas=this.bass[this.theme];
     var bell = this.theme==="night";
@@ -871,7 +897,8 @@ var Music = {
     this.step++;
   },
   sfx:function(kind){
-    if(!this.ctx || !this.on) return;
+    if(!this.ctx || !this.vol.s || this.ctx.state!=="running") return;
+    this.out=this.sOut;
     var t=this.ctx.currentTime;
     if(kind==="hit") this.tone(300+Math.random()*160,t,.12,"square",.05);
     if(kind==="crit"){ this.tone(880,t,.25,"sine",.12); this.tone(1320,t+.06,.3,"sine",.1); }
@@ -880,6 +907,8 @@ var Music = {
     if(kind==="heal") this.tone(659,t,.4,"sine",.08);
   }
 };
+
+Music.load(!S.openingDone);
 
 /* ---------- 畫面渲染 ---------- */
 function renderAll(){
@@ -1673,7 +1702,7 @@ $("openingBtn").addEventListener("click",function(){
   if(openingBusy) return;
   openingBusy=true;
   /* 音樂在使用者手勢中啟動 */
-  if(!Music.on){ var ok=Music.toggle(); $("musicBtn").textContent="音樂："+(ok?"開":"關"); }
+  Music.wake();
   var btn=$("openingBtn"); btn.disabled=true; btn.textContent="打開中……";
   $("chestWrap").classList.add("shaking");
   var chips=$("openingChips");
@@ -1865,10 +1894,14 @@ $("autoBtn").addEventListener("click",function(){
     ? "<span class='teal'>自動續走開啟</span>：回家領完卡會自動再出發；打輸會停下休息，不會硬撐。"
     : "自動續走關閉，每趟回家等你決定。");
 });
-$("musicBtn").addEventListener("click",function(){
-  var on=Music.toggle();
-  $("musicBtn").textContent="音樂："+(on?"開":"關");
+$("musicBtn").addEventListener("click",function(){ $("volOverlay").classList.add("show"); });
+$("volCloseBtn").addEventListener("click",function(){ $("volOverlay").classList.remove("show"); });
+[["volM","m"],["volS","s"]].forEach(function(x){
+  var i=$(x[0]), o=i.nextElementSibling; i.value=o.value=Music.vol[x[1]];
+  i.addEventListener("input",function(){ o.value=i.value; Music.set(x[1],Number(i.value)); });
+  if(x[1]==="s") i.addEventListener("change",function(){ Music.sfx("coin"); });
 });
+["pointerdown","keydown"].forEach(function(n){ addEventListener(n,function(){ if((Music.vol.m||Music.vol.s) && (!Music.ctx||Music.ctx.state!=="running")) Music.wake(); },true); });
 $("resetBtn").addEventListener("click",function(){
   if(battle.active) return;
   var btn=$("resetBtn");
