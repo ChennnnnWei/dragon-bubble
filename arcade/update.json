@@ -1,11 +1,11 @@
 {
- "version": 19,
- "app": "1.18",
- "note": "平台換成乾淨的新配色，右上角的小開關可以切換亮色和暗色。",
+ "version": 20,
+ "app": "1.19",
+ "note": "新增「意見回饋&BUG」分頁，可以填表格和上傳截圖。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "02c8ddb85e9d94e8e60665b4290ec75c05647c69d19901d19c59ae768426b659"
+   "sha256": "59253f5a4226785fd1f351a89860466a5805aacb6a1c3168cb2c8a0237741813"
   },
   {
    "path": "banqi/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "79d2181f3e96f122787e2434253633bb78805208431721beb27b833adc279965"
+   "sha256": "15e722580e5935181f19240948ad4cb6c4b8c18aaab998fe1ee955bdf5c9b9a6"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "3eef1fa41d46348f77b1c166d8f2b27a207a49b91dc7c563dbac61e7026ab055"
+   "sha256": "bee551da2e9eeccfeccc21304c8fb7fa52961e292332df5afe5cdb723240dae1"
   },
   {
    "path": "jungle/index.html",
@@ -270,7 +270,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "56d3babfaeba0b3ed02f4c497a3c4836323fe041e014bafacb5d6180d5b48dce"
+   "sha256": "c55532791f84c4dd7885c432c6291cc38a7200eded194cc15ca153db3e0134bf"
   },
   {
    "path": "xiangqi/index.html",

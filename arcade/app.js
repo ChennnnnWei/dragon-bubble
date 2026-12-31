@@ -87,9 +87,18 @@ function page() {
   $('page').replaceChildren(hero, act, ...(note ? [el('p', 'note', note)] : []), ...(bad ? [el('p', 'note bad', bad)] : []), ...(more.length ? [m] : []));
   $('newsBox').hidden = !g.news.length; $('news').replaceChildren(...g.news.map(x => { const li = el('li'); li.append(el('time', '', x.date.replaceAll('-', '/')), el('b', '', x.title), el('p', '', x.text)); return li; }));
 }
+// ---------- 意見回饋&BUG：表格和截圖都在 Google 雲端，網址在 games.js ----------
+function feedback() {
+  const txt = el('div', 'txt'), steps = el('ol', 'steps'), act = el('div', 'act'), facts = el('dl'), link = (text, url, cls) => { const a = el('a', cls, text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  for (const [t, d] of [['打開表格，填一列', '選「意見回饋」或「BUG」，再選是哪一款遊戲或平台問題，然後寫下內容。'], ['有截圖就上傳', '把圖片拖進截圖資料夾，需要登入 Google 帳號。'], ['填上截圖的檔名', '回到表格，把檔名填進「截圖」欄。處理進度也會寫在同一列。']]) { const li = el('li'); li.append(el('b', '', t), el('p', '', d)); steps.append(li); }
+  for (const [k, v] of [['平台版本', 'v' + VERSION], ...(PROGRAM ? [['程式版本', 'v' + PROGRAM]] : [])]) { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); facts.append(d); }
+  txt.append(el('h1', '', '意見回饋&BUG'), el('p', '', '想到什麼建議，或是遇到什麼問題，都寫在這裡。表格是公開的，請不要填個人資料。'), steps);
+  act.append(link('打開表格', FEEDBACK.form, 'go'), link('上傳截圖', FEEDBACK.shots, 'go second'), facts); $('page').replaceChildren(txt, act);
+}
 function draw() {
-  for (const a of document.querySelectorAll('nav a')) { a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'); a.hidden = !TABS[a.dataset.tab].length; } // 還沒有東西的分頁先不顯示
-  $('toolDot').hidden = !outdated(); list(); page();
+  const fb = tab === 'feedback'; $('shelf').hidden = fb;
+  for (const a of document.querySelectorAll('nav a')) { a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'); a.hidden = a.dataset.tab !== 'feedback' && !TABS[a.dataset.tab].length; } // 還沒有東西的分頁先不顯示
+  $('toolDot').hidden = !outdated(); if (fb) { $('newsBox').hidden = true; feedback(); return; } list(); page();
 }
 
 // ---------- 小幫手：找檔案、查版本和更新由桌面版程式做，這裡只負責顯示 ----------
@@ -158,7 +167,7 @@ function route() {
   $('play').hidden = !g; if (g) $('notice').hidden = true; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
   if (g) { S.last[g.id] = Date.now(); save(); tab = kind(g); picked[tab] = g.id; $('playName').textContent = g.name; document.title = `${g.name}｜${TITLE}`; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
   if ($('frame').getAttribute('src')) $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停
-  document.title = TITLE; const to = TABS[h]?.length ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice();
+  document.title = TITLE; const to = h === 'feedback' || TABS[h]?.length ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice();
 }
 $('back').onclick = () => { location.hash = tab; };
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); };
