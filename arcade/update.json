@@ -1,7 +1,7 @@
 {
- "version": 36,
- "app": "1.35",
- "note": "四款牌類遊戲修正手機上長視窗超出畫面的問題。",
+ "version": 37,
+ "app": "1.36",
+ "note": "末日生存者大改版：可以修復的城鎮，加上全新的倖存者模式。",
  "files": [
   {
    "path": "app.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "390099c7b4909c62ce84453516ba6efa46fa76f7005731730f402258926638ac"
+   "sha256": "5107d6f7f2e755e62ec4e36839fda42b7f61962c2609eccdde57096d8bb08f98"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "5c76353bec2b924c9b5883994a9110242c36a93e09ddb9881cf3fa5e2ddeb222"
+   "sha256": "0293168225c4d615e5bc0abd29fcf7d4ff53b185d7be3b29920d5238e0c8de8e"
   },
   {
    "path": "go/index.html",
@@ -258,7 +258,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "68015c23ae731b1174156d895fa924587c0b6da4f2a7098258d05421babdef2e"
+   "sha256": "47be8786849361448d902663c5690b522f9b6dbbc0f36d07b4023cdf567af445"
   },
   {
    "path": "jungle/index.html",
