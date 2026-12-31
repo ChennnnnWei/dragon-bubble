@@ -1,7 +1,7 @@
 {
- "version": 39,
- "app": "1.38",
- "note": "新遊戲「數獨」上架，在「紙牌/益智」分頁。",
+ "version": 40,
+ "app": "1.39",
+ "note": "「末日生存者」新增裝備：打倒大怪會掉，穿上後每一局都有效。",
  "files": [
   {
    "path": "app.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "5107d6f7f2e755e62ec4e36839fda42b7f61962c2609eccdde57096d8bb08f98"
+   "sha256": "2dbc76bf20df44eac0d0b0537e8fec43436d87da2e8249da2e74f777eb6df6bd"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "6431a194d09badb852958d82b91f8b26649834daf23cdca88f758d6392b01462"
+   "sha256": "d445d04b5e0f6b2f2c77bfe223ed0c8230562176b6def7432237fc4988eab251"
   },
   {
    "path": "go/index.html",
@@ -266,7 +266,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "309d90217be022bd33299ab3bd6854dddae9c5c5fde4d62b46d9104d0cfaec6d"
+   "sha256": "5d92b8e94c2c4be8c19ed3563fc2327d70219edd40c7909be308bf30bcb68c8a"
   },
   {
    "path": "jungle/index.html",
