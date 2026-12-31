@@ -1,7 +1,7 @@
 {
- "version": 46,
- "app": "1.45",
- "note": "「雀友茶樓」v1.1：六位雀士有配音了，牌桌和牌面換成新的深色風格。",
+ "version": 47,
+ "app": "1.46",
+ "note": "「連環新接龍」平常發的牌一定有解，提示會照能贏的走法帶你。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "2eb82670742f8de56c06ab8eab1bfd00a5cbb5534b5dab14af28e5ccba127582"
+   "sha256": "0626ce99ed142d77c749ba98d0512da09ba1f6e4ec8d5c26292d58e8bdd2a61b"
   },
   {
    "path": "go/index.html",
@@ -274,7 +274,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "42ebebb9b11abc610381c275dfd7bfab0c444a76cf221cd78f24b3e459e9f675"
+   "sha256": "ec68e0bf686d76edd05fb3df91b12f1c2b81c1f8de379eb4c527939b13a4ae78"
   },
   {
    "path": "jungle/index.html",
@@ -678,7 +678,7 @@
   },
   {
    "path": "spider/index.html",
-   "sha256": "c3b0226aca71fbfbae6fef27c99c804a88eb897a9d7efcf48a4f21abab88570e"
+   "sha256": "a1d635fbaa56eef7d6362d50e42328980567e3dd3af58f8b2f8877635dce7513"
   },
   {
    "path": "style.css",
