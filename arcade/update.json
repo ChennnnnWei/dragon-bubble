@@ -1,7 +1,7 @@
 {
- "version": 30,
- "app": "1.29",
- "note": "新年快樂！三款遊戲各有一位新年限定角色，用序號就能領。",
+ "version": 31,
+ "app": "1.30",
+ "note": "新年限定角色的序號公布了！打開龍泡、毛絨、末日生存者的更新消息就看得到。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "9d6c5d3d6aae4de19671eac67053ab9a61994690392b3b14b540b821270c6f1b"
+   "sha256": "12d1e854fe8ff25c62927f94113ff4b4865713ef64f566342ae8c5a8de7e9eb5"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "bcefb5536e426c598f9ea2e5a279b8eef7254769e871e617e0f64f95fd6994ea"
+   "sha256": "73fa05b1b9316a5f2e966df59da9ca5f1562d1a34cfa5a9457460013d89868a5"
   },
   {
    "path": "jungle/index.html",
@@ -270,7 +270,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "a015daa9d25a03dc29bac7d08af3e7715432e421f21803f920a95bd1a065c56c"
+   "sha256": "c1091ff42314e42b6004c5f4dd6fbd214a479cda93c423162d0823127f0574e0"
   },
   {
    "path": "xiangqi/index.html",
