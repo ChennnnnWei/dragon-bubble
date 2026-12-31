@@ -64,6 +64,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .lock-tag{background:rgba(255,255,255,.14);color:var(--muted);font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
 .up-btn{background:linear-gradient(180deg,#ffb03c,#ff7a3c);color:#fff;font-weight:800;border-radius:11px;padding:8px 12px;margin-top:5px;width:100%;font-size:15px;line-height:1.35;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;color:#4a2000}
 .up-btn small{font-weight:700;font-size:13.5px}
+#upAllBtn{margin:0 0 12px;min-height:48px;background:var(--gold);font-size:17px}
 .team-hint{font-size:12.5px;color:var(--muted);line-height:1.6;background:rgba(0,0,0,.22);border-radius:12px;padding:10px 12px}
 .team-hint b{color:var(--teal)}
 
@@ -291,6 +292,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <section class="panel">
       <h2>探險夥伴</h2>
       <p class="sub">點夥伴加入／離開小隊（出發 3 位）。升級用金幣與星星棉花，養成不綁時間。</p>
+      <button class="up-btn" id="upAllBtn" type="button"></button>
       <div id="partnerList"></div>
       <div class="team-hint" id="comboHint"></div>
     </section>
@@ -330,7 +332,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 
   <p class="footer-note">
-    無體力、無每日任務、無限時絕版 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.3<br>
+    無體力、無每日任務、無限時絕版 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.4<br>
     <button id="journalBtn" style="display:none">重看夜行旅記</button>
     <button id="resetBtn">重新開始新旅程（清除存檔）</button>
   </p>
@@ -763,8 +765,8 @@ function partnerStats(id){
 function teamPower(){
   return S.team.reduce(function(sum,id){var st=partnerStats(id);return sum+st.atk*6+st.hp;},0);
 }
-function upgradeCost(id){
-  var lv=S.levels[id]||1;
+function upgradeCost(id,atLevel){
+  var lv=atLevel||S.levels[id]||1;
   return {coins:Math.round(55*Math.pow(1.38,lv-1)), cotton:lv>=4?Math.round((lv-3)*2):0};
 }
 function regionUnlocked(key){
@@ -857,7 +859,34 @@ function renderAll(){
   $("journalBtn").style.display=S.finaleDone?"":"none";
   if(!battle.active) renderIdleStage();
 }
+/* 一鍵升級：只升出發中的夥伴，每次都升等級最低的那位，花費和單獨升級一樣 */
+function planUpgradeAll(){
+  var lv={}, coins=S.coins, cotton=S.cotton, n=0;
+  S.team.forEach(function(id){ lv[id]=S.levels[id]||1; });
+  while(n<500){
+    var id=S.team.slice().sort(function(a,b){return lv[a]-lv[b];})[0], c=upgradeCost(id,lv[id]);
+    if(coins<c.coins||cotton<c.cotton) break;
+    coins-=c.coins; cotton-=c.cotton; lv[id]++; n++;
+  }
+  return {n:n, lv:lv, coins:coins, cotton:cotton};
+}
+function upgradeAll(){
+  var plan=planUpgradeAll();
+  if(!plan.n) return;
+  var text=S.team.filter(function(id){return plan.lv[id]>(S.levels[id]||1);}).map(function(id){
+    return partnerById(id).name+" Lv."+(S.levels[id]||1)+"→"+plan.lv[id]; }).join("、");
+  var usedCoins=S.coins-plan.coins, usedCotton=S.cotton-plan.cotton;
+  S.coins=plan.coins; S.cotton=plan.cotton;
+  S.team.forEach(function(id){ S.levels[id]=plan.lv[id]; });
+  save(); renderAll();
+  banner("一鍵升級，共升 "+plan.n+" 級！",2400);
+  Music.sfx("win");
+  log("<span class='gold'>一鍵升級</span>："+text+"，花了 "+usedCoins.toLocaleString()+" 金幣"+(usedCotton?"、"+usedCotton+" 星星棉花":"")+"。");
+}
 function renderPartners(){
+  var plan=planUpgradeAll();
+  $("upAllBtn").disabled=!plan.n;
+  $("upAllBtn").innerHTML="<span>一鍵升級</span><small>"+(plan.n?"出發中的夥伴共升 "+plan.n+" 級":"金幣或棉花不夠")+"</small>";
   var html="";
   PARTNERS.forEach(function(p){
     var unlocked=S.unlocked.indexOf(p.id)>=0;
@@ -1775,6 +1804,7 @@ function fallbackCopy(text){
 }
 
 /* ---------- 控制按鈕 ---------- */
+$("upAllBtn").addEventListener("click",upgradeAll);
 $("expeditionBtn").addEventListener("click",function(){ startExpedition("explore"); });
 $("bossBtn").addEventListener("click",function(){ startExpedition("boss"); });
 $("speedBtn").addEventListener("click",function(){

@@ -1,7 +1,7 @@
 {
- "version": 24,
- "app": "1.23",
- "note": "意見回饋&BUG 改成直接在平台裡填，截圖可以貼上，不用登入。",
+ "version": 25,
+ "app": "1.24",
+ "note": "桌邊毛絨探險隊 v1.4：新增「一鍵升級」，出發中的夥伴可以一次升完。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "83492ad7bcedba47e2f0c5ef056918ffda9fbfdd93324cd33248aa36f952540e"
+   "sha256": "99fef46c230b32c319452973655cf5dfada19c7c90a6b832b1575ac561e4ee0f"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "f849db8dc015c5f68597f7273e18f069d5aaa4d44237f69c3610c98694396467"
+   "sha256": "f8b78f0eb61a9bb05c9badb9edd163c1f125516d7fc6202a01cf96b94c552bb5"
   },
   {
    "path": "jungle/index.html",
@@ -258,7 +258,7 @@
   },
   {
    "path": "plush-expedition/index.html",
-   "sha256": "093f73da7bca9ba56c5234e04cab51480c72be544c7ea686608b9eb14311d854"
+   "sha256": "d97b745b3fdfbd89e6219e1c5d4083da345921b3b521749e854c20452778e28e"
   },
   {
    "path": "solitaire/index.html",
