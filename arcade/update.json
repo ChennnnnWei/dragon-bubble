@@ -1,7 +1,7 @@
 {
- "version": 25,
- "app": "1.24",
- "note": "桌邊毛絨探險隊 v1.4：新增「一鍵升級」，出發中的夥伴可以一次升完。",
+ "version": 26,
+ "app": "1.25",
+ "note": "末日生存者 v0.4：照玩家意見調整旋刃、鐵礦、砲塔、城牆和維修站。",
  "files": [
   {
    "path": "app.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "68a946d7c210c74a35639669fa415195993cad04da0dedc6d835bbfa45d4fed4"
+   "sha256": "ee0faa5f44e6d8ea07a17652c36bb0cbce67e4a387d61aca89a99d94556b7c0a"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "99fef46c230b32c319452973655cf5dfada19c7c90a6b832b1575ac561e4ee0f"
+   "sha256": "c14f15db7c4282a707d77c719ae6b4c1b92acf139e72870311961acc1af2c84b"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "f8b78f0eb61a9bb05c9badb9edd163c1f125516d7fc6202a01cf96b94c552bb5"
+   "sha256": "ddfdaed56e9453a0011b340cf47098048ee44918643273d51be4faffabc7909e"
   },
   {
    "path": "jungle/index.html",

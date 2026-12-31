@@ -96,7 +96,7 @@ const Data = (() => {
   const WEAPONS = {
     staff: { name: '火焰法杖', text: '發射會追蹤的火球，爆開後燃燒', type: 'fire', link: 'flame', evo: '隕星法杖', evoText: '火球變成從天而降的隕石' },
     thunder: { name: '雷電核心', text: '電擊會在怪物之間跳躍', type: 'thunder', link: 'haste', evo: '風暴之心', evoText: '一次放出三道長長的連鎖閃電' },
-    blade: { name: '旋刃', text: '刀刃繞著你轉，近身防護', type: 'blade', link: 'area', evo: '血月輪', evoText: '變成內外兩圈刀刃，擊中會回血' },
+    blade: { name: '旋刃', text: '刀刃繞著你轉，圈內的怪物都會被掃到', type: 'blade', link: 'area', evo: '血月輪', evoText: '變成內外兩圈刀刃，擊中會回血' },
     ballista: { name: '重型弩砲', text: '箭矢可以貫穿一整排怪物', type: 'pierce', link: 'pierce', evo: '龍息弩砲', evoText: '一次射五支會爆炸的箭' },
     poison: { name: '毒霧瓶', text: '在地上留下毒霧，並讓怪物變慢', type: 'poison', link: 'regen', evo: '瘟疫之雲', evoText: '毒霧會自己飄向怪物，毒死的怪物再產生毒霧' },
     totem: { name: '召喚圖騰', text: '放下圖騰，自動射出靈魂彈', type: 'summon', link: 'summon', evo: '古代守衛', evoText: '叫出一個跟著你的石巨人' },
@@ -114,7 +114,7 @@ const Data = (() => {
     slime: { name: '腐化史萊姆', hp: 16, sp: 52, dmg: 6, r: 13, xp: 1, day: 1, w: 10 },
     wolf: { name: '腐牙狼', hp: 13, sp: 98, dmg: 7, r: 13, xp: 1, day: 2, w: 6 },
     beetle: { name: '甲蟲', hp: 46, sp: 42, dmg: 13, r: 16, xp: 2, day: 3, w: 4, armor: 3, siege: 1 },
-    spore: { name: '孢子菇', hp: 22, sp: 44, dmg: 9, r: 13, xp: 2, day: 3, w: 3, range: 215 },
+    spore: { name: '孢子菇', hp: 22, sp: 44, dmg: 9, r: 13, xp: 2, day: 3, w: 3, range: 170 },
     bat: { name: '幽影蝠', hp: 15, sp: 90, dmg: 6, r: 11, xp: 1, day: 4, w: 4, fly: 1 },
     bomber: { name: '自爆囊', hp: 26, sp: 70, dmg: 55, r: 14, xp: 2, day: 5, w: 2.5, siege: 1, boom: 1 },
     eater: { name: '吞噬者', hp: 95, sp: 48, dmg: 15, r: 19, xp: 5, day: 6, w: 1.2 },
@@ -124,16 +124,16 @@ const Data = (() => {
   const RES = { wood: '木材', stone: '石材', iron: '鐵礦', food: '食物', energy: '源能' };
   // lv 的每一項：name 名稱、cost 花費、hp 生命，其他是效果。core 是需要的核心等級
   const BUILD = {
-    wall: { name: '牆', core: 1, text: '擋住怪物，自己可以穿過去', lv: [{ name: '木牆', cost: { wood: 4 }, hp: 130 }, { name: '石牆', cost: { stone: 5 }, hp: 330 }, { name: '鐵牆', cost: { stone: 4, iron: 3 }, hp: 760 }] },
-    arrow: { name: '箭塔', core: 1, tower: 1, text: '自動射擊一隻怪物', lv: [{ name: '木製箭塔', cost: { wood: 18, stone: 6 }, hp: 140, dmg: 10, cd: 0.75, range: 225 }, { name: '強化箭塔', cost: { wood: 24, stone: 20 }, hp: 240, dmg: 19, cd: 0.65, range: 250 }, { name: '魔導弩砲', cost: { iron: 15, energy: 6 }, hp: 380, dmg: 40, cd: 0.65, range: 300, pierce: 3 }] },
+    wall: { name: '牆', core: 1, text: '擋住怪物，自己可以穿過去', lv: [{ name: '木牆', cost: { wood: 4 }, hp: 190 }, { name: '石牆', cost: { stone: 5 }, hp: 480 }, { name: '鐵牆', cost: { stone: 4, iron: 3 }, hp: 1100 }] },
+    arrow: { name: '箭塔', core: 1, tower: 1, text: '自動射擊一隻怪物', lv: [{ name: '木製箭塔', cost: { wood: 18, stone: 6 }, hp: 210, dmg: 10, cd: 0.75, range: 225 }, { name: '強化箭塔', cost: { wood: 24, stone: 20 }, hp: 360, dmg: 19, cd: 0.65, range: 250 }, { name: '魔導弩砲', cost: { iron: 15, energy: 6 }, hp: 540, dmg: 40, cd: 0.65, range: 300, pierce: 3 }] },
     spike: { name: '尖刺', core: 1, flat: 1, text: '刺傷並拖慢踩到的怪物，用久會壞', lv: [{ name: '尖刺陷阱', cost: { wood: 8 }, hp: 90, dmg: 9 }, { name: '鐵刺陷阱', cost: { iron: 4 }, hp: 200, dmg: 20 }, { name: '源能尖刺', cost: { iron: 5, energy: 3 }, hp: 400, dmg: 42 }] },
     lumber: { name: '伐木場', core: 1, make: 'wood', text: '自動產生木材', lv: [{ name: '伐木場', cost: { wood: 25 }, hp: 120, every: 7 }, { name: '大伐木場', cost: { wood: 30, stone: 20 }, hp: 200, every: 5 }, { name: '自動伐木場', cost: { iron: 15, energy: 5 }, hp: 300, every: 3 }] },
     farm: { name: '農田', core: 1, make: 'food', flat: 1, text: '自動產生食物', lv: [{ name: '農田', cost: { wood: 20 }, hp: 60, every: 15 }, { name: '灌溉農田', cost: { wood: 20, stone: 15 }, hp: 100, every: 9 }, { name: '源能農田', cost: { iron: 8, energy: 5 }, hp: 160, every: 5 }] },
-    quarry: { name: '採礦場', core: 1, make: 'stone', text: '產生石材，2 級起也產生鐵礦', lv: [{ name: '採石場', cost: { wood: 20, stone: 10 }, hp: 140, every: 8 }, { name: '採礦場', cost: { wood: 25, stone: 30 }, hp: 240, every: 5.5 }, { name: '自動採礦場', cost: { iron: 15, energy: 6 }, hp: 360, every: 3.5 }] },
-    fire: { name: '火焰塔', core: 2, tower: 1, text: '火球爆炸，傷害一整片', lv: [{ name: '火焰塔', cost: { wood: 10, stone: 25, energy: 3 }, hp: 170, dmg: 15, cd: 1.3, range: 200, area: 58 }, { name: '烈焰塔', cost: { stone: 30, energy: 5 }, hp: 270, dmg: 29, cd: 1.2, range: 220, area: 68 }, { name: '熔岩塔', cost: { iron: 18, energy: 9 }, hp: 420, dmg: 56, cd: 1.1, range: 240, area: 82 }] },
+    quarry: { name: '採礦場', core: 1, make: 'stone', text: '產生石材和鐵礦，升級後鐵礦更多', lv: [{ name: '小採礦場', cost: { wood: 20, stone: 10 }, hp: 140, every: 8, iron: 4 }, { name: '採礦場', cost: { wood: 25, stone: 30 }, hp: 240, every: 5.5, iron: 2 }, { name: '自動採礦場', cost: { iron: 15, energy: 6 }, hp: 360, every: 3.5, iron: 2 }] },
+    fire: { name: '火焰塔', core: 2, tower: 1, text: '火球爆炸，傷害一整片', lv: [{ name: '火焰塔', cost: { wood: 10, stone: 25, energy: 3 }, hp: 250, dmg: 15, cd: 1.3, range: 230, area: 58 }, { name: '烈焰塔', cost: { stone: 30, energy: 5 }, hp: 400, dmg: 29, cd: 1.2, range: 250, area: 68 }, { name: '熔岩塔', cost: { iron: 18, energy: 9 }, hp: 600, dmg: 56, cd: 1.1, range: 270, area: 82 }] },
     lab: { name: '研究所', core: 2, one: 1, text: '產生源能、提高砲塔傷害，並解鎖 3 級建築', lv: [{ name: '研究所', cost: { wood: 25, stone: 25, energy: 5 }, hp: 200, every: 22, boost: 0.1 }, { name: '高級研究所', cost: { stone: 40, iron: 12, energy: 8 }, hp: 300, every: 14, boost: 0.2 }, { name: '源能研究所', cost: { iron: 25, energy: 15 }, hp: 450, every: 9, boost: 0.35 }], make: 'energy' },
-    repair: { name: '維修站', core: 2, text: '持續修理附近的建築', lv: [{ name: '維修站', cost: { wood: 15, stone: 20, iron: 3 }, hp: 160, heal: 0.012, range: 200 }, { name: '強化維修站', cost: { stone: 25, iron: 8 }, hp: 260, heal: 0.02, range: 240 }, { name: '源能維修站', cost: { iron: 15, energy: 8 }, hp: 400, heal: 0.032, range: 290 }] },
-    thunder: { name: '雷電塔', core: 3, tower: 1, text: '閃電會在怪物之間跳躍', lv: [{ name: '雷電塔', cost: { stone: 20, iron: 12, energy: 7 }, hp: 200, dmg: 24, cd: 1.2, range: 230, chain: 5 }, { name: '連鎖雷電塔', cost: { iron: 18, energy: 9 }, hp: 320, dmg: 38, cd: 1.1, range: 250, chain: 7 }, { name: '風暴塔', cost: { iron: 28, energy: 14 }, hp: 480, dmg: 62, cd: 1, range: 280, chain: 10 }] },
+    repair: { name: '維修站', core: 2, text: '晚上也會自動修理附近的建築，不用材料', lv: [{ name: '維修站', cost: { wood: 15, stone: 20, iron: 3 }, hp: 160, heal: 0.03, range: 220 }, { name: '強化維修站', cost: { stone: 25, iron: 8 }, hp: 260, heal: 0.045, range: 260 }, { name: '源能維修站', cost: { iron: 15, energy: 8 }, hp: 400, heal: 0.065, range: 310 }] },
+    thunder: { name: '雷電塔', core: 3, tower: 1, text: '閃電會在怪物之間跳躍', lv: [{ name: '雷電塔', cost: { stone: 20, iron: 12, energy: 7 }, hp: 290, dmg: 24, cd: 1.2, range: 230, chain: 5 }, { name: '連鎖雷電塔', cost: { iron: 18, energy: 9 }, hp: 450, dmg: 38, cd: 1.1, range: 250, chain: 7 }, { name: '風暴塔', cost: { iron: 28, energy: 14 }, hp: 660, dmg: 62, cd: 1, range: 280, chain: 10 }] },
   };
   const CORE = [{ hp: 600, reach: 6 }, { hp: 900, reach: 7, cost: { wood: 40, stone: 35, energy: 8 } }, { hp: 1350, reach: 8, cost: { wood: 70, stone: 80, iron: 15, energy: 16 } }, { hp: 1900, reach: 9, cost: { wood: 110, stone: 130, iron: 40, energy: 28 } }, { hp: 2700, reach: 10, cost: { wood: 160, stone: 180, iron: 80, energy: 45 } }];
   const NODES = { tree: { res: 'wood', hits: 5, n: 2 }, rock: { res: 'stone', hits: 5, n: 2 }, iron: { res: 'iron', hits: 5, n: 1 }, bush: { res: 'food', hits: 2, n: 2 }, crystal: { res: 'energy', hits: 3, n: 1 } };
@@ -249,8 +249,11 @@ const Sim = (() => {
   }
   // 修理費用：損失多少生命，就付建造費的一半乘上那個比例
   function repairCost(b) { const lost = 1 - b.hp / b.mhp, src = b.k === 'core' ? { stone: 40 } : b.spent, c = {}; for (const k in src) if (k !== 'energy') { const v = Math.ceil(src[k] * lost * 0.5); if (v > 0) c[k] = v; } return c; }
-  function repair(G, b) { if (b.hp >= b.mhp - 0.5) return '不用修理'; const c = repairCost(b); if (!afford(G, c)) return '材料不夠'; pay(G, c); b.hp = b.mhp; G.dirty = true; fx(G, 'build', { x: b.x, y: b.y }); return ''; }
-  function repairAll(G) { let n = 0; for (const b of [...G.blds].sort((a, b) => a.hp / a.mhp - b.hp / b.mhp)) if (b.hp < b.mhp - 0.5 && !repair(G, b)) n++; return n; }
+  // 晚上手動修理只能修身邊的，修完要等一下。白天不限
+  const FIX_R = 260, FIX_CD = 10;
+  const fixable = (G, b) => !G.night || hyp(b.x - G.p.x, b.y - G.p.y) < FIX_R;
+  function repair(G, b, all) { if (b.hp >= b.mhp - 0.5) return '不用修理'; if (G.night && !all && G.fixCd > 0) return `再等 ${Math.ceil(G.fixCd)} 秒才能修理`; if (!fixable(G, b)) return '晚上要靠近才能修理'; const c = repairCost(b); if (!afford(G, c)) return '材料不夠'; pay(G, c); b.hp = b.mhp; if (G.night) G.fixCd = FIX_CD; G.dirty = true; fx(G, 'build', { x: b.x, y: b.y }); return ''; }
+  function repairAll(G) { let n = 0; if (G.night && G.fixCd > 0) return 0; for (const b of [...G.blds].sort((a, b) => a.hp / a.mhp - b.hp / b.mhp)) if (b.hp < b.mhp - 0.5 && !repair(G, b, true)) n++; return n; }
   function remove(G, b, refund = true) {
     if (b.k === 'core') return; if (refund) for (const k in b.spent) G.res[k] += Math.floor(b.spent[k] * 0.6 * b.hp / b.mhp);
     G.blds.splice(G.blds.indexOf(b), 1); G.byId.delete(b.id); G.grid[b.ty * N + b.tx] = 0; G.dirty = true; if (b.k === 'lab') calc(G); fx(G, 'break', { x: b.x, y: b.y });
@@ -438,8 +441,8 @@ const Sim = (() => {
     for (const w of G.weapons) {
       const L = w.lv, D0 = st.dmg; w.t -= dt * st.rate;
       if (w.k === 'blade') {
-        w.a = ((w.a || 0) + dt * (w.evo ? 3.4 : 2.8) * st.rate) % TAU; w.hits = w.hits || {}; const n = w.evo ? 6 : 2 + (L >> 1), rings = w.evo ? [70, 125] : [78]; w.n = n; w.rings = rings.map(r => r * st.area);
-        for (const e of G.foes) { const d = hyp(e.x - p.x, e.y - p.y); if (d > 170 * st.area || w.hits[e.id] > G.time) continue; for (const R of w.rings) { if (Math.abs(d - R) > 18 + e.r) continue; const a = Math.atan2(e.y - p.y, e.x - p.x) - w.a * (R === w.rings[0] ? 1 : -1), q = ((a % (TAU / n)) + TAU / n) % (TAU / n), off = Math.min(q, TAU / n - q) * R; if (off < 20 + e.r) { w.hits[e.id] = G.time + 0.42; hit(G, e, (w.evo ? 46 : 9 + 4.5 * L) * D0, 'blade', { push: [e.x - p.x, e.y - p.y], pow: 45 }); if (w.evo) p.hp = Math.min(st.hp, p.hp + 0.25); break; } } }
+        w.a = ((w.a || 0) + dt * (w.evo ? 3.4 : 2.8) * st.rate) % TAU; w.hits = w.hits || {}; const n = w.evo ? 6 : 2 + (L >> 1), rings = w.evo ? [80, 145] : [88 + 4 * L]; w.n = n; w.rings = rings.map(r => r * st.area);
+        for (const e of G.foes) { const d = hyp(e.x - p.x, e.y - p.y); if (d > 200 * st.area || w.hits[e.id] > G.time) continue; for (const R of w.rings) { if (R === w.rings[0] ? d > R + 18 + e.r : Math.abs(d - R) > 18 + e.r) continue; const a = Math.atan2(e.y - p.y, e.x - p.x) - w.a * (R === w.rings[0] ? 1 : -1), q = ((a % (TAU / n)) + TAU / n) % (TAU / n), off = Math.min(q, TAU / n - q) * R; if (off < 20 + e.r) { w.hits[e.id] = G.time + 0.42; hit(G, e, (w.evo ? 46 : 9 + 4.5 * L) * D0, 'blade', { push: [e.x - p.x, e.y - p.y], pow: 45 }); if (w.evo) p.hp = Math.min(st.hp, p.hp + 0.25); break; } } }
         if (w.t < -8) { w.t = 0; w.hits = {}; } continue;
       }
       if (w.k === 'totem' && w.evo) { if (!G.allies.some(a => a.k === 'golem')) ally(G, 'golem', p.x + 40, p.y); }
@@ -483,7 +486,7 @@ const Sim = (() => {
     const st = G.st; G.overload = Math.max(0, G.overload - dt);
     for (const b of G.blds) {
       if (b.hit > 0) b.hit -= dt; if (b.k === 'core') continue; const B = BUILD[b.k], L = B.lv[b.lv - 1]; b.t -= dt;
-      if (B.make) { b.w = (b.w || 0) + dt * st.make; if (b.w >= L.every) { b.w = 0; G.res[B.make]++; if (b.k === 'quarry' && b.lv > 1 && (b.i = (b.i || 0) + 1) % 3 === 0) G.res.iron++; fx(G, 'chop', { x: b.x, y: b.y, res: B.make, n: 1, soft: 1, quiet: 1 }); } }
+      if (B.make) { b.w = (b.w || 0) + dt * st.make; if (b.w >= L.every) { b.w = 0; G.res[B.make]++; if (L.iron && (b.i = (b.i || 0) + 1) % L.iron === 0) { G.res.iron++; fx(G, 'chop', { x: b.x, y: b.y - 22, res: 'iron', n: 1, soft: 1, quiet: 1 }); } fx(G, 'chop', { x: b.x, y: b.y, res: B.make, n: 1, soft: 1, quiet: 1 }); } }
       if (b.k === 'repair' && b.t <= 0) { b.t = 0.5; for (const o of G.blds) if (o.hp < o.mhp && d2(o, b) < L.range ** 2) o.hp = Math.min(o.mhp, o.hp + o.mhp * L.heal * 0.5 * (o.k === 'core' ? 0.4 : 1)); }
       if (B.tower && b.t <= 0) {
         const e = nearest(G, b.x, b.y, L.range); if (!e) { b.t = 0.1; continue; } b.t = L.cd / (st.trate * (G.overload > 0 ? 2.5 : 1)); b.a = Math.atan2(e.y - b.y, e.x - b.x); b.kick = 0.15;
@@ -535,13 +538,13 @@ const Sim = (() => {
   function end(G, win) { if (G.over) return; G.over = win ? 'win' : 'lose'; fx(G, win ? 'win' : 'lose', { x: MID, y: MID }); }
 
   function step(G, dt, I = {}) {
-    if (G.over) return; G.time += dt; G.flowT -= dt; if (G.dirty && G.flowT <= 0) route(G);
+    if (G.over) return; G.time += dt; G.fixCd = G.night ? Math.max(0, (G.fixCd || 0) - dt) : 0; G.flowT -= dt; if (G.dirty && G.flowT <= 0) route(G);
     player(G, dt, I); weapons(G, dt); buildings(G, dt); helpers(G, dt); shoot(G, dt); foes(G, dt); if (!G.over) clock(G, dt);
   }
   // ---------- 存檔：只在早上存 ----------
   function pack(G) { const { grid, byId, flow, fx, st, ...o } = G; return JSON.stringify({ ...o, foes: [], shots: [], bolts: [], zones: [], pools: [] }); }
   function unpack(s) { const G = JSON.parse(s); G.fx = []; for (const p of G.pois) if (p.k === 'nest' && p.state === 1) p.state = 0; link(G); calc(G); return G; }
-  return { T, N, SIZE, C, MID, DIRN, create, step, build, canBuild, cost0, upgrade, upInfo, repair, repairAll, repairCost, remove, price, afford, reach, core, offer, take, reroll, eat, pray, dusk, crystals, pack, unpack, calc, bAt, foe, steer, route, solid };
+  return { T, N, SIZE, C, MID, DIRN, create, step, build, canBuild, cost0, upgrade, upInfo, repair, repairAll, fixable, FIX_CD, repairCost, remove, price, afford, reach, core, offer, take, reroll, eat, pray, dusk, crystals, pack, unpack, calc, bAt, foe, steer, route, solid };
 })();
 if (typeof module !== 'undefined') module.exports = Sim;
 
@@ -656,7 +659,7 @@ const Sound = (() => {
 </script>
 <script>
 // 畫面、操作和選單。規則在 sim.js，圖在 art.js。
-const VERSION = '0.3 試玩版', D = Data, { T, MID, C } = Sim, TAU = Math.PI * 2;
+const VERSION = '0.4 試玩版', D = Data, { T, MID, C } = Sim, TAU = Math.PI * 2;
 const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const btn = (x, c, f, off) => { const b = el('button', c, x); b.type = 'button'; b.disabled = !!off; b.onclick = () => { Sound.init(); Sound.play('click'); f(); }; return b; }, img = k => { const i = el('img'); i.src = Art.url(k); i.alt = ''; i.draggable = false; return i; };
 const KEY = 'doomsurvivor', fresh = () => ({ crystal: 0, tech: {}, heroes: ['mage'], hero: 'mage', hard: 0, notes: [], best: 0, wins: 0, run: null, vol: { m: 0.5, s: 0.6 }, shake: true });
@@ -694,7 +697,7 @@ function tech() {
 }
 function notes() { const s = el('div', 'sheet'), l = el('div', 'notes'); D.NOTES.forEach(([a, b], i) => { const d = el('div'), on = S.notes.includes(i); d.append(el('b', '', on ? a : '還沒找到'), el('p', on ? '' : 'dim', on ? b : '探索地圖上的遺跡，可以找到災變前的紀錄。')); l.append(d); }); s.append(el('h2', '', '故事紀錄'), l, btn('返回', 'go', title)); show(true, s); }
 function help(back) {
-  const s = el('div', 'sheet'), t = el('table'); for (const [a, b] of [['移動', 'WASD 或方向鍵。手機在畫面左半邊滑動'], ['攻擊', '武器會自動攻擊'], ['採集', '站在樹、石頭、礦、果叢或水晶旁邊，會自動採'], ['衝刺', '空白鍵，衝刺時不會受傷'], ['主動技能', 'E，每個角色不同'], ['吃東西', 'F，用 5 份食物補 30 生命'], ['蓋東西', '數字鍵 1 到 0 選建築，再點地上的格子。牆可以按住拖曳。右鍵或 Esc 取消'], ['升級、修理、拆除', '點一下建築。R 一次修好全部'], ['核心', '點核心可以升級，範圍變大，也會解鎖新建築'], ['探索', '小地圖上的黃點是寶箱，藍點是遺跡，粉紅點是巢穴，紅點是祭壇'], ['武器進化', '武器 5 級以上，再加上對應的技能，升級時就會出現進化'], ['每天早上', '會吃掉食物並自動存檔。食物不夠，當天會變弱']]) { const r = el('tr'); r.append(el('td', '', a), el('td', '', b)); t.append(r); }
+  const s = el('div', 'sheet'), t = el('table'); for (const [a, b] of [['移動', 'WASD 或方向鍵。手機在畫面左半邊滑動'], ['攻擊', '武器會自動攻擊'], ['採集', '站在樹、石頭、礦、果叢或水晶旁邊，會自動採'], ['衝刺', '空白鍵，衝刺時不會受傷'], ['主動技能', 'E，每個角色不同'], ['吃東西', 'F，用 5 份食物補 30 生命'], ['蓋東西', '數字鍵 1 到 0 選建築，再點地上的格子。牆可以按住拖曳。右鍵或 Esc 取消'], ['升級、修理、拆除', '點一下建築。R 一次修好全部。晚上只能修身邊的，每 10 秒一次，遠的交給維修站'], ['核心', '點核心可以升級，範圍變大，也會解鎖新建築'], ['探索', '小地圖上的黃點是寶箱，藍點是遺跡，粉紅點是巢穴，紅點是祭壇'], ['武器進化', '武器 5 級以上，再加上對應的技能，升級時就會出現進化'], ['每天早上', '會吃掉食物並自動存檔。食物不夠，當天會變弱']]) { const r = el('tr'); r.append(el('td', '', a), el('td', '', b)); t.append(r); }
   s.append(el('h2', '', '玩法說明'), t, btn('知道了', 'go', back)); show(true, s);
 }
 function settings(back) {
@@ -737,7 +740,7 @@ function hud(dt) {
   if ((hudT -= dt) > 0) return; hudT = 0.1; const p = G.p, c = Sim.core(G), sec = Math.max(0, Math.ceil(G.clock)), boss = G.foes.find(e => e.k === 'boss'); fill('hpI', p.hp / G.st.hp); setT('hpT', p.dead ? `${Math.ceil(p.dead)} 秒後復活` : `${Math.ceil(p.hp)} / ${Math.round(G.st.hp)}`); fill('xpI', G.xp / G.need); setT('xpT', `等級 ${G.lv}`); fill('coreI', c.hp / c.mhp); setT('coreT', `核心 ${Math.ceil(c.hp)} / ${Math.round(c.mhp)}`);
   setT('dayT', `第 ${G.day} ${G.night ? '夜' : '天'}`); setT('dayS', G.night ? (G.day === D.DAYS ? '打倒腐化鹿王' : `離天亮 ${sec} 秒，怪物剩 ${G.foes.filter(e => e.nest == null).length + G.spawn.left}`) : `離天黑 ${sec} 秒，今晚從${G.dirs.map(i => Sim.DIRN[i]).join('、')}邊來`); $('early').hidden = G.night;
   for (const k in resE) setT(resE[k], String(Math.floor(G.res[k]))); for (const b of $('bar').children) { const k = b.dataset.k, lock = c.lv < D.BUILD[k].core; b.className = (k === tool ? 'on ' : '') + (lock ? 'lock' : Sim.afford(G, Sim.cost0(G, k)) ? '' : 'poor'); }
-  const cd = (k, v, off) => { actE[k][1].style.transform = `scaleY(${Math.max(0, Math.min(1, v))})`; actE[k][0].classList.toggle('off', !!off); }; cd('act', p.cd / (D.HEROES[G.hero].cd / G.st.rate)); cd('dash', p.dashCd / 2.4); cd('eat', 0, G.res.food < 5 || p.hp >= G.st.hp); cd('fix', 0, !G.blds.some(b => b.hp < b.mhp - 1));
+  const cd = (k, v, off) => { actE[k][1].style.transform = `scaleY(${Math.max(0, Math.min(1, v))})`; actE[k][0].classList.toggle('off', !!off); }; cd('act', p.cd / (D.HEROES[G.hero].cd / G.st.rate)); cd('dash', p.dashCd / 2.4); cd('eat', 0, G.res.food < 5 || p.hp >= G.st.hp); cd('fix', (G.fixCd || 0) / Sim.FIX_CD, !G.blds.some(b => b.hp < b.mhp - 1));
   $('boss').hidden = !boss; if (boss) fill('bossI', boss.hp / boss.mhp); minimap(); if (sel) { if (!G.blds.includes(sel)) closePanel(); else { const k = panelKey(); if (k !== sel._k && !held) panel(); placePanel(); } } if (tool) tip(tool);
 }
 let tipK = '';
@@ -752,12 +755,12 @@ function minimap() {
 function say(t, bad) { const b = $('say'); if ([...b.children].some(p => p.textContent === t)) return; const p = el('p', bad ? 'bad' : '', t); b.append(p); if (b.children.length > 3) b.firstChild.remove(); setTimeout(() => p.remove(), 3400); if (bad) Sound.play('no'); }
 let bigT; function big(a, b) { const e = $('big'); e.children[0].textContent = a; e.children[1].textContent = b || ''; e.classList.add('on'); clearTimeout(bigT); bigT = setTimeout(() => e.classList.remove('on'), 2900); }
 function pickTool(k) { if (mode !== 'play') return; closePanel(); if (tool === k) tool = null; else if (Sim.core(G).lv < D.BUILD[k].core) { say(`核心升到 ${D.BUILD[k].core} 級才能蓋${D.BUILD[k].name}`, true); return; } else tool = k; tipK = ''; tip(tool); hudT = 0; }
-function act(k) { if (mode !== 'play') return; if (k === 'act' || k === 'dash') press[k] = true; if (k === 'eat' && !Sim.eat(G)) say(G.res.food < 5 ? '食物不夠' : '生命是滿的', true); if (k === 'fix') { const n = Sim.repairAll(G); say(n ? `修好 ${n} 座建築` : G.blds.some(b => b.hp < b.mhp - 1) ? '材料不夠修理' : '建築都很完整', !n && G.blds.some(b => b.hp < b.mhp - 1)); } }
+function act(k) { if (mode !== 'play') return; if (k === 'act' || k === 'dash') press[k] = true; if (k === 'eat' && !Sim.eat(G)) say(G.res.food < 5 ? '食物不夠' : '生命是滿的', true); if (k === 'fix') { const n = Sim.repairAll(G); say(n ? `修好 ${n} 座建築` : !G.blds.some(b => b.hp < b.mhp - 1) ? '建築都很完整' : G.fixCd > 0 ? `再等 ${Math.ceil(G.fixCd)} 秒才能修理` : G.blds.some(b => b.hp < b.mhp - 1 && Sim.fixable(G, b)) ? '材料不夠修理' : '晚上要靠近才能修理', !n && G.blds.some(b => b.hp < b.mhp - 1)); } }
 
 // 點建築出現的面板
 const panelKey = () => `${sel.lv}|${Math.round(sel.hp / sel.mhp * 20)}|${JSON.stringify(G.res)}`;
 function panel() {
-  const b = sel, e = $('panel'), core = b.k === 'core', B = core ? null : D.BUILD[b.k], L = core ? null : B.lv[b.lv - 1], u = Sim.upInfo(G, b), rc = Sim.repairCost(b), stat = []; b._k = panelKey(); stat.push(`生命 ${Math.ceil(b.hp)} / ${Math.round(b.mhp)}`); if (core) stat.push(`建造範圍 ${Sim.reach(G)} 格`); else { if (L.dmg) stat.push(`傷害 ${Math.round(L.dmg * G.st.tdmg * (b.k === 'fire' ? G.st.tfire : 1))}`); if (L.range) stat.push(`範圍 ${L.range}`); if (L.every) stat.push(`每 ${(L.every / G.st.make).toFixed(1)} 秒產生 1 份${D.RES[B.make]}`); }
+  const b = sel, e = $('panel'), core = b.k === 'core', B = core ? null : D.BUILD[b.k], L = core ? null : B.lv[b.lv - 1], u = Sim.upInfo(G, b), rc = Sim.repairCost(b), stat = []; b._k = panelKey(); stat.push(`生命 ${Math.ceil(b.hp)} / ${Math.round(b.mhp)}`); if (core) stat.push(`建造範圍 ${Sim.reach(G)} 格`); else { if (L.dmg) stat.push(`傷害 ${Math.round(L.dmg * G.st.tdmg * (b.k === 'fire' ? G.st.tfire : 1))}`); if (L.range) stat.push(`範圍 ${L.range}`); if (L.heal) stat.push(`每秒修 ${+(L.heal * 100).toFixed(1)}%`); if (L.every) stat.push(`每 ${(L.every / G.st.make).toFixed(1)} 秒產生 1 份${D.RES[B.make]}`); if (L.iron) stat.push(`每 ${(L.every * L.iron / G.st.make).toFixed(0)} 秒產生 1 份鐵礦`); }
   e.replaceChildren(el('h3', '', core ? `源能核心 ${b.lv} 級` : L.name), el('p', '', stat.join('，')));
   if (u) { const x = btn('', '', () => { const w = Sim.upgrade(G, b); w ? say(w, true) : Sound.play('up'); if (sel) panel(); }, !!u.why || !Sim.afford(G, u.cost)); x.append(el('span', '', `升級：${u.name}`), costEl(u.cost)); e.append(x); if (u.why) e.append(el('p', '', u.why)); if (core && !u.why) { const n = BK.filter(k => D.BUILD[k].core === b.lv + 1).map(k => D.BUILD[k].name); e.append(el('p', '', n.length ? `解鎖：${n.join('、')}` : '建築可以升到更高級，範圍也變大')); } } else e.append(el('p', '', '已經是最高級'));
   if (b.hp < b.mhp - 1) { const x = btn('', '', () => { const w = Sim.repair(G, b); if (w) say(w, true); if (sel) panel(); }, !Sim.afford(G, rc)); x.append('修理', costEl(rc)); e.append(x); } if (!core) e.append(btn('拆除，退回部分材料', '', () => { Sim.remove(G, b); closePanel(); })); e.hidden = false; placePanel();
