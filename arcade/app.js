@@ -85,7 +85,14 @@ function page() {
   const star = button('★', 'star', () => { like(g); document.querySelector('.star').focus(); }); star.setAttribute('aria-pressed', on); star.title = on ? '取消最愛' : '加入最愛'; star.setAttribute('aria-label', star.title);
   if (main) act.append(main); act.append(facts, star); const m = el('div', 'more'); m.append(...more);
   $('page').replaceChildren(hero, act, ...(note ? [el('p', 'note', note)] : []), ...(bad ? [el('p', 'note bad', bad)] : []), ...(more.length ? [m] : []));
-  $('newsBox').hidden = !g.news.length; $('news').replaceChildren(...g.news.map(x => { const li = el('li'); li.append(el('time', '', x.date.replaceAll('-', '/')), el('b', '', x.title), el('p', '', x.text)); return li; }));
+  $('newsBox').hidden = !g.news.length; $('news').replaceChildren(...g.news.map(x => newsCard(g, x)));
+}
+// 更新消息：一則一張卡片，標題是版本號和日期，點一下展開內容。版本號取自 title 開頭的「v1.2」
+const opened = new Set(); // 重畫頁面時，展開的不要收起來
+function newsCard(g, x) {
+  const [, v, name] = x.title.match(/^(v[\d.]+)?\s*(.*)$/), key = g.id + x.date + x.title, li = el('li'), d = el('details'), s = el('summary'), box = el('div'), h = el('b', '', v || name), ul = el('ul'), img = pic(g.cover);
+  if (g.focus) img.style.objectPosition = g.focus; h.append(el('time', '', x.date.replaceAll('-', '/'))); box.append(h); if (v && name) box.append(el('span', '', name)); s.append(img, box);
+  ul.append(...x.text.split(/(?<=。)/).map(t => el('li', '', t))); d.open = opened.has(key); d.ontoggle = () => opened[d.open ? 'add' : 'delete'](key); d.append(s, ul); li.append(d); return li;
 }
 // ---------- 意見回饋&BUG：在平台裡填，送給 Google 小程式寫進表格，玩家碰不到表格 ----------
 let shots = [], sending = false, reportId = '', lastBody = '';

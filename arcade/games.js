@@ -6,9 +6,9 @@
 //   version 遊戲版本，改了遊戲就要加
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
-//   news 更新消息，新的放最上面
-self.VERSION = '1.25'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '末日生存者 v0.4：照玩家意見調整旋刃、鐵礦、砲塔、城牆和維修站。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+//   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
+self.VERSION = '1.26'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '更新消息改成卡片，標題是版本號和日期，點一下就能展開看內容。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -29,7 +29,7 @@ self.GAMES = [
       { date: '2026-12-31', title: 'v1.3 稀有度有差別了', text: '三選一每格的機率改成普通 50%、稀有 35%、史詩 15%，史詩卡也變強。穩穩前進、雨夜慢行和山路捷徑升星後會變強。' },
       { date: '2026-12-31', title: 'v1.2 修正玩家回報', text: '第二隻以後的敵人會正常出現。升級按鈕、星號和稀有度不再擠在一起。射氣球會演出有沒有中 3 倍。開著自動續走時，射氣球和三選一會倒數後自動選，也可以按「我自己選」。' },
       { date: '2026-12-31', title: 'v1.1 開場換成新手大禮包', text: '打開就看得到實際拿到的夥伴、卡片、金幣和星星棉花。' },
-      { date: '2026-12-31', title: '桌邊毛絨探險隊上架', text: '每趟可以選短程、中程或長程，路上會遇到要你決定的小插曲。打贏 Boss 有新夥伴加入，走完終章會收到一篇夜行旅記。每日禮物留在信箱，晚點領也不會過期。' },
+      { date: '2026-12-31', title: 'v1.0 上架', text: '每趟可以選短程、中程或長程，路上會遇到要你決定的小插曲。打贏 Boss 有新夥伴加入，走完終章會收到一篇夜行旅記。每日禮物留在信箱，晚點領也不會過期。' },
     ],
   },
   {
@@ -42,7 +42,7 @@ self.GAMES = [
       { date: '2026-12-31', title: 'v0.4 照玩家意見調整', text: '旋刃範圍變大，圈內的怪物都會掃到。採礦場 1 級就會產生鐵礦。孢子菇射程變短，砲塔和城牆更耐打，火焰塔射得更遠。維修站修得更快；晚上手動修理只能修身邊的，每 10 秒一次。' },
       { date: '2026-12-31', title: 'v0.3 畫面重畫', text: '角色、怪物、建築、圖示和標題畫面全部換成新的手繪圖，介面改成圓潤大字，晚上也亮一點。原本的進度會保留。' },
       { date: '2026-12-31', title: 'v0.2 修正', text: '修好蓋東西時誤選能力、升級按鈕偶爾沒反應、巢穴獎勵出錯，以及小視窗和手機的畫面重疊。' },
-      { date: '2026-12-31', title: '單人試玩版上架', text: '3 位角色、6 種武器、10 種建築和 1 隻首領。多人合作之後才會做。' },
+      { date: '2026-12-31', title: 'v0.1 單人試玩版上架', text: '3 位角色、6 種武器、10 種建築和 1 隻首領。多人合作之後才會做。' },
     ],
   },
   {
@@ -54,9 +54,8 @@ self.GAMES = [
     progress() { const s = JSON.parse(localStorage.getItem('dragonbubble') || 'null'); return s && ['劇情進度', `${s.story?.clear || 0} / 100 關`]; },
     news: [
       { date: '2026-12-31', title: 'v10 換成圓潤大字', text: '選單、對戰畫面和劇情對白的字都變大、變圓，更容易看清楚。' },
-      { date: '2026-12-31', title: 'Q 版換成粉彩果凍貓狗', text: '在遊戲主選單的「畫風」選「Q 版」就看得到。' },
-      { date: '2026-12-30', title: '開放 2 到 6 人連線對戰', text: '主選單按「連線對戰」，開房間後把 5 個字母的代碼傳給朋友。' },
-      { date: '2026-12-30', title: '100 關劇情上線', text: '打贏每章的大頭目，就會有新角色加入隊伍。' },
+      { date: '2026-12-31', title: 'v9 Q 版換成粉彩果凍貓狗', text: '在遊戲主選單的「畫風」選「Q 版」就看得到。' },
+      { date: '2026-12-30', title: 'v8 上架', text: '開放 2 到 6 人連線對戰，主選單按「連線對戰」，開房間後把 5 個字母的代碼傳給朋友。100 關劇情上線，打贏每章的大頭目，就會有新角色加入隊伍。' },
     ],
   },
   {
@@ -67,7 +66,7 @@ self.GAMES = [
     progress() { return wins('solitaire'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
-      { date: '2026-12-31', title: '接龍上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
     id: 'spider', name: '連環新接龍', version: '1.1', url: 'spider/index.html', cat: 'card',
@@ -77,7 +76,7 @@ self.GAMES = [
     progress() { return wins('spider'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
-      { date: '2026-12-31', title: '連環新接龍上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
     id: 'freecell', name: '新接龍', version: '1.1', url: 'freecell/index.html', cat: 'card',
@@ -87,7 +86,7 @@ self.GAMES = [
     progress() { return wins('freecell'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
-      { date: '2026-12-31', title: '新接龍上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
     id: 'minesweeper', name: '踩地雷', version: '1.1', url: 'minesweeper/index.html', cat: 'card',
@@ -97,7 +96,7 @@ self.GAMES = [
     progress() { return wins('minesweeper'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
-      { date: '2026-12-31', title: '踩地雷上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
     id: 'hearts', name: '傷心小棧', version: '1.1', url: 'hearts/index.html', cat: 'card',
@@ -107,7 +106,7 @@ self.GAMES = [
     progress() { return wins('hearts'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
-      { date: '2026-12-31', title: '傷心小棧上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
     id: 'xiangqi', name: '象棋', version: '1.1', url: 'xiangqi/index.html', cat: 'board',
@@ -117,7 +116,7 @@ self.GAMES = [
     progress() { return beat('xiangqi'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '象棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
     id: 'banqi', name: '暗棋', version: '1.1', url: 'banqi/index.html', cat: 'board',
@@ -127,7 +126,7 @@ self.GAMES = [
     progress() { return beat('banqi'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '暗棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
     id: 'gomoku', name: '五子棋', version: '1.1', url: 'gomoku/index.html', cat: 'board',
@@ -137,7 +136,7 @@ self.GAMES = [
     progress() { return beat('gomoku'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '五子棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
     id: 'go', name: '圍棋', version: '1.1', url: 'go/index.html', cat: 'board',
@@ -147,7 +146,7 @@ self.GAMES = [
     progress() { return beat('go'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '圍棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
     id: 'chess', name: '西洋棋', version: '1.1', url: 'chess/index.html', cat: 'board',
@@ -157,7 +156,7 @@ self.GAMES = [
     progress() { return beat('chess'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '西洋棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
     id: 'othello', name: '黑白棋', version: '1.1', url: 'othello/index.html', cat: 'board',
@@ -167,7 +166,7 @@ self.GAMES = [
     progress() { return beat('othello'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '黑白棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
     id: 'chinese-checkers', name: '跳棋', version: '1.1', url: 'chinese-checkers/index.html', cat: 'board',
@@ -177,7 +176,7 @@ self.GAMES = [
     progress() { return beat('chinese-checkers'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '跳棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
     id: 'checkers', name: '西洋跳棋', version: '1.1', url: 'checkers/index.html', cat: 'board',
@@ -187,7 +186,7 @@ self.GAMES = [
     progress() { return beat('checkers'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '西洋跳棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
     id: 'jungle', name: '鬥獸棋', version: '1.1', url: 'jungle/index.html', cat: 'board',
@@ -197,7 +196,7 @@ self.GAMES = [
     progress() { return beat('jungle'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '鬥獸棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
   {
     id: 'connect4', name: '四子棋', version: '1.1', url: 'connect4/index.html', cat: 'board',
@@ -207,7 +206,7 @@ self.GAMES = [
     progress() { return beat('connect4'); },
     news: [
       { date: '2026-12-31', title: 'v1.1 重畫棋盤和棋子', text: '字換成圓潤大字，棋子和按鈕都更大更清楚。' },
-      { date: '2026-12-31', title: '四子棋上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
+      { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班、小班、中班、大班、園長。下到一半離開會自動存檔。' }],
   },
 ];
 // 小工具是電腦上的程式，由桌面版平台負責尋找、打開和更新

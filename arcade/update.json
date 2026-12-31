@@ -1,11 +1,11 @@
 {
- "version": 26,
- "app": "1.25",
- "note": "末日生存者 v0.4：照玩家意見調整旋刃、鐵礦、砲塔、城牆和維修站。",
+ "version": 27,
+ "app": "1.26",
+ "note": "更新消息改成卡片，標題是版本號和日期，點一下就能展開看內容。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "095f12d995d233a6f734c2697027253231c3680ed32dfffa9d338778a397416f"
+   "sha256": "7d5aa6a91b8a4ffafc17424d73528b7323eb0824b28878cba4a01f2d46c4fa0c"
   },
   {
    "path": "banqi/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "c14f15db7c4282a707d77c719ae6b4c1b92acf139e72870311961acc1af2c84b"
+   "sha256": "ad9639601dae972c6d5579b97151301b6871275c9360665076299788e1098cf2"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "ddfdaed56e9453a0011b340cf47098048ee44918643273d51be4faffabc7909e"
+   "sha256": "d43f52382c2de1f4de0c2d47dd6722ad13c7b4c8daa75a9645ec360dbeaa45bc"
   },
   {
    "path": "jungle/index.html",
@@ -270,7 +270,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "c267016028e0fa4c0e472a8e29653e5b26a91e34a6fd2861a9a8abe74877a743"
+   "sha256": "5151a0b01b509e010bf5363d82ae4992a16e07aa418e7ccd9813a7d1e52c6eb0"
   },
   {
    "path": "xiangqi/index.html",
