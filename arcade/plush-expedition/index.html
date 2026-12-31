@@ -49,7 +49,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .panel .sub{color:var(--muted);font-size:12.5px;margin:0 0 12px;line-height:1.55}
 
 /* ---------- partners ---------- */
-.partner{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.05);border:2px solid transparent;border-radius:14px;padding:8px 10px;color:var(--ink);margin-bottom:8px;transition:border-color .15s,background .15s}
+.partner{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.05);border:2px solid transparent;border-radius:14px;padding:8px 10px;color:var(--ink);transition:border-color .15s,background .15s}
+.partner-row{margin-bottom:10px}
 .partner:hover{background:rgba(255,255,255,.1)}
 .partner.in-team{border-color:var(--gold);background:rgba(255,207,92,.1)}
 .partner.locked{opacity:.55}
@@ -57,12 +58,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .partner .ava svg{width:100%;height:100%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
 .partner .info{flex:1;min-width:0}
 .partner .name{font-weight:800;font-size:15px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.partner .role{color:var(--muted);font-size:11.5px;margin-top:1px;white-space:nowrap}
-.partner .stats{font-size:12px;color:var(--gold);margin-top:2px;font-weight:700}
+.partner .role{color:var(--muted);font-size:13px;margin-top:1px}
+.partner .stats{font-size:13.5px;color:var(--gold);margin-top:2px;font-weight:700}
 .team-tag{background:var(--gold);color:#4a2c00;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
 .lock-tag{background:rgba(255,255,255,.14);color:var(--muted);font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
-.up-btn{background:linear-gradient(180deg,#ffb03c,#ff7a3c);color:#fff;font-weight:800;border-radius:11px;padding:8px 11px;font-size:12.5px;flex:none;line-height:1.35}
-.up-btn small{display:block;font-weight:600;font-size:11px;opacity:.92}
+.up-btn{background:linear-gradient(180deg,#ffb03c,#ff7a3c);color:#fff;font-weight:800;border-radius:11px;padding:8px 12px;margin-top:5px;width:100%;font-size:15px;line-height:1.35;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;color:#4a2000}
+.up-btn small{font-weight:700;font-size:13.5px}
 .team-hint{font-size:12.5px;color:var(--muted);line-height:1.6;background:rgba(0,0,0,.22);border-radius:12px;padding:10px 12px}
 .team-hint b{color:var(--teal)}
 
@@ -77,7 +78,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .stage{position:relative;height:380px;margin:14px 16px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .stage svg.scene{position:absolute;inset:0;width:100%;height:100%}
 .actor{position:absolute;bottom:52px;width:118px;text-align:center;transition:left .5s ease,transform .18s ease;z-index:3}
-.actor .sprite{width:104px;height:104px;margin:0 auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.actor .sprite{width:104px;max-width:100%;height:104px;margin:0 auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .actor .sprite svg{width:100%;height:100%}
 .actor .a-name{font-size:12.5px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.7);margin-top:2px}
 .hpbar{height:9px;background:rgba(0,0,0,.55);border-radius:999px;overflow:hidden;margin:4px 8px 0;border:1px solid rgba(255,255,255,.35)}
@@ -87,9 +88,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .actor.bob:nth-child(2) .sprite{animation-delay:.18s}
 .actor.bob:nth-child(3) .sprite{animation-delay:.36s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.actor.lunge{transform:translateX(34px) scale(1.06)}
+.actor.lunge{transform:translateX(18px) scale(1.06)}
 .actor.hurt{animation:hurt .32s ease}
 @keyframes hurt{0%{transform:translateX(0)}30%{transform:translateX(-9px) rotate(-3deg)}65%{transform:translateX(6px)}100%{transform:translateX(0)}}
+.actor:not(.enemy-actor){width:19%}
 .actor.enemy-actor{width:150px;bottom:58px}
 .actor.enemy-actor .sprite{width:138px;height:138px}
 .actor.enemy-actor.boss .sprite{width:190px;height:190px}
@@ -99,7 +101,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .dmg.heal{color:#8ee06b;text-shadow:0 2px 0 #2c5c14,0 4px 12px rgba(0,0,0,.6)}
 .dmg.hurt-num{color:#ff8a8a;text-shadow:0 2px 0 #7a1414,0 4px 12px rgba(0,0,0,.6)}
 @keyframes dmgFloat{0%{opacity:0;transform:translateY(8px) scale(.7)}18%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:0;transform:translateY(-52px) scale(1)}}
-.stage-banner{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:7;background:rgba(20,10,40,.82);border:1.5px solid var(--gold);color:var(--gold);font-weight:900;font-size:17px;border-radius:999px;padding:9px 22px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.stage-banner{position:absolute;top:80px;left:50%;transform:translateX(-50%);z-index:7;background:rgba(20,10,40,.82);border:1.5px solid var(--gold);color:var(--gold);font-weight:900;font-size:17px;border-radius:999px;padding:9px 22px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
 .stage-banner.show{opacity:1}
 .stage-status{position:absolute;top:12px;left:12px;z-index:7;background:rgba(20,10,40,.72);border-radius:12px;padding:8px 13px;font-size:13px;font-weight:700;line-height:1.6}
 .stage-status .loot-line{color:var(--gold)}
@@ -123,16 +125,17 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 /* ---------- cards ---------- */
 .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.game-card{border-radius:14px;padding:11px 12px;border:2px solid var(--line);background:rgba(255,255,255,.045);min-height:104px;position:relative}
+.game-card{border-radius:14px;padding:11px 9px;border:2px solid var(--line);background:rgba(255,255,255,.045);min-height:104px;position:relative}
 .game-card.owned{border-color:#6b54a8;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
-.game-card.r-rare.owned{border-color:var(--blue)}
-.game-card.r-epic.owned{border-color:var(--pink);box-shadow:0 0 16px rgba(255,122,168,.28)}
-.game-card.r-legend.owned{border-color:var(--gold);box-shadow:0 0 18px rgba(255,207,92,.35)}
 .game-card.not-owned{opacity:.5}
-.game-card .c-type{font-size:10.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.game-card .c-type{font-size:13px;font-weight:800;margin-top:6px}
 .game-card .c-name{font-weight:900;font-size:15px;margin:3px 0}
-.game-card .c-desc{font-size:12px;color:var(--muted);line-height:1.55}
-.game-card .c-lv{position:absolute;top:9px;right:10px;background:rgba(0,0,0,.4);border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px;color:var(--gold)}
+.game-card .c-desc{font-size:13px;color:var(--muted);line-height:1.55}
+.c-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px}
+.game-card .c-lv{background:rgba(0,0,0,.4);border-radius:999px;font-size:13px;font-weight:800;padding:1px 6px;color:var(--gold)}
+.rar{display:inline-block;border-radius:7px;font-size:13px;font-weight:900;padding:1px 6px;white-space:nowrap}
+.rar i{font-style:normal;font-size:9px;letter-spacing:-1px;margin-right:4px;vertical-align:1px}
+.rar.r-common{background:#cdbfe8;color:#2b1d4d} .rar.r-rare{background:#6db9ff;color:#0c2a4a} .rar.r-epic{background:#ffcf5c;color:#4a2c00}
 .t-partner{color:var(--pink)} .t-common{color:var(--blue)} .t-journey{color:var(--teal)}
 .collection-bar{height:10px;background:rgba(0,0,0,.4);border-radius:999px;overflow:hidden;margin:8px 0 14px}
 .collection-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--pink));transition:width .5s}
@@ -171,6 +174,22 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .choice-card .c-icon svg{width:100%;height:100%}
 .loot-shower{font-size:19px;font-weight:900;line-height:2}
 .loot-shower .gold{color:var(--gold)} .loot-shower .teal{color:var(--teal)} .loot-shower .pink{color:var(--pink)}
+.auto-pick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;margin-top:12px;font-size:16px;font-weight:800;color:var(--teal)}
+.event-result{grid-column:1/-1}
+.event-result p{font-size:16px;line-height:1.7;margin:8px 0 16px}
+.event-result .btn-main{min-width:220px}
+.balloons{display:flex;justify-content:center;gap:16px;height:96px}
+.balloons svg{width:62px;overflow:visible}
+.balloons .burst{opacity:0}
+.balloons .pop ellipse,.balloons .pop path:not(.burst){animation:gone .01s .35s both}
+.balloons .pop .burst{transform-origin:30px 32px;animation:burst .5s .35s ease-out both}
+.balloons .dodge{animation:dodge .7s ease-in-out}
+@keyframes gone{to{opacity:0}}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.25)}100%{opacity:.35;transform:scale(1)}}
+@keyframes dodge{0%,100%{transform:none}40%{transform:translateX(16px) rotate(12deg)}}
+.er-mult{font-size:22px;font-weight:900;color:var(--ink);margin-top:6px}
+.er-big{font-size:36px;font-weight:900;color:var(--gold);line-height:1.3}
+.event-result.miss .er-big{font-size:26px;color:var(--pink)}
 .mail-item{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:10px}
 .mail-item .m-info{flex:1}
 .mail-item .m-title{font-weight:800}
@@ -199,18 +218,19 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .jp-labels span:first-child{transform:none}
 .jp-labels span:last-child{transform:translateX(-100%)}
 .length-row{display:flex;gap:8px;padding:12px 16px 0;flex-wrap:wrap;align-items:center}
-.length-row .lr-label{font-size:13px;color:var(--muted);font-weight:700}
+.length-row .length-chip{flex:1 1 96px}
+.length-row .lr-label{width:100%;font-size:13px;color:var(--muted);font-weight:700}
 .length-chip{background:rgba(255,255,255,.06);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 13px;font-size:13.5px;font-weight:800;text-align:left}
 .length-chip small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:1px}
 .length-chip.active{border-color:var(--gold);background:rgba(255,207,92,.13)}
 .game-card.type-partner{border-radius:20px}
-.game-card.type-partner.owned{border-color:var(--pink);background:linear-gradient(180deg,rgba(255,122,168,.16),rgba(255,255,255,.03))}
-.game-card.type-common.owned{border-color:var(--blue);background:linear-gradient(180deg,rgba(109,185,255,.14),rgba(255,255,255,.03))}
+.game-card.type-partner.owned{background:linear-gradient(180deg,rgba(255,122,168,.16),rgba(255,255,255,.03))}
+.game-card.type-common.owned{background:linear-gradient(180deg,rgba(109,185,255,.14),rgba(255,255,255,.03))}
 .game-card.type-journey{border-style:dashed}
-.game-card.type-journey.owned{border-color:var(--teal);background:linear-gradient(180deg,rgba(92,224,195,.14),rgba(255,255,255,.03))}
-.choice-card.type-partner{border-color:var(--pink)}
-.choice-card.type-common{border-color:var(--blue)}
-.choice-card.type-journey{border-color:var(--teal);border-style:dashed}
+.game-card.type-journey.owned{background:linear-gradient(180deg,rgba(92,224,195,.14),rgba(255,255,255,.03))}
+.game-card.r-common.owned,.choice-card.r-common{border-color:#9d8bcf}
+.game-card.r-rare.owned,.choice-card.r-rare{border-color:var(--blue)}
+.game-card.r-epic.owned,.choice-card.r-epic{border-color:var(--gold);box-shadow:0 0 16px rgba(255,207,92,.3)}
 .c-kind{display:inline-flex;align-items:center;gap:5px}
 .c-kind svg{width:15px;height:15px;flex:none}
 #autoBtn.active{border-color:var(--teal);color:var(--teal)}
@@ -221,19 +241,21 @@ button:disabled{opacity:.45;cursor:not-allowed}
 @media (max-width:680px){
   .layout{grid-template-columns:1fr}
   .stage{height:320px}
-  .actor{width:70px;bottom:44px}
+  .actor{bottom:44px}
   .actor .sprite{width:62px;height:62px}
   .actor .a-name{font-size:11px}
   .actor.enemy-actor{width:112px}
   .actor.enemy-actor .sprite{width:104px;height:104px}
-  .actor.enemy-actor.boss{width:150px}
-  .actor.enemy-actor.boss .sprite{width:142px;height:142px}
+  .actor.enemy-actor.boss{width:124px}
+  .actor.enemy-actor.boss .sprite{width:122px;height:122px}
+  .jp-labels span:first-child{display:none}
+  .actor.lunge{transform:translateX(9px) scale(1.06)}
   .choice-row{grid-template-columns:1fr}
   .logo h1{font-size:20px}
   .modal{padding:20px 16px}
 }
 @media (prefers-reduced-motion:reduce){
-  .actor.bob .sprite,.chest-wrap.shaking{animation:none}
+  .actor.bob .sprite,.chest-wrap.shaking,.balloons .dodge{animation:none}
 }
 </style>
 </head>
@@ -308,7 +330,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 
   <p class="footer-note">
-    無體力、無每日任務、無限時絕版 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。<br>
+    無體力、無每日任務、無限時絕版 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.2<br>
     <button id="journalBtn" style="display:none">重看夜行旅記</button>
     <button id="resetBtn">重新開始新旅程（清除存檔）</button>
   </p>
@@ -842,8 +864,8 @@ function renderPartners(){
     var inTeam=S.team.indexOf(p.id)>=0;
     var st=partnerStats(p.id), cost=upgradeCost(p.id);
     var canUp=unlocked && S.coins>=cost.coins && S.cotton>=cost.cotton;
-    html+='<div style="display:flex;gap:8px;align-items:stretch;margin-bottom:8px">'
-      +'<button class="partner'+(inTeam?" in-team":"")+(unlocked?"":" locked")+'" data-partner="'+p.id+'" style="margin:0;flex:1" '+(unlocked?"":"disabled")+'>'
+    html+='<div class="partner-row">'
+      +'<button class="partner'+(inTeam?" in-team":"")+(unlocked?"":" locked")+'" data-partner="'+p.id+'" '+(unlocked?"":"disabled")+'>'
       +'<span class="ava">'+ART[p.id]()+'</span>'
       +'<span class="info"><span class="name">'+p.name
       +(inTeam?'<span class="team-tag">出發中</span>':"")
@@ -853,7 +875,7 @@ function renderPartners(){
         ?'<span class="stats" style="display:block">Lv.'+(S.levels[p.id]||1)+'・攻 '+st.atk+'・命 '+st.hp+'</span>'
         :'<span class="role" style="display:block">'+unlockHint(p.id)+'</span>')
       +'</span></button>'
-      +(unlocked?'<button class="up-btn" data-upgrade="'+p.id+'" '+(canUp?"":"disabled")+'>升級<small>'+cost.coins+' 金幣'+(cost.cotton?" + "+cost.cotton+" 棉花":"")+'</small></button>':"")
+      +(unlocked?'<button class="up-btn" data-upgrade="'+p.id+'" '+(canUp?"":"disabled")+'><span>升級</span><small>'+cost.coins.toLocaleString()+' 金幣'+(cost.cotton?"＋"+cost.cotton+" 棉花":"")+'</small></button>':"")
       +'</div>';
   });
   $("partnerList").innerHTML=html;
@@ -927,8 +949,8 @@ function renderCards(){
   $("cardGrid").innerHTML=CARDS.map(function(c){
     var lv=cardLevel(c.id);
     return '<div class="game-card type-'+c.type+' r-'+c.rarity+(lv?" owned":" not-owned")+'">'
-      +(lv?'<span class="c-lv">★'+lv+'</span>':"")
-      +'<div class="c-type t-'+c.type+'"><span class="c-kind">'+typeIcon(c.type)+TYPE_LABEL[c.type]+'</span>・'+RARITY_LABEL[c.rarity]+'</div>'
+      +'<div class="c-top">'+rarityTag(c.rarity)+(lv?'<span class="c-lv">★'+lv+'</span>':"")+'</div>'
+      +'<div class="c-type t-'+c.type+'"><span class="c-kind">'+typeIcon(c.type)+TYPE_LABEL[c.type]+'</span></div>'
       +'<div class="c-name">'+(lv?c.name:"？？？")+'</div>'
       +'<div class="c-desc">'+(lv?c.desc:"尚未收集，探索或開信箱有機會獲得。")+'</div>'
       +'</div>';
@@ -979,6 +1001,7 @@ function renderLength(){
     });
   });
 }
+function rarityTag(k){ return '<span class="rar r-'+k+'"><i>'+{common:"◆",rare:"◆◆",epic:"◆◆◆"}[k]+"</i>"+RARITY_LABEL[k]+"</span>"; }
 function typeIcon(type){
   if(type==="partner") return '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z" fill="#ff7aa8"/></svg>';
   if(type==="journey") return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#5ce0c3" stroke-width="2.4"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11Z" fill="#5ce0c3"/></svg>';
@@ -995,7 +1018,7 @@ function actorHTML(id,leftPct){
 }
 function renderIdleStage(){
   $("sceneHolder").innerHTML=sceneSVG(S.region);
-  var spots=[6,19,32];
+  var spots=[3,22,41];
   $("actors").innerHTML=S.team.map(function(id,i){return actorHTML(id,spots[i]);}).join("")
     +'<div class="actor enemy-actor bob" style="right:7%"><div class="sprite" style="opacity:.92">'
     +ART[REGIONS[S.region].bossArt]()+'</div><div class="a-name">'+REGIONS[S.region].bossDesc+'</div></div>';
@@ -1095,7 +1118,7 @@ function startExpedition(mode){
   $("speedBtn").style.display=""; $("retreatBtn").style.display="";
   Music.setTheme(mode==="boss"?"boss":(S.region==="night"?"night":"mountain"));
   $("sceneHolder").innerHTML=sceneSVG(S.region);
-  var spots=[5,18,31];
+  var spots=[3,22,41];
   $("actors").innerHTML=S.team.map(function(id,i){return actorHTML(id,spots[i]);}).join("")
     +'<div class="actor enemy-actor bob" id="actor-enemy" style="right:6%"></div>';
   log(mode==="boss"
@@ -1121,6 +1144,7 @@ function spawnEnemy(){
   if(e.enemyWeak) battle.enemy.atk=Math.round(battle.enemy.atk*(1-e.enemyWeak));
   battle.enemy.maxHp=battle.enemy.hp;
   var el=$("actor-enemy");
+  el.style.cssText="right:6%"; /* 上一隻倒下時留下的透明度要清掉，不然後面的敵人都看不見 */
   el.className="actor enemy-actor bob"+(battle.enemy.boss?" boss":"");
   el.innerHTML='<div class="sprite">'+ART[battle.enemy.art]()+'</div>'
     +'<div class="a-name">'+battle.enemy.name+'</div>'
@@ -1137,10 +1161,13 @@ function updateStageStatus(){
 var EVENT_CHOICES={
   night:{title:"射氣球攤前", lead:"老闆笑著招手：「毛絨小隊來試試手氣？」阿燈的燈籠晃了晃，豆皮已經盯著大獎不放了。",
     options:[
-      {label:"穩穩拿獎品", desc:"不冒險，直接抱走一份獎品金幣。", apply:function(r){var c=Math.round(90*r.loot);battle.loot.coins+=c;return "穩穩命中！抱走獎品 <span class='gold'>+"+c+" 金幣</span>。";}},
-      {label:"挑戰大獎", desc:"一半機會抱走三倍大獎，另一半只拿到安慰獎棉花。", apply:function(r){
-        if(Math.random()<.5){var c=Math.round(270*r.loot);battle.loot.coins+=c;return "大獎命中！全攤歡呼，<span class='gold'>+"+c+" 金幣</span>！";}
-        var cot=6;battle.loot.cotton+=cot;return "差一點點，老闆塞了安慰獎 <span class='pink'>+"+cot+" 星星棉花</span>。";}}
+      {label:"穩穩拿獎品", desc:"不冒險，直接拿 90 金幣。", apply:function(r){var c=Math.round(90*r.loot);battle.loot.coins+=c;
+        return {kind:"safe",title:"穩穩命中！",big:"+"+c+" 金幣",note:"這次沒有挑戰翻倍",float:"+"+c,msg:"穩穩命中！抱走獎品 <span class='gold'>+"+c+" 金幣</span>。"};}},
+      {label:"挑戰大獎", desc:"一半機會 3 倍，拿 270 金幣；沒中就拿 6 個星星棉花。", apply:function(r){
+        if(Math.random()<.5){var c=Math.round(270*r.loot);battle.loot.coins+=c;
+          return {kind:"hit",title:"命中大獎，3 倍！",base:Math.round(90*r.loot),count:c,note:"原本 "+Math.round(90*r.loot)+" 金幣，變成 "+c+" 金幣",float:"3 倍 +"+c,msg:"大獎命中！3 倍獎金，<span class='gold'>+"+c+" 金幣</span>！"};}
+        var cot=6;battle.loot.cotton+=cot;
+        return {kind:"miss",title:"差一點點，沒射中",big:"+"+cot+" 星星棉花",note:"這次沒有翻倍，老闆送你安慰獎",float:"棉花 +"+cot,msg:"差一點點，老闆塞了安慰獎 <span class='pink'>+"+cot+" 星星棉花</span>。"};}}
     ]},
   mountain:{title:"山路岔路口", lead:"一條沿著溪流平緩好走，一條爬上觀景台看星星。夥伴們回頭看你，等你決定。",
     options:[
@@ -1164,15 +1191,43 @@ function showEventChoice(){
       +o.label+'</span><span class="c-desc" style="display:block">'+o.desc+'</span></button>';
   }).join("");
   $("eventOverlay").classList.add("show");
+  var chosen=false;
   Array.prototype.forEach.call($("eventChoices").querySelectorAll("[data-event]"),function(btn){
     btn.addEventListener("click",function(){
-      var o=ev.options[+btn.getAttribute("data-event")];
-      $("eventOverlay").classList.remove("show");
-      log(o.apply(REGIONS[battle.regionKey]));
-      updateStageStatus();
-      if(battle.active) nextStep(); /* 回到同一步繼續，旅途卡的點心和每步回復才不會被跳過 */
+      if(chosen) return; chosen=true; stopAutoPick();
+      var res=ev.options[+btn.getAttribute("data-event")].apply(REGIONS[battle.regionKey]);
+      if(typeof res==="string") res={kind:"",title:ev.title,html:res,msg:res};
+      log(res.msg); updateStageStatus(); showEventResult(res);
     });
   });
+  autoPick($("eventChoices").parentNode,8,"選「"+ev.options[0].label+"」",function(){ $("eventChoices").querySelector("[data-event]").click(); });
+}
+function showEventResult(res){
+  var balloons="";
+  if(res.kind) ["#ff5c7a","#ffcf5c","#5ce0c3"].forEach(function(c,i){
+    balloons+='<svg viewBox="0 0 60 90" class="'+(i===1?(res.kind==="miss"?"dodge":"pop"):"")+'"><path d="M30 62 q-8 12 0 26" stroke="#fff3d6" stroke-width="2" fill="none"/><ellipse cx="30" cy="32" rx="24" ry="29" fill="'+c+'"/><path d="M25 66 L35 66 L30 59Z" fill="'+c+'"/><ellipse cx="21" cy="21" rx="5" ry="9" fill="#fff" opacity=".55"/>'
+      +(i===1?'<path class="burst" d="M30 2 L36 20 L54 12 L45 29 L60 38 L42 42 L44 61 L30 48 L16 61 L18 42 L0 38 L15 29 L6 12 L24 20Z" fill="#fff3d6"/>':"")+'</svg>'; });
+  $("eventTitle").textContent=res.title;
+  $("eventLead").textContent="";
+  $("eventChoices").innerHTML='<div class="event-result '+res.kind+'">'
+    +(balloons?'<div class="balloons">'+balloons+'</div>':"")
+    +(res.count?'<div class="er-mult">'+res.base+' × 3</div><div class="er-big" id="erCount">+'+res.base+' 金幣</div>':res.big?'<div class="er-big">'+res.big+'</div>':'<p>'+res.html+'</p>')
+    +(res.note?'<p class="er-note">'+res.note+'</p>':"")
+    +'<button class="btn btn-main" id="eventGoBtn" type="button"></button></div>';
+  if(res.count){ /* 數字從原本的獎金一路跳到 3 倍 */
+    confetti(60); Music.sfx("win");
+    var n=0, el=$("erCount"), t=setInterval(function(){ n++;
+      el.textContent="+"+Math.round(res.base+(res.count-res.base)*Math.min(1,n/18))+" 金幣"; if(n>=18) clearInterval(t); },40);
+  }else Music.sfx(res.kind==="miss"?"hit":"coin");
+  var left=res.kind?4:3, go=$("eventGoBtn"), closed=false;
+  function label(){ go.textContent="繼續前進（"+left+"）"; }
+  function close(){ if(closed) return; closed=true; clearInterval(iv);
+    $("eventOverlay").classList.remove("show");
+    if(res.float) dmgNumber($("actor-"+S.team[1]),res.float,res.kind==="hit"?"crit":"");
+    if(battle.active) nextStep(); /* 回到同一步繼續，旅途卡的點心和每步回復才不會被跳過 */
+  }
+  var iv=setInterval(function(){ if(--left>0) label(); else close(); },1000);
+  label(); go.addEventListener("click",close);
 }
 function nextStep(){
   if(!battle.active) return;
@@ -1434,14 +1489,16 @@ function finishExpedition(won){
         +'<div class="choice-row">'+choices.map(function(c){
             var lv=cardLevel(c.id);
             var color=c.type==="journey"?"#2ec4a6":c.type==="partner"?"#ff5c7a":"#4a90d9";
-            return '<button class="choice-card type-'+c.type+'" data-choice="'+c.id+'">'
+            return '<button class="choice-card type-'+c.type+' r-'+c.rarity+'" data-choice="'+c.id+'">'
               +'<span class="c-icon" style="display:block">'+ART.cardIcon(color)+'</span>'
-              +'<span class="c-type t-'+c.type+'" style="display:block;margin-top:8px">'+TYPE_LABEL[c.type]+'・'+RARITY_LABEL[c.rarity]+(lv?"・升星 ★"+lv+"→★"+(lv+1):"・新卡！")+'</span>'
+              +'<span class="c-type t-'+c.type+'" style="display:block;margin-top:8px">'+rarityTag(c.rarity)+'<br>'+TYPE_LABEL[c.type]+(lv?"・升星 ★"+lv+"→★"+(lv+1):"・新卡！")+'</span>'
               +'<span class="c-name" style="display:block">'+c.name+'</span>'
               +'<span class="c-desc" style="display:block">'+c.desc+'</span></button>';
           }).join("")+'</div>';
+      var taken=false;
       Array.prototype.forEach.call(choiceArea.querySelectorAll("[data-choice]"),function(btn){
         btn.addEventListener("click",function(){
+          if(taken) return; taken=true; stopAutoPick();
           var c=cardById(btn.getAttribute("data-choice"));
           S.cards[c.id]=cardLevel(c.id)+1; S.stats.cardsDrawn++;
           if(c.type==="journey" && !S.journeyCard) S.journeyCard=c.id;
@@ -1450,17 +1507,42 @@ function finishExpedition(won){
           confetti(50); Music.sfx("win");
           $("lootOverlay").classList.remove("show");
           afterLoot(key,mode,won);
+          banner("收下「"+c.name+"」★"+S.cards[c.id]);
           maybeAutoContinue(mode,won);
         });
       });
+      if(mode!=="boss"){ var best=bestChoice(choices);
+        autoPick(choiceArea,newPartner?12:8,"收下「"+best.name+"」",function(){ choiceArea.querySelector('[data-choice="'+best.id+'"]').click(); }); }
       return;
     }
   }
+  if(won && mode!=="boss") autoPick(choiceArea,newPartner?12:5,"收下戰利品",function(){ $("lootCloseBtn").click(); });
   $("lootCloseBtn").onclick=function(){
+    stopAutoPick();
     $("lootOverlay").classList.remove("show");
     afterLoot(key,mode,won);
     maybeAutoContinue(mode,won);
   };
+}
+/* 自動續走開著時，視窗倒數完會自己選，不會一直停在那裡；按「我自己選」就停止倒數 */
+var autoTimer=null;
+function stopAutoPick(){ clearInterval(autoTimer); autoTimer=null;
+  Array.prototype.forEach.call(document.querySelectorAll(".auto-pick"),function(x){x.remove();}); }
+function autoPick(box,secs,what,run){
+  stopAutoPick();
+  if(!S.autoExplore) return;
+  var el=document.createElement("div"); el.className="auto-pick";
+  el.innerHTML='<span></span><button class="btn btn-ghost" type="button">我自己選</button>';
+  var tx=el.firstChild; function show(){ tx.textContent="自動續走："+secs+" 秒後"+what; }
+  el.lastChild.addEventListener("click",stopAutoPick);
+  show(); box.appendChild(el);
+  autoTimer=setInterval(function(){ if(--secs>0){ show(); return; } stopAutoPick(); run(); },1000);
+}
+function bestChoice(list){ /* 新卡優先，再看稀有度，最後挑星級低的 */
+  var rank={common:0,rare:1,epic:2};
+  return list.slice().sort(function(a,b){
+    return (cardLevel(a.id)?1:0)-(cardLevel(b.id)?1:0) || rank[b.rarity]-rank[a.rarity] || cardLevel(a.id)-cardLevel(b.id);
+  })[0];
 }
 function maybeAutoContinue(mode,won){
   if(!S.autoExplore||!won||mode==="boss") return;

@@ -1,7 +1,7 @@
 {
- "version": 21,
- "app": "1.20",
- "note": "末日生存者 v0.3：角色、怪物、建築和介面全部重畫，字也變大了。",
+ "version": 22,
+ "app": "1.21",
+ "note": "桌邊毛絨探險隊 v1.2：敵人不再消失，按鈕和文字不再重疊，自動續走不會卡住。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "cf46c304ec3e3a079aa6acb8789ad9a1828d30bc12ecbc995acc79d35d73285c"
+   "sha256": "98230d04b47c3b434a8ccf3c080d11ad7eea8b6366762b7f332ff62ff865bd6c"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "300c39bd9544ea032e6aba4b0fb4680ef7b75bfb26b34d89aa66b5aab22a5d13"
+   "sha256": "e216d9bf978fd853d32251434326de8eb99b74c5d9706612242f907c46e1ae02"
   },
   {
    "path": "jungle/index.html",
@@ -258,7 +258,7 @@
   },
   {
    "path": "plush-expedition/index.html",
-   "sha256": "9f12042a820963982899d65bf9499eff452211c9e069bea7063503ee541b38a5"
+   "sha256": "da14978208a6393f38fa29e03659d8af173b4a051bdbd73b91f11f2055d9869f"
   },
   {
    "path": "solitaire/index.html",
