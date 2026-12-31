@@ -1,7 +1,7 @@
 {
- "version": 37,
- "app": "1.36",
- "note": "末日生存者大改版：可以修復的城鎮，加上全新的倖存者模式。",
+ "version": 38,
+ "app": "1.37",
+ "note": "接龍的「變更外觀」移到最上面，一按就開。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "0293168225c4d615e5bc0abd29fcf7d4ff53b185d7be3b29920d5238e0c8de8e"
+   "sha256": "1b0a90602c8196adb02099ad3e2a08ae97eee63b156454ba130574ff6a947a66"
   },
   {
    "path": "go/index.html",
@@ -258,7 +258,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "47be8786849361448d902663c5690b522f9b6dbbc0f36d07b4023cdf567af445"
+   "sha256": "a2e6609d50c3c296b51462f53100e2117e6c5be4fd3f074a15f09cfc9499a5b5"
   },
   {
    "path": "jungle/index.html",
@@ -278,7 +278,7 @@
   },
   {
    "path": "solitaire/index.html",
-   "sha256": "1aea0f75b4d878061f11b927f018d83affb45f72ee8d2c4e749de4a47da7dde2"
+   "sha256": "0ad03c41f5bdcd72af8ce8f414a8f61d71f89430128a3c304a6f8bbf9496ac44"
   },
   {
    "path": "spider/index.html",
