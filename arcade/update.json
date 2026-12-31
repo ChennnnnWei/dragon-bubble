@@ -1,7 +1,7 @@
 {
- "version": 45,
- "app": "1.44",
- "note": "「末日生存者」v1.1：亡靈術士在倖存者模式變強。",
+ "version": 46,
+ "app": "1.45",
+ "note": "「雀友茶樓」v1.1：六位雀士有配音了，牌桌和牌面換成新的深色風格。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "38ec0848538321a36598ac44b79ce0896de1c43024ce92741ff5317521fc2a6e"
+   "sha256": "2eb82670742f8de56c06ab8eab1bfd00a5cbb5534b5dab14af28e5ccba127582"
   },
   {
    "path": "go/index.html",
@@ -274,7 +274,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "e804e2e0d8d672fa1fbc04d339c72c0de3b545c1c8391cd15ec52f6cbbe8a791"
+   "sha256": "42ebebb9b11abc610381c275dfd7bfab0c444a76cf221cd78f24b3e459e9f675"
   },
   {
    "path": "jungle/index.html",
@@ -289,8 +289,8 @@
    "sha256": "59cc2a4fe91f2a27810411fcd623e38fee7cf17f3afeb38ada4c187d165f0165"
   },
   {
-   "path": "mahjong/art/face-classic.webp",
-   "sha256": "0533c8550cd07924d835e8b5111e326098b604784a22a74784798d4ecbbc7ee1"
+   "path": "mahjong/art/face-ink.webp",
+   "sha256": "55bac09a1e0955aade1e9d272f46f899b150a1af330c74f1fa9a6358ab0fef4a"
   },
   {
    "path": "mahjong/art/leizhen-ny.webp",
@@ -338,15 +338,327 @@
   },
   {
    "path": "mahjong/game.js",
-   "sha256": "0ea80c9971f155c625c01d24e1a1b1bcaa2cf594402f6ec627816d22c4417acf"
+   "sha256": "360543333213494bee30581a340fb7633321a65a623c4e117538a8f9ef37382d"
   },
   {
    "path": "mahjong/index.html",
-   "sha256": "b29b6dabbdab09c330b8dc69ad50474ba4bb2135f8d8eb30690102d87f29f562"
+   "sha256": "076bb9f6b176cbdd3e0972496415ab4655b16c991a6e4027539130e0751927e0"
   },
   {
    "path": "mahjong/skins.js",
-   "sha256": "f42c7cdf8733d11360f82f4a7ab50442433df42f9dcaf01ec36573e8f9c21c80"
+   "sha256": "958424d6ceef33e04a267f8b770a857605bd38f8fe8a5856986fc4830d9f809b"
+  },
+  {
+   "path": "mahjong/voice/baishuang/callchi.mp3",
+   "sha256": "1400463f739c5fc2c39cab55fc49e2abb058622a099c1f40593a36df53c040e5"
+  },
+  {
+   "path": "mahjong/voice/baishuang/callkong.mp3",
+   "sha256": "5501b128a0c06eebd31f72cab1658282557ddf6ccb02081fc0f50f2161202d3d"
+  },
+  {
+   "path": "mahjong/voice/baishuang/callpon.mp3",
+   "sha256": "baed38df9e2191972d0eef65f52fb76a6b54f28e8c2e5527cf98e172968dcd2c"
+  },
+  {
+   "path": "mahjong/voice/baishuang/chi.mp3",
+   "sha256": "c4442288739c31a304d51c838b5eb4cb761136127ccf755bd4c7d4f8992e404d"
+  },
+  {
+   "path": "mahjong/voice/baishuang/hi.mp3",
+   "sha256": "5be69bc4abd772476e7cece30779779400cfc214e53324e5606a7f523d381a1c"
+  },
+  {
+   "path": "mahjong/voice/baishuang/hu.mp3",
+   "sha256": "2ef392ceca6082f9f74e3a2f2479ba11b928afe7d5ac3c1d7d203b4fa8ced776"
+  },
+  {
+   "path": "mahjong/voice/baishuang/kong.mp3",
+   "sha256": "642ec6b2560262c6595d767e06679778cf989dcacbe4db8e710df548ecf9c3fa"
+  },
+  {
+   "path": "mahjong/voice/baishuang/lose.mp3",
+   "sha256": "4d2a339ff64fa286d80e0a35d37e7f54b172954c1b13fc54d6070ae919b486a8"
+  },
+  {
+   "path": "mahjong/voice/baishuang/pon.mp3",
+   "sha256": "60409be2377a043bb2cf1c479a2673eb09bff1a8c96a50e306295a972fb1bc07"
+  },
+  {
+   "path": "mahjong/voice/baishuang/self.mp3",
+   "sha256": "6811be3ce74b20bdf31136434034eeaa503291bde607d71f37030cff26c9e244"
+  },
+  {
+   "path": "mahjong/voice/baishuang/sp7.mp3",
+   "sha256": "7c769e64ef95220ebb0c534b03d45dbc6d8b7dc96cd3e08535ee19c2c4d8fea3"
+  },
+  {
+   "path": "mahjong/voice/baishuang/sp8.mp3",
+   "sha256": "bca6ddd7c3f58ca53941c89928f4076a19d6df89587b414fdb4961cbbca7e96a"
+  },
+  {
+   "path": "mahjong/voice/baishuang/ting.mp3",
+   "sha256": "40b9acde8abc52a81ee3e5c696981faa46a481d6f3137656bb3836bdbc8d005d"
+  },
+  {
+   "path": "mahjong/voice/leizhen/callchi.mp3",
+   "sha256": "eec1fc8a1d5464d069b5968fb37c3bb1a36aed5c61533bc7424a7083c38000c5"
+  },
+  {
+   "path": "mahjong/voice/leizhen/callkong.mp3",
+   "sha256": "bd6a0d233a0cb8b281bcdfa81a9f37d50c9b300f13510990589faefacf65c049"
+  },
+  {
+   "path": "mahjong/voice/leizhen/callpon.mp3",
+   "sha256": "f6eaba4ef82e98f4721d6e443ce64c9805b4c9c77d6463e85bf79c6ede7f74af"
+  },
+  {
+   "path": "mahjong/voice/leizhen/chi.mp3",
+   "sha256": "eec1fc8a1d5464d069b5968fb37c3bb1a36aed5c61533bc7424a7083c38000c5"
+  },
+  {
+   "path": "mahjong/voice/leizhen/hi.mp3",
+   "sha256": "c37eb1ac8f66a49000c08ac3d644dd571741988210bef9010a9ae0b378c20852"
+  },
+  {
+   "path": "mahjong/voice/leizhen/hu.mp3",
+   "sha256": "7670ef7ff2fedd71dea6b0367cf068d93bc37ddaf18a0173009fc0cbe4ee9e23"
+  },
+  {
+   "path": "mahjong/voice/leizhen/kong.mp3",
+   "sha256": "3af57137199e615300c9733ca6f83ffdcae2ca11a07b66cd640b3742e7d90b83"
+  },
+  {
+   "path": "mahjong/voice/leizhen/lose.mp3",
+   "sha256": "fa396fd8ca8e0e891c7259fa31e19d29d8e5d3dd0bd5c4f623d9de5a2ee766ff"
+  },
+  {
+   "path": "mahjong/voice/leizhen/pon.mp3",
+   "sha256": "91d7c527e53142e286e5cde6a52203a8d0bea5abd2b35510d0f8691b92ded5bf"
+  },
+  {
+   "path": "mahjong/voice/leizhen/self.mp3",
+   "sha256": "58d2e9e513b81fa59989442853fb5c2bb290c3ed4423dd8be94f66aaece1f93e"
+  },
+  {
+   "path": "mahjong/voice/leizhen/sp7.mp3",
+   "sha256": "e867d9c2ac3e220628d3b733064f8510a8a826fc25e9bc9b438e40d42cf99507"
+  },
+  {
+   "path": "mahjong/voice/leizhen/sp8.mp3",
+   "sha256": "ed20101de37b6bcd2038ca5c10a61b91585fd458fb9fde92334b32d99eb853b1"
+  },
+  {
+   "path": "mahjong/voice/leizhen/ting.mp3",
+   "sha256": "2b3ef9a15cd7f9d46cb185e7143cc9414e3b3a69556de9a18ff05949014a6195"
+  },
+  {
+   "path": "mahjong/voice/moli/callchi.mp3",
+   "sha256": "eff2ca03a0db66a6045a0789072271f1d21406a86f3eced32255fd7601350602"
+  },
+  {
+   "path": "mahjong/voice/moli/callkong.mp3",
+   "sha256": "e1153b8ff3a0fb986a363098185500875c558a4a414a966e425f669d3c923bec"
+  },
+  {
+   "path": "mahjong/voice/moli/callpon.mp3",
+   "sha256": "7720d5e3330aa40960611bff71a679a89a45e1d7bae29ed454c1f30c99722223"
+  },
+  {
+   "path": "mahjong/voice/moli/chi.mp3",
+   "sha256": "aec5eecbc442b0b3fe13e5c7994f41b047fd06caa14b62a59d2caf93a57f7fab"
+  },
+  {
+   "path": "mahjong/voice/moli/hi.mp3",
+   "sha256": "4cf5f4488d97f668e3ffdba0ef70db2ab976ccb4a66a48a536f7fd02d988460f"
+  },
+  {
+   "path": "mahjong/voice/moli/hu.mp3",
+   "sha256": "9422459a978a40b61fa0153ec66789f67d926b51c745540cc30e697d3f3ac408"
+  },
+  {
+   "path": "mahjong/voice/moli/kong.mp3",
+   "sha256": "bd9ea6a295dd21faeba3e85843a8da6b0443a7e443b146049b91dc21a10ad6a0"
+  },
+  {
+   "path": "mahjong/voice/moli/lose.mp3",
+   "sha256": "6440c520a07c244b6fdfaa2a28a9f1be640cfe53317c4c59cee53faa8efc2ebd"
+  },
+  {
+   "path": "mahjong/voice/moli/pon.mp3",
+   "sha256": "22304a01319a2807f3e8b9cb38a83cd168c0f34994f9a3457b684655f131df26"
+  },
+  {
+   "path": "mahjong/voice/moli/self.mp3",
+   "sha256": "5aaac4b2371e6bdbfe1837f78a51488df5e6b4031ab41c15d73cc03b3e27e203"
+  },
+  {
+   "path": "mahjong/voice/moli/sp7.mp3",
+   "sha256": "998efb7cdb1c77481acfe23e16a077e5ff39364dd59c151f2b85d1172f7dcc28"
+  },
+  {
+   "path": "mahjong/voice/moli/sp8.mp3",
+   "sha256": "6d147455d0be30c56b36c173cd2948857ccb98441e4a9c9889cbfb89cfdaf287"
+  },
+  {
+   "path": "mahjong/voice/moli/ting.mp3",
+   "sha256": "19d0f45263a7e9b2b896860851357941a57ea0a6296a89484dd0c7255853753f"
+  },
+  {
+   "path": "mahjong/voice/moyan/callchi.mp3",
+   "sha256": "c5c3458ec147ba23f27ed25cfc250843e4e034a7b28991794485f58d958c0fac"
+  },
+  {
+   "path": "mahjong/voice/moyan/callkong.mp3",
+   "sha256": "dabb946bed12ae16153acf33b34959115bef1b31339ef20458a567952a26d6a7"
+  },
+  {
+   "path": "mahjong/voice/moyan/callpon.mp3",
+   "sha256": "c1acc0391081437b1fbff40d18368fe3fe8d03089ea2eaa929c1e5b3a2cbc8d6"
+  },
+  {
+   "path": "mahjong/voice/moyan/chi.mp3",
+   "sha256": "ac381b50c4840a064fd69bd83329e7a93daa8910af70ef8dc4806fbd8b79acc2"
+  },
+  {
+   "path": "mahjong/voice/moyan/hi.mp3",
+   "sha256": "5264e243f16dd561cfd76536835601451d3d94650271b0fb280b6f282bb775bb"
+  },
+  {
+   "path": "mahjong/voice/moyan/hu.mp3",
+   "sha256": "d5c85ce609c2fbac0366ebee7490e0d07250a23064d359c46bb4a3469d4f7982"
+  },
+  {
+   "path": "mahjong/voice/moyan/kong.mp3",
+   "sha256": "62e1c2ffffe00b2e3103693acefaad568298d739d6408ccacb02bbc4e45e789f"
+  },
+  {
+   "path": "mahjong/voice/moyan/lose.mp3",
+   "sha256": "eef239640dad3cbc4bd640c035328c246b5cd27e99c1adcac20925949c0660cc"
+  },
+  {
+   "path": "mahjong/voice/moyan/pon.mp3",
+   "sha256": "103cd6ac496a60b5cbbc09c50a279a9f12ba60ecf85db7a1d503cbe08a0e3600"
+  },
+  {
+   "path": "mahjong/voice/moyan/self.mp3",
+   "sha256": "4e7af6a190041b2b3cfca89996ab05c1c2795c22ce646496f31da6ea15b86786"
+  },
+  {
+   "path": "mahjong/voice/moyan/sp7.mp3",
+   "sha256": "18352feb3bfed8ee56eb3ea073f7192e2ed714e4a060f9f3fd080781cf17234c"
+  },
+  {
+   "path": "mahjong/voice/moyan/sp8.mp3",
+   "sha256": "a6c56e1744dcda0b3fd0eeb8b3b78f3a84e68c158b46a2da7dedec605b3b2f86"
+  },
+  {
+   "path": "mahjong/voice/moyan/ting.mp3",
+   "sha256": "ccff501b49c5977d4d15519e6ed505966966f44ba8677e3ccc196c60f1e8e33d"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/callchi.mp3",
+   "sha256": "052af668cbf7b465898bf1f7a96e5e550dbb5612ceedd1df83576d3d62ecf353"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/callkong.mp3",
+   "sha256": "6b5fe529f8b2e07f0f48920d36bc223b9d13ea0513ccb6c009158bd12e8b6e6e"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/callpon.mp3",
+   "sha256": "9cd9698b26518faf43753240439f3acc49483dbb70b8dbee51f59da209d532f5"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/chi.mp3",
+   "sha256": "d92e9946a507c02b0fa58a675ccc395197e6a84819456f7c78928016ffdfd319"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/hi.mp3",
+   "sha256": "3b09fa6266927268810512297ad1f081015bbbe6dba0f524827d7208cc175807"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/hu.mp3",
+   "sha256": "c6fb06cd063cf7ef41a9051f190dfd60b36fba1b217fb8c9bf82d5a949c1eeb0"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/kong.mp3",
+   "sha256": "97c88d3550564d38ac24804ab6c6730f40f256dcc7966ca5f9cdda9b44cce405"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/lose.mp3",
+   "sha256": "a81bfc858b8b113c261b8af87d42435caa13a310de023aeaa76274560318a03f"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/pon.mp3",
+   "sha256": "a28a5862f4647490557b1f77aa165181afe051804ca4be94fdea737d08e245a8"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/self.mp3",
+   "sha256": "0de683d30e3f57214011e2d75328eef11c73db52f22f8fc395c954b2fba80069"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/sp7.mp3",
+   "sha256": "058deec63afed593312474f7a9a8c7e1e9ca508b4ccab673568d7702faee9d10"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/sp8.mp3",
+   "sha256": "e3ada3bf4aaadd462b86120ea1d4187beeebf816cb93ff5a21cc813290d892cc"
+  },
+  {
+   "path": "mahjong/voice/wangzhi/ting.mp3",
+   "sha256": "db3cc0935030a54f4ce59346491e70008aaac1495e70fba36e95589e18db0f45"
+  },
+  {
+   "path": "mahjong/voice/ziqing/callchi.mp3",
+   "sha256": "87c70c9b312d5ee744321436ff273b4088d85d5534f9c97149a4a4d284040998"
+  },
+  {
+   "path": "mahjong/voice/ziqing/callkong.mp3",
+   "sha256": "fcc97403b4d6d37336ca4053ead2e3e65735baa08ceedb9fdff873f81389f968"
+  },
+  {
+   "path": "mahjong/voice/ziqing/callpon.mp3",
+   "sha256": "499af66cb06e10661c10df804bc39c3aa9659bf6224c51139d28db6fa13d4f97"
+  },
+  {
+   "path": "mahjong/voice/ziqing/chi.mp3",
+   "sha256": "9ba90787eab664d2f8163626878a8560e154e4664b48ef04f4790ebde35d697d"
+  },
+  {
+   "path": "mahjong/voice/ziqing/hi.mp3",
+   "sha256": "e2d99af34246c9ab3fc5d1405539d26752e0ff60c7a2040d1d2798714f22c69a"
+  },
+  {
+   "path": "mahjong/voice/ziqing/hu.mp3",
+   "sha256": "d0c9995b7a1b8d18644f49b965002bfe8abe25a51bfee99958d26ab4114b4fe9"
+  },
+  {
+   "path": "mahjong/voice/ziqing/kong.mp3",
+   "sha256": "fe54e9c4a222dded2d88dc9c5fee349b690c5b6248259e40ad061a38c1bdb665"
+  },
+  {
+   "path": "mahjong/voice/ziqing/lose.mp3",
+   "sha256": "25c6fd884e24cf4f44649d07c0f67ec9e160dec5b05ea37f5c6b620be65c80fa"
+  },
+  {
+   "path": "mahjong/voice/ziqing/pon.mp3",
+   "sha256": "04a58511db34e5fb24fa0d3d498bf256a21f9f6a2a7e692160d7c0d2d61d5265"
+  },
+  {
+   "path": "mahjong/voice/ziqing/self.mp3",
+   "sha256": "c74f6e9cb19751984e93b880390f650f68406976a49cb26fbe72ac0c3b920096"
+  },
+  {
+   "path": "mahjong/voice/ziqing/sp7.mp3",
+   "sha256": "fdc7f1322af682e8a9cb13ecbd8ba800bff96fff16e4a9971da100ba37d44309"
+  },
+  {
+   "path": "mahjong/voice/ziqing/sp8.mp3",
+   "sha256": "752dcb5d01a179680db0c4cafcd5eceeb8bb2a6ad2bed6954522ffe3103ef100"
+  },
+  {
+   "path": "mahjong/voice/ziqing/ting.mp3",
+   "sha256": "d263a6d5d00220f6f6ec0fd58093ee905ce4952e47d0e86be1b9cc7b9560903c"
   },
   {
    "path": "minesweeper/index.html",
