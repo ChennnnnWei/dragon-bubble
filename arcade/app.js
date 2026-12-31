@@ -3,7 +3,7 @@
 const VER = new URL(document.currentScript.src).search; // 內容版本，接在網址後面，更新後才不會讀到暫存的舊檔
 const $ = id => document.getElementById(id), KEY = 'arcade';
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-S.fav = Array.isArray(S.fav) ? S.fav : []; S.open = Array.isArray(S.open) ? S.open : []; S.claim = S.claim && typeof S.claim === 'object' ? S.claim : {}; // open 是用序號開啟的專區，claim 是還沒領完的序號
+S.fav = Array.isArray(S.fav) ? S.fav : []; S.wish = S.wish?.until > 0 ? S.wish : null; S.dev ||= Date.now().toString(36) + Math.random().toString(36).slice(2); S.claim = S.claim && typeof S.claim === 'object' ? S.claim : {}; // wish 是用序號開啟的許願池，dev 是這台裝置的代號，claim 是還沒領完的序號
  for (const k of ['last', 'time']) S[k] = S[k] && typeof S[k] === 'object' ? S[k] : {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -34,8 +34,8 @@ if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) { // 開場�
 const SELF = !!PROGRAM && !newer('1.7', PROGRAM); // v1.7 以後的程式會自己更新
 $('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '');
 const kind = g => TOOLS.includes(g) ? 'tools' : g.cat || 'games'; // 遊戲放在哪個分頁：games.js 的 cat，不寫就是一般遊戲
-const TABS = { games: GAMES.filter(g => !g.cat), card: GAMES.filter(g => g.cat === 'card'), board: GAMES.filter(g => g.cat === 'board'), vip: GAMES.filter(g => g.cat === 'vip'), tools: TOOLS }, HEAD = { games: '我的遊戲', card: '紙牌與益智', board: '棋類遊戲', vip: '秘密專區', tools: '我的小工具' };
-const shown = t => t === 'vip' ? S.open.includes('vip') : !!TABS[t]?.length, allowed = g => g.cat !== 'vip' || shown('vip'); // 秘密專區要用序號開啟才看得到
+const TABS = { games: GAMES.filter(g => !g.cat), card: GAMES.filter(g => g.cat === 'card'), board: GAMES.filter(g => g.cat === 'board'), tools: TOOLS }, HEAD = { games: '我的遊戲', card: '紙牌與益智', board: '棋類遊戲', tools: '我的小工具' };
+const shown = t => t === 'wish' ? S.wish?.until > Date.now() : !!TABS[t]?.length; // 許願池要用序號開啟，24 小時內才看得到
 const find = id => [...GAMES, ...TOOLS].find(x => x.id === id);
 let tab = 'games', picked = {}, helper = null, playing = null;
 
@@ -97,14 +97,14 @@ function newsCard(g, x) {
   ul.append(...x.text.split(/(?<=。)/).map(t => el('li', '', t))); d.open = opened.has(key); d.ontoggle = () => opened[d.open ? 'add' : 'delete'](key); d.append(s, ul); li.append(d); return li;
 }
 // ---------- 意見回饋&BUG：在平台裡填，送給 Google 小程式寫進表格，玩家碰不到表格 ----------
-let shots = [], sending = false, reportId = '', lastBody = '';
+let sending = false, reportId = '', lastBody = '';
 function feedback() {
   const txt = el('div', 'txt'), act = el('div', 'act'), see = el('a', 'go second', '看處理進度'); see.href = FEEDBACK.form; see.target = '_blank'; see.rel = 'noopener';
   txt.append(el('h1', '', '意見回饋&BUG'), el('p', '', '想到什麼建議，或是遇到什麼問題，都可以告訴我們。送出的內容和截圖大家都看得到，請不要放個人資料。'));
   act.append(button('填寫回報', 'go', () => report()), see); $('page').replaceChildren(txt, act);
 }
 function report(g) { // g 是正在玩的遊戲，會先幫忙選好
-  if (!$('rGame').options.length) $('rGame').append(new Option('請選擇', ''), ...['平台問題', ...[...GAMES.filter(allowed), ...TOOLS].map(x => x.name)].map(n => new Option(n)));
+  if (!$('rGame').options.length) $('rGame').append(new Option('請選擇', ''), ...['平台問題', ...[...GAMES, ...TOOLS].map(x => x.name)].map(n => new Option(n)));
   if (g) $('rGame').value = g.name; if (!$('rName').value) $('rName').value = S.nick || '';
   if (!sending) say(''); $('report').showModal(); $('rType').focus();
 }
@@ -113,35 +113,61 @@ function aboutVersion(name) { // 版本自動帶入，玩家不用查
   const g = [...GAMES, ...TOOLS].find(x => x.name === name), v = !g ? '' : isGame(g) ? g.version : helper?.have || '';
   return [v && 'v' + v, '平台 v' + VERSION, PROGRAM ? '程式 v' + PROGRAM : '網頁版'].filter(Boolean).join('，');
 }
-async function addShots(files) {
-  if (sending) return; say('');
-  for (const f of files) {
-    if (!f.type.startsWith('image/')) { say('只能加圖片。', true); continue; } if (shots.length >= 3) { say('截圖最多 3 張。', true); break; }
-    try { // 縮到長邊 2000 以內再轉成 JPG，傳得比較快，照片裡的位置資料也會去掉
-      const b = await createImageBitmap(f), k = Math.min(1, 2000 / Math.max(b.width, b.height)), c = el('canvas'); c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k));
-      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); if (shots.length < 3) shots.push(c.toDataURL('image/jpeg', .85));
-    } catch { say('這張圖片打不開，請換一張。', true); }
-  }
-  drawShots();
+// 選圖片：回報和許願池共用。p 是欄位代號的開頭，name 是怎麼稱呼圖片
+function pictures(p, name, say, busy) {
+  const box = { list: [], clear() { box.list = []; show(); }, async add(files) {
+    if (busy()) return; say('');
+    for (const f of files) {
+      if (!f.type.startsWith('image/')) { say('只能加圖片。', true); continue; } if (box.list.length >= 3) { say(name + '最多 3 張。', true); break; }
+      try { // 縮到長邊 2000 以內再轉成 JPG，傳得比較快，照片裡的位置資料也會去掉
+        const b = await createImageBitmap(f), k = Math.min(1, 2000 / Math.max(b.width, b.height)), c = el('canvas'); c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k));
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); if (box.list.length < 3) box.list.push(c.toDataURL('image/jpeg', .85));
+      } catch { say('這張圖片打不開，請換一張。', true); }
+    }
+    show();
+  } };
+  const show = () => $(p + 'Shots').replaceChildren(...box.list.map((s, i) => { const li = el('li'), im = el('img'), x = button('移除', '', () => { if (busy()) return; box.list.splice(i, 1); show(); $(p + 'Pick').focus(); }); im.src = s; im.alt = name + ' ' + (i + 1); x.setAttribute('aria-label', '移除' + name + ' ' + (i + 1)); li.append(im, x); return li; }));
+  $(p + 'Pick').onclick = () => $(p + 'File').click(); $(p + 'File').onchange = () => { box.add([...$(p + 'File').files]); $(p + 'File').value = ''; };
+  box.on = (target, ok = () => true) => { // 直接貼上或拖進來
+    target.addEventListener('paste', e => { const f = [...e.clipboardData.files]; if (ok() && f.length) { e.preventDefault(); box.add(f); } });
+    target.addEventListener('dragover', e => { if (ok()) e.preventDefault(); }); target.addEventListener('drop', e => { if (ok() && e.dataTransfer.files.length) { e.preventDefault(); box.add([...e.dataTransfer.files]); } });
+  };
+  return box;
 }
-function drawShots() {
-  $('rShots').replaceChildren(...shots.map((s, i) => { const li = el('li'), im = el('img'), x = button('移除', '', () => { if (sending) return; shots.splice(i, 1); drawShots(); $('rPick').focus(); }); im.src = s; im.alt = `截圖 ${i + 1}`; x.setAttribute('aria-label', `移除截圖 ${i + 1}`); li.append(im, x); return li; }));
-}
+const shots = pictures('r', '截圖', say, () => sending); shots.on($('report'));
 $('reportForm').onsubmit = async e => {
   e.preventDefault(); if (sending) return; const text = $('rText').value.trim(); if (!text) { say('請寫一下內容。', true); $('rText').focus(); return; }
   sending = true; $('rSend').disabled = true; $('rSend').textContent = '傳送中…'; say(''); S.nick = $('rName').value.trim(); save();
-  const d = { type: $('rType').value, game: $('rGame').value, text, name: S.nick, version: aboutVersion($('rGame').value), shots: shots.map(s => s.split(',')[1]) };
+  const d = { type: $('rType').value, game: $('rGame').value, text, name: S.nick, version: aboutVersion($('rGame').value), shots: shots.list.map(s => s.split(',')[1]) };
   const now = JSON.stringify(d); if (now !== lastBody) { lastBody = now; reportId = Date.now().toString(36) + Math.random().toString(36).slice(2); } // 沒收到結果又原封不動重送，用同一個代號就不會重複
   try {
     const r = await (await fetch(FEEDBACK.api, { method: 'POST', body: JSON.stringify({ id: reportId, ...d }), signal: AbortSignal.timeout(9e4) })).json();
-    if (r.ok) { lastBody = ''; shots = []; drawShots(); $('rText').value = ''; $('rType').value = ''; say('已送出，謝謝你！'); } else say(r.error || '沒有送成功，請再試一次。', true);
+    if (r.ok) { lastBody = ''; shots.clear(); $('rText').value = ''; $('rType').value = ''; say('已送出，謝謝你！'); } else say(r.error || '沒有送成功，請再試一次。', true);
   } catch { say('沒有送成功，請檢查網路再試一次。內容還在。', true); }
   sending = false; $('rSend').disabled = false; $('rSend').textContent = '送出';
 };
 $('reportNo').onclick = () => $('report').close(); $('report').addEventListener('close', () => { if (playing) $('frame').focus(); });
-$('playReport').onclick = () => report(find(playing)); $('rPick').onclick = () => $('rFile').click(); $('rFile').onchange = () => { addShots([...$('rFile').files]); $('rFile').value = ''; };
-$('report').addEventListener('paste', e => { const f = [...e.clipboardData.files]; if (f.length) { e.preventDefault(); addShots(f); } });
-$('report').addEventListener('dragover', e => e.preventDefault()); $('report').addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); addShots([...e.dataTransfer.files]); } });
+$('playReport').onclick = () => report(find(playing));
+// ---------- 許願池：用序號開啟，24 小時內可以許願，寫進只有站長看得到的表格 ----------
+let wishing = false, wishId = '', wishBody = '';
+function wishSay(t, bad = false) { $('wMsg').textContent = t; $('wMsg').classList.toggle('bad', bad); if (t) $('wMsg').scrollIntoView({ block: 'nearest' }); }
+const wishPics = pictures('w', '圖片', wishSay, () => wishing); wishPics.on(document, () => tab === 'wish' && !playing && !document.querySelector('dialog[open]'));
+function wishLeft() {
+  const m = Math.ceil((S.wish.until - Date.now()) / 6e4); $('wLeft').textContent = m >= 60 ? `還可以許願 ${Math.floor(m / 60)} 小時 ${m % 60} 分` : `還可以許願 ${m} 分鐘`;
+}
+function wishOver(t) { S.wish = null; save(); nav(); $('wLeft').textContent = '許願池已經關閉'; $('wSend').disabled = true; wishSay(t, true); } // 寫到一半的字留著，讓人可以複製
+$('wishForm').onsubmit = async e => {
+  e.preventDefault(); if (wishing) return; if (!shown('wish')) { wishOver('許願池的時間到了。'); return; }
+  const text = $('wText').value.trim(); if (!text) { wishSay('請寫下願望。', true); $('wText').focus(); return; }
+  wishing = true; $('wSend').disabled = true; $('wSend').textContent = '傳送中…'; wishSay(''); S.nick = $('wName').value.trim(); save();
+  const d = { code: S.wish.code, pass: S.wish.pass, text, name: S.nick, shots: wishPics.list.map(s => s.split(',')[1]) }, now = JSON.stringify(d); let over = '';
+  if (now !== wishBody) { wishBody = now; wishId = Date.now().toString(36) + Math.random().toString(36).slice(2); }
+  try {
+    const r = await (await fetch(FEEDBACK.api, { method: 'POST', body: JSON.stringify({ act: 'wish', id: wishId, ...d }), signal: AbortSignal.timeout(9e4) })).json();
+    if (r.ok) { wishBody = ''; $('wText').value = ''; wishing = false; wishPics.clear(); wishSay('願望已經丟進許願池了！'); } else if (r.over) over = r.error; else wishSay(r.error || '沒有送成功，請再試一次。', true);
+  } catch { wishSay('沒有送成功，請檢查網路再試一次。內容還在。', true); }
+  wishing = false; $('wSend').disabled = false; $('wSend').textContent = '許願'; if (over) wishOver(over);
+};
 // ---------- 輸入序號：Google 小程式檢查序號、標成已使用，這裡把東西加進遊戲的存檔 ----------
 const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, num = (v, d) => v >= 0 ? Math.floor(v) : d;
 function add(key, field, n, base = 0, extra) { const s = load(key); s[field] = num(s[field], base) + n; if (extra) for (const k in extra) s[k] ??= extra[k]; localStorage.setItem(key, JSON.stringify(s)); }
@@ -152,7 +178,7 @@ const GIFTS = {
   'plush-coin': n => { add('plush-expedition-save-v1', 'coins', n, 0, { miles: 0 }); return `桌邊毛絨探險隊的金幣 ${n.toLocaleString()} 枚`; },
   'plush-cotton': n => { add('plush-expedition-save-v1', 'cotton', n, 0, { miles: 0 }); return `桌邊毛絨探險隊的星星棉花 ${n.toLocaleString()} 個`; },
   'doom-crystal': n => { add('doomsurvivor', 'crystal', n); return `末日生存者的源晶 ${n.toLocaleString()} 個`; },
-  'area-vip': () => { if (!S.open.includes('vip')) S.open.push('vip'); return '秘密專區的使用權，上面的選單會多一個分頁'; },
+  'area-wish': (n, r, code, id) => { S.wish = { code, pass: id, until: Date.now() + r.left }; return '許願池開啟了，24 小時內都可以許願'; },
 };
 HERO.forEach((name, i) => { if (i) GIFTS['dragon-hero-' + i] = () => {
   const s = load('dragonbubble'), own = Array.isArray(s.owned) ? s.owned : []; if (own.includes(i) || s.hero === i) { add('dragonbubble', 'coins', 100, 300); return `龍幣 100 枚（你已經有${name}了）`; }
@@ -167,17 +193,17 @@ $('codeForm').onsubmit = async e => {
   redeeming = true; $('cSend').disabled = true; $('cSend').textContent = '檢查中…'; codeSay(''); S.nick = $('cName').value.trim();
   const id = S.claim[code] ||= Date.now().toString(36) + Math.random().toString(36).slice(2); save(); // 領到一半斷線，用同一個代號重試就領得回來
   try {
-    const r = await (await fetch(FEEDBACK.api, { method: 'POST', body: JSON.stringify({ act: 'redeem', id, code, name: S.nick, can: Object.keys(GIFTS) }), signal: AbortSignal.timeout(6e4) })).json();
-    if (r.ok && GIFTS[r.item]) { const got = GIFTS[r.item](r.n); delete S.claim[code]; save(); $('cCode').value = ''; codeSay(`領到了！${got}。`); if (!playing) draw(); }
-    else { if (/沒有這組|已經用過|不能用了|過期/.test(r.error)) { delete S.claim[code]; save(); } codeSay(r.error || '沒有領成功，請再試一次。', true); }
+    const r = await (await fetch(FEEDBACK.api, { method: 'POST', body: JSON.stringify({ act: 'redeem', id, code, dev: S.dev, name: S.nick, can: Object.keys(GIFTS) }), signal: AbortSignal.timeout(6e4) })).json();
+    if (r.ok && GIFTS[r.item]) { const got = GIFTS[r.item](r.n, r, code, id), wish = r.item === 'area-wish'; delete S.claim[code]; save(); $('cCode').value = ''; codeSay(`領到了！${got}。`);
+      if (wish) { $('wSend').disabled = false; wishSay(''); $('code').close(); if (location.hash === '#wish') route(); else location.hash = 'wish'; } else if (!playing) draw(); }
+    else { if (/沒有這組|已經用過|已經領過|不能用了|過期|時間已經到了/.test(r.error)) { delete S.claim[code]; save(); } codeSay(r.error || '沒有領成功，請再試一次。', true); }
   } catch { codeSay('沒有領成功，請檢查網路再按一次。序號不會白白用掉。', true); }
   redeeming = false; $('cSend').disabled = false; $('cSend').textContent = '領取';
 };
+function nav() { for (const a of document.querySelectorAll('nav a')) { a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'); a.hidden = a.dataset.tab !== 'feedback' && !shown(a.dataset.tab); } } // 還沒有東西或沒開啟的分頁先不顯示
 function draw() {
-  const fb = tab === 'feedback', empty = tab === 'vip' && !TABS.vip.length; $('shelf').hidden = fb || empty;
-  for (const a of document.querySelectorAll('nav a')) { a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'); a.hidden = a.dataset.tab !== 'feedback' && !shown(a.dataset.tab); } // 還沒有東西的分頁先不顯示
-  $('toolDot').hidden = !outdated(); if (fb) { $('newsBox').hidden = true; feedback(); return; }
-  if (empty) { const t = el('div', 'txt'); t.append(el('h1', '', '秘密專區'), el('p', '', '你已經開啟秘密專區。新內容準備好就會出現在這裡。')); $('newsBox').hidden = true; $('page').replaceChildren(t); return; }
+  const fb = tab === 'feedback', wish = tab === 'wish'; $('shelf').hidden = fb || wish; $('page').hidden = wish; $('wishForm').hidden = !wish; nav();
+  $('toolDot').hidden = !outdated(); if (fb || wish) { $('newsBox').hidden = true; if (fb) feedback(); else { wishLeft(); if (!$('wName').value) $('wName').value = S.nick || ''; } return; }
   list(); page();
 }
 
@@ -242,8 +268,9 @@ function play(g) {
   if (!DESKTOP && (innerWidth <= 700 || innerHeight <= 500)) { S.last[g.id] = Date.now(); save(); location.href = g.url + VER; } else location.hash = 'play=' + g.id;
 }
 setInterval(() => { if (playing && !document.hidden) { S.time[playing] = (S.time[playing] || 0) + 10; S.last[playing] = Date.now(); save(); } }, 10000);
+setInterval(() => { if (!S.wish) return; if (S.wish.until > Date.now()) { if (tab === 'wish') wishLeft(); } else if (tab === 'wish' && !playing) wishOver('許願池的時間到了。'); else { S.wish = null; save(); nav(); } }, 10000);
 function route() {
-  const h = location.hash.slice(1), g = h.startsWith('play=') && GAMES.find(g => g.id === h.slice(5) && allowed(g));
+  const h = location.hash.slice(1), g = h.startsWith('play=') && GAMES.find(g => g.id === h.slice(5));
   $('play').hidden = !g; if (g) $('notice').hidden = true; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
   if (g) { S.last[g.id] = Date.now(); save(); tab = kind(g); picked[tab] = g.id; $('playName').textContent = g.name; document.title = `${g.name}｜${TITLE}`; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
   if ($('frame').getAttribute('src')) $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停

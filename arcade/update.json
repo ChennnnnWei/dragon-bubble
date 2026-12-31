@@ -1,11 +1,11 @@
 {
- "version": 28,
- "app": "1.27",
- "note": "新增「輸入序號」：用序號可以領遊戲裡的東西，或開啟秘密專區。",
+ "version": 29,
+ "app": "1.28",
+ "note": "新增許願池：輸入特定序號就能進去許願，還可以附圖片。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "90707d3472862ea11ce5784c945e7015b14046152fc39e7b958bb696b30811f4"
+   "sha256": "059f9fee7b0afb9cd74653d6b812ad80dbea5e1e0865495ff768e6c10a0847d8"
   },
   {
    "path": "banqi/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "73b691cd9b05cd238b80dc00e9d7fa4626b1a71ed206a0201a9860008cc015a0"
+   "sha256": "d0f2115782b40bdddcfd888730759053c37b6583058edc2bdc1672da3851a245"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "3a9bde3d63084eb278492cd0cdedaa1a2ed41d38be509a6874c9cf3d16572ad0"
+   "sha256": "ba8a857afac80f2434d8742dbf293c0019ec32718b984784ea982143ebfff3f1"
   },
   {
    "path": "jungle/index.html",
@@ -270,7 +270,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "f27a2eeca05adc1aac2468d44a63d8147e13902f82c6888fde62fd014af10792"
+   "sha256": "a015daa9d25a03dc29bac7d08af3e7715432e421f21803f920a95bd1a065c56c"
   },
   {
    "path": "xiangqi/index.html",
