@@ -1,7 +1,7 @@
 {
- "version": 20,
- "app": "1.19",
- "note": "新增「意見回饋&BUG」分頁，可以填表格和上傳截圖。",
+ "version": 21,
+ "app": "1.20",
+ "note": "末日生存者 v0.3：角色、怪物、建築和介面全部重畫，字也變大了。",
  "files": [
   {
    "path": "app.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "c7abf3f2e31c438fadf5964ba4df341378dbc57f453924f826c2fbe7e678f43b"
+   "sha256": "68a946d7c210c74a35639669fa415195993cad04da0dedc6d835bbfa45d4fed4"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "15e722580e5935181f19240948ad4cb6c4b8c18aaab998fe1ee955bdf5c9b9a6"
+   "sha256": "cf46c304ec3e3a079aa6acb8789ad9a1828d30bc12ecbc995acc79d35d73285c"
   },
   {
    "path": "go/index.html",
@@ -106,11 +106,11 @@
   },
   {
    "path": "img/doom-survivor-cover.webp",
-   "sha256": "f3316fc8d8774c7212cd4e5db1201471d94dc65fb1a4f10a86a06dab5f2b0409"
+   "sha256": "4c793a97a3f6866f7163f1b23841d820f73bd701a50c88d73d9793c38c210891"
   },
   {
    "path": "img/doom-survivor-icon.webp",
-   "sha256": "39ad15b247bcea140a4e193e44cf1e984973e9a963e910b8e036e828f8116606"
+   "sha256": "202f52b15936b8872f854495f493868313ed6caaddc29acf3104861d7390c134"
   },
   {
    "path": "img/dragon-bubble-cover.webp",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "bee551da2e9eeccfeccc21304c8fb7fa52961e292332df5afe5cdb723240dae1"
+   "sha256": "300c39bd9544ea032e6aba4b0fb4680ef7b75bfb26b34d89aa66b5aab22a5d13"
   },
   {
    "path": "jungle/index.html",
