@@ -7,8 +7,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
-self.VERSION = '1.34'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '接龍新增古箏音樂和四張古風背景。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.35'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '四款牌類遊戲修正手機上長視窗超出畫面的問題。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -76,42 +76,46 @@ self.GAMES = [
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'spider', name: '連環新接龍', version: '1.1', url: 'spider/index.html', cat: 'card',
+    id: 'spider', name: '連環新接龍', version: '1.2', url: 'spider/index.html', cat: 'card',
     icon: 'img/spider-icon.webp', cover: 'img/spider-cover.webp', added: '2026-12-31',
     intro: '把同花色從 K 排到 A，收滿 8 組就贏。難度分成 1 種、2 種和 4 種花色。',
     tags: ['單人', '紙牌', '3 種難度'],
     progress() { return wins('spider'); },
     news: [
+      { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'freecell', name: '新接龍', version: '1.1', url: 'freecell/index.html', cat: 'card',
+    id: 'freecell', name: '新接龍', version: '1.2', url: 'freecell/index.html', cat: 'card',
     icon: 'img/freecell-icon.webp', cover: 'img/freecell-cover.webp', added: '2026-12-31',
     intro: '所有牌一開始就看得到，靠四個暫放格慢慢解。選同一個局數，就能和朋友比同一副牌。',
     tags: ['單人', '紙牌', '100 萬種牌局'],
     progress() { return wins('freecell'); },
     news: [
+      { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'minesweeper', name: '踩地雷', version: '1.1', url: 'minesweeper/index.html', cat: 'card',
+    id: 'minesweeper', name: '踩地雷', version: '1.2', url: 'minesweeper/index.html', cat: 'card',
     icon: 'img/minesweeper-icon.webp', cover: 'img/minesweeper-cover.webp', added: '2026-12-31',
     intro: '看數字找地雷，第一下一定安全。有初級、中級、高級和自訂，還能換成花園主題。',
     tags: ['單人', '益智', '比速度'],
     progress() { return wins('minesweeper'); },
     news: [
+      { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'hearts', name: '傷心小棧', version: '1.1', url: 'hearts/index.html', cat: 'card',
+    id: 'hearts', name: '傷心小棧', version: '1.2', url: 'hearts/index.html', cat: 'card',
     icon: 'img/hearts-icon.webp', cover: 'img/hearts-cover.webp', added: '2026-12-31',
     intro: '和三位電腦對手比誰分數低，小心黑桃 Q。難度有 5 級：幼幼班、小班、中班、大班、園長。',
     tags: ['和電腦對戰', '紙牌', '5 種難度'],
     progress() { return wins('hearts'); },
     news: [
+      { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },

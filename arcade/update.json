@@ -1,7 +1,7 @@
 {
- "version": 35,
- "app": "1.34",
- "note": "接龍新增古箏音樂和四張古風背景。",
+ "version": 36,
+ "app": "1.35",
+ "note": "四款牌類遊戲修正手機上長視窗超出畫面的問題。",
  "files": [
   {
    "path": "app.js",
@@ -46,11 +46,11 @@
   },
   {
    "path": "freecell/index.html",
-   "sha256": "e11d9f834711f4598c9c4715355d9540248f8cdbdfcc2c022e556a727e4d7c69"
+   "sha256": "7d3a7616a422928d40b6bb9aa55ee103dfe8a06f55fdb93f4ada51ba980f569c"
   },
   {
    "path": "games.js",
-   "sha256": "07cacbc21161bdba3f03d95eb817407f9d8b5de8c337d053c334fcfa94c5a18a"
+   "sha256": "5c76353bec2b924c9b5883994a9110242c36a93e09ddb9881cf3fa5e2ddeb222"
   },
   {
    "path": "go/index.html",
@@ -62,7 +62,7 @@
   },
   {
    "path": "hearts/index.html",
-   "sha256": "3c55d9c502174729c75ede6c9f29ee8a29a313d47f7024e1dd3c5fcc63574d83"
+   "sha256": "a4289baf24583a5d1cf2d88bb910113f6292ad021cb2f73ca61f7fcfbc36952b"
   },
   {
    "path": "img/banqi-cover.webp",
@@ -258,7 +258,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "eaae4178d20ec4f1785454a9328b272902f5ed5580a3fdb422b0e8f9d6c1761e"
+   "sha256": "68015c23ae731b1174156d895fa924587c0b6da4f2a7098258d05421babdef2e"
   },
   {
    "path": "jungle/index.html",
@@ -266,7 +266,7 @@
   },
   {
    "path": "minesweeper/index.html",
-   "sha256": "bf590fd7b2211d6a9a7247775cf8b5db2bb2d45c89516f736fb47bba64022ef5"
+   "sha256": "8697623ede97e441821da124baadf52b249ac5a2931dee60e3d8adbd513d499b"
   },
   {
    "path": "othello/index.html",
@@ -282,7 +282,7 @@
   },
   {
    "path": "spider/index.html",
-   "sha256": "1577af84732a1d0b1307a430ad35379cf84ed49e5000447505e28af736a1a8b2"
+   "sha256": "c3b0226aca71fbfbae6fef27c99c804a88eb897a9d7efcf48a4f21abab88570e"
   },
   {
    "path": "style.css",
