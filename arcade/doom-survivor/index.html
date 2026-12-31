@@ -75,6 +75,9 @@ p.lack { color: var(--bad); font-size: 18px; } .heroes button:disabled { opacity
 .fix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .fix figure { background: #10142480; border: 1px solid #4a5a8a; border-radius: 10px; padding: 6px 10px 10px; } .fix canvas { width: 100%; height: 190px; object-fit: contain; display: block; } .fix figcaption { font-weight: 800; color: var(--gold); } .tcost { display: flex; gap: 12px; flex-wrap: wrap; font-weight: 800; } .tcost img { width: 28px; height: 28px; vertical-align: -7px; margin-right: 3px; } .tcost .lack { color: var(--bad); }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .modes button { border-width: 16px; border-image: var(--panel) 92 fill / 32px; padding: 8px; text-align: left; display: grid; gap: 6px; align-content: start; font-weight: 600; } .modes b { font-size: 28px; font-weight: 900; color: #ffe7b0; } .modes p { font-size: 18px; line-height: 1.45; } .modes em { font-style: normal; color: var(--src); font-weight: 800; font-size: 17px; }
 .loot { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; } .loot button { min-width: 150px; } .loot img { width: 34px; height: 34px; vertical-align: -9px; }
+.maps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; } .maps button { border-width: 5px; padding: 6px 10px; text-align: left; display: grid; gap: 2px; align-content: start; font-weight: 600; background: linear-gradient(#0d1020a0, #0d1020d0), var(--land) center / cover; border: 2px solid #4a5270; border-image: none; border-radius: 10px; } .maps button[aria-pressed=true] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); } .maps button:disabled { filter: grayscale(.8) brightness(.7); } .maps b { font-size: 21px; font-weight: 900; color: #ffe7b0; } .maps p { font-size: 17px; line-height: 1.35; } .maps em { font-style: normal; font-size: 16px; font-weight: 800; color: var(--src); }
+.maps + .heroes canvas { height: 120px; }
+@media (max-width: 640px) { .maps { grid-template-columns: 1fr; gap: 6px; } }
 .gears { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } .gears > div { display: grid; gap: 6px; align-content: start; min-width: 0; } .gears h3 { font-size: 21px; font-weight: 900; color: var(--gold); } .gears button { display: flex; gap: 8px; align-items: center; text-align: left; padding: 2px; font-weight: 600; min-width: 0; } .gears button[aria-pressed=true] { outline: 4px solid var(--rc); outline-offset: -2px; border-radius: 8px; } .gears img, .grow img { width: 56px; height: 56px; flex: none; } .none img { filter: grayscale(1) brightness(.55); } .gears span { min-width: 0; } .gears b { display: block; font-size: 19px; font-weight: 900; line-height: 1.25; } .gears small { display: block; font-size: 17px; line-height: 1.3; } .gears em { display: block; font-style: normal; font-size: 17px; line-height: 1.3; color: var(--rc); font-weight: 700; } .gears button:disabled { opacity: .65; }
 .grow { display: grid; gap: 10px; } .grow > div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; border-left: 5px solid var(--rc); padding: 4px 10px; background: #10142480; border-radius: 8px; } .grow > .none { opacity: .55; } .grow b { display: block; color: var(--rc); font-weight: 900; } .grow .row { margin-left: auto; gap: 4px; } .grow button { font-size: 18px; padding: 0 8px; } .got { display: inline-flex; align-items: center; gap: 4px; margin: 0 12px 2px 0; } .got img { width: 32px; height: 32px; } #tLow .hot { color: #ffe08a; }
 @media (max-width: 900px) { .gears { grid-template-columns: 1fr 1fr; } .gears img { width: 44px; height: 44px; } }
@@ -213,19 +216,27 @@ const Data = (() => {
     normal: { slime: 10, wolf: 6, bat: 4 }, special: { beetle: 4, spore: 3, bomber: 2.5, eater: 1.2 },
     tier: [0, 18, 30, 38], bossHp: 105, // 菁英和首領是普通怪的幾倍生命
     events: [[90, 'flank', 24], [180, 'elite', 1], [270, 'supply', 30], [360, 'elite', 2], [362, 'tank', 8], [450, 'ranged', 14], [480, 'supply', 0], [540, 'elite', 3], [630, 'boss'], [660, 'swarm', 110], [690, 'flank', 40], [720, 'rage'], [780, 'end']],
-    names: { flank: '狼群包抄', elite: '枯木巨人', supply: '補給箱', tank: '重甲推進', ranged: '孢子圍圈', boss: '腐化鹿王', swarm: '怪海', rage: '鹿王狂暴', end: '時間到' },
+    names: { flank: '狼群包抄', elite: '枯木巨人', supply: '補給箱', tank: '重甲推進', ranged: '孢子圍圈', boss: '腐化鹿王', swarm: '怪海', rage: '鹿王狂暴', cave: '甲蟲包圍', end: '時間到' },
     // 倖存者模式不能蓋東西，這些技能換成別的效果
     text: { gather: '採集速度 +25%，補給箱更常出現', fort: '多一層能擋 12 傷害的屏障，5 秒沒受傷就補滿', tower: '臨時箭塔和圖騰的傷害 +20%', engi: '自動放下臨時箭塔，等級越高放得越快', harvest: '補給箱的東西 +30%' },
     perk: { mage: '火焰傷害 +20%，攻擊範圍 +10%', engineer: '每 20 秒自動放一座砲台，最多 2 座', necro: '怪物死亡時有 18% 機率變成骷髏兵，最多 18 個。開局帶 4 個', lion: '怪物死亡時有 15% 機率炸成鞭炮' },
     act: { engineer: '放下 1 座砲台，6 秒內砲台、圖騰和召喚物攻擊快 1 倍' },
   };
+  // ---------- 倖存者關卡。hp、dmg 是怪物倍率，gain 是獎勵倍率；第 1 關和 v0.8 一樣 ----------
+  // from、special、sx 蓋掉 SURV 的出怪設定；more 是多出來的事件；nodes 是樹、石頭、銅礦、灌木的數量；tint 是地面顏色
+  const MAPS = [
+    { name: '腐化森林', text: '怪物種類平均，適合先練走位。', hp: 1, dmg: 1, gain: 1, nodes: [230, 90, 45, 60] },
+    { name: '毒霧沼澤', text: '會遠攻的怪物更早出現，地上會冒毒霧，看到紫色圈就離開。', hp: 1.12, dmg: 1.05, gain: 1.2, fog: 1, from: { spore: 45 }, special: { spore: 8, beetle: 2.5, bomber: 1.5, eater: 1.2 }, sx: 1.4, more: [[240, 'ranged', 10], [590, 'ranged', 14]], nodes: [170, 50, 45, 130], tint: '#5f8f8a' },
+    { name: '廢棄礦坑', text: '甲蟲和自爆囊很多。被甲蟲圍住時，從缺口衝出去。', hp: 1.25, dmg: 1.1, gain: 1.4, from: { beetle: 40, bomber: 120 }, special: { beetle: 8, bomber: 5, spore: 1, eater: 1.2 }, sx: 1.4, more: [[135, 'cave', 16], [310, 'cave', 22], [510, 'cave', 28]], nodes: [50, 260, 130, 20], tint: '#a58a78' },
+  ];
+  for (const m of MAPS) { m.events = [...SURV.events, ...(m.more || [])].sort((a, b) => a[0] - b[0]); m.from = { ...SURV.from, ...m.from }; m.special = m.special || SURV.special; }
   // 守城：每 15 秒一波主攻，每波一個主題 [名稱, 怪物]
   const WAVES = [['怪群', ['slime', 'wolf']], ['快速包抄', ['wolf', 'bat']], ['重甲推進', ['beetle', 'eater']], ['遠程壓制', ['spore', 'slime']], ['破牆突擊', ['bomber', 'beetle']], ['混合怪潮', []]];
   const HARD = ['普通', '困難', '噩夢'];
   const TOUGH = [[1.5, 0.05, 1.3], [1.4, 0.04, 1.2], [1.4, 0.03, 1.2]]; // 守城怪物：生命再乘上（第 1 天、每天多）、數量再乘上
   const GROW = [[0.45, 0.24, 0.28, 60], [0.7, 0.45, 0.4, 75], [0.85, 0.55, 0.46, 82]]; // [普通, 困難, 噩夢] 每天變強：生命的一次和二次成長、傷害成長、每晚多幾隻
   const DAYS = 10, DAY = 90, NIGHT = 90;
-  return { HEROES, WEAPONS, SKILLS, SKILL_MAX, WEAPON_MAX, FOES, RES, BUILD, CORE, NODES, TECH, NOTES, GROW, TOUGH, TOWN, PROS, STAGES, SURV, WAVES, HARD, DAYS, DAY, NIGHT, SLOTS, RARE, GEAR, LOOT };
+  return { HEROES, WEAPONS, SKILLS, SKILL_MAX, WEAPON_MAX, FOES, RES, BUILD, CORE, NODES, TECH, NOTES, GROW, TOUGH, TOWN, PROS, STAGES, SURV, WAVES, HARD, DAYS, DAY, NIGHT, SLOTS, RARE, GEAR, LOOT, MAPS };
 })();
 if (typeof module !== 'undefined') module.exports = Data;
 
@@ -242,10 +253,12 @@ const Sim = (() => {
   const tile = v => clamp(Math.floor(v / T), 0, N - 1), at = (x, y) => tile(y) * N + tile(x), d2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
   const fx = (G, k, o) => { if (G.fx.length < 600) G.fx.push({ k, ...o }); };
 
+  const MP = G => D.MAPS[G.map || 0]; // 現在的關卡
+
   // ---------- 開局 ----------
-  function create({ hero = 'mage', tech = {}, hard = 0, seed = Date.now() | 0, mode = 'defense', town: lv = {}, phone = false, gear = {} } = {}) {
+  function create({ hero = 'mage', tech = {}, hard = 0, seed = Date.now() | 0, mode = 'defense', town: lv = {}, phone = false, gear = {}, map = 0 } = {}) {
     const h = HEROES[hero], tl = k => tech[k] || 0;
-    const sv = mode === 'survivor', tw = k => lv[k] || 0, G = { v: 1, seed, hero, tech, hard, town: { ...lv }, gear: { ...gear }, loot: [], surv: sv ? { k: SV.k[hard], size: phone ? SV.phone : 1, i: 0, box: 25, ring: 40, turn: 0, dirs: [0], check: 10, dir: 1, tick: 0, bud: 14, still: 0, sx: MID, sy: MID, engi: 3, auto: 2, calm: 0 } : null, turrets: [], gates: [], time: 0, day: 1, night: false, clock: D.DAY, over: null, nid: 2, dirs: [], spawn: null, hungry: false,
+    const sv = mode === 'survivor', tw = k => lv[k] || 0, G = { v: 1, seed, hero, tech, hard, map: sv ? map : 0, town: { ...lv }, gear: { ...gear }, loot: [], surv: sv ? { k: SV.k[hard], size: phone ? SV.phone : 1, i: 0, box: 25, ring: 40, turn: 0, dirs: [0], check: 10, dir: 1, tick: 0, bud: 14, still: 0, sx: MID, sy: MID, engi: 3, auto: 2, calm: 0 } : null, turrets: [], gates: [], time: 0, day: 1, night: false, clock: D.DAY, over: null, nid: 2, dirs: [], spawn: null, hungry: false,
       p: { x: MID, y: MID + 110, hp: h.hp, shield: 0, shT: 0, inv: 0, dash: 0, dashCd: 0, dx: 1, dy: 0, face: 1, cd: 0, dead: 0, gT: 0, move: 0, blood: 0, bloodHp: 0 },
       lv: 1, xp: 0, need: 6, picks: 0, choice: null, rerolls: 1 + tl('reroll') + (sv ? tw('institute') : tw('institute') > 1 ? 1 : 0), weapons: [{ k: h.weapon, lv: 1, t: 0.5, evo: false }], skills: {},
       res: sv ? { wood: 0, stone: 0, iron: 0, food: 0, energy: 0 } : { wood: 30 + 20 * tl('supply') + (tw('lumberWorkshop') > 1 ? 40 : 0) + (tw('gateWall') > 1 ? 30 : 0), stone: 12 + 12 * tl('supply') + (tw('stoneWorkshop') > 1 ? 30 : 0) + (tw('gateWall') > 2 ? 40 : 0), iron: tw('copperSmithy') > 1 ? 15 : 0, food: 12 + (tw('farmGranary') > 1 ? 30 : 0), energy: 0 },
@@ -253,7 +266,7 @@ const Sim = (() => {
       stat: { kills: 0, built: 0, ruins: 0, nests: 0, elites: 0, hits: 0, dmg: {} }, seen: new Array(21 * 21).fill(0), overload: 0, fx: [], altar: null };
     if (sv) {
       G.night = true; G.need = 9; calc(G); if (hero === 'necro') for (let i = 0; i < 4; i++) ally(G, 'skel', MID + i * 20 - 30, MID + 60); G.p.hp = G.st.hp; G.revive = tw('repairStation') > 1 ? [0, 0, 0.5, 0.75][tw('repairStation')] : 0; G.picks = tl('arms'); if (tw('institute') > 2) { G.picks++; G.first = true; }
-      for (let i = 0; i < 230; i++) scatter(G, 'tree', 5, 41); for (let i = 0; i < 90; i++) scatter(G, 'rock', 6, 41); for (let i = 0; i < 45; i++) scatter(G, 'iron', 8, 41); for (let i = 0; i < 60; i++) scatter(G, 'bush', 6, 40);
+      const nd = MP(G).nodes; for (let i = 0; i < nd[0]; i++) scatter(G, 'tree', 5, 41); for (let i = 0; i < nd[1]; i++) scatter(G, 'rock', 6, 41); for (let i = 0; i < nd[2]; i++) scatter(G, 'iron', 8, 41); for (let i = 0; i < nd[3]; i++) scatter(G, 'bush', 6, 40);
       for (let i = 0; i < 3; i++) poi(G, 'ruin', 14, 36); link(G); return G;
     }
     G.blds.push({ id: 1, k: 'core', lv: 1, x: MID, y: MID, tx: C, ty: C, hp: 1, mhp: 1, t: 0 });
@@ -288,7 +301,7 @@ const Sim = (() => {
   const might = G => Object.values(G.gear || {}).reduce((n, o) => n + (o ? +o.split(':')[1] + 1 : 0), 0) / 12;
   // 掉寶用自己的亂數，才不會改到原本怪物怎麼出現
   function luck(G) { const v = Math.imul((G.luck = ((G.luck ?? G.seed ^ 0x5bd1e995) + 0x6d2b79f5) | 0) ^ (G.luck >>> 15), 1 | G.luck), w = v ^ (v + Math.imul(v ^ (v >>> 7), 61 | v)); return ((w ^ (w >>> 14)) >>> 0) / 4294967296; }
-  function roll(G, boss) { const [a, b] = D.LOOT[boss ? 'boss' : 'elite'][G.hard], q = luck(G), ks = Object.keys(D.GEAR); return ks[Math.floor(luck(G) * ks.length)] + ':' + (q < a ? 2 : q < a + b ? 1 : 0); }
+  function roll(G, boss) { const [a0, b] = D.LOOT[boss ? 'boss' : 'elite'][G.hard], a = a0 + (G.map || 0) * (boss ? 0.08 : 0.03), q = luck(G), ks = Object.keys(D.GEAR); return ks[Math.floor(luck(G) * ks.length)] + ':' + (q < a ? 2 : q < a + b ? 1 : 0); }
   function gain(G, id) { (G.loot = G.loot || []).push(id); fx(G, 'gear', { x: G.p.x, y: G.p.y, id }); }
   function spoil(G, e) { // 首領直接給，其他掉在地上要去撿
     const f = FOES[e.k]; if (e.k === 'boss') { for (const g of G.gems) if (g.k === 'gear' && !g.dead) { g.dead = 1; gain(G, g.id); } gain(G, roll(G, true)); return; }
@@ -381,12 +394,12 @@ const Sim = (() => {
   // 現在的怪物倍率：m 生命、dm 傷害、sm 速度、bm 首領生命
   function grow(G) { const r = grow0(G), q = might(G); if (q) { r.m *= 1 + D.LOOT.push.hp * q; r.bm *= 1 + D.LOOT.push.hp * q; r.dm *= 1 + D.LOOT.push.dmg * q; } return r; } // 裝備越好，怪物也強一點
   function grow0(G) {
-    if (G.surv) { const t = G.time / 60, s = SV.grow[G.hard], z = G.surv.size < 1 ? 1.05 : 1; return { m: s.hp(t) * z, dm: s.dmg(t), sm: s.sp(t) * SV.speed * (z > 1 ? 1.05 : 1), bm: 16 * SV.bossHp * SV.grow[0].hp(t) * s.boss }; }
+    if (G.surv) { const t = G.time / 60, s = SV.grow[G.hard], z = G.surv.size < 1 ? 1.05 : 1, M = MP(G); return { m: s.hp(t) * z * M.hp, dm: s.dmg(t) * M.dmg, sm: s.sp(t) * SV.speed * (z > 1 ? 1.05 : 1), bm: 16 * SV.bossHp * SV.grow[0].hp(t) * s.boss * M.hp }; }
     const q = G.day - 1, a = D.GROW[G.hard]; return { m: Math.max(1 + a[0] * q + a[1] * q * q, [1, 1.25, 1.45][G.hard] * (1.4 + 0.45 * q + 0.075 * q * q)) * (D.TOUGH[G.hard][0] + D.TOUGH[G.hard][1] * q), dm: 1 + a[2] * q, sm: Math.min(1.3, 1.06 + 0.03 * q), bm: FOES.boss.hp * [1, 1.7, 2.2][G.hard] };
   }
   function foe(G, k, x, y, o = {}) {
     const f = FOES[k]; if (G.foes.length >= 320 && !f.elite) return null; const { m, dm, sm, bm } = grow(G);
-    const e = { id: G.nid++, k, x: clamp(x, 20, SIZE - 20), y: clamp(y, 20, SIZE - 20), hp: k === 'boss' ? bm : G.surv && k === 'treant' ? 16 * SV.tier[o.tier || 1] * m * SV.grow[G.hard].elite : f.hp * m, dmg: f.dmg * (k === 'boss' ? 1 : G.surv && k === 'treant' ? dm * 0.6 : dm), sp: (G.surv && k === 'treant' ? 95 : f.sp * sm) * rr(G, 0.9, 1.1), r: f.r, t: rnd(G), th: 0, vx: 0, vy: 0, jx: rr(G, -12, 12), jy: rr(G, -12, 12), slow: 0, burn: 0, burnT: 0, wob: rnd(G) * TAU, hit: 0, kx: 0, ky: 0, ...o };
+    const e = { id: G.nid++, k, x: clamp(x, 20, SIZE - 20), y: clamp(y, 20, SIZE - 20), hp: k === 'boss' ? bm : G.surv && k === 'treant' ? 16 * SV.tier[o.tier || 1] * m * SV.grow[G.hard].elite : f.hp * m, dmg: f.dmg * (k === 'boss' ? MP(G).dmg : G.surv && k === 'treant' ? dm * 0.6 : dm), sp: (G.surv && k === 'treant' ? 95 : f.sp * sm) * rr(G, 0.9, 1.1), r: f.r, t: rnd(G), th: 0, vx: 0, vy: 0, jx: rr(G, -12, 12), jy: rr(G, -12, 12), slow: 0, burn: 0, burnT: 0, wob: rnd(G) * TAU, hit: 0, kx: 0, ky: 0, ...o };
     // 噩夢的菁英隨機多一種能力
     if (k === 'treant' && G.hard > 1) { const a = Math.floor(rnd(G) * 3); if (a === 0) e.sp *= 1.35; if (a === 1) e.hp *= 1.35; if (a === 2) e.dmg *= 1.35; }
     e.mhp = e.hp; G.foes.push(e); return e;
@@ -659,14 +672,14 @@ const Sim = (() => {
     if (G.day === D.DAYS) { G.clock = Math.max(G.clock, 0); if (s.left <= 0 && G.foes.length < 40) { s.left = s.all = 45; s.w = 5; } return; } // 打倒首領才會天亮
     if (G.clock <= 0 || (s.left <= 0 && !G.foes.some(e => e.nest == null) && G.clock < D.NIGHT - 20)) morning(G);
   }
-  function crystals(G) { const s = G.stat; if (G.surv) return Math.round((G.time / 60 * 1.1 / G.surv.k + s.elites * 0.8 + (G.over === 'win' ? 9 : 0)) * [1, 1.5, 2][G.hard]); return Math.round(((G.day - 1) * 5 + s.kills / 45 + s.ruins * 3 + s.nests * 4 + (G.over === 'win' ? 60 : 0) + 3) * [1, 1.6, 2.2][G.hard]); }
+  function crystals(G) { const s = G.stat; if (G.surv) return Math.round((G.time / 60 * 1.1 / G.surv.k + s.elites * 0.8 + (G.over === 'win' ? 9 : 0)) * [1, 1.5, 2][G.hard] * MP(G).gain); return Math.round(((G.day - 1) * 5 + s.kills / 45 + s.ruins * 3 + s.nests * 4 + (G.over === 'win' ? 60 : 0) + 3) * [1, 1.6, 2.2][G.hard]); }
   function end(G, win) { if (G.over) return; G.over = win ? 'win' : 'lose'; fx(G, win ? 'win' : 'lose', { x: G.p.x, y: G.p.y }); }
   // ---------- 倖存者模式：沒有核心和建築，怪物一直補到目標數量 ----------
   const SV = D.SURV, town = (G, k) => (G.town || {})[k] || 0;
   const goalAt = t => { const a = SV.alive; let i = 1; while (i < a.length - 1 && a[i][0] < t) i++; const [x, m] = a[i - 1], [y, n] = a[i]; return m + (n - m) * clamp((t - x) / (y - x), 0, 1); };
   function spawnXY(G, a, r = rr(G, 720, 800)) { for (let i = 0; i < 12; i++) { const x = G.p.x + Math.cos(a) * r, y = G.p.y + Math.sin(a) * r; if (x > 30 && y > 30 && x < SIZE - 30 && y < SIZE - 30) return [x, y]; a += 0.55 * (i % 2 ? i : -i); } return [clamp(G.p.x + Math.cos(a) * r, 30, SIZE - 30), clamp(G.p.y + Math.sin(a) * r, 30, SIZE - 30)]; }
   function pack_(G, k, n, a, w = 0.16, o) { for (let i = 0; i < n; i++) { const [x, y] = spawnXY(G, a + rr(G, -w, w)); foe(G, k, x, y, o); } }
-  function kind(G, special) { const t = G.time / G.surv.k, a = Object.entries(special ? SV.special : SV.normal).filter(([k]) => SV.from[k] <= t); if (!a.length) return 'slime'; let s = a.reduce((n, q) => n + q[1], 0) * rnd(G); for (const [k, w] of a) if ((s -= w) <= 0) return k; return a[0][0]; }
+  function kind(G, special) { const t = G.time / G.surv.k, a = Object.entries(special ? MP(G).special : SV.normal).filter(([k]) => MP(G).from[k] <= t); if (!a.length) return 'slime'; let s = a.reduce((n, q) => n + q[1], 0) * rnd(G); for (const [k, w] of a) if ((s -= w) <= 0) return k; return a[0][0]; }
   // 人牆和衝鋒群：排好隊往同一個方向衝過去
   function line(G, k, n, rows, sp) {
     const a = rnd(G) * TAU, [x, y] = spawnXY(G, a), b = Math.atan2(G.p.y - y, G.p.x - x), c = Math.cos(b), s = Math.sin(b), per = Math.ceil(n / rows);
@@ -679,14 +692,20 @@ const Sim = (() => {
     if (k === 'supply') { const o = supply(G, 1); if (q && o) for (let i = 0; i < q; i++) { const b = i / q * TAU; foe(G, kind(G), o.x + Math.cos(b) * 130, o.y + Math.sin(b) * 130); } say('大補給箱', '小地圖上的黃點，怪物也過去了'); }
     if (k === 'tank') for (let i = 0; i < q; i++) { const [x, y] = spawnXY(G, a + (i - q / 2) * 0.09, 760); foe(G, 'beetle', x, y); }
     if (k === 'ranged') { say('孢子圍圈', '不要停在原地'); for (let i = 0; i < q; i++) { const [x, y] = spawnXY(G, i / q * TAU, 640); foe(G, 'spore', x, y); } }
+    if (k === 'cave') { say('甲蟲包圍', '從缺口衝出去'); for (let i = 0; i < q; i++) { const b = a + 0.55 + i / Math.max(1, q - 1) * (TAU - 1.1); foe(G, 'beetle', p.x + Math.cos(b) * 430, p.y + Math.sin(b) * 430, { sp: 62 }); } } // a 的方向留一個缺口
     if (k === 'boss') { const [x, y] = spawnXY(G, a, 560); foe(G, 'boss', x, y); fx(G, 'roar', { x, y, text: '腐化鹿王現身' }); }
     if (k === 'swarm') { say('怪海', '撐過去，鹿王快倒了'); for (let i = 0; i < q; i++) { const [x, y] = spawnXY(G, i / q * TAU); foe(G, kind(G), x, y); } }
     if (k === 'rage') for (const e of G.foes) if (e.k === 'boss') { e.sp *= 1.4; e.dmg *= 1.5; fx(G, 'roar', { x: e.x, y: e.y, text: '鹿王狂暴了' }); }
     if (k === 'end') { fx(G, 'note', { text: '時間到，鹿王還沒倒下' }); end(G, false); }
   }
   function supply(G, big) { for (let i = 0; i < 12; i++) { const a = rnd(G) * TAU, r = rr(G, 500, 900), x = G.p.x + Math.cos(a) * r, y = G.p.y + Math.sin(a) * r; if (x < 90 || y < 90 || x > SIZE - 90 || y > SIZE - 90) continue; G.nodes = G.nodes.filter(n => hyp(n.x - x, n.y - y) > 44); const o = { k: 'chest', x, y, t: 0, state: 0, big, box: 1 }; G.pois.push(o); return o; } return null; }
+  // 毒霧：先冒紫色圈提醒 1.5 秒，之後站在裡面每半秒受傷
+  function fogs(G, dt) {
+    const s = G.surv, p = G.p, t = G.time / s.k; s.fogs = s.fogs || []; if ((s.fogT = (s.fogT ?? 20) - dt) <= 0) { s.fogT = Math.max(4.5, 9 - t / 120); const a = rnd(G) * TAU, l = rr(G, 0, 260); s.fogs.push({ x: clamp(p.x + p.dx * 90 + Math.cos(a) * l, 60, SIZE - 60), y: clamp(p.y + p.dy * 90 + Math.sin(a) * l, 60, SIZE - 60), r: rr(G, 85, 120), warn: 1.5, t: 11, tick: 0 }); }
+    for (const o of s.fogs) { if (o.warn > 0) { o.warn -= dt; continue; } o.t -= dt; if ((o.tick -= dt) > 0) continue; o.tick = 0.5; if (p.inv <= 0 && p.dash <= 0 && hyp(p.x - o.x, p.y - o.y) < o.r) { hurtP(G, 4 * grow(G).dm); if (p.inv === 0.28) p.inv = 0; } } s.fogs = s.fogs.filter(o => o.t > 0);
+  }
   function survive(G, dt) {
-    const s = G.surv, p = G.p, t = G.time / s.k; while (s.i < SV.events.length && t >= SV.events[s.i][0] && !G.over) event(G, SV.events[s.i++]); if (G.over) return;
+    const s = G.surv, p = G.p, t = G.time / s.k; const E = MP(G).events; while (s.i < E.length && t >= E[s.i][0] && !G.over) event(G, E[s.i++]); if (G.over) return; if (MP(G).fog) fogs(G, dt);
     if ((s.box -= dt) <= 0) { s.box = rr(G, 45, 75) / (1 + 0.15 * (G.skills.gather || 0)); if (supply(G)) fx(G, 'note', { text: '附近掉了一個補給箱' }); }
     if ((s.ring -= dt) <= 0) { s.ring = rr(G, 45, 60); if (t < 600) { const m = Math.floor(rnd(G) * 3), n = Math.round((16 + t / 14) * s.size); if (m === 0) for (let i = 0; i < n; i++) { const [x, y] = spawnXY(G, i / n * TAU, 720); foe(G, 'slime', x, y, { sp: 74 }); } else if (m === 1) line(G, 'slime', n + 6, 2, 105); else line(G, t > 60 ? 'wolf' : 'slime', n, 4, 190); } }
     if ((s.turn -= dt) <= 0) { s.turn = 18; s.dirs = [0, 1, 2].slice(rnd(G) < 0.5 ? 1 : 0).map(() => rnd(G) * TAU); }
@@ -695,7 +714,7 @@ const Sim = (() => {
     if ((s.check -= dt) <= 0) { s.check = 10; const hp = p.hp / G.st.hp; if (n < goal * 0.6 && hp > 0.7) s.dir = Math.min(1.3, s.dir * 1.15); if (hp < 0.3) s.dir = Math.max(0.7, s.dir * 0.85); const far = hyp(p.x - s.sx, p.y - s.sy); s.still = far < 160 ? s.still + 1 : 0; s.sx = p.x; s.sy = p.y; if (s.still >= 2) { pack_(G, 'wolf', 8, rnd(G) * TAU, 3, { sp: 150 }); if (t > 60) pack_(G, 'spore', 4, rnd(G) * TAU, 3); } }
     if ((s.tick -= dt) <= 0) {
       s.tick = 0.4; s.bud = Math.min(goal * 0.7, s.bud + goal * 0.105 * 0.4 * s.dir);
-      for (let j = 0; j < 4 && G.foes.length < goal; j++) { const k = kind(G, rnd(G) < SV.grow[G.hard].sx(G.time / 60) * 0.6), c = FOES[k].cost || 1, m = Math.min(4 + Math.floor(rnd(G) * 9), Math.floor(s.bud / c), Math.ceil(goal - G.foes.length)); if (m < 1) break; s.bud -= m * c; pack_(G, k, m, rnd(G) < 0.7 ? s.dirs[Math.floor(rnd(G) * s.dirs.length)] : rnd(G) * TAU); }
+      for (let j = 0; j < 4 && G.foes.length < goal; j++) { const k = kind(G, rnd(G) < SV.grow[G.hard].sx(G.time / 60) * 0.6 * (MP(G).sx || 1)), c = FOES[k].cost || 1, m = Math.min(4 + Math.floor(rnd(G) * 9), Math.floor(s.bud / c), Math.ceil(goal - G.foes.length)); if (m < 1) break; s.bud -= m * c; pack_(G, k, m, rnd(G) < 0.7 ? s.dirs[Math.floor(rnd(G) * s.dirs.length)] : rnd(G) * TAU); }
     }
     // 被甩太遠的怪物搬到前面，不要讓玩家一直跑就沒事
     for (const e of G.foes) if (!(e.run > 0) && hyp(e.x - p.x, e.y - p.y) > 1050) { const [x, y] = spawnXY(G, Math.atan2(p.dy, p.dx) + rr(G, -1.4, 1.4)); e.x = x; e.y = y; }
@@ -720,7 +739,7 @@ const Sim = (() => {
 
   // ---------- 結算：帶回城鎮的物資。lv 是城鎮各建築的等級 ----------
   function reward(G, lv = {}) {
-    const win = G.over === 'win', M = [1, 1.6, 2.2][G.hard], base = {}, extra = {}, out = {}, KS = ['wood', 'stone', 'iron', 'food'];
+    const win = G.over === 'win', M = [1, 1.6, 2.2][G.hard] * MP(G).gain, base = {}, extra = {}, out = {}, KS = ['wood', 'stone', 'iron', 'food'];
     if (G.surv) { const f = win ? 1 : Math.min(1, G.time / 60 / (12 * G.surv.k)) * 0.85; const B = { wood: 92, stone: 72, iron: 38, food: 46 }, X = { wood: 34, stone: 26, iron: 15, food: 20 }; for (const k of KS) { base[k] = B[k] * f * M; extra[k] = Math.min(X[k] * M, G.res[k] * 0.5); } }
     else { const n = win ? 10 : G.day - 1 + (G.night ? 0.5 : 0.2), B = { wood: 18, stone: 16, iron: 8, food: 10.5 }, X = { wood: 80, stone: 70, iron: 40, food: 50 }; for (const k of KS) { base[k] = B[k] * n * M; extra[k] = Math.min(X[k], G.res[k] * 0.25); } }
     const W = { wood: 'lumberWorkshop', stone: 'stoneWorkshop', iron: 'copperSmithy', food: 'farmGranary' }; let bonus = 0;
@@ -743,7 +762,8 @@ const Sim = (() => {
 if (typeof module !== 'undefined') module.exports = Sim;
 
 </script>
-<style>@font-face{font-family:GoRound;font-weight:500 900;src:url(../font/round.woff2) format("woff2");unicode-range:U+2192,U+25b2,U+4e82,U+4ea4,U+4ef6,U+4f4d,U+505a,U+5076,U+51b7,U+5207,U+537b,U+53e6,U+5468,U+54c1,U+5806,U+589c,U+5b62,U+5b89,U+5c01,U+5f0f,U+5f35,U+5f62,U+5fbd,U+600e,U+6212,U+62fe,U+6383,U+662d,U+666f,U+6846,U+6a23,U+6b04,U+6d6e,U+6f02,U+723e,U+72c0,U+76ae,U+773c,U+793a,U+7a00,U+7ae0,U+7de8,U+7e2e,U+7e6a,U+812b,U+8173,U+82d4,U+82f1,U+8352,U+83c7,U+83f1,U+8863,U+888b,U+8a69,U+9060,U+91d1,U+9589,U+96c4,U+975c,U+9760,U+9774,U+984f,U+985e,U+98fe,U+9c57,U+9ebc,U+ff1b}
+<style>@font-face{font-family:GoRound;font-weight:500 900;src:url(../font/round.woff2) format("woff2");unicode-range:U+5192,U+5361,U+5747,U+672a,U+6cbc,U+6fa4,U+7d2b,U+7df4,U+7f3a,U+9192,U+95dc}
+@font-face{font-family:GoRound;font-weight:500 900;src:url(../font/round.woff2) format("woff2");unicode-range:U+2192,U+25b2,U+4e82,U+4ea4,U+4ef6,U+4f4d,U+505a,U+5076,U+51b7,U+5207,U+537b,U+53e6,U+5468,U+54c1,U+5806,U+589c,U+5b62,U+5b89,U+5c01,U+5f0f,U+5f35,U+5f62,U+5fbd,U+600e,U+6212,U+62fe,U+6383,U+662d,U+666f,U+6846,U+6a23,U+6b04,U+6d6e,U+6f02,U+723e,U+72c0,U+76ae,U+773c,U+793a,U+7a00,U+7ae0,U+7de8,U+7e2e,U+7e6a,U+812b,U+8173,U+82d4,U+82f1,U+8352,U+83c7,U+83f1,U+8863,U+888b,U+8a69,U+9060,U+91d1,U+9589,U+96c4,U+975c,U+9760,U+9774,U+984f,U+985e,U+98fe,U+9c57,U+9ebc,U+ff1b}
 @font-face{font-family:GoRound;font-weight:500 900;src:url(../font/round.woff2) format("woff2");unicode-range:U+9285,U+584a,U+7af9,U+7345,U+5e74,U+5e8f,U+865f,U+9650,U+821e,U+8cc0,U+6b72,U+97ad,U+70ae}
 @font-face{font-family:GoRound;font-weight:500 900;src:url(../font/round.woff2) format("woff2");unicode-range:U+93ae,U+68df,U+5ee2,U+589f,U+574a,U+8207,U+7ce7,U+5009,U+9580,U+5320,U+6a21,U+92ea,U+671b,U+81e8,U+9152,U+9928,U+5e02,U+7e3d,U+5171,U+7e41,U+69ae,U+7834,U+6557,U+71c8,U+71b1,U+9b27,U+5c45,U+6c11,U+5669,U+5922,U+516d,U+6298,U+610f,U+5ffd,U+6f6e,U+5598,U+53e3,U+6c23,U+6d77,U+83c1,U+7fa4,U+5305,U+6284,U+63a8,U+72c2,U+5225,U+5e38,U+5c64,U+5c4f,U+969c,U+6ce2,U+58d3,U+5236,U+96a8,U+92d2,U+64b2,U+66ff,U+5957,U+6551,U+96f6,U+76f4,U+76ee,U+539f,U+6f14,U+592a,U+9b06,U+7529,U+642c,U+5404,U+700f,U+820a,U+6279,U+6230,U+9b25,U+6027,U+734e,U+8d0f,U+9014,U+5e6b,U+4f34,U+88c2,U+6bb5,U+5dee,U+5bec,U+87a2,U+5e55,U+7167,U+6a6b,U+66fe,U+67d0,U+7d04,U+9418,U+8f03,U+ff1f,U+4efb,U+4f55,U+4fdd}</style>
 <script>
@@ -814,6 +834,8 @@ const Art = (() => {
     for (let i = 0; i < 260; i++) { const col = ['#7c5a34', '#8a4a30', '#6d6a42', '#59606a'][i % 4], a = R() * TAU, r = rr(2, 5); wrap(R() * S, R() * S, 10, () => { g.rotate(a); g.globalAlpha = 0.55; dot(g, 0, 0, r, col, r * 0.5); }); }
     for (let i = 0; i < 36; i++) { const pts = [[0, 0]]; let a = R() * TAU; for (let j = 0; j < 6; j++) { a += rr(-0.7, 0.7); const p = pts.at(-1); pts.push([p[0] + Math.cos(a) * 15, p[1] + Math.sin(a) * 11]); } wrap(R() * S, R() * S, 110, () => { g.globalAlpha = 0.34; line(g, pts, '#1c1626', 4); g.globalAlpha = 0.3; line(g, pts, '#8a4ac8', 1.3); }); }
     return { c }; }); }
+  // 其他關卡：把第 1 關的地面換顏色
+  function land(m) { const c0 = ground(), t = Data.MAPS[m || 0].tint; return t ? once('land-' + m, () => { const c = cv(1024, 1024), g = c.getContext('2d'); g.drawImage(c0.c, 0, 0); g.globalCompositeOperation = 'color'; g.globalAlpha = 0.62; g.fillStyle = t; g.fillRect(0, 0, 1024, 1024); g.globalCompositeOperation = 'soft-light'; g.globalAlpha = 0.5; g.fillRect(0, 0, 1024, 1024); return { c }; }) : c0; }
   // 核心周圍的石板地
   function plaza() { return once('plaza', () => { const S = 720, c = cv(S, S), g = c.getContext('2d'); g.translate(S / 2, S / 2); for (let r = 9; r > 0; r--) { const n = r * 6 + 4; for (let i = 0; i < n; i++) { if (r > 5 && R() < (r - 5) * 0.2) continue; const a0 = i / n * TAU + r, a1 = (i + 1) / n * TAU + r - 3 / (r * 36), r0 = r * 36, r1 = r0 + 32, v = Math.floor(rr(58, 84)); g.globalAlpha = r > 6 ? 0.55 : 0.85; poly(g, [[Math.cos(a0) * r0, Math.sin(a0) * r0], [Math.cos(a1) * r0, Math.sin(a1) * r0], [Math.cos(a1) * r1, Math.sin(a1) * r1], [Math.cos(a0) * r1, Math.sin(a0) * r1]], `rgb(${v},${v + 4},${v + 18})`); g.globalAlpha *= 0.4; line(g, [[Math.cos(a0) * r1, Math.sin(a0) * r1], [Math.cos(a1) * r1, Math.sin(a1) * r1]], '#a8b0c8', 1.4); } } return { c }; }); }
   const light = (col) => col.length === 4 ? light('#' + [...col.slice(1)].map(c => c + c).join('')) : once('light-' + col, () => { const c = cv(256, 256), g = c.getContext('2d'); g.fillStyle = rg(g, 128, 128, 128, col, col + '88', col + '2c', col + '00'); g.fillRect(0, 0, 256, 256); return { c }; });
@@ -831,7 +853,7 @@ const Art = (() => {
     sage: `<circle cx="50" cy="60" r="27" fill="none" stroke="#14111b" stroke-width="18"/><circle cx="50" cy="60" r="27" fill="none" stroke="#f2c561" stroke-width="10"/><path d="M50 8 68 24 50 42 32 24z" fill="#58d4f5" ${P}/>`, sack: `<path d="M36 28q-28 24-20 48 4 14 34 14t34-14q8-24-20-48z" fill="#b98350" ${P}/><path d="M34 12q16 8 32 0l-4 16H38z" fill="#d8a870" ${P}/><path d="M34 29h32" stroke="#c8413c" stroke-width="7"/>`, antler: `<path d="M50 90V60M50 64Q22 58 22 18M50 64q28-6 28-46M25 42 10 32M75 42l15-10M30 52 40 34M70 52 60 34" fill="none" stroke="#14111b" stroke-width="15" stroke-linecap="round"/><path d="M50 90V60M50 64Q22 58 22 18M50 64q28-6 28-46M25 42 10 32M75 42l15-10M30 52 40 34M70 52 60 34" fill="none" stroke="#f0dcb4" stroke-width="7" stroke-linecap="round"/>`,
   }, gi = {};
   const gear = id => { if (!gi[id]) { const [k, r] = id.split(':'), i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="108" height="108"><rect x="3" y="3" width="94" height="94" rx="18" fill="#232742" stroke="${RC[r]}" stroke-width="6"/><g transform="translate(13 13) scale(.74)">${GI[k]}</g></svg>`); gi[id] = i; } return gi[id]; };
-  return { ready, ruin, hero, foe, node, poi, bld, heart, totem, ground, plaza, light, icon, url, gear, RC };
+  return { ready, ruin, hero, foe, node, poi, bld, heart, totem, ground, land, plaza, light, icon, url, gear, RC };
 })();
 
 </script>
@@ -870,11 +892,13 @@ const Sound = (() => {
 </script>
 <script>
 // 畫面、操作和選單。規則在 sim.js，圖在 art.js。
-const VERSION = '0.8 試玩版', D = Data, { T, MID, C } = Sim, TAU = Math.PI * 2;
+const VERSION = '0.9 試玩版', D = Data, { T, MID, C } = Sim, TAU = Math.PI * 2;
 const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const btn = (x, c, f, off) => { const b = el('button', c, x); b.type = 'button'; b.disabled = !!off; b.onclick = () => { Sound.init(); Sound.play('click'); f(); }; return b; }, img = k => { const i = el('img'); i.src = Art.url(k); i.alt = ''; i.draggable = false; return i; };
-const KEY = 'doomsurvivor', none = () => [0, 0, 0], fresh = () => ({ sv: 1, town: { mat: { wood: 0, stone: 0, iron: 0, food: 0 }, b: {}, seen: 0 }, rec: { d: none(), dw: none(), s: none(), sw: none() }, crystal: 0, tech: {}, heroes: ['mage'], hero: 'mage', gear: { bag: {}, on: {}, news: 0 }, hard: 0, notes: [], best: 0, wins: 0, run: null, vol: { m: 0.5, s: 0.6 }, shake: true });
+const KEY = 'doomsurvivor', none = () => [0, 0, 0], fresh = () => ({ sv: 1, town: { mat: { wood: 0, stone: 0, iron: 0, food: 0 }, b: {}, seen: 0 }, rec: { d: none(), dw: none(), s: none(), sw: none(), m: none() }, crystal: 0, tech: {}, heroes: ['mage'], hero: 'mage', gear: { bag: {}, on: {}, news: 0 }, hard: 0, map: 0, notes: [], best: 0, wins: 0, run: null, vol: { m: 0.5, s: 0.6 }, shake: true });
 let S = fresh(), warned = false;
+// 關卡：贏上一關就開放。v0.9 以前贏過倖存者模式的人，第 2 關直接開放
+const mapOk = i => !i || S.rec.m[i - 1] > 0 || S.rec.m[i] > 0 || (i === 1 && S.rec.sw.some(Boolean)), mapN = i => `第 ${i + 1} 關 ${D.MAPS[i].name}`;
 // 背包：編號 → 數量，身上那件也算在裡面。tidy 清掉認不得的編號
 const owns = id => S.gear.bag[id] || 0, isOn = id => S.gear.on[D.GEAR[id.split(':')[0]].slot] === id, gName = id => `${D.RARE[id.split(':')[1]]}${D.GEAR[id.split(':')[0]].name}`, gText = id => { const [k, r] = id.split(':'); return D.GEAR[k].text.replace('#', D.GEAR[k].v[r]); };
 function tidy() { const B = S.gear.bag, ok = id => typeof id === 'string' && /^[a-z]+:[012]$/.test(id) && Object.hasOwn(D.GEAR, id.split(':')[0]); for (const id in B) if (!ok(id) || !(B[id] = Math.floor(B[id]) || 0) || B[id] < 0) delete B[id]; for (const k in S.gear.on) { const id = S.gear.on[k]; if (!ok(id) || D.GEAR[id.split(':')[0]].slot !== k || !B[id]) delete S.gear.on[k]; } }
@@ -910,13 +934,14 @@ function title() {
 }
 // m 是選好的模式；從城鎮按「倖存者」進來時沒有模式，只換角色
 function heroes(m = null) { heroes_(m); }
+const lands = {}, landUrl = i => lands[i] ||= (() => { const c = el('canvas'); c.width = 260; c.height = 130; c.getContext('2d').drawImage(Art.land(i).c, 0, 0, 520, 260, 0, 0, 260, 130); return c.toDataURL('image/jpeg', 0.8); })();
 function heroes_(m) {
-  const sv = m === 'survivor', heroes = () => heroes_(m), s = el('div', 'sheet'), list = el('div', 'heroes'), top = el('div', 'row'), low = el('div', 'row'); top.append(el('h2', '', sv ? '倖存者模式' : m ? '守城模式' : '選擇倖存者'), money()); if (!S.heroes.includes(S.hero)) S.hero = 'mage';
+  const sv = m === 'survivor', heroes = () => heroes_(m), s = el('div', 'sheet'), list = el('div', 'heroes'), top = el('div', 'row'), low = el('div', 'row'), maps = el('div', 'maps'); if (!D.MAPS[S.map] || !mapOk(S.map)) S.map = 0; if (sv) for (const [i, M] of D.MAPS.entries()) { const ok = mapOk(i), b = btn('', '', () => { S.map = i; save(); heroes(); }, !ok); b.style.setProperty('--land', `url(${landUrl(i)})`); b.setAttribute('aria-pressed', S.map === i); b.append(el('b', '', mapN(i)), el('p', '', ok ? M.text : `贏第 ${i} 關才開放`), el('em', '', `${S.rec.m[i] ? `贏 ${S.rec.m[i]} 次` : ok ? '還沒贏過' : '未開放'}${i ? `，獎勵 ${M.gain} 倍` : ''}`)); maps.append(b); } top.append(el('h2', '', sv ? '倖存者模式' : m ? '守城模式' : '選擇倖存者'), money()); if (!S.heroes.includes(S.hero)) S.hero = 'mage';
   for (const k in D.HEROES) { const h = D.HEROES[k], own = S.heroes.includes(k), b = btn('', '', () => { if (!own) { if (h.limited || S.crystal < h.cost) { heroes(); return; } S.crystal -= h.cost; S.heroes.push(k); } S.hero = k; save(); heroes(); }, !own && (!!h.limited || S.crystal < h.cost)); b.setAttribute('aria-pressed', S.hero === k);
     const c = el('canvas'), a = Art.hero(k, 0), q = c.getContext('2d'), z = 400 / a.h; c.width = 520; c.height = 420; q.drawImage(a.c, 260 - a.ox * z, 10, a.w * z, a.h * z); if (!own) c.className = 'lock';
     const w = el('p'); w.append(el('em', '', '武器 '), D.WEAPONS[h.weapon].name); const p = el('p'); p.append(el('em', '', sv ? '特性 ' : '基地 '), sv ? D.SURV.perk[k] : h.perk); const x = el('p'); x.append(el('em', '', `${h.act} `), sv && D.SURV.act[k] || h.actText); b.append(c, el('b', '', h.name), w, p, x); if (!own || h.limited) b.append(el('p', 'only', h.limited || (S.crystal < h.cost ? `要 ${h.cost} 源晶解鎖` : `按這裡用 ${h.cost} 源晶解鎖`))); list.append(b); }
   const nm = [...S.rec.dw, ...S.rec.sw].some(Boolean) || S.wins > 0; if (S.hard > 1 && !nm) S.hard = 0; if (m) for (const [i, x] of ['普通', '困難（獎勵 1.6 倍）', nm ? '噩夢（獎勵 2.2 倍）' : '噩夢：贏過一次才開放'].entries()) { const b = btn(x, S.hard === i ? 'go' : '', () => { S.hard = i; save(); heroes(); }, i > 1 && !nm); low.append(b); }
-  const go = btn('出發', 'go', () => { G = Sim.create({ hero: S.hero, tech: S.tech, hard: S.hard, seed: (Math.random() * 2 ** 31) | 0, mode: m, town: S.town.b, gear: S.gear.on, phone: matchMedia('(pointer: coarse)').matches || Math.min(W, H) < 520 }); if (!sv && S.run) { try { bank(JSON.parse(S.run).loot); } catch {} S.run = null; } save(); begin(true); }); go.style.marginLeft = 'auto'; if (m) low.append(go); low.append(btn('返回', m ? '' : 'go', m ? depart : home_)); s.append(top, list); if (m === 'defense' && S.run) s.append(el('p', 'lack', `按「出發」會放棄還沒玩完的那一局（第 ${JSON.parse(S.run).day} 天）。想接著玩，請返回選「繼續守城」。`)); s.append(low); show(true, s);
+  const go = btn('出發', 'go', () => { G = Sim.create({ hero: S.hero, tech: S.tech, hard: S.hard, seed: (Math.random() * 2 ** 31) | 0, mode: m, town: S.town.b, gear: S.gear.on, map: sv ? S.map : 0, phone: matchMedia('(pointer: coarse)').matches || Math.min(W, H) < 520 }); if (!sv && S.run) { try { bank(JSON.parse(S.run).loot); } catch {} S.run = null; } save(); begin(true); }); go.style.marginLeft = 'auto'; if (m) low.append(go); low.append(btn('返回', m ? '' : 'go', m ? depart : home_)); s.append(top, ...(sv ? [maps] : []), list); if (m === 'defense' && S.run) s.append(el('p', 'lack', `按「出發」會放棄還沒玩完的那一局（第 ${JSON.parse(S.run).day} 天）。想接著玩，請返回選「繼續守城」。`)); s.append(low); show(true, s);
 }
 function tech() {
   const s = el('div', 'sheet'), top = el('div', 'row'), list = el('div', 'tech'); top.append(el('h2', '', '永久科技'), money());
@@ -941,7 +966,7 @@ function gearOne(k) {
 }
 function notes(back) { const s = el('div', 'sheet'), l = el('div', 'notes'); D.NOTES.forEach(([a, b], i) => { const d = el('div'), on = S.notes.includes(i); d.append(el('b', '', on ? a : '還沒找到'), el('p', on ? '' : 'dim', on ? b : '探索地圖上的遺跡，可以找到災變前的紀錄。')); l.append(d); }); s.append(el('h2', '', '故事紀錄'), l, btn('返回', 'go', back)); show(true, s); }
 function help(back) {
-  const s = el('div', 'sheet'), t = el('table'); for (const [a, b] of [['移動', 'WASD 或方向鍵。手機在畫面左半邊滑動'], ['攻擊', '武器會自動攻擊'], ['採集', '站在樹、石頭、礦、果叢或水晶旁邊，會自動採'], ['衝刺', '空白鍵，衝刺時不會受傷'], ['主動技能', 'E，每個角色不同'], ['吃東西', 'F，用 5 份食物補 30 生命'], ['蓋東西', '數字鍵 1 到 0 和減號鍵選建築，再點地上的格子。牆可以按住拖曳。右鍵或 Esc 取消'], ['升級、修理、拆除', '點一下建築。R 一次修好全部。晚上只能修身邊的，每 10 秒一次，遠的交給維修站'], ['核心', '點核心可以升級，範圍變大，也會解鎖新建築'], ['探索', '小地圖上的黃點是寶箱，藍點是遺跡，粉紅點是巢穴，紅點是祭壇'], ['武器進化', '武器 5 級以上，再加上對應的技能，升級時就會出現進化'], ['每天早上', '會吃掉食物並自動存檔。食物不夠，當天會變弱'], ['倖存者模式', '不能蓋東西，走位閃開怪潮就好。小地圖的黃點是補給箱。菁英會掉能力寶箱，也可能掉裝備。中途離開不會存檔'], ['裝備', '打倒枯木巨人和鹿王會掉，走過去撿。回城鎮按「裝備」穿上，下一局生效'], ['城鎮', '兩種模式都會帶回物資，用來修復建築。修好的建築會給兩種模式不同的加成'], ['怪物', '甲蟲會幫同伴套護盾，狼靠近會撲過來，吞噬者死掉會分裂成史萊姆']]) { const r = el('tr'); r.append(el('td', '', a), el('td', '', b)); t.append(r); }
+  const s = el('div', 'sheet'), t = el('table'); for (const [a, b] of [['移動', 'WASD 或方向鍵。手機在畫面左半邊滑動'], ['攻擊', '武器會自動攻擊'], ['採集', '站在樹、石頭、礦、果叢或水晶旁邊，會自動採'], ['衝刺', '空白鍵，衝刺時不會受傷'], ['主動技能', 'E，每個角色不同'], ['吃東西', 'F，用 5 份食物補 30 生命'], ['蓋東西', '數字鍵 1 到 0 和減號鍵選建築，再點地上的格子。牆可以按住拖曳。右鍵或 Esc 取消'], ['升級、修理、拆除', '點一下建築。R 一次修好全部。晚上只能修身邊的，每 10 秒一次，遠的交給維修站'], ['核心', '點核心可以升級，範圍變大，也會解鎖新建築'], ['探索', '小地圖上的黃點是寶箱，藍點是遺跡，粉紅點是巢穴，紅點是祭壇'], ['武器進化', '武器 5 級以上，再加上對應的技能，升級時就會出現進化'], ['每天早上', '會吃掉食物並自動存檔。食物不夠，當天會變弱'], ['倖存者模式', '不能蓋東西，走位閃開怪潮就好。小地圖的黃點是補給箱。菁英會掉能力寶箱，也可能掉裝備。中途離開不會存檔'], ['關卡', '倖存者模式有 3 關，一關比一關難，獎勵也比較多。任何難度贏一次就開放下一關'], ['裝備', '打倒枯木巨人和鹿王會掉，走過去撿。回城鎮按「裝備」穿上，下一局生效'], ['城鎮', '兩種模式都會帶回物資，用來修復建築。修好的建築會給兩種模式不同的加成'], ['怪物', '甲蟲會幫同伴套護盾，狼靠近會撲過來，吞噬者死掉會分裂成史萊姆']]) { const r = el('tr'); r.append(el('td', '', a), el('td', '', b)); t.append(r); }
   s.append(el('h2', '', '玩法說明'), t, btn('知道了', 'go', back)); show(true, s);
 }
 function settings(back) {
@@ -950,7 +975,7 @@ function settings(back) {
 }
 function pause() { if (!G || G.over || (mode !== 'play' && mode !== 'pause')) return; mode = 'pause'; const s = el('div', 'sheet mid'), r = el('div', 'row'); s.style.width = 'min(560px,100%)'; r.append(btn('繼續', 'go', resume), btn('玩法說明', '', () => help(pause)), btn('設定', '', () => settings(pause)), G.surv ? btn('放棄並結算', '', () => { Sim.end(G, false); resume(); }) : btn('回城鎮', '', () => townScreen())); s.append(el('h2', '', '暫停'), el('p', 'dim', G.surv ? '倖存者模式不會存到一半。放棄也能拿到目前這段時間的獎勵。' : S.run ? `離開後可以從第 ${JSON.parse(S.run).day} 天早上繼續。` : '第 2 天早上才會第一次存檔，現在離開會從頭開始。'), r); show(true, s); }
 function resume() { mode = 'play'; show(false); $('screen').replaceChildren(); last = performance.now(); }
-function begin(first) { cam.x = G.p.x; cam.y = G.p.y; parts = []; nums = []; arcs = []; rings = []; night = 0; tool = sel = null; $('hud').hidden = false; document.body.classList.remove('home'); document.body.classList.toggle('surv', !!G.surv); inTown = false; document.body.classList.remove('town'); hudInit(); resume(); if (G.surv) { night = 0.35; big('活下去', '一直移動，武器會自己攻擊'); } else big(`第 ${G.day} 天`, first ? '先砍樹、採石頭，天黑前蓋好箭塔和牆' : ''); }
+function begin(first) { cam.x = G.p.x; cam.y = G.p.y; parts = []; nums = []; arcs = []; rings = []; night = 0; tool = sel = null; $('hud').hidden = false; document.body.classList.remove('home'); document.body.classList.toggle('surv', !!G.surv); inTown = false; document.body.classList.remove('town'); hudInit(); resume(); if (G.surv) { night = 0.35; G.map ? big(mapN(G.map), D.MAPS[G.map].text) : big('活下去', '一直移動，武器會自己攻擊'); } else big(`第 ${G.day} 天`, first ? '先砍樹、採石頭，天黑前蓋好箭塔和牆' : ''); }
 
 // ---------- 城鎮 ----------
 const TB = D.TOWN, TK = Object.keys(TB), MATS = ['wood', 'stone', 'iron', 'food'], tlv = k => S.town.b[k] || 0, prosper = () => TK.reduce((n, k) => n + D.PROS[tlv(k)], 0), stage = () => { const p = prosper(); let i = 0; while (D.STAGES[i + 1] && p >= D.STAGES[i + 1][0]) i++; return i; };
@@ -1020,7 +1045,7 @@ function fixer(k) {
 function repairTown(k) { if (!tOk(k)) return; const v = tlv(k), c = TB[k].cost[v], st = stage(); for (const m in c) m === 'crystal' ? S.crystal -= c[m] : S.town.mat[m] -= c[m]; S.town.b[k] = v + 1; save(); fixing = { k, from: v, t: 0, n: 0, st }; show(false); }
 function records() {
   const s = el('div', 'sheet'), t = el('table'), h = el('tr'), mm = x => x ? `${x / 60 | 0} 分 ${Math.floor(x % 60)} 秒` : '還沒有'; for (const x of ['難度', '守城', '倖存者']) h.append(el('td', '', x)); t.append(h); for (const i of [0, 1, 2]) { const r = el('tr'); r.append(el('td', '', D.HARD[i]), el('td', '', S.rec.d[i] ? `第 ${S.rec.d[i]} 天，贏 ${S.rec.dw[i]} 次` : '還沒有'), el('td', '', S.rec.s[i] ? `${mm(S.rec.s[i])}，贏 ${S.rec.sw[i]} 次` : '還沒有')); t.append(r); }
-  const low = el('div', 'row'); low.append(btn(`故事紀錄 ${S.notes.length} / ${D.NOTES.length}`, '', () => notes(records)), btn('返回', 'go', home_)); s.style.width = 'min(720px,100%)'; s.append(el('h2', '', '紀錄'), t, low); show(true, s);
+  const low = el('div', 'row'); low.append(btn(`故事紀錄 ${S.notes.length} / ${D.NOTES.length}`, '', () => notes(records)), btn('返回', 'go', home_)); s.style.width = 'min(720px,100%)'; s.append(el('h2', '', '紀錄'), t, el('p', 'dim', `倖存者關卡：${D.MAPS.map((x, i) => `${x.name}${S.rec.m[i] ? `贏 ${S.rec.m[i]} 次` : mapOk(i) ? '還沒贏過' : '未開放'}`).join('，')}`), low); show(true, s);
 }
 const home_ = () => inTown ? townScreen() : title();
 function depart() {
@@ -1041,10 +1066,10 @@ function choose() {
 function altar() { mode = 'pick'; const s = el('div', 'sheet mid'), r = el('div', 'row'), f = i => () => { const w = Sim.pray(G, i); if (w) return say(w, true); G.altar = null; resume(); }; s.style.width = 'min(640px,100%)'; r.append(btn('獻血：最大生命 -15，傷害 +18%', '', f(0), G.st.hp < 50), btn('獻 8 源能：核心修復 35%，多選一次能力', '', f(1), G.res.energy < 8), btn('離開', 'go', f(2))); s.append(el('h2', '', '源能祭壇'), el('p', 'dim', '石頭裡的光像在呼吸。它在等你給它一點東西。每座祭壇只能用一次。'), r); show(true, s); }
 function read(i) { if (!S.notes.includes(i)) { S.notes.push(i); save(); } mode = 'pick'; const s = el('div', 'sheet'); s.style.width = 'min(640px,100%)'; s.append(el('h2', '', D.NOTES[i][0]), el('p', '', D.NOTES[i][1]), el('p', 'dim', G.surv ? '在遺跡找到線索，可以多選一次能力。' : '在遺跡找到 8 源能，還可以多選一次能力。'), btn('收好', 'go', resume)); show(true, s); }
 function finish() {
-  mode = 'end'; const rw = Sim.reward(G, S.town.b), c = rw.crystal, win = G.over === 'win', sv = !!G.surv, h = G.hard, mat = S.town.mat, first = !prosper(), s = el('div', 'sheet mid'), t = el('table'), r = el('div', 'row'); S.crystal += c; for (const k of MATS) mat[k] += rw.mat[k]; bank(G.loot); if (first) { const lw = TB.lumberWorkshop.cost[0]; for (const k in lw) if (mat[k] < lw[k]) { rw.mat[k] += lw[k] - mat[k]; mat[k] = lw[k]; } } // 還沒修過任何建築時，保底夠修一棟
-  if (sv) { S.rec.s[h] = Math.max(S.rec.s[h], G.time); if (win) S.rec.sw[h]++; } else { S.run = null; S.best = Math.max(S.best, G.day); S.rec.d[h] = Math.max(S.rec.d[h], G.day); if (win) S.rec.dw[h]++; } if (win) S.wins++; save(); s.style.width = 'min(640px,100%)'; $('panel').hidden = $('tip').hidden = true;
+  let opened = 0; mode = 'end'; const rw = Sim.reward(G, S.town.b), c = rw.crystal, win = G.over === 'win', sv = !!G.surv, h = G.hard, mat = S.town.mat, first = !prosper(), s = el('div', 'sheet mid'), t = el('table'), r = el('div', 'row'); S.crystal += c; for (const k of MATS) mat[k] += rw.mat[k]; bank(G.loot); if (first) { const lw = TB.lumberWorkshop.cost[0]; for (const k in lw) if (mat[k] < lw[k]) { rw.mat[k] += lw[k] - mat[k]; mat[k] = lw[k]; } } // 還沒修過任何建築時，保底夠修一棟
+  if (sv) { S.rec.s[h] = Math.max(S.rec.s[h], G.time); if (win) { opened = D.MAPS[G.map + 1] && !mapOk(G.map + 1) ? G.map + 1 : 0; S.rec.sw[h]++; S.rec.m[G.map]++; if (opened) S.map = opened; } } else { S.run = null; S.best = Math.max(S.best, G.day); S.rec.d[h] = Math.max(S.rec.d[h], G.day); if (win) S.rec.dw[h]++; } if (win) S.wins++; save(); s.style.width = 'min(640px,100%)'; $('panel').hidden = $('tip').hidden = true;
   const total = Object.entries(G.stat.dmg).reduce((n, [, v]) => n + v, 0) || 1, nm = { fire: '火焰', thunder: '雷電', blade: '旋刃', pierce: '弩箭', poison: '毒霧', summon: '召喚物', tower: '砲塔', spike: '尖刺', cracker: '鞭炮' }, best = Object.entries(G.stat.dmg).sort((a, b) => b[1] - a[1]).filter(x => nm[x[0]]).slice(0, 3).map(([k, v]) => `${nm[k]} ${Math.round(v / total * 100)}%`).join('、');
-  for (const [a, b] of [['撐到', sv ? `${G.time / 60 | 0} 分 ${Math.floor(G.time % 60)} 秒` : `第 ${G.day} 天`], ['等級', G.lv], ['打倒怪物', `${G.stat.kills} 隻${G.stat.elites ? `，菁英 ${G.stat.elites} 隻` : ''}`], ...(sv ? [] : [['蓋了', `${G.stat.built} 座建築`]]), ['主要傷害', best || '無'], ['帶回物資', MATS.map(k => `${D.RES[k]} ${rw.mat[k]}`).join('、') + (rw.bonus ? `（城鎮加成 +${rw.bonus}）` : '')], ['得到源晶', `+${c}`], ['得到裝備', (G.loot || []).length ? G.loot.map(gName).join('、') : '這局沒有']]) { const q = el('tr'); q.append(el('td', '', a), el('td', '', String(b))); t.append(q); }
+  for (const [a, b] of [...(sv ? [['關卡', `${mapN(G.map)}${opened ? `，開放${mapN(opened)}` : ''}`]] : []), ['撐到', sv ? `${G.time / 60 | 0} 分 ${Math.floor(G.time % 60)} 秒` : `第 ${G.day} 天`], ['等級', G.lv], ['打倒怪物', `${G.stat.kills} 隻${G.stat.elites ? `，菁英 ${G.stat.elites} 隻` : ''}`], ...(sv ? [] : [['蓋了', `${G.stat.built} 座建築`]]), ['主要傷害', best || '無'], ['帶回物資', MATS.map(k => `${D.RES[k]} ${rw.mat[k]}`).join('、') + (rw.bonus ? `（城鎮加成 +${rw.bonus}）` : '')], ['得到源晶', `+${c}`], ['得到裝備', (G.loot || []).length ? G.loot.map(gName).join('、') : '這局沒有']]) { const q = el('tr'); q.append(el('td', '', a), el('td', '', String(b))); t.append(q); }
   const can = TK.filter(tOk).length; if ((G.loot || []).length) { const q = t.lastChild.lastChild; q.replaceChildren(...G.loot.map(id => { const x = el('span', 'got'); x.append(gImg(id), gName(id)); return x; })); } r.append(btn(can ? `回城鎮修復（${can} 棟可修）` : '回城鎮', 'go', () => townScreen()), btn('再玩一局', '', () => heroes(sv ? 'survivor' : 'defense')));
   const box = el('div'); if (rw.pick.length) { const l = el('div', 'loot'); box.append(el('p', '', '酒館的人幫你多留了一份，選一種：'), l); for (const [k, n] of rw.pick) { const b = btn('', '', () => { mat[k] += n; save(); box.replaceChildren(el('p', '', `多拿了${D.RES[k]} ${n}`)); }); b.append(img(k), ` ${D.RES[k]} +${n}`); l.append(b); } }
   s.append(el('h2', '', win ? '天亮了' : sv ? '你倒在黑霧裡' : '核心熄滅了'), el('p', '', win ? '鹿王倒下時，黑霧散開了一點。森林深處，礦坑的方向亮起了新的光。' : '你帶著撿到的東西逃回城鎮。下一次，你會準備得更好。'), t, box, r); setTimeout(() => { if (mode === 'end') show(true, s); }, win ? 1800 : 1200);
@@ -1063,15 +1088,15 @@ function hudKit() { $('kit').replaceChildren(...G.weapons.map(w => { const s = e
 const setT = (id, v) => { const e = typeof id === 'string' ? $(id) : id; if (e.textContent !== v) e.textContent = v; }, fill = (id, v) => { $(id).style.transform = `scaleX(${Math.max(0, Math.min(1, v))})`; };
 let hudT = 0;
 function hudSurv(p, boss) {
-  const s = G.surv, t = G.time, V = D.SURV, mm = x => `${x / 60 | 0}:${String(Math.floor(x % 60)).padStart(2, '0')}`, n = V.events.slice(s.i).find(e => e[1] !== 'tank'), left = n ? Math.max(0, Math.ceil(n[0] * s.k - t)) : 0;
+  const s = G.surv, t = G.time, V = D.SURV, mm = x => `${x / 60 | 0}:${String(Math.floor(x % 60)).padStart(2, '0')}`, n = D.MAPS[G.map].events.slice(s.i).find(e => e[1] !== 'tank'), left = n ? Math.max(0, Math.ceil(n[0] * s.k - t)) : 0;
   setT('dayT', mm(t)); setT('dayS', n ? `${left > 59 ? mm(left) + ' ' : left + ' 秒'}後：${V.names[n[1]]}` : ''); for (const k in resE) setT(resE[k], String(Math.floor(G.res[k])));
-  const cd = (k, v) => { actE[k][1].style.transform = `scaleY(${Math.max(0, Math.min(1, v))})`; }; cd('act', p.cd / (D.HEROES[G.hero].cd / G.st.rate)); cd('dash', p.dashCd / 2.4); $('boss').hidden = !boss; if (boss) fill('bossI', boss.hp / boss.mhp); minimap();
+  const cd = (k, v) => { actE[k][1].style.transform = `scaleY(${Math.max(0, Math.min(1, v))})`; }; cd('act', p.cd / (D.HEROES[G.hero].cd / G.st.rate)); cd('dash', p.dashCd / (G.st.dash || 2.4)); $('boss').hidden = !boss; if (boss) fill('bossI', boss.hp / boss.mhp); minimap();
 }
 function hud(dt) {
   if ((hudT -= dt) > 0) return; hudT = 0.1; const p = G.p, c = Sim.core(G), sec = Math.max(0, Math.ceil(G.clock)), boss = G.foes.find(e => e.k === 'boss'); fill('hpI', p.hp / G.st.hp); setT('hpT', p.dead ? `${Math.ceil(p.dead)} 秒後復活` : `${Math.ceil(p.hp)} / ${Math.round(G.st.hp)}${p.bar > 0 ? ` +${Math.ceil(p.bar)}` : ''}`); fill('xpI', G.xp / G.need); setT('xpT', `等級 ${G.lv}`); if (G.surv) { hudSurv(p, boss); return; } fill('coreI', c.hp / c.mhp); setT('coreT', `核心 ${Math.ceil(c.hp)} / ${Math.round(c.mhp)}`);
   setT('dayT', `第 ${G.day} ${G.night ? '夜' : '天'}`); setT('dayS', G.night ? (G.day === D.DAYS ? '打倒腐化鹿王' : `${G.spawn.name && G.day > 2 ? `${G.spawn.name}，` : ''}離天亮 ${sec} 秒，怪物剩 ${G.foes.filter(e => e.nest == null).length + G.spawn.left}`) : `離天黑 ${sec} 秒，今晚從${G.dirs.map(i => Sim.DIRN[i]).join('、')}邊來`); $('early').hidden = G.night;
   for (const k in resE) setT(resE[k], String(Math.floor(G.res[k]))); for (const b of $('bar').children) { const k = b.dataset.k, lock = c.lv < D.BUILD[k].core; b.className = (k === tool ? 'on ' : '') + (lock ? 'lock' : Sim.afford(G, Sim.cost0(G, k)) ? '' : 'poor'); }
-  const cd = (k, v, off) => { actE[k][1].style.transform = `scaleY(${Math.max(0, Math.min(1, v))})`; actE[k][0].classList.toggle('off', !!off); }; cd('act', p.cd / (D.HEROES[G.hero].cd / G.st.rate)); cd('dash', p.dashCd / 2.4); cd('eat', 0, G.res.food < 5 || p.hp >= G.st.hp); cd('fix', (G.fixCd || 0) / Sim.FIX_CD, !G.blds.some(b => b.hp < b.mhp - 1));
+  const cd = (k, v, off) => { actE[k][1].style.transform = `scaleY(${Math.max(0, Math.min(1, v))})`; actE[k][0].classList.toggle('off', !!off); }; cd('act', p.cd / (D.HEROES[G.hero].cd / G.st.rate)); cd('dash', p.dashCd / (G.st.dash || 2.4)); cd('eat', 0, G.res.food < 5 || p.hp >= G.st.hp); cd('fix', (G.fixCd || 0) / Sim.FIX_CD, !G.blds.some(b => b.hp < b.mhp - 1));
   $('boss').hidden = !boss; if (boss) fill('bossI', boss.hp / boss.mhp); minimap(); if (sel) { if (!G.blds.includes(sel)) closePanel(); else { const k = panelKey(); if (k !== sel._k && !held) panel(); placePanel(); } } if (tool) tip(tool);
 }
 let tipK = '';
@@ -1157,7 +1182,8 @@ const lights = [];
 function paint(dt, scene) {
   const p = scene.p; night += ((scene.surv ? Math.min(0.85, 0.4 + scene.time / 1200) : scene.night ? 1 : Math.max(0, 1 - scene.clock / 12) * 0.6) - night) * Math.min(1, dt * 1.2); const t = now;
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingQuality = lowRes ? "low" : "medium"; const sx = cam.s ? R(-cam.s, cam.s) : 0, sy = cam.s ? R(-cam.s, cam.s) : 0; g.translate(W / 2 + sx, H / 2 + sy); g.scale(Z, Z); g.translate(-cam.x, -cam.y); const vw = W / Z / 2 + 90, vh = H / Z / 2 + 170, on = (o, m = 0) => Math.abs(o.x - cam.x) < vw + m && Math.abs(o.y - cam.y) < vh + m;
-  const gd = Art.ground().c, gs = 1024; for (let y = Math.floor((cam.y - vh) / gs); y * gs < cam.y + vh; y++) for (let x = Math.floor((cam.x - vw) / gs); x * gs < cam.x + vw; x++) g.drawImage(gd, x * gs, y * gs, gs + 1, gs + 1);
+  const gd = Art.land(scene === G && G ? G.map : 0).c, gs = 1024; for (let y = Math.floor((cam.y - vh) / gs); y * gs < cam.y + vh; y++) for (let x = Math.floor((cam.x - vw) / gs); x * gs < cam.x + vw; x++) g.drawImage(gd, x * gs, y * gs, gs + 1, gs + 1);
+  if (scene === G && G && G.surv && G.surv.fogs) for (const o of G.surv.fogs) { const w = o.warn > 0, q = w ? 0.35 + 0.3 * Math.sin(now * 14) : Math.min(1, o.t); g.save(); g.globalAlpha = q; g.fillStyle = w ? '#b04ad022' : '#8a3ab866'; g.strokeStyle = '#e08aff'; g.lineWidth = 3; g.setLineDash(w ? [12, 9] : []); g.beginPath(); g.arc(o.x, o.y, o.r, 0, TAU); g.fill(); g.stroke(); if (!w) for (let i = 0; i < 7; i++) { const b = i * 0.9 + now * 0.35, l = o.r * (0.25 + (i % 3) * 0.2); g.globalAlpha = q * 0.3; g.fillStyle = i % 2 ? '#c06ae0' : '#6a3a9a'; g.beginPath(); g.arc(o.x + Math.cos(b) * l, o.y + Math.sin(b * 1.2) * l, o.r * 0.34, 0, TAU); g.fill(); } g.restore(); }
   if (Math.abs(cam.x) < vw || Math.abs(cam.x - Sim.SIZE) < vw || Math.abs(cam.y) < vh || Math.abs(cam.y - Sim.SIZE) < vh) { g.fillStyle = '#0a0812e8'; g.fillRect(cam.x - vw, cam.y - vh, vw * 2, vh - cam.y); g.fillRect(cam.x - vw, Sim.SIZE, vw * 2, 2000); g.fillRect(cam.x - vw, 0, vw - cam.x, Sim.SIZE); g.fillRect(Sim.SIZE, 0, 2000, Sim.SIZE); }
   if (!scene.surv) g.drawImage(Art.plaza().c, MID - 360, MID - 345); lights.length = 0; const L = (x, y, r, c, a) => { if (Math.abs(x - cam.x) < vw + r && Math.abs(y - cam.y) < vh + r) lights.push([x, y, r, c, a]); };
   if (tool) { const r = (Sim.reach(scene) + 0.5) * T; g.strokeStyle = '#58d4f566'; g.lineWidth = 1; g.beginPath(); for (let i = -r; i <= r + 1; i += T) { g.moveTo(MID + i, MID - r); g.lineTo(MID + i, MID + r); g.moveTo(MID - r, MID + i); g.lineTo(MID + r, MID + i); } g.globalAlpha = 0.45; g.stroke(); g.globalAlpha = 1; g.lineWidth = 2; g.strokeStyle = '#58d4f5'; g.strokeRect(MID - r, MID - r, r * 2, r * 2); }

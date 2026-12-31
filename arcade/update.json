@@ -1,7 +1,7 @@
 {
- "version": 41,
- "app": "1.40",
- "note": "新遊戲「雀友茶樓」上架：台灣 16 張麻將，可以開房間和朋友連線，在「紙牌/益智」分頁。",
+ "version": 42,
+ "app": "1.41",
+ "note": "「末日生存者」倖存者模式變成 3 關，新增毒霧沼澤和廢棄礦坑。",
  "files": [
   {
    "path": "app.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "2dbc76bf20df44eac0d0b0537e8fec43436d87da2e8249da2e74f777eb6df6bd"
+   "sha256": "004cee654a02348c421f93918169d663ca731d46bb8a50f7fcf21f5615c9bfd4"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "154dbb76e8741e094feace3830f289dfb1bfc90867d16a18b4e7e5ae6bb55c73"
+   "sha256": "5f0575a78f2441b967ccb3da59689e822d156b9fd96e89177061e3ca1abc23c4"
   },
   {
    "path": "go/index.html",
@@ -274,7 +274,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "aab123908482e5742649fc475549301f33cabb46e28786eea5eb62dd60b5d6fb"
+   "sha256": "7e5145c66779cbe9fb133070061b4b1147ef6f8f6d978ab6e469567394cf5ae4"
   },
   {
    "path": "jungle/index.html",
