@@ -7,8 +7,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
-self.VERSION = '1.41'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '「末日生存者」倖存者模式變成 3 關，新增毒霧沼澤和廢棄礦坑。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.42'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '「雀友茶樓」移到「遊戲」分頁：台灣 16 張麻將，可以開房間和朋友連線。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -67,7 +67,7 @@ self.GAMES = [
     ],
   },
   {
-    id: 'mahjong', name: '雀友茶樓', version: '1.0', url: 'mahjong/index.html', cat: 'card',
+    id: 'mahjong', name: '雀友茶樓', version: '1.0', url: 'mahjong/index.html',
     icon: 'img/mahjong-icon.webp', cover: 'img/mahjong-cover.webp', focus: '50% 20%', added: '2027-01-01',
     intro: '台灣 16 張麻將。挑一位雀士上桌，和電腦打，或開房間把代碼傳給朋友一起打。',
     tags: ['可以連線，1 到 4 人', '電腦 5 級難度', '造型可以換'],

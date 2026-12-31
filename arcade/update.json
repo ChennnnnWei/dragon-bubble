@@ -1,7 +1,7 @@
 {
- "version": 42,
- "app": "1.41",
- "note": "「末日生存者」倖存者模式變成 3 關，新增毒霧沼澤和廢棄礦坑。",
+ "version": 43,
+ "app": "1.42",
+ "note": "「雀友茶樓」移到「遊戲」分頁：台灣 16 張麻將，可以開房間和朋友連線。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "5f0575a78f2441b967ccb3da59689e822d156b9fd96e89177061e3ca1abc23c4"
+   "sha256": "ab8277a585475d3bba213612f501d45a75152227e84f08f4e5c686fda3e733b3"
   },
   {
    "path": "go/index.html",
@@ -274,7 +274,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "7e5145c66779cbe9fb133070061b4b1147ef6f8f6d978ab6e469567394cf5ae4"
+   "sha256": "12f52967445bb223af8936f4fd704f59a89669a2996125e4aa0db27d65b2b769"
   },
   {
    "path": "jungle/index.html",
