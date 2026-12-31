@@ -1,7 +1,7 @@
 {
- "version": 44,
- "app": "1.43",
- "note": "「末日生存者」v1.0：倖存者模式湊齊 5 關，新增月蝕荒原和鹿王巢穴。",
+ "version": 45,
+ "app": "1.44",
+ "note": "「末日生存者」v1.1：亡靈術士在倖存者模式變強。",
  "files": [
   {
    "path": "app.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "8d0b9a74d2b671b5996e5c48c2310a7a1c0df78ea1079eb97bc128d08aba9337"
+   "sha256": "f10d4b3518b2e695fc498d44d7ef77c6108d85a560fb9b2df43e1b6dc3f50c6b"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "894732ee01be167727af2a2e23087d12fe5bb30e6c640e8a7544042577de1f33"
+   "sha256": "38ec0848538321a36598ac44b79ce0896de1c43024ce92741ff5317521fc2a6e"
   },
   {
    "path": "go/index.html",
@@ -274,7 +274,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "7d15e6fb35a81ca8ad36e86b5b00bf93799a1005d48602ca2dcbcb6dc15c2a83"
+   "sha256": "e804e2e0d8d672fa1fbc04d339c72c0de3b545c1c8391cd15ec52f6cbbe8a791"
   },
   {
    "path": "jungle/index.html",

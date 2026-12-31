@@ -219,7 +219,7 @@ const Data = (() => {
     names: { flank: '狼群包抄', elite: '枯木巨人', supply: '補給箱', tank: '重甲推進', ranged: '孢子圍圈', boss: '腐化鹿王', swarm: '怪海', rage: '鹿王狂暴', cave: '甲蟲包圍', end: '時間到' },
     // 倖存者模式不能蓋東西，這些技能換成別的效果
     text: { gather: '採集速度 +25%，補給箱更常出現', fort: '多一層能擋 12 傷害的屏障，5 秒沒受傷就補滿', tower: '臨時箭塔和圖騰的傷害 +20%', engi: '自動放下臨時箭塔，等級越高放得越快', harvest: '補給箱的東西 +30%' },
-    perk: { mage: '火焰傷害 +20%，攻擊範圍 +10%', engineer: '每 20 秒自動放一座砲台，最多 2 座', necro: '怪物死亡時有 18% 機率變成骷髏兵，最多 18 個。開局帶 4 個', lion: '怪物死亡時有 15% 機率炸成鞭炮' },
+    perk: { mage: '火焰傷害 +20%，攻擊範圍 +10%', engineer: '每 20 秒自動放一座砲台，最多 2 座', necro: '怪物死亡時有 18% 機率變成骷髏兵。開局有 6 個，不夠會慢慢補', lion: '怪物死亡時有 15% 機率炸成鞭炮' },
     act: { engineer: '放下 1 座砲台，6 秒內砲台、圖騰和召喚物攻擊快 1 倍' },
   };
   // ---------- 倖存者關卡。hp、dmg 是怪物倍率，gain 是獎勵倍率；第 1 關和 v0.8 一樣 ----------
@@ -267,7 +267,7 @@ const Sim = (() => {
       blds: [], nodes: [], pois: [], notes: [], foes: [], shots: [], bolts: [], gems: [], pools: [], zones: [], totems: [], allies: [], over_: 0,
       stat: { kills: 0, built: 0, ruins: 0, nests: 0, elites: 0, hits: 0, dmg: {} }, seen: new Array(21 * 21).fill(0), overload: 0, fx: [], altar: null };
     if (sv) {
-      G.night = true; G.need = 9; calc(G); if (hero === 'necro') for (let i = 0; i < 4; i++) ally(G, 'skel', MID + i * 20 - 30, MID + 60); G.p.hp = G.st.hp; G.revive = tw('repairStation') > 1 ? [0, 0, 0.5, 0.75][tw('repairStation')] : 0; G.picks = tl('arms'); if (tw('institute') > 2) { G.picks++; G.first = true; }
+      G.night = true; G.need = 9; calc(G); if (hero === 'necro') for (let i = 0; i < 6; i++) ally(G, 'skel', MID + i * 20 - 50, MID + 60); G.p.hp = G.st.hp; G.revive = tw('repairStation') > 1 ? [0, 0, 0.5, 0.75][tw('repairStation')] : 0; G.picks = tl('arms'); if (tw('institute') > 2) { G.picks++; G.first = true; }
       const nd = MP(G).nodes; for (let i = 0; i < nd[0]; i++) scatter(G, 'tree', 5, 41); for (let i = 0; i < nd[1]; i++) scatter(G, 'rock', 6, 41); for (let i = 0; i < nd[2]; i++) scatter(G, 'iron', 8, 41); for (let i = 0; i < nd[3]; i++) scatter(G, 'bush', 6, 40);
       for (let i = 0; i < 3; i++) poi(G, 'ruin', 14, 36); link(G); return G;
     }
@@ -315,7 +315,7 @@ const Sim = (() => {
   function calc(G) {
     const s = k => G.skills[k] || 0, t = k => G.tech[k] || 0, h = HEROES[G.hero], hungry = G.hungry ? 0.8 : 1;
     const old = G.st, st = G.st = {
-      hp: h.hp + 20 * s('vital') + 10 * t('body') - G.p.bloodHp + worn(G, 'hide'), sp: h.sp * (1 + 0.08 * s('swift') + 0.04 * t('feet') + worn(G, 'light') / 100) * (G.hungry ? 0.88 : 1),
+      hp: h.hp + 20 * s('vital') + 10 * t('body') - G.p.bloodHp + worn(G, 'hide') + (G.surv && G.hero === 'necro' ? 20 : 0), sp: h.sp * (1 + 0.08 * s('swift') + 0.04 * t('feet') + worn(G, 'light') / 100) * (G.hungry ? 0.88 : 1),
       dmg: (1 + 0.12 * s('power') + 0.06 * t('might') + G.p.blood) * (1 + worn(G, 'hunter') / 100) * hungry, rate: (1 + 0.1 * s('haste')) * (1 + worn(G, 'gale') / 100), crit: 0.05 + 0.08 * s('crit') + worn(G, 'keen') / 100, foe: 1 + worn(G, 'antler') / 100, dash: worn(G, 'blink') || 2.4, critd: 1.6 + 0.35 * s('critd'), area: 1 + 0.12 * s('area') + (G.surv && G.hero === 'mage' ? 0.1 : 0),
       fire: 1 + 0.25 * s('flame') + (G.hero === 'mage' ? 0.2 : 0), pierceDmg: 1 + 0.12 * s('pierce'), pierce: 2 * s('pierce'), summon: 1 + 0.25 * s('summon'), summonT: 1 + 0.2 * s('summon'),
       armor: (1 - 0.08 * s('armor')) * (1 - worn(G, 'scale') / 100), regen: 0.2 + 0.8 * s('regen') + worn(G, 'moss'), shield: s('shield') ? 13 - s('shield') * 1.6 : 0, pick: 78 * (1 + 0.35 * s('magnet') + worn(G, 'pull') / 100), gather: 1 + 0.25 * s('gather'),
@@ -595,7 +595,7 @@ const Sim = (() => {
   function ally(G, k, x, y) { if (k === 'skel' && G.allies.filter(a => a.k === 'skel').length >= (G.surv ? 18 : 14)) return; G.allies.push({ id: G.nid++, k, x, y, t: k === 'golem' ? 1e9 : 14 * G.st.summonT, a: 0, face: 1, w: rnd(G) * 6 }); fx(G, 'raise', { x, y }); }
   function helpers(G, dt) {
     const st = G.st, p = G.p;
-    const fast = G.surv && G.overload > 0 ? 2 : 1; for (const a of G.allies) { a.t -= dt; a.a -= dt * fast; a.w += dt * 8; a.hitT = Math.max(0, (a.hitT || 0) - dt); const g = a.k === 'golem', e = nearest(G, a.x, a.y, 320); let q = e; if (g && hyp(a.x - p.x, a.y - p.y) > 420) q = null; if (!q) q = hyp(a.x - p.x, a.y - p.y) > 70 ? p : null; if (!q) continue; const l = hyp(q.x - a.x, q.y - a.y) || 1, R = g ? 46 : 26; a.face = q.x > a.x ? 1 : -1; if (l > R) { a.x += (q.x - a.x) / l * (g ? 135 : 125) * dt; a.y += (q.y - a.y) / l * (g ? 135 : 125) * dt; } else if (q === e && a.a <= 0) { a.a = g ? 1.1 : 0.7; a.hitT = 0.2; if (g) blast(G, a.x, a.y + 10, 95 * st.area, 85 * st.dmg * st.summon, 'summon', { c: '#7ff5c4' }); else hit(G, e, (8 + G.lv * 1.1) * st.dmg * st.summon, 'summon'); } }
+    const fast = G.surv && G.overload > 0 ? 2 : 1; for (const a of G.allies) { a.t -= dt; a.a -= dt * fast; a.w += dt * 8; a.hitT = Math.max(0, (a.hitT || 0) - dt); const g = a.k === 'golem', e = nearest(G, a.x, a.y, 320); let q = e; if (g && hyp(a.x - p.x, a.y - p.y) > 420) q = null; if (!q) q = hyp(a.x - p.x, a.y - p.y) > 70 ? p : null; if (!q) continue; const l = hyp(q.x - a.x, q.y - a.y) || 1, R = g ? 46 : 26; a.face = q.x > a.x ? 1 : -1; if (l > R) { a.x += (q.x - a.x) / l * (g ? 135 : 125) * dt; a.y += (q.y - a.y) / l * (g ? 135 : 125) * dt; } else if (q === e && a.a <= 0) { a.a = g ? 1.1 : 0.7; a.hitT = 0.2; if (g) blast(G, a.x, a.y + 10, 95 * st.area, 85 * st.dmg * st.summon, 'summon', { c: '#7ff5c4' }); else hit(G, e, ((G.surv ? 15 : 8) + G.lv * 1.1) * st.dmg * st.summon, 'summon'); } }
     G.allies = G.allies.filter(a => a.t > 0);
     for (const t of G.totems) { t.t -= dt; t.a -= dt * fast; if (t.a > 0) continue; const did = new Set(); for (let i = 0; i < t.n; i++) { const e = nearest(G, t.x, t.y, 310, did); if (!e) break; did.add(e.id); t.a = t.cd; G.bolts.push({ k: 'soul', x: t.x, y: t.y - 30, a: Math.atan2(e.y - t.y, e.x - t.x), v: 380, t: 1.2, d: t.d, home: 7, tg: e.id }); } }
     G.totems = G.totems.filter(t => t.t > 0);
@@ -707,7 +707,7 @@ const Sim = (() => {
     for (const o of s.fogs) { if (o.warn > 0) { o.warn -= dt; continue; } o.t -= dt; if ((o.tick -= dt) > 0) continue; o.tick = 0.5; if (p.inv <= 0 && p.dash <= 0 && hyp(p.x - o.x, p.y - o.y) < o.r) { hurtP(G, 4 * grow(G).dm); if (p.inv === 0.28) p.inv = 0; } } s.fogs = s.fogs.filter(o => o.t > 0);
   }
   function survive(G, dt) {
-    const s = G.surv, p = G.p, t = G.time / s.k; const E = MP(G).events; while (s.i < E.length && t >= E[s.i][0] && !G.over) event(G, E[s.i++]); if (G.over) return; if (MP(G).fog) fogs(G, dt);
+    const s = G.surv, p = G.p, t = G.time / s.k; const E = MP(G).events; while (s.i < E.length && t >= E[s.i][0] && !G.over) event(G, E[s.i++]); if (G.over) return; if (MP(G).fog) fogs(G, dt); if (G.hero === 'necro' && (s.raise = (s.raise ?? 4) - dt) <= 0) { s.raise = 4; if (G.allies.filter(a => a.k === 'skel').length < 6) ally(G, 'skel', p.x + 30, p.y + 20); }
     if ((s.box -= dt) <= 0) { s.box = rr(G, 45, 75) / (1 + 0.15 * (G.skills.gather || 0)); if (supply(G)) fx(G, 'note', { text: '附近掉了一個補給箱' }); }
     if ((s.ring -= dt) <= 0) { s.ring = rr(G, 45, 60); if (t < 600) { const m = Math.floor(rnd(G) * 3), n = Math.round((16 + t / 14) * s.size); if (m === 0) for (let i = 0; i < n; i++) { const [x, y] = spawnXY(G, i / n * TAU, 720); foe(G, 'slime', x, y, { sp: 74 }); } else if (m === 1) line(G, 'slime', n + 6, 2, 105); else line(G, t > 60 ? 'wolf' : 'slime', n, 4, 190); } }
     if ((s.turn -= dt) <= 0) { s.turn = 18; s.dirs = [0, 1, 2].slice(rnd(G) < 0.5 ? 1 : 0).map(() => rnd(G) * TAU); }
@@ -895,7 +895,7 @@ const Sound = (() => {
 </script>
 <script>
 // 畫面、操作和選單。規則在 sim.js，圖在 art.js。
-const VERSION = '1.0 試玩版', D = Data, { T, MID, C } = Sim, TAU = Math.PI * 2;
+const VERSION = '1.1 試玩版', D = Data, { T, MID, C } = Sim, TAU = Math.PI * 2;
 const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const btn = (x, c, f, off) => { const b = el('button', c, x); b.type = 'button'; b.disabled = !!off; b.onclick = () => { Sound.init(); Sound.play('click'); f(); }; return b; }, img = k => { const i = el('img'); i.src = Art.url(k); i.alt = ''; i.draggable = false; return i; };
 const KEY = 'doomsurvivor', none = () => [0, 0, 0], fresh = () => ({ sv: 1, town: { mat: { wood: 0, stone: 0, iron: 0, food: 0 }, b: {}, seen: 0 }, rec: { d: none(), dw: none(), s: none(), sw: none(), m: none() }, crystal: 0, tech: {}, heroes: ['mage'], hero: 'mage', gear: { bag: {}, on: {}, news: 0 }, hard: 0, map: 0, notes: [], best: 0, wins: 0, run: null, vol: { m: 0.5, s: 0.6 }, shake: true });
