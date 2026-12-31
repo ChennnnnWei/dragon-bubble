@@ -1,7 +1,7 @@
 {
- "version": 38,
- "app": "1.37",
- "note": "接龍的「變更外觀」移到最上面，一按就開。",
+ "version": 39,
+ "app": "1.38",
+ "note": "新遊戲「數獨」上架，在「紙牌/益智」分頁。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "1b0a90602c8196adb02099ad3e2a08ae97eee63b156454ba130574ff6a947a66"
+   "sha256": "6431a194d09badb852958d82b91f8b26649834daf23cdca88f758d6392b01462"
   },
   {
    "path": "go/index.html",
@@ -241,6 +241,14 @@
    "sha256": "75947dc97aa0887d54c71ce13c8f70f10b2ce2e8dfc00f680065ca04eca6583b"
   },
   {
+   "path": "img/sudoku-cover.webp",
+   "sha256": "a8b97e822abda38fd264f3523bf19bf16662d122012ce4363e3a06a86af18610"
+  },
+  {
+   "path": "img/sudoku-icon.webp",
+   "sha256": "aee03ab47bc73655cfca2fbafb4f2cd8c6b9ce0290271a5089b06c0ed477d3ea"
+  },
+  {
    "path": "img/tad-helper-cover.webp",
    "sha256": "0da3de8edf8f581496594b364ec22ad0578b4a08150bc26d4eda4386bf62c669"
   },
@@ -258,7 +266,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "a2e6609d50c3c296b51462f53100e2117e6c5be4fd3f074a15f09cfc9499a5b5"
+   "sha256": "309d90217be022bd33299ab3bd6854dddae9c5c5fde4d62b46d9104d0cfaec6d"
   },
   {
    "path": "jungle/index.html",
@@ -287,6 +295,10 @@
   {
    "path": "style.css",
    "sha256": "c1091ff42314e42b6004c5f4dd6fbd214a479cda93c423162d0823127f0574e0"
+  },
+  {
+   "path": "sudoku/index.html",
+   "sha256": "f0f00878b1408e1cc7984165467c05ea466faca59c46d3c7776497e0142d6225"
   },
   {
    "path": "xiangqi/index.html",
