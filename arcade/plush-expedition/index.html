@@ -150,7 +150,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .chest-wrap svg{width:100%;height:100%}
 .chest-wrap.shaking{animation:shake .45s ease-in-out infinite}
 @keyframes shake{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-4px)}}
-.draw-count{font-size:44px;font-weight:900;color:var(--gold);text-shadow:0 3px 0 #a34d00;line-height:1.1}
 .draw-label{color:var(--muted);font-size:14px;margin-bottom:14px}
 .reward-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;min-height:40px}
 .chip{background:rgba(255,207,92,.14);border:1.5px solid var(--gold);color:#ffe9b0;border-radius:999px;padding:7px 15px;font-weight:800;font-size:14px;animation:chipIn .4s cubic-bezier(.2,1.6,.4,1) both}
@@ -232,7 +231,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .choice-row{grid-template-columns:1fr}
   .logo h1{font-size:20px}
   .modal{padding:20px 16px}
-  .draw-count{font-size:36px}
 }
 @media (prefers-reduced-motion:reduce){
   .actor.bob .sprite,.chest-wrap.shaking{animation:none}
@@ -320,13 +318,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div class="overlay" id="openingOverlay">
   <div class="modal">
     <h2>歡迎來到桌邊毛絨探險隊</h2>
-    <p class="lead">一群毛絨夥伴住在你的桌面角落，準備出發逛台灣夜市、爬山路。<br>先收下迎新禮 — 開場直接送你 <b style="color:var(--gold)">1000 抽</b>，不用等、不用肝。</p>
+    <p class="lead">一群毛絨夥伴住在你的桌面角落，準備出發逛台灣夜市、爬山路。<br>先收下給新朋友的 <b style="color:var(--gold)">新手大禮包</b>，打開就能組好第一支小隊。</p>
     <div class="chest-wrap" id="chestWrap"></div>
-    <div class="draw-count" id="drawCount">1000</div>
-    <div class="draw-label">迎新抽數（一次開完，爽快到底）</div>
+    <div class="draw-label">裡面有 1 位新夥伴、4 張卡片、金幣和星星棉花</div>
     <div class="reward-chips" id="openingChips"></div>
     <div class="big-reveal" id="openingReveal"></div>
-    <button class="btn btn-main" id="openingBtn" style="min-width:240px">開啟 1000 抽迎新禮</button>
+    <button class="btn btn-main" id="openingBtn" style="min-width:240px">打開新手大禮包</button>
   </div>
 </div>
 
@@ -874,7 +871,7 @@ function renderPartners(){
         : "試試把 <b>阿燈＋麻糬</b> 或 <b>豆皮＋阿浪</b> 放在同一隊，會有組合技喔。");
 }
 function unlockHint(id){
-  return {doupi:"開啟迎新禮即可相遇", alang:"擊敗夜市 Boss 後加入",
+  return {doupi:"打開新手大禮包就會加入", alang:"擊敗夜市 Boss 後加入",
           shanli:"在山路探索 2 次後相遇", huhu:"擊敗山路 Boss 後加入"}[id]||"旅途中相遇";
 }
 function renderRegions(){
@@ -1503,12 +1500,11 @@ function drawChoices(guaranteedId){
   return chosen;
 }
 
-/* ---------- 開場 1000 抽 ---------- */
+/* ---------- 開場：新手大禮包 ---------- */
 function showOpening(){
   openingBusy=false;
   var btn=$("openingBtn");
-  btn.disabled=false; btn.textContent="開啟 1000 抽迎新禮";
-  $("drawCount").textContent="1000";
+  btn.disabled=false; btn.textContent="打開新手大禮包";
   $("openingChips").innerHTML=""; $("openingReveal").innerHTML="";
   $("chestWrap").classList.remove("shaking");
   $("chestWrap").innerHTML=ART.chest(false);
@@ -1521,25 +1517,21 @@ $("openingBtn").addEventListener("click",function(){
   openingBusy=true;
   /* 音樂在使用者手勢中啟動 */
   if(!Music.on){ var ok=Music.toggle(); $("musicBtn").textContent="音樂："+(ok?"開":"關"); }
-  var btn=$("openingBtn"); btn.disabled=true; btn.textContent="開抽中……";
+  var btn=$("openingBtn"); btn.disabled=true; btn.textContent="打開中……";
   $("chestWrap").classList.add("shaking");
-  var count=1000, chips=$("openingChips");
+  var chips=$("openingChips");
   var chipTexts=[
-    ["金幣 +300",""],["星星棉花 +12","pink"],["金幣 +288",""],["快速出擊 ★1","teal"],
-    ["金幣 +300",""],["守護抱抱 ★1","teal"],["星星棉花 +18","pink"],["幸運撿拾 ★1","teal"]
+    ["金幣 +888",""],["星星棉花 +30","pink"],["快速出擊 ★1","teal"],["守護抱抱 ★1","teal"],["幸運撿拾 ★1","teal"]
   ];
   var chipIdx=0;
   var iv=setInterval(function(){
-    count=Math.max(0,count-randInt(38,86));
-    $("drawCount").textContent=count;
-    if(chipIdx<chipTexts.length && count<1000-(chipIdx+1)*112){
+    if(chipIdx<chipTexts.length){
       var chip=document.createElement("span");
       chip.className="chip "+chipTexts[chipIdx][1];
       chip.textContent=chipTexts[chipIdx][0];
       chips.appendChild(chip); chipIdx++;
       Music.sfx("coin");
-    }
-    if(count<=0){
+    } else {
       clearInterval(iv);
       $("chestWrap").classList.remove("shaking");
       $("chestWrap").innerHTML=ART.chest(true);
@@ -1561,10 +1553,10 @@ $("openingBtn").addEventListener("click",function(){
         +'<div class="reveal-card" style="animation-delay:.15s"><div class="ava">'+ART.cardIcon("#ff5c7a")+'</div><div class="r-name">史詩卡 燈光追擊</div><div class="r-sub">阿燈專屬招式<br>暴擊追加燈火傷害</div></div>'
         +'<div class="reveal-card" style="animation-delay:.3s"><div class="ava">'+ART.adeng()+'</div><div class="r-name">全員 Lv.2</div><div class="r-sub">阿燈・麻糬・豆皮<br>開場就養出一隊</div></div>';
       btn.disabled=false; btn.textContent="帶著小隊出發！";
-      log("<span class='gold'>迎新 1000 抽開完！</span>豆皮加入小隊，拿到史詩卡「燈光追擊」，全員升到 Lv.2。");
+      log("<span class='gold'>新手大禮包打開了！</span>豆皮加入小隊，拿到史詩卡「燈光追擊」，全員升到 Lv.2。");
       log("建議第一趟先逛<span class='gold'>夜市街區</span>，回來挑一張新卡。走滿 32 里、小隊平均 Lv.5，就能挑戰巨大影子（首戰有新手好運加持）。");
     }
-  },90);
+  },320);
 });
 
 /* ---------- 每日登入信箱 ---------- */

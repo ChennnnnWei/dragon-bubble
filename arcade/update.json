@@ -1,11 +1,11 @@
 {
- "version": 18,
- "app": "1.17",
- "note": "新遊戲《桌邊毛絨探險隊》上架：帶毛絨夥伴逛夜市、爬山路，開場就送 1000 抽。",
+ "version": 19,
+ "app": "1.18",
+ "note": "平台換成乾淨的新配色，右上角的小開關可以切換亮色和暗色。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "e947e6bd0a0f154bc0c71c4d4da21d6b68cbb01247775c60668e9071a08d318d"
+   "sha256": "02c8ddb85e9d94e8e60665b4290ec75c05647c69d19901d19c59ae768426b659"
   },
   {
    "path": "banqi/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "d6de10336f6e6927d7ec9727e8c1c71b0337f98a16640dbac726276fb0ecbdc7"
+   "sha256": "79d2181f3e96f122787e2434253633bb78805208431721beb27b833adc279965"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "a540f3dc23a43aa6c3a23baeaa6c60d6f01335704c785bc972c3de283f83a5ab"
+   "sha256": "3eef1fa41d46348f77b1c166d8f2b27a207a49b91dc7c563dbac61e7026ab055"
   },
   {
    "path": "jungle/index.html",
@@ -258,7 +258,7 @@
   },
   {
    "path": "plush-expedition/index.html",
-   "sha256": "314ff8790c820f9219ff2acfb0642a895eb1ec3a267531a88f0774c6bdb01a57"
+   "sha256": "9f12042a820963982899d65bf9499eff452211c9e069bea7063503ee541b38a5"
   },
   {
    "path": "solitaire/index.html",
@@ -270,7 +270,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "1e82b67d9393f349c468185d99f5d26919c32295fab9efc6f475adc91410d220"
+   "sha256": "56d3babfaeba0b3ed02f4c497a3c4836323fe041e014bafacb5d6180d5b48dce"
   },
   {
    "path": "xiangqi/index.html",

@@ -12,6 +12,11 @@ const DESKTOP = window.chrome?.webview, HOST = DESKTOP ? Number(new URLSearchPar
 // 程式（exe）的版本：1.3 以後會自己報，之前的從網址分辨
 const ARGS = new URLSearchParams(location.search), PROGRAM = !DESKTOP ? '' : ARGS.get('app') || (HOST < 2 ? '1.0' : ARGS.has('t') ? '1.2' : '1.1'), TITLE = `幼稚園遊戲站 v${VERSION}`;
 
+// ---------- 亮色和暗色：沒選過就跟著電腦的設定，index.html 開頭會先套用，畫面才不會閃 ----------
+const DARK = matchMedia('(prefers-color-scheme:dark)');
+function theme() { const t = S.theme || (DARK.matches ? 'dark' : 'light'), b = $('theme'); document.documentElement.dataset.theme = t; b.setAttribute('aria-checked', t === 'dark'); b.title = t === 'dark' ? '換成亮色' : '換成暗色'; }
+$('theme').onclick = () => { S.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; save(); theme(); }; DARK.addEventListener('change', theme); theme();
+
 // ---------- LOGO：5 種風格輪流漸變。打開桌面版時先在中間放大漸變一次 ----------
 function logos(box, wait, fade, n) {
   const im = [1, 2, 3, 4, 5].map(i => pic(`img/logo-${i}.webp`)); im[n].classList.add('on'); box.append(...im);

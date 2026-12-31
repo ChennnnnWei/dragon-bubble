@@ -7,8 +7,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
-self.VERSION = '1.17'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '新遊戲《桌邊毛絨探險隊》上架：帶毛絨夥伴逛夜市、爬山路，開場就送 1000 抽。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.18'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '平台換成乾淨的新配色，右上角的小開關可以切換亮色和暗色。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 紙牌/益智共用的戰績
@@ -17,12 +17,13 @@ const wins = id => { const a = Object.values(JSON.parse(localStorage.getItem('ca
 const beat = id => { const r = JSON.parse(localStorage.getItem('board-' + id) || '{}').rec || [], n = r.findLastIndex(x => x[0] > 0); return ['打贏過', n < 0 ? '還沒有' : ['幼幼班', '小班', '中班', '大班', '園長'][n]]; };
 self.GAMES = [
   {
-    id: 'plush-expedition', name: '桌邊毛絨探險隊', version: '1.0', url: 'plush-expedition/index.html',
+    id: 'plush-expedition', name: '桌邊毛絨探險隊', version: '1.1', url: 'plush-expedition/index.html',
     icon: 'img/plush-expedition-icon.webp', cover: 'img/plush-expedition-cover.webp', focus: '100% 90%', added: '2026-12-31',
-    intro: '帶著毛絨夥伴逛台灣夜市、爬山路，慢慢走完 170 里。選 3 位夥伴出發，他們會自己探索和打怪，回來再挑一張新卡。開場就送 1000 抽，沒有體力，也沒有每日任務。',
+    intro: '帶著毛絨夥伴逛台灣夜市、爬山路，慢慢走完 170 里。選 3 位夥伴出發，他們會自己探索和打怪，回來再挑一張新卡。新加入會送新手大禮包，沒有體力，也沒有每日任務。',
     tags: ['單人', '放置卡牌', '6 位夥伴、18 張卡'],
     progress() { const s = JSON.parse(localStorage.getItem('plush-expedition-save-v1') || 'null'); return s && ['夜行旅程', s.finaleDone ? '已走完' : `${Math.round((s.miles || 0) * 10) / 10} / 170 里`]; },
     news: [
+      { date: '2026-12-31', title: 'v1.1 開場換成新手大禮包', text: '打開就看得到實際拿到的夥伴、卡片、金幣和星星棉花。' },
       { date: '2026-12-31', title: '桌邊毛絨探險隊上架', text: '每趟可以選短程、中程或長程，路上會遇到要你決定的小插曲。打贏 Boss 有新夥伴加入，走完終章會收到一篇夜行旅記。每日禮物留在信箱，晚點領也不會過期。' },
     ],
   },
