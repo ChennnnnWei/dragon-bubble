@@ -87,14 +87,52 @@ function page() {
   $('page').replaceChildren(hero, act, ...(note ? [el('p', 'note', note)] : []), ...(bad ? [el('p', 'note bad', bad)] : []), ...(more.length ? [m] : []));
   $('newsBox').hidden = !g.news.length; $('news').replaceChildren(...g.news.map(x => { const li = el('li'); li.append(el('time', '', x.date.replaceAll('-', '/')), el('b', '', x.title), el('p', '', x.text)); return li; }));
 }
-// ---------- 意見回饋&BUG：表格和截圖都在 Google 雲端，網址在 games.js ----------
+// ---------- 意見回饋&BUG：在平台裡填，送給 Google 小程式寫進表格，玩家碰不到表格 ----------
+let shots = [], sending = false, reportId = '', lastBody = '';
 function feedback() {
-  const txt = el('div', 'txt'), steps = el('ol', 'steps'), act = el('div', 'act'), facts = el('dl'), link = (text, url, cls) => { const a = el('a', cls, text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
-  for (const [t, d] of [['打開表格，填一列', '選「意見回饋」或「BUG」，再選是哪一款遊戲或平台問題，然後寫下內容。'], ['有截圖就上傳', '把圖片拖進截圖資料夾，需要登入 Google 帳號。'], ['填上截圖的檔名', '回到表格，把檔名填進「截圖」欄。處理進度也會寫在同一列。']]) { const li = el('li'); li.append(el('b', '', t), el('p', '', d)); steps.append(li); }
-  for (const [k, v] of [['平台版本', 'v' + VERSION], ...(PROGRAM ? [['程式版本', 'v' + PROGRAM]] : [])]) { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); facts.append(d); }
-  txt.append(el('h1', '', '意見回饋&BUG'), el('p', '', '想到什麼建議，或是遇到什麼問題，都寫在這裡。表格是公開的，請不要填個人資料。'), steps);
-  act.append(link('打開表格', FEEDBACK.form, 'go'), link('上傳截圖', FEEDBACK.shots, 'go second'), facts); $('page').replaceChildren(txt, act);
+  const txt = el('div', 'txt'), act = el('div', 'act'), see = el('a', 'go second', '看處理進度'); see.href = FEEDBACK.form; see.target = '_blank'; see.rel = 'noopener';
+  txt.append(el('h1', '', '意見回饋&BUG'), el('p', '', '想到什麼建議，或是遇到什麼問題，都可以告訴我們。送出的內容和截圖大家都看得到，請不要放個人資料。'));
+  act.append(button('填寫回報', 'go', () => report()), see); $('page').replaceChildren(txt, act);
 }
+function report(g) { // g 是正在玩的遊戲，會先幫忙選好
+  if (!$('rGame').options.length) $('rGame').append(new Option('請選擇', ''), ...['平台問題', ...[...GAMES, ...TOOLS].map(x => x.name)].map(n => new Option(n)));
+  if (g) $('rGame').value = g.name; if (!$('rName').value) $('rName').value = S.nick || '';
+  if (!sending) say(''); $('report').showModal(); $('rType').focus();
+}
+function say(t, bad = false) { $('rMsg').textContent = t; $('rMsg').classList.toggle('bad', bad); if (t) $('rMsg').scrollIntoView({ block: 'nearest' }); }
+function aboutVersion(name) { // 版本自動帶入，玩家不用查
+  const g = [...GAMES, ...TOOLS].find(x => x.name === name), v = !g ? '' : isGame(g) ? g.version : helper?.have || '';
+  return [v && 'v' + v, '平台 v' + VERSION, PROGRAM ? '程式 v' + PROGRAM : '網頁版'].filter(Boolean).join('，');
+}
+async function addShots(files) {
+  if (sending) return; say('');
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) { say('只能加圖片。', true); continue; } if (shots.length >= 3) { say('截圖最多 3 張。', true); break; }
+    try { // 縮到長邊 2000 以內再轉成 JPG，傳得比較快，照片裡的位置資料也會去掉
+      const b = await createImageBitmap(f), k = Math.min(1, 2000 / Math.max(b.width, b.height)), c = el('canvas'); c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); if (shots.length < 3) shots.push(c.toDataURL('image/jpeg', .85));
+    } catch { say('這張圖片打不開，請換一張。', true); }
+  }
+  drawShots();
+}
+function drawShots() {
+  $('rShots').replaceChildren(...shots.map((s, i) => { const li = el('li'), im = el('img'), x = button('移除', '', () => { if (sending) return; shots.splice(i, 1); drawShots(); $('rPick').focus(); }); im.src = s; im.alt = `截圖 ${i + 1}`; x.setAttribute('aria-label', `移除截圖 ${i + 1}`); li.append(im, x); return li; }));
+}
+$('reportForm').onsubmit = async e => {
+  e.preventDefault(); if (sending) return; const text = $('rText').value.trim(); if (!text) { say('請寫一下內容。', true); $('rText').focus(); return; }
+  sending = true; $('rSend').disabled = true; $('rSend').textContent = '傳送中…'; say(''); S.nick = $('rName').value.trim(); save();
+  const d = { type: $('rType').value, game: $('rGame').value, text, name: S.nick, version: aboutVersion($('rGame').value), shots: shots.map(s => s.split(',')[1]) };
+  const now = JSON.stringify(d); if (now !== lastBody) { lastBody = now; reportId = Date.now().toString(36) + Math.random().toString(36).slice(2); } // 沒收到結果又原封不動重送，用同一個代號就不會重複
+  try {
+    const r = await (await fetch(FEEDBACK.api, { method: 'POST', body: JSON.stringify({ id: reportId, ...d }), signal: AbortSignal.timeout(9e4) })).json();
+    if (r.ok) { lastBody = ''; shots = []; drawShots(); $('rText').value = ''; $('rType').value = ''; say('已送出，謝謝你！'); } else say(r.error || '沒有送成功，請再試一次。', true);
+  } catch { say('沒有送成功，請檢查網路再試一次。內容還在。', true); }
+  sending = false; $('rSend').disabled = false; $('rSend').textContent = '送出';
+};
+$('reportNo').onclick = () => $('report').close(); $('report').addEventListener('close', () => { if (playing) $('frame').focus(); });
+$('playReport').onclick = () => report(find(playing)); $('rPick').onclick = () => $('rFile').click(); $('rFile').onchange = () => { addShots([...$('rFile').files]); $('rFile').value = ''; };
+$('report').addEventListener('paste', e => { const f = [...e.clipboardData.files]; if (f.length) { e.preventDefault(); addShots(f); } });
+$('report').addEventListener('dragover', e => e.preventDefault()); $('report').addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); addShots([...e.dataTransfer.files]); } });
 function draw() {
   const fb = tab === 'feedback'; $('shelf').hidden = fb;
   for (const a of document.querySelectorAll('nav a')) { a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'); a.hidden = a.dataset.tab !== 'feedback' && !TABS[a.dataset.tab].length; } // 還沒有東西的分頁先不顯示

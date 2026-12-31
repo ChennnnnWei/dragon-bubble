@@ -7,12 +7,12 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面
-self.VERSION = '1.22'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '桌邊毛絨探險隊 v1.3：卡片稀有度有差別了，史詩卡比較少見，也比較強。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.23'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '意見回饋&BUG 改成直接在平台裡填，截圖可以貼上，不用登入。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
-// 意見回饋&BUG 的表格和截圖資料夾。上架新遊戲時，表格「遊戲或平台」的下拉選單也要加上遊戲名稱
-self.FEEDBACK = { form: 'https://docs.google.com/spreadsheets/d/1ribMD__GvC2VnYjpQHfoJqTlxWBMqGT3uuD15X-6PMc/edit', shots: 'https://drive.google.com/drive/folders/1vAHsrgOd63m0Kjdb7i_ulgseQsKp6f3M' };
+// 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
+self.FEEDBACK = { api: 'https://script.google.com/macros/s/AKfycbwRqNXiERMhpivWL02u1wzaph8w4rbBJdzpwJj2MstosdYhW1wdRyb3H7hxW688qUj-fQ/exec', form: 'https://docs.google.com/spreadsheets/d/1ribMD__GvC2VnYjpQHfoJqTlxWBMqGT3uuD15X-6PMc/edit' };
 // 紙牌/益智共用的戰績
 const wins = id => { const a = Object.values(JSON.parse(localStorage.getItem('cards-' + id) || '{}').stats || {}), n = k => a.reduce((s, x) => s + (x[k] || 0), 0); return ['戰績', n('n') ? `玩 ${n('n')} 局，贏 ${n('w')} 局` : '還沒有']; };
 // 棋類共用的戰績：打贏過最高哪一級的電腦

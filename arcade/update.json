@@ -1,11 +1,11 @@
 {
- "version": 23,
- "app": "1.22",
- "note": "桌邊毛絨探險隊 v1.3：卡片稀有度有差別了，史詩卡比較少見，也比較強。",
+ "version": 24,
+ "app": "1.23",
+ "note": "意見回饋&BUG 改成直接在平台裡填，截圖可以貼上，不用登入。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "59253f5a4226785fd1f351a89860466a5805aacb6a1c3168cb2c8a0237741813"
+   "sha256": "095f12d995d233a6f734c2697027253231c3680ed32dfffa9d338778a397416f"
   },
   {
    "path": "banqi/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "9570bd665d63c3e58694dfe5ed6c740100cd83de2f9278052f8e53307d141885"
+   "sha256": "83492ad7bcedba47e2f0c5ef056918ffda9fbfdd93324cd33248aa36f952540e"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "f01edabdc0f71f55e59728b10268eb1138be4197ad3edb6e3dd9b01b6e4af690"
+   "sha256": "f849db8dc015c5f68597f7273e18f069d5aaa4d44237f69c3610c98694396467"
   },
   {
    "path": "jungle/index.html",
@@ -270,7 +270,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "c55532791f84c4dd7885c432c6291cc38a7200eded194cc15ca153db3e0134bf"
+   "sha256": "c267016028e0fa4c0e472a8e29653e5b26a91e34a6fd2861a9a8abe74877a743"
   },
   {
    "path": "xiangqi/index.html",
