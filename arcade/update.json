@@ -1,7 +1,7 @@
 {
- "version": 31,
- "app": "1.30",
- "note": "新年限定角色的序號公布了！打開龍泡、毛絨、末日生存者的更新消息就看得到。",
+ "version": 32,
+ "app": "1.31",
+ "note": "末日生存者新增「銅礦場」，後期蓋建築不再卡銅塊。",
  "files": [
   {
    "path": "app.js",
@@ -29,7 +29,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "8e47b2f910472ab25c49227a68d0c1085408206451b3176bd34b32d32b329278"
+   "sha256": "390099c7b4909c62ce84453516ba6efa46fa76f7005731730f402258926638ac"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "12d1e854fe8ff25c62927f94113ff4b4865713ef64f566342ae8c5a8de7e9eb5"
+   "sha256": "5aee3db3c15caffc8fac29983a9c786cc3998354573a23a9de6f408f2caf8646"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "73fa05b1b9316a5f2e966df59da9ca5f1562d1a34cfa5a9457460013d89868a5"
+   "sha256": "7f1a9466d5bd44b8f36c60c3e3f6e9384496e6d045dff0d9e6dedb7aa6175fe6"
   },
   {
    "path": "jungle/index.html",
