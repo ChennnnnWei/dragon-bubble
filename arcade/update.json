@@ -1,7 +1,7 @@
 {
- "version": 40,
- "app": "1.39",
- "note": "「末日生存者」新增裝備：打倒大怪會掉，穿上後每一局都有效。",
+ "version": 41,
+ "app": "1.40",
+ "note": "新遊戲「雀友茶樓」上架：台灣 16 張麻將，可以開房間和朋友連線，在「紙牌/益智」分頁。",
  "files": [
   {
    "path": "app.js",
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "d445d04b5e0f6b2f2c77bfe223ed0c8230562176b6def7432237fc4988eab251"
+   "sha256": "154dbb76e8741e094feace3830f289dfb1bfc90867d16a18b4e7e5ae6bb55c73"
   },
   {
    "path": "go/index.html",
@@ -185,6 +185,14 @@
    "sha256": "6ab4f7710f557565fd4845753016402ef7512a9682e46d92044067b8c312df16"
   },
   {
+   "path": "img/mahjong-cover.webp",
+   "sha256": "774fd20cd08ee734234aaea646d9f6cf09ae2e1c11fa92f737adfa10e700c2b5"
+  },
+  {
+   "path": "img/mahjong-icon.webp",
+   "sha256": "f6edc31f65e8b62230d318d720830dfac9814e638b4cce33fa2bfdbfeffb5602"
+  },
+  {
    "path": "img/minesweeper-cover.webp",
    "sha256": "03be15b305042557b810ff5a6aad9fb187f895fd63771dcdf465a2fd198ef53b"
   },
@@ -266,11 +274,79 @@
   },
   {
    "path": "index.html",
-   "sha256": "5d92b8e94c2c4be8c19ed3563fc2327d70219edd40c7909be308bf30bcb68c8a"
+   "sha256": "aab123908482e5742649fc475549301f33cabb46e28786eea5eb62dd60b5d6fb"
   },
   {
    "path": "jungle/index.html",
    "sha256": "85d5d69ad4d540f1f50bca404e9a55c5908fd2cf52889a247d8d27116d5a396d"
+  },
+  {
+   "path": "mahjong/art/baishuang-ny.webp",
+   "sha256": "73194270127f1011a6d8e2ac68815642404d490128e5dac330c0431dca07d60f"
+  },
+  {
+   "path": "mahjong/art/baishuang.webp",
+   "sha256": "59cc2a4fe91f2a27810411fcd623e38fee7cf17f3afeb38ada4c187d165f0165"
+  },
+  {
+   "path": "mahjong/art/face-classic.webp",
+   "sha256": "0533c8550cd07924d835e8b5111e326098b604784a22a74784798d4ecbbc7ee1"
+  },
+  {
+   "path": "mahjong/art/leizhen-ny.webp",
+   "sha256": "505c687edd50a60536750be1dfc71cab08dbc6cf0d596086538600d6273fb692"
+  },
+  {
+   "path": "mahjong/art/leizhen.webp",
+   "sha256": "bf09cce7e86179581c8302ad5bc7fa0ce31f43e77c2d604aef4c40c4364b3dc5"
+  },
+  {
+   "path": "mahjong/art/moli-ny.webp",
+   "sha256": "519718f646a80c4ed0cc5089ded4c5fed5d92c854cb19e4849d38bbf4ccf6ec1"
+  },
+  {
+   "path": "mahjong/art/moli.webp",
+   "sha256": "087212550a43f011c1defa890e4cbd7ba3060aaebbe23764ecf2062d2137e9af"
+  },
+  {
+   "path": "mahjong/art/moyan-ny.webp",
+   "sha256": "d37f3039b1e950d77e766c57480147b1d2c2f5338909f20ccfda02f5515a1d2a"
+  },
+  {
+   "path": "mahjong/art/moyan.webp",
+   "sha256": "990664986eac6120b5ce1ddf2d9e332b39534ce62ef462e91ad57625624cd72c"
+  },
+  {
+   "path": "mahjong/art/room-tea.webp",
+   "sha256": "020bef98643eacf0a500d9f84e2a8e11b318510dc9849acdc743b58b3f15a300"
+  },
+  {
+   "path": "mahjong/art/wangzhi-ny.webp",
+   "sha256": "264de45553ab5d52027bd62a77006b918cb2141c3864b18ca9bd374931f0b088"
+  },
+  {
+   "path": "mahjong/art/wangzhi.webp",
+   "sha256": "8ce48083e888bbe554afc56715ea6b0d24fa0eaba5786955098fb4318658c684"
+  },
+  {
+   "path": "mahjong/art/ziqing-ny.webp",
+   "sha256": "32279613809d6895e6ac5e3a8c78146990967067fe82529d851f2e1512023240"
+  },
+  {
+   "path": "mahjong/art/ziqing.webp",
+   "sha256": "1db12afb5984025e8e59d01399891069b9f68cc575cab3a81d023c954006f1ed"
+  },
+  {
+   "path": "mahjong/game.js",
+   "sha256": "0ea80c9971f155c625c01d24e1a1b1bcaa2cf594402f6ec627816d22c4417acf"
+  },
+  {
+   "path": "mahjong/index.html",
+   "sha256": "b29b6dabbdab09c330b8dc69ad50474ba4bb2135f8d8eb30690102d87f29f562"
+  },
+  {
+   "path": "mahjong/skins.js",
+   "sha256": "f42c7cdf8733d11360f82f4a7ab50442433df42f9dcaf01ec36573e8f9c21c80"
   },
   {
    "path": "minesweeper/index.html",
