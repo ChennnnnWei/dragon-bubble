@@ -1,11 +1,11 @@
 {
- "version": 29,
- "app": "1.28",
- "note": "新增許願池：輸入特定序號就能進去許願，還可以附圖片。",
+ "version": 30,
+ "app": "1.29",
+ "note": "新年快樂！三款遊戲各有一位新年限定角色，用序號就能領。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "059f9fee7b0afb9cd74653d6b812ad80dbea5e1e0865495ff768e6c10a0847d8"
+   "sha256": "c91f8cebb9e57af28f0d3b65bb01e71a2d6b11d861545906574db9f4b7e04d2b"
   },
   {
    "path": "banqi/index.html",
@@ -29,11 +29,11 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "ee0faa5f44e6d8ea07a17652c36bb0cbce67e4a387d61aca89a99d94556b7c0a"
+   "sha256": "8e47b2f910472ab25c49227a68d0c1085408206451b3176bd34b32d32b329278"
   },
   {
    "path": "dragon-bubble/index.html",
-   "sha256": "ca26103bc11ef57ff21eec84a3aff82c27996383fb21930355f9bdacbe27951a",
+   "sha256": "480ca049071284be6e98edf373ef07b489add9362b4f8ea47bd0df868c402bd4",
    "url": "../index.html"
   },
   {
@@ -50,7 +50,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "d0f2115782b40bdddcfd888730759053c37b6583058edc2bdc1672da3851a245"
+   "sha256": "9d6c5d3d6aae4de19671eac67053ab9a61994690392b3b14b540b821270c6f1b"
   },
   {
    "path": "go/index.html",
@@ -242,7 +242,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "ba8a857afac80f2434d8742dbf293c0019ec32718b984784ea982143ebfff3f1"
+   "sha256": "bcefb5536e426c598f9ea2e5a279b8eef7254769e871e617e0f64f95fd6994ea"
   },
   {
    "path": "jungle/index.html",
@@ -258,7 +258,7 @@
   },
   {
    "path": "plush-expedition/index.html",
-   "sha256": "d97b745b3fdfbd89e6219e1c5d4083da345921b3b521749e854c20452778e28e"
+   "sha256": "fed7b2182f3a282db65be54a1b4bb7d7e98b8203775f92ff6103e42ae202b70f"
   },
   {
    "path": "solitaire/index.html",

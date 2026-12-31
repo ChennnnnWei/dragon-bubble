@@ -268,6 +268,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <radialGradient id="grad-alang" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="#bfe6ff"/><stop offset="60%" stop-color="#7ec3f2"/><stop offset="100%" stop-color="#4a96d8"/></radialGradient>
 <radialGradient id="grad-shanli" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="#ffe9c9"/><stop offset="60%" stop-color="#f2d5ae"/><stop offset="100%" stop-color="#d9ae7c"/></radialGradient>
 <radialGradient id="grad-huhu" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#f4efff"/><stop offset="100%" stop-color="#d9c8f5"/></radialGradient>
+<radialGradient id="grad-tuantuan" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#fff6e6"/><stop offset="100%" stop-color="#ecd2ad"/></radialGradient>
 </defs></svg>
 <div class="wrap">
   <header class="topbar">
@@ -332,7 +333,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 
   <p class="footer-note">
-    無體力、無每日任務、無限時絕版 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.4<br>
+    無體力、無每日任務 — 進度只看里程不看日期，想玩就玩，累了就放著，夥伴會在桌邊等你。版本 v1.4<br>
     <button id="journalBtn" style="display:none">重看夜行旅記</button>
     <button id="resetBtn">重新開始新旅程（清除存檔）</button>
   </p>
@@ -471,6 +472,35 @@ var ART = {
     +'<ellipse cx="60" cy="79" rx="5.5" ry="4.4" fill="#5a4030"/>'+mouth(60,86)
     +'<path d="M96 30 q12 -8 16 4 q-11 7 -16 -4" fill="#8ee06b"/><path d="M97 31 q7 1 14 3" stroke="#4d8a2e" stroke-width="2" fill="none"/>'
     + stitch(32,46,56,60) + '</svg>'; },
+  tuantuan: function(){ return '<svg viewBox="0 0 120 120">'
+    /* 背後的金色煙火光圈 */
+    +'<g stroke="#ffcf5c" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M60 2 V9 M31 8 L34 14 M89 8 L86 14 M8 30 L14 33 M112 30 L106 33 M2 60 H7 M118 60 H113"/></g>'
+    +'<g fill="#ff5c7a"><circle cx="19" cy="17" r="2.6"/><circle cx="101" cy="17" r="2.6"/></g><g fill="#5ce0c3"><circle cx="5" cy="45" r="2.2"/><circle cx="115" cy="45" r="2.2"/></g>'
+    /* 蓬鬆羊毛身體 */
+    +'<g fill="#efdcc0"><circle cx="21" cy="70" r="13"/><circle cx="99" cy="70" r="13"/><circle cx="23" cy="90" r="14"/><circle cx="97" cy="90" r="14"/><circle cx="40" cy="105" r="13"/><circle cx="80" cy="105" r="13"/><circle cx="60" cy="108" r="12"/></g>'
+    +'<ellipse cx="60" cy="74" rx="41" ry="38" fill="url(#grad-tuantuan)"/>'
+    /* 耳朵 */
+    +'<ellipse cx="19" cy="56" rx="13" ry="7" fill="#f3d9bf" transform="rotate(18 19 56)"/><ellipse cx="19" cy="57" rx="8" ry="3.8" fill="#ffb3a8" transform="rotate(18 19 57)"/>'
+    +'<ellipse cx="101" cy="56" rx="13" ry="7" fill="#f3d9bf" transform="rotate(-18 101 56)"/><ellipse cx="101" cy="57" rx="8" ry="3.8" fill="#ffb3a8" transform="rotate(-18 101 57)"/>'
+    /* 臉 */
+    +'<ellipse cx="60" cy="65" rx="29" ry="24" fill="#ffeedd"/>'
+    /* 捲捲金羊角 */
+    +'<path d="M36 41 q-17 -11 -21 3 q-1 13 11 11 q8 -3 3 -9" fill="none" stroke="#c8871f" stroke-width="10" stroke-linecap="round"/><path d="M36 41 q-17 -11 -21 3 q-1 13 11 11 q8 -3 3 -9" fill="none" stroke="#ffcf5c" stroke-width="6.4" stroke-linecap="round"/>'
+    +'<path d="M84 41 q17 -11 21 3 q1 13 -11 11 q-8 -3 -3 -9" fill="none" stroke="#c8871f" stroke-width="10" stroke-linecap="round"/><path d="M84 41 q17 -11 21 3 q1 13 -11 11 q-8 -3 -3 -9" fill="none" stroke="#ffcf5c" stroke-width="6.4" stroke-linecap="round"/>'
+    /* 羊毛瀏海 */
+    +'<g fill="#fffaf0"><circle cx="38" cy="45" r="10"/><circle cx="82" cy="45" r="10"/><circle cx="49" cy="40" r="12"/><circle cx="71" cy="40" r="12"/><circle cx="60" cy="44" r="11"/></g><path d="M43 41 q5 -6 10 -1 M66 40 q5 -6 10 -1" stroke="#e3cba6" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    /* 紅色繡金小帽 */
+    +'<path d="M40 31 Q42 12 60 11 Q78 12 80 31 Q60 38 40 31Z" fill="#e63946"/><path d="M40 31 Q60 38 80 31 L79 25 Q60 32 41 25Z" fill="#ffcf5c"/><path d="M54 20 q6 -6 12 0 q-6 6 -12 0" fill="none" stroke="#ffcf5c" stroke-width="2"/><circle cx="60" cy="10" r="4.4" fill="#ffcf5c"/><circle cx="60" cy="28.5" r="3" fill="#2ec4b6"/>'
+    + eyes(60,64,13) + blush(60,75,22) + mouth(60,73)
+    /* 紅金圍兜和鈴鐺 */
+    +'<path d="M33 87 Q60 100 87 87 L83 107 Q60 116 37 107Z" fill="#d62839"/><path d="M33 87 Q60 100 87 87" fill="none" stroke="#ffcf5c" stroke-width="3.4"/>'
+    +'<circle cx="37" cy="92" r="4" fill="#ffcf5c"/><circle cx="83" cy="92" r="4" fill="#ffcf5c"/><path d="M35 93.5 h4 M81 93.5 h4" stroke="#a8651a" stroke-width="1.4"/>'
+    /* 抱著的紅包和元寶 */
+    +'<g transform="rotate(-13 47 101)"><rect x="37" y="89" width="19" height="25" rx="3" fill="#ff5a5f" stroke="#a81d2c" stroke-width="1.6"/><path d="M37 95 Q46.5 102 56 95" fill="none" stroke="#ffcf5c" stroke-width="1.8"/><circle cx="46.5" cy="99.5" r="3.4" fill="#ffcf5c"/></g>'
+    +'<g transform="rotate(11 73 101)"><rect x="64" y="89" width="19" height="25" rx="3" fill="#e63946" stroke="#a81d2c" stroke-width="1.6"/><path d="M64 95 Q73.5 102 83 95" fill="none" stroke="#ffcf5c" stroke-width="1.8"/><circle cx="73.5" cy="99.5" r="3.4" fill="#ffcf5c"/></g>'
+    +'<path d="M46 103 Q48 110 60 110 Q72 110 74 103 Q68 106 65 102 Q60 96 55 102 Q52 106 46 103Z" fill="#ffd866" stroke="#b9761b" stroke-width="1.8" stroke-linejoin="round"/><path d="M55 104 q5 2.5 10 0" stroke="#fff3c4" stroke-width="1.6" fill="none"/>'
+    +'<ellipse cx="38" cy="103" rx="7" ry="6" fill="#fff6e8" stroke="#e3cba6" stroke-width="1.4"/><ellipse cx="82" cy="103" rx="7" ry="6" fill="#fff6e8" stroke="#e3cba6" stroke-width="1.4"/>'
+    + '</svg>'; },
   huhu: function(){ return '<svg viewBox="0 0 120 120">'
     +'<circle cx="36" cy="34" r="14" fill="#e9ddff"/><circle cx="84" cy="34" r="14" fill="#e9ddff"/>'
     +'<circle cx="36" cy="34" r="7" fill="#cbb4f5"/><circle cx="84" cy="34" r="7" fill="#cbb4f5"/>'
@@ -597,7 +627,8 @@ var PARTNERS = [
   {id:"doupi", name:"豆皮", species:"斜背袋兔", role:"探索收穫", atk:12, hp:110, skill:"豆皮尋寶", desc:"焦糖配奶油杏，斜背麻布袋、耳邊別著小葉子，哪裡有好東西他最先知道。"},
   {id:"alang", name:"阿浪", species:"藍色小海豹", role:"連續攻擊", atk:14, hp:125, skill:"浪花連打", desc:"拍拍肚皮就能打出連環浪花，節奏感滿分。"},
   {id:"shanli", name:"山栗", species:"刺蝟布偶", role:"受擊反擊", atk:13, hp:155, skill:"栗刺反擊", desc:"山路上的小刺蝟，誰碰他誰倒楣，頭上還頂著一片葉子。"},
-  {id:"huhu", name:"呼呼", species:"雲朵小熊", role:"治療保護", atk:9, hp:135, skill:"呼呼晚安", desc:"像一朵會走路的雲，抱一下就把傷痛都吹散。"}
+  {id:"huhu", name:"呼呼", species:"雲朵小熊", role:"治療保護", atk:9, hp:135, skill:"呼呼晚安", desc:"像一朵會走路的雲，抱一下就把傷痛都吹散。"},
+  {id:"tuantuan", name:"團團", species:"招財綿羊", role:"紅包好運", atk:15, hp:150, skill:"恭喜發財", limited:true, desc:"頂著金色小羊角、抱著一疊紅包的新年限定夥伴，走到哪裡，好運就跟到哪裡。"}
 ];
 var CARDS = [
   {id:"c_adeng", name:"燈光追擊", type:"partner", partner:"adeng", rarity:"epic", desc:"阿燈在隊時攻擊 +45%，暴擊時追加燈火傷害。", eff:{partnerAtk:["adeng",.45]}},
@@ -606,6 +637,7 @@ var CARDS = [
   {id:"c_alang", name:"浪花連打", type:"partner", partner:"alang", rarity:"epic", desc:"阿浪在隊時攻擊 +15%，有 35% 機率連打一次。", eff:{doubleHit:.35, partnerAtk:["alang",.15]}},
   {id:"c_shanli", name:"栗刺反擊", type:"partner", partner:"shanli", rarity:"rare", desc:"山栗在隊時反彈 30% 受到的傷害。", eff:{reflect:.30}},
   {id:"c_huhu", name:"呼呼晚安", type:"partner", partner:"huhu", rarity:"epic", desc:"呼呼在隊時，每兩回合幫全隊回復 22 生命。", eff:{healTurn:22}},
+  {id:"c_tuantuan", name:"恭喜發財", type:"partner", partner:"tuantuan", rarity:"epic", limited:true, desc:"團團在隊時戰利品 +15%、暴擊率 +8%。", eff:{loot:.15, crit:.08}},
   {id:"c_fast", name:"快速出擊", type:"common", rarity:"common", desc:"全隊攻擊 +8%。", eff:{atk:.08}},
   {id:"c_hug", name:"守護抱抱", type:"common", rarity:"common", desc:"全隊生命 +10%。", eff:{teamHp:.10}},
   {id:"c_snack", name:"暖心點心", type:"common", rarity:"rare", desc:"每場戰鬥結束回復 25% 生命。", eff:{healAfter:.25}},
@@ -671,7 +703,7 @@ var SAVE_KEY = "plush-expedition-save-v1";
 function defaultState(){
   return {
     openingDone:false, coins:0, cotton:0,
-    unlocked:["adeng","mochi"], levels:{adeng:1,mochi:1,doupi:1,alang:1,shanli:1,huhu:1},
+    unlocked:["adeng","mochi"], levels:{adeng:1,mochi:1,doupi:1,alang:1,shanli:1,huhu:1,tuantuan:1},
     team:["adeng","mochi"], journeyCard:null,
     cards:{}, region:"night",
     progress:{night:{clears:0,boss:false}, mountain:{clears:0,boss:false}, finale:{clears:0,boss:false}},
@@ -725,6 +757,8 @@ function randInt(a,b){return Math.floor(rand(a,b+1));}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 
+/* 新年限定的卡：沒有團團的人不列進收藏，也不算張數 */
+function cardList(){ return CARDS.filter(function(c){ return !c.limited||S.unlocked.indexOf(c.partner)>=0; }); }
 function cardLevel(id){return S.cards[id]||0;}
 function effects(){
   var e={atk:0,teamHp:0,loot:0,crit:.08,armor:0,healTurn:0,healAfter:0,reflect:0,doubleHit:0,extraStep:0,
@@ -923,7 +957,7 @@ function renderPartners(){
 }
 function unlockHint(id){
   return {doupi:"打開新手大禮包就會加入", alang:"擊敗夜市 Boss 後加入",
-          shanli:"在山路探索 2 次後相遇", huhu:"擊敗山路 Boss 後加入"}[id]||"旅途中相遇";
+          shanli:"在山路探索 2 次後相遇", huhu:"擊敗山路 Boss 後加入", tuantuan:"新年限定，用序號領取"}[id]||"旅途中相遇";
 }
 function renderRegions(){
   var html="";
@@ -973,9 +1007,9 @@ function renderJourney(){
 }
 function renderCards(){
   var ownedCount=CARDS.filter(function(c){return cardLevel(c.id)>0;}).length;
-  $("collectionCount").textContent=ownedCount+" / "+CARDS.length;
-  $("collectionBar").style.width=Math.round(ownedCount/CARDS.length*100)+"%";
-  $("cardGrid").innerHTML=CARDS.map(function(c){
+  $("collectionCount").textContent=ownedCount+" / "+cardList().length;
+  $("collectionBar").style.width=Math.round(ownedCount/cardList().length*100)+"%";
+  $("cardGrid").innerHTML=cardList().map(function(c){
     var lv=cardLevel(c.id);
     return '<div class="game-card type-'+c.type+' r-'+c.rarity+(lv?" owned":" not-owned")+'">'
       +'<div class="c-top">'+rarityTag(c.rarity)+(lv?'<span class="c-lv">★'+lv+'</span>':"")+'</div>'
@@ -1323,6 +1357,7 @@ function tick(){
   if(enemy.hp<=0){ onEnemyDown(); return; }
 
   /* 呼呼治療 */
+  if(attacker.id==="tuantuan" && Math.random()<.35) redPacket();
   if(e.healTurn>0 && battle.turn%2===0) healTeam(Math.round(e.healTurn),true);
 
   /* 敵人反擊（麻糬優先擋傷） */
@@ -1383,6 +1418,13 @@ function doAttack(attacker,e,isComboHit){
     updateStageStatus();
   }
   syncHpBars();
+}
+/* 團團的招式：發紅包，撿到金幣，全隊也回復一點體力 */
+function redPacket(){
+  var c=Math.round(rand(6,12)*REGIONS[battle.regionKey].loot);
+  battle.loot.coins+=c; healTeam(Math.round(4+1.5*(S.levels.tuantuan||1)),false);
+  dmgNumber($("actor-tuantuan"),"紅包 +"+c,"crit"); updateStageStatus();
+  log("<span class='pink'>恭喜發財</span>！團團發了紅包，<span class='gold'>+"+c+" 金幣</span>，大家也回復了一點體力。");
 }
 function comboProc(name){
   S.stats.combos++;
@@ -1774,7 +1816,7 @@ function showJournal(){
     +'<div class="j-row"><span>夜行旅程</span><b>'+j.miles+' / '+TOTAL_MILES+' 里・回家 '+j.returns+' 次</b></div>'
     +'<div class="j-row"><span>出發探索</span><b>'+j.trips+' 趟（完成 '+j.wins+' 趟）</b></div>'
     +'<div class="j-row"><span>擊敗 Boss</span><b>'+j.boss+' 次</b></div>'
-    +'<div class="j-row"><span>卡牌收藏</span><b>'+j.cards+' / '+CARDS.length+' 張</b></div>'
+    +'<div class="j-row"><span>卡牌收藏</span><b>'+j.cards+' / '+cardList().length+' 張</b></div>'
     +'<div class="j-row"><span>組合技觸發</span><b>'+j.combos+' 次</b></div>'
     +'<div class="j-row"><span>小隊戰力</span><b>'+j.power+'</b></div>'
     +'<p class="j-end">從夜市的燈籠下出發，爬過山路的星空，<br>最後回到桌邊——毛絨夥伴們靠在一起睡著了。<br>這趟旅程，畢業快樂。</p>';
@@ -1786,7 +1828,7 @@ $("journalCloseBtn").addEventListener("click",function(){ $("journalOverlay").cl
 $("journalCopyBtn").addEventListener("click",function(){
   var j=journalText();
   var text="《桌邊毛絨探險隊》夜行旅記\n"+j.date+"\n最常同行："+j.top
-    +"\n旅程 "+j.miles+"/"+TOTAL_MILES+" 里・回家 "+j.returns+" 次・探索 "+j.trips+" 趟・擊敗 Boss "+j.boss+" 次・卡牌收藏 "+j.cards+"/"+CARDS.length
+    +"\n旅程 "+j.miles+"/"+TOTAL_MILES+" 里・回家 "+j.returns+" 次・探索 "+j.trips+" 趟・擊敗 Boss "+j.boss+" 次・卡牌收藏 "+j.cards+"/"+cardList().length
     +"・組合技 "+j.combos+" 次・戰力 "+j.power
     +"\n從夜市燈籠下出發，爬過山路星空，回到桌邊。畢業快樂。";
   var btn=$("journalCopyBtn");

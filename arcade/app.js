@@ -171,9 +171,19 @@ $('wishForm').onsubmit = async e => {
 // ---------- 輸入序號：Google 小程式檢查序號、標成已使用，這裡把東西加進遊戲的存檔 ----------
 const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, num = (v, d) => v >= 0 ? Math.floor(v) : d;
 function add(key, field, n, base = 0, extra) { const s = load(key); s[field] = num(s[field], base) + n; if (extra) for (const k in extra) s[k] ??= extra[k]; localStorage.setItem(key, JSON.stringify(s)); }
-const HERO = ['炎龍騎士', '海龍騎士', '森龍射手', '聖龍騎士', '冥龍領主', '炎龍女帝', '冰龍魔導', '森龍戰王', '雷龍劍聖', '影龍刺客'];
+const HERO = ['炎龍騎士', '海龍騎士', '森龍射手', '聖龍騎士', '冥龍領主', '炎龍女帝', '冰龍魔導', '森龍戰王', '雷龍劍聖', '影龍刺客', '瑞羊女帝'];
 // 代號要跟 Google 小程式的 ITEMS 一樣。發完回傳要給玩家看的話
+const OWN = '你已經有了，換成'; // 新年限定角色用序號領，重複領就換成遊戲裡的錢
 const GIFTS = {
+  'plush-hero-tuantuan': () => {
+    const k = 'plush-expedition-save-v1', s = load(k); if (s.unlocked?.includes('tuantuan')) { add(k, 'coins', 500, 0, { miles: 0 }); return `金幣 500 枚（團團${OWN}金幣）`; }
+    s.miles ??= 0; s.unlocked = [...(s.unlocked || ['adeng', 'mochi']), 'tuantuan']; const top = s.unlocked.map(i => s.levels?.[i] || 1).sort((a, b) => b - a).slice(0, 3); // 等級跟最強的三位平均一樣，拿到就能用
+    s.levels = { ...s.levels, tuantuan: Math.max(1, Math.floor(top.reduce((a, b) => a + b, 0) / top.length)) }; s.cards = { ...s.cards, c_tuantuan: 1 }; localStorage.setItem(k, JSON.stringify(s)); return '桌邊毛絨探險隊的新年限定夥伴「團團」';
+  },
+  'doom-hero-lion': () => {
+    const s = load('doomsurvivor'), own = s.heroes || ['mage']; if (own.includes('lion')) { add('doomsurvivor', 'crystal', 10); return `源晶 10 個（爆竹獅王${OWN}源晶）`; }
+    s.heroes = [...own, 'lion']; localStorage.setItem('doomsurvivor', JSON.stringify(s)); return '末日生存者的新年限定角色「爆竹獅王」';
+  },
   'dragon-coin': n => { add('dragonbubble', 'coins', n, 300); return `龍泡大亂鬥的龍幣 ${n.toLocaleString()} 枚`; },
   'plush-coin': n => { add('plush-expedition-save-v1', 'coins', n, 0, { miles: 0 }); return `桌邊毛絨探險隊的金幣 ${n.toLocaleString()} 枚`; },
   'plush-cotton': n => { add('plush-expedition-save-v1', 'cotton', n, 0, { miles: 0 }); return `桌邊毛絨探險隊的星星棉花 ${n.toLocaleString()} 個`; },

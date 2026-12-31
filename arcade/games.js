@@ -7,8 +7,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
-self.VERSION = '1.28'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '新增許願池：輸入特定序號就能進去許願，還可以附圖片。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.29'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '新年快樂！三款遊戲各有一位新年限定角色，用序號就能領。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -19,12 +19,13 @@ const wins = id => { const a = Object.values(JSON.parse(localStorage.getItem('ca
 const beat = id => { const r = JSON.parse(localStorage.getItem('board-' + id) || '{}').rec || [], n = r.findLastIndex(x => x[0] > 0); return ['打贏過', n < 0 ? '還沒有' : ['幼幼班', '小班', '中班', '大班', '園長'][n]]; };
 self.GAMES = [
   {
-    id: 'plush-expedition', name: '桌邊毛絨探險隊', version: '1.4', url: 'plush-expedition/index.html',
+    id: 'plush-expedition', name: '桌邊毛絨探險隊', version: '1.5', url: 'plush-expedition/index.html',
     icon: 'img/plush-expedition-icon.webp', cover: 'img/plush-expedition-cover.webp', focus: '100% 90%', added: '2026-12-31',
     intro: '帶著毛絨夥伴逛台灣夜市、爬山路，慢慢走完 170 里。選 3 位夥伴出發，他們會自己探索和打怪，回來再挑一張新卡。新加入會送新手大禮包，沒有體力，也沒有每日任務。',
     tags: ['單人', '放置卡牌', '6 位夥伴、18 張卡'],
     progress() { const s = JSON.parse(localStorage.getItem('plush-expedition-save-v1') || 'null'); return s && ['夜行旅程', s.finaleDone ? '已走完' : `${Math.round((s.miles || 0) * 10) / 10} / 170 里`]; },
     news: [
+      { date: '2026-12-31', title: 'v1.5 新年限定夥伴「團團」', text: '招財綿羊團團會發紅包，撿到金幣也幫全隊補體力。用序號領取，領取期限到 1 月 31 日，領到後永久使用。' },
       { date: '2026-12-31', title: 'v1.4 一鍵升級', text: '按一下就把出發中的夥伴一起升級，會先升等級最低的，花費和單獨升級一樣。' },
       { date: '2026-12-31', title: 'v1.3 稀有度有差別了', text: '三選一每格的機率改成普通 50%、稀有 35%、史詩 15%，史詩卡也變強。穩穩前進、雨夜慢行和山路捷徑升星後會變強。' },
       { date: '2026-12-31', title: 'v1.2 修正玩家回報', text: '第二隻以後的敵人會正常出現。升級按鈕、星號和稀有度不再擠在一起。射氣球會演出有沒有中 3 倍。開著自動續走時，射氣球和三選一會倒數後自動選，也可以按「我自己選」。' },
@@ -33,12 +34,13 @@ self.GAMES = [
     ],
   },
   {
-    id: 'doom-survivor', name: '末日生存者', version: '0.4 試玩版', url: 'doom-survivor/index.html',
+    id: 'doom-survivor', name: '末日生存者', version: '0.5 試玩版', url: 'doom-survivor/index.html',
     icon: 'img/doom-survivor-icon.webp', cover: 'img/doom-survivor-cover.webp', added: '2026-12-31',
     intro: '白天採集資源、蓋牆和砲塔，晚上抵擋怪物潮，守住源能核心。撐過 10 天，打倒腐化鹿王。',
     tags: ['單人', '生存建造', '一局約 30 分鐘'],
     progress() { const s = JSON.parse(localStorage.getItem('doomsurvivor') || 'null'); return s && ['最佳紀錄', s.wins ? `通關 ${s.wins} 次` : s.best ? `第 ${s.best} 天` : '還沒有']; },
     news: [
+      { date: '2026-12-31', title: 'v0.5 新年限定角色「爆竹獅王」', text: '主動技能是跳 5 秒舞獅，不會受傷，還會邊跑邊放鞭炮。用序號領取，領取期限到 1 月 31 日，領到後永久使用。' },
       { date: '2026-12-31', title: 'v0.4 照玩家意見調整', text: '旋刃範圍變大，圈內的怪物都會掃到。採礦場 1 級就會產生鐵礦。孢子菇射程變短，砲塔和城牆更耐打，火焰塔射得更遠。維修站修得更快；晚上手動修理只能修身邊的，每 10 秒一次。' },
       { date: '2026-12-31', title: 'v0.3 畫面重畫', text: '角色、怪物、建築、圖示和標題畫面全部換成新的手繪圖，介面改成圓潤大字，晚上也亮一點。原本的進度會保留。' },
       { date: '2026-12-31', title: 'v0.2 修正', text: '修好蓋東西時誤選能力、升級按鈕偶爾沒反應、巢穴獎勵出錯，以及小視窗和手機的畫面重疊。' },
@@ -47,12 +49,13 @@ self.GAMES = [
   },
   {
     // 網頁版的遊戲放在儲存庫最外層，桌面版才在 dragon-bubble 資料夾
-    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '10', url: self.chrome?.webview ? 'dragon-bubble/index.html' : '../index.html',
+    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '11', url: self.chrome?.webview ? 'dragon-bubble/index.html' : '../index.html',
     icon: 'img/dragon-bubble-icon.webp', cover: 'img/dragon-bubble-cover.webp', added: '2026-12-30',
     intro: '湊滿 4 顆同色龍珠就會消除，接出連鎖把石頭丟給對手。有 100 關劇情、10 位可以召喚的角色，還能和朋友連線。',
     tags: ['1 到 6 人', '可以連線', '100 關劇情'],
     progress() { const s = JSON.parse(localStorage.getItem('dragonbubble') || 'null'); return s && ['劇情進度', `${s.story?.clear || 0} / 100 關`]; },
     news: [
+      { date: '2026-12-31', title: 'v11 新年限定角色「瑞羊女帝」', text: '技能會炸光自己盤面的石頭，再送給對手至少 6 顆。用序號領取，領取期限到 1 月 31 日，領到後永久使用。連線對戰要大家都更新才能一起玩。' },
       { date: '2026-12-31', title: 'v10 換成圓潤大字', text: '選單、對戰畫面和劇情對白的字都變大、變圓，更容易看清楚。' },
       { date: '2026-12-31', title: 'v9 Q 版換成粉彩果凍貓狗', text: '在遊戲主選單的「畫風」選「Q 版」就看得到。' },
       { date: '2026-12-30', title: 'v8 上架', text: '開放 2 到 6 人連線對戰，主選單按「連線對戰」，開房間後把 5 個字母的代碼傳給朋友。100 關劇情上線，打贏每章的大頭目，就會有新角色加入隊伍。' },
