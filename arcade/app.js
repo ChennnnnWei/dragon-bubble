@@ -168,6 +168,11 @@ $('wishForm').onsubmit = async e => {
   } catch { wishSay('沒有送成功，請檢查網路再試一次。內容還在。', true); }
   wishing = false; $('wSend').disabled = false; $('wSend').textContent = '許願'; if (over) wishOver(over);
 };
+// ---------- 暱稱：第一次打開問一次，可以跳過，之後從最下面改。後台用暱稱認玩家 ----------
+function nickname() { const b = button(S.nick ? `暱稱：${S.nick}（修改）` : '設定暱稱', '', askNick); b.id = 'nickSet'; $('nickSet')?.remove(); $('foot').append(b); }
+function askNick() { $('nName').value = S.nick || ''; $('nick').showModal(); $('nName').focus(); }
+$('nickNo').onclick = () => $('nick').close(); $('nick').addEventListener('close', () => { S.asked = true; save(); });
+$('nickForm').onsubmit = e => { e.preventDefault(); const n = $('nName').value.trim(); if (!n) { $('nName').value = ''; $('nName').reportValidity(); return; } S.nick = n; S.asked = true; save(); $('nick').close(); nickname(); self.Play?.sync(true); };
 // ---------- 輸入序號：Google 小程式檢查序號、標成已使用，這裡把東西加進遊戲的存檔 ----------
 const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, num = (v, d) => v >= 0 ? Math.floor(v) : d;
 function add(key, field, n, base = 0, extra) { const s = load(key); s[field] = num(s[field], base) + n; if (extra) for (const k in extra) s[k] ??= extra[k]; localStorage.setItem(key, JSON.stringify(s)); }
@@ -284,7 +289,8 @@ function route() {
   $('play').hidden = !g; if (g) $('notice').hidden = true; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
   if (g) { S.last[g.id] = Date.now(); save(); tab = kind(g); picked[tab] = g.id; $('playName').textContent = g.name; document.title = `${g.name}｜${TITLE}`; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
   if ($('frame').getAttribute('src')) self.Play?.sync(), $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停
-  document.title = TITLE; const to = h === 'feedback' || shown(h) ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice();
+  document.title = TITLE; const to = h === 'feedback' || shown(h) ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice(); nickname();
+  if (!S.nick && !S.asked && !document.querySelector('dialog[open]')) setTimeout(() => { if (!playing && !S.nick && !S.asked && !document.querySelector('dialog[open]')) askNick(); }, DESKTOP ? 700 : 0); // 等開場動畫播完
 }
 $('back').onclick = () => { location.hash = tab; };
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); };

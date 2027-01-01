@@ -66,6 +66,14 @@
     <button id="cSend" class="go">領取</button>
   </form>
 </dialog>
+<dialog id="nick" aria-labelledby="nickTitle">
+  <form id="nickForm">
+    <h2 id="nickTitle">怎麼稱呼你？</h2>
+    <label>暱稱<input id="nName" maxlength="30" required autocomplete="off"></label>
+    <p class="tip">請填暱稱，不要填真名。這台裝置會記住，站長會看到暱稱和遊玩時間。</p>
+    <div class="end"><button id="nickNo" class="plain" type="button">先不要</button><button class="plain yes">確定</button></div>
+  </form>
+</dialog>
 <script src="games.js?v=52"></script>
 <script src="app.js?v=52"></script>
 </body>

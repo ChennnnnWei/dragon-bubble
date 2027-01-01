@@ -28,8 +28,8 @@ self.Play = (() => {
   }
   const waiting = s => Object.entries(s.days).flatMap(([d, o]) => Object.entries(o).filter(([g, n]) => n > (s.sent[d + '|' + g] || 0)).map(([g, n]) => [d, g, n])).slice(0, 100);
   function body(list) { const a = device(); return JSON.stringify({ act: 'play', dev: a.dev, name: a.nick || '', list }); }
-  async function sync() {
-    const list = waiting(state()); synced = Date.now(); if (busy || !list.length) return; busy = true;
+  async function sync(renamed) { // 改暱稱時就算沒有新時數，也送一筆舊的，讓後台換名字
+    const s = state(), all = Object.entries(s.days).flatMap(([d, o]) => Object.entries(o).map(([g, n]) => [d, g, n])), wait = waiting(s), list = wait.length || renamed !== true ? wait : all.slice(-1); synced = Date.now(); if (busy || !list.length) return; busy = true;
     try {
       const r = await (await fetch(API, { method: 'POST', body: body(list), signal: AbortSignal.timeout(6e4) })).json();
       if (r.ok) {
@@ -43,6 +43,6 @@ self.Play = (() => {
   // 關掉頁面前送最後一次。不知道有沒有收到，所以下次打開會再確認；後台只取最大值，不會重複算
   if (self === top) addEventListener('pagehide', () => { const list = waiting(state()); if (list.length) try { navigator.sendBeacon(API, body(list)); } catch {} });
   if (game && self === top) { watch(self); setInterval(() => tick(game, self), STEP * 1000); }
-  if (self === top) setTimeout(sync, 5000);
+  if (self === top) setTimeout(() => sync(), 5000);
   return { tick, sync };
 })();
