@@ -1,43 +1,43 @@
 {
- "version": 51,
- "app": "1.50",
- "note": "「末日生存者」v1.3：毒霧調暗、可以調技能透明度，暫停時能看技能和傷害。",
+ "version": 52,
+ "app": "1.51",
+ "note": "平台開始統計各遊戲的遊玩時間，讓站長知道大家喜歡玩什麼。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "c91f8cebb9e57af28f0d3b65bb01e71a2d6b11d861545906574db9f4b7e04d2b"
+   "sha256": "848d2779a29de791e29c82b34a7dfeea839c920a5a0aa107f02beeb67b1a2fad"
   },
   {
    "path": "banqi/index.html",
-   "sha256": "c28f1681a7b9d1e9ddf0907acc6b9d3f4eecdc8f541af0a7a5d34808803906f2"
+   "sha256": "9c81897e04d681e3f5df84f192ec5ee36012b9cdcead775663721432cf990d73"
   },
   {
    "path": "big2/index.html",
-   "sha256": "1fb85cbbc3483af48474b55ccc038d6321a5a49ef7fa103cade4f036c2dbf9bc"
+   "sha256": "f912d340dda2f18261e34269a8179be716ea106cd7242b8c9e5cc34008277b07"
   },
   {
    "path": "checkers/index.html",
-   "sha256": "49aee01bf26db8023baf6842bf16d0964ac8f206179b72d69032c3590201cd86"
+   "sha256": "248b35319bb655ed098667a78642970f814932777a652870eaf56ec88d4f1e65"
   },
   {
    "path": "chess/index.html",
-   "sha256": "4fb1dc7ef2b82ca3cc8dde819cb6a68945fb363d452cef84537553f7712825e2"
+   "sha256": "ee92a22f5337101b7586b2890a2c444330c8f2ebc79df178ad9600d2df526f44"
   },
   {
    "path": "chinese-checkers/index.html",
-   "sha256": "909328a9cba05a8c74f656cd02124694e6f5842ff3176f791a83f76d23fe49f8"
+   "sha256": "77f2355e9bac8b527ca17fff73dce623ffd248c0c1fd86db26b829d272e8c81d"
   },
   {
    "path": "connect4/index.html",
-   "sha256": "24de99f759dc718c0fff434e0f5892a10ee53f0031dbd45bc0dee5a16f243d6c"
+   "sha256": "4b1e2a53a08115d052ecd4085f6ccb334faa90fe8cf912b25b396c9cddf91fda"
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "add4978dd1ac117ddd41300ee08a95b10b7ab892e856c4af12931f56cda55348"
+   "sha256": "552f06a4a185b3c9f8af4bd16e19b53430389c3ae25e965eae6de78f10296eb6"
   },
   {
    "path": "dragon-bubble/index.html",
-   "sha256": "d193542c106ca2254ab8d0f54c2fe7267e131dccc7398b7d4d17b9cf2b7331ef",
+   "sha256": "c706fd6745f71fc23ee93d3a1ad3c5ef69cf9c69485195c1da714655da413cf0",
    "url": "../index.html"
   },
   {
@@ -50,23 +50,23 @@
   },
   {
    "path": "freecell/index.html",
-   "sha256": "34ff3770c2207eb75e8530a111b7dd7e06568beac3f23a85e4b1dd6066af89db"
+   "sha256": "b752faf7346ea8a8bece286ecf6c5897de20f3069576587b53b9e41ddb811bec"
   },
   {
    "path": "games.js",
-   "sha256": "5d9db6f4c3e2c509e65514c4d6ef9727a2be75879cbb1e15bbd05838877525c9"
+   "sha256": "96aaa9c344a6c8929e59b7a19886affa7828880e5e9749895eb039d29e566ee4"
   },
   {
    "path": "go/index.html",
-   "sha256": "cec0f4034f87fae0926cb284e76c51460b7ff2787429728d525bce7ae295432a"
+   "sha256": "937df2aba06b45eaa36d11d24261345e49f91ae28789011f70c3aa20a770810e"
   },
   {
    "path": "gomoku/index.html",
-   "sha256": "9a9ab4b2cc3894c4942619ed41e573302742fcc38117e167595eda34ca798a34"
+   "sha256": "ecbb9924e1d309f885d3b2fdfa338529012a52b4874e38ae85d77f0ee09e7dd9"
   },
   {
    "path": "hearts/index.html",
-   "sha256": "a66c05919cefb130ae4450b9ee8e2839ed860dfc2439b3c8d4aef9303b70c36e"
+   "sha256": "768ae660117ac24e2b4f167e8a670567de06688204969285502a34a06a56c825"
   },
   {
    "path": "img/banqi-cover.webp",
@@ -286,11 +286,11 @@
   },
   {
    "path": "index.html",
-   "sha256": "35cb4e2c407984cf2685ebce4f64bbf4ff04cef8c0043491166ca4650c15a4be"
+   "sha256": "034d3515a72701fd66f7ca7a10fe5ef5759b12afc7b2be11c1ce1b517405c02f"
   },
   {
    "path": "jungle/index.html",
-   "sha256": "53012d833c845caccd2f64b2b37a062171ca9ea6ab517e3add5493f41966f916"
+   "sha256": "4b68d5c0ea0da429c3753be6b616c70db489db5b90affda8532a36af5310dc89"
   },
   {
    "path": "mahjong/art/baishuang-ny.webp",
@@ -354,7 +354,7 @@
   },
   {
    "path": "mahjong/index.html",
-   "sha256": "5640c7226f19772848a3925fb0598d4821e42c106b91b712db5cfcdf3994e332"
+   "sha256": "bf1046070006118a1eccd7cf075ff4f4bba703834a7702bea9a81d4aaf24281c"
   },
   {
    "path": "mahjong/skins.js",
@@ -674,23 +674,27 @@
   },
   {
    "path": "minesweeper/index.html",
-   "sha256": "b2a2f42da2795e4e995a8ff2e590af8bf7fbbfd9bb1da17736cdacebb8806f59"
+   "sha256": "5f81b3fd4e29dbb884c379dd95feac69fcaac7903aee464a5df491518d684402"
   },
   {
    "path": "othello/index.html",
-   "sha256": "6c6f5ff95090f53d384f1687a8e1152e5f87bfbbf73d0376fb1b6ce847a04cca"
+   "sha256": "0b37888402d3230102a2222474a5c1ce6d9ad8a8a0eb7ac80543a40ce81c8b47"
+  },
+  {
+   "path": "play.js",
+   "sha256": "a24d671b77167142996b592298eb0cd3e4412bb303d8fc0c72ad009896722e93"
   },
   {
    "path": "plush-expedition/index.html",
-   "sha256": "3cce88e2e91fffa839581a8aaa8b8971c7e414c13d23c74228e50c571dffcea3"
+   "sha256": "e93fe02d9de0c238c9b248f434315d9bfaffa5386eb96ad4a4735c0ba86ed05f"
   },
   {
    "path": "solitaire/index.html",
-   "sha256": "bfdb52cd827c419aa0045bea6e74ad265df6e48b66938911a67cc716238623cc"
+   "sha256": "81632e9b6e3e3782220abbcb03a48617213d0c6b866670c17fbcde029538c2aa"
   },
   {
    "path": "spider/index.html",
-   "sha256": "886bc9821429a6fc27541ca2b9fb3bdf63524dc0800f6f704f53fdab2884cd67"
+   "sha256": "86f72a6dd7b8f1089183adf20df93bbc0dee6574c5bdc4172ef01a7360078266"
   },
   {
    "path": "style.css",
@@ -698,11 +702,11 @@
   },
   {
    "path": "sudoku/index.html",
-   "sha256": "eebcbb8c6a4d840963fe62ca61a1a1426abd15f75ed300373cc47eadfbdd0104"
+   "sha256": "ce8bf4c0648a70039e9d2039ef3f77cb94a34a282bd7a41ca8fbc8607eb717d1"
   },
   {
    "path": "xiangqi/index.html",
-   "sha256": "537a5d0cc8b8562069a9c05641049f4289a48d80c88ccc5a15ac885201c46ab2"
+   "sha256": "31f6fff5963c69c64f277ac9ce90cde78e4ee659e778ecd786ff481c894bb35c"
   }
  ]
 }
