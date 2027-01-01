@@ -1,7 +1,7 @@
 {
- "version": 59,
- "app": "1.58",
- "note": "「末日生存者」v1.4：按 TAB 打開大地圖，找大補給箱更方便。",
+ "version": 60,
+ "app": "1.59",
+ "note": "新遊戲「幼稚園合併樂」上架，把一樣的小動物合在一起，沒有上限。",
  "files": [
   {
    "path": "app.js",
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "2c4b19d1bd2d70bbf20bb703048385de7e13bbd8fcf629694400a7e99df7de2c"
+   "sha256": "f213c1bf3ee544dcc82b1aca882bb0bff535a9f2067f21faf725004a51e25ad4"
   },
   {
    "path": "go/index.html",
@@ -205,6 +205,14 @@
    "sha256": "f6edc31f65e8b62230d318d720830dfac9814e638b4cce33fa2bfdbfeffb5602"
   },
   {
+   "path": "img/merge-cover.webp",
+   "sha256": "7013f08e3377e2a4b6d422c0f51c6bde8a151fe92f220b18c087447e2168967c"
+  },
+  {
+   "path": "img/merge-icon.webp",
+   "sha256": "efc70a18800efb52eccd3a03b1487f80e747b7662b95b7b9b08859482bb050ff"
+  },
+  {
    "path": "img/minesweeper-cover.webp",
    "sha256": "03be15b305042557b810ff5a6aad9fb187f895fd63771dcdf465a2fd198ef53b"
   },
@@ -286,7 +294,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "2b660aac4f8951ad2009ca2b331a3acbfd8bbf2e22c2b1168cde370e169b072b"
+   "sha256": "9884e59dd8928a26e389ade737cb5eb54e7cb2914069abeb01b2611b01269791"
   },
   {
    "path": "jungle/index.html",
@@ -671,6 +679,10 @@
   {
    "path": "mahjong/voice/ziqing/ting.mp3",
    "sha256": "d263a6d5d00220f6f6ec0fd58093ee905ce4952e47d0e86be1b9cc7b9560903c"
+  },
+  {
+   "path": "merge/index.html",
+   "sha256": "d9d466c0392cfa30403f92af8558e1efb6f13315ea869bec6c2f44f54d1174d1"
   },
   {
    "path": "minesweeper/index.html",
