@@ -1,6 +1,6 @@
 {
- "version": 53,
- "app": "1.52",
+ "version": 54,
+ "app": "1.53",
  "note": "第一次打開會問暱稱，可以跳過，之後在最下面也能改。",
  "files": [
   {
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "35a5c703708b87cae4a4f5ef8f35ac6b9f3bb934413c58cc0eddce207a7ca73e"
+   "sha256": "2f87ce4e4e034e0f408549fef33af0f8761cc391e65fda6a986c3fe713c68f0c"
   },
   {
    "path": "go/index.html",
@@ -286,7 +286,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "dd5ad77ca0b99db7d1b7746e0b4aa2458dc568f8cd7fd549a5993282b2630a9f"
+   "sha256": "0184d52574d75418ef439a45012727e7e9b824e91ad61629e3f641c011a4784e"
   },
   {
    "path": "jungle/index.html",
