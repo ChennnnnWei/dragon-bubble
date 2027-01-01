@@ -32,7 +32,7 @@ if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) { // 開場�
   im[1].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-in-out' }); d.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 370, duration: 130, fill: 'forwards' }).onfinish = () => d.remove();
 } else $('intro').remove();
 const SELF = !!PROGRAM && !newer('1.7', PROGRAM); // v1.7 以後的程式會自己更新
-$('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '');
+$('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '') + '　會統計各遊戲的遊玩時間';
 const kind = g => TOOLS.includes(g) ? 'tools' : g.cat || 'games'; // 遊戲放在哪個分頁：games.js 的 cat，不寫就是一般遊戲
 const TABS = { games: GAMES.filter(g => !g.cat), card: GAMES.filter(g => g.cat === 'card'), board: GAMES.filter(g => g.cat === 'board'), tools: TOOLS }, HEAD = { games: '我的遊戲', card: '紙牌與益智', board: '棋類遊戲', tools: '我的小工具' };
 const shown = t => t === 'wish' ? S.wish?.until > Date.now() : !!TABS[t]?.length; // 許願池要用序號開啟，24 小時內才看得到
@@ -277,13 +277,13 @@ setInterval(watch, 15000); setInterval(askTool, 18e5); addEventListener('focus',
 function play(g) {
   if (!DESKTOP && (innerWidth <= 700 || innerHeight <= 500)) { S.last[g.id] = Date.now(); save(); location.href = g.url + VER; } else location.hash = 'play=' + g.id;
 }
-setInterval(() => { if (playing && !document.hidden) { S.time[playing] = (S.time[playing] || 0) + 10; S.last[playing] = Date.now(); save(); } }, 10000);
+setInterval(() => { if (playing && !document.hidden) { S.time[playing] = (S.time[playing] || 0) + 10; S.last[playing] = Date.now(); save(); self.Play?.tick(playing, $('frame').contentWindow); } }, 10000);
 setInterval(() => { if (!S.wish) return; if (S.wish.until > Date.now()) { if (tab === 'wish') wishLeft(); } else if (tab === 'wish' && !playing) wishOver('許願池的時間到了。'); else { S.wish = null; save(); nav(); } }, 10000);
 function route() {
   const h = location.hash.slice(1), g = h.startsWith('play=') && GAMES.find(g => g.id === h.slice(5));
   $('play').hidden = !g; if (g) $('notice').hidden = true; $('body').inert = document.querySelector('header').inert = !!g; playing = g ? g.id : null;
   if (g) { S.last[g.id] = Date.now(); save(); tab = kind(g); picked[tab] = g.id; $('playName').textContent = g.name; document.title = `${g.name}｜${TITLE}`; $('frame').src = g.url + VER; $('frame').focus(); $('frame').onload = () => $('frame').contentWindow?.focus(); return; }
-  if ($('frame').getAttribute('src')) $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停
+  if ($('frame').getAttribute('src')) self.Play?.sync(), $('frame').removeAttribute('src'), $('frame').replaceWith($('frame').cloneNode()); // 離開就關掉遊戲，音樂也會停
   document.title = TITLE; const to = h === 'feedback' || shown(h) ? h : 'games'; if (to !== tab) $('q').value = ''; tab = to; draw(); watch(); notice();
 }
 $('back').onclick = () => { location.hash = tab; };
@@ -292,4 +292,5 @@ document.addEventListener('fullscreenchange', () => { $('full').textContent = do
 $('q').oninput = list; $('q').onkeydown = e => { if (e.key === 'Enter') document.querySelector('.tile')?.click(); };
 addEventListener('keydown', e => { if (e.key === 'F11' && DESKTOP) { e.preventDefault(); if (playing) $('full').click(); } });
 addEventListener('hashchange', route); addEventListener('pageshow', e => e.persisted && route());
+{ const s = el('script'); s.src = 'play.js' + VER; document.head.append(s); } // 遊玩時數統計
 route(); askTool();

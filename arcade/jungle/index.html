@@ -483,5 +483,6 @@ function load(g) { token++; sack(); game = g; pos = new G.Pos(g.opts); for (cons
 let old = S.game; try { if (!old?.moves?.length) throw 0; load(old); } catch { load({ opts: { size: S.set.size, players: S.set.players, seed: 1 }, moves: [], me: 0, level: S.set.level, mode: S.set.mode }); S.game = null; save(); setup(false); }
 self.TEST = { get pos() { return pos; }, get game() { return game; }, get done() { return done; }, get dead() { return dead; }, xy, legal, mine };
 </script>
+<script src="../play.js" data-game="jungle"></script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>遊戲站後台</title>
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <b id="brand"><img src="../img/icon.png" alt="">後台</b>
+  <nav id="tabs" aria-label="功能" hidden></nav>
+  <button id="out" class="ghost" type="button" hidden>登出</button>
+</header>
+<main id="main"></main>
+<div id="tip" role="status" hidden></div>
+<script src="../games.js"></script>
+<script src="admin.js"></script>
+<script src="stats.js"></script>
+<script src="codes.js"></script>
+<script>Admin.start()</script>
+</body>
+</html>
