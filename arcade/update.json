@@ -1,7 +1,7 @@
 {
- "version": 57,
- "app": "1.56",
- "note": "左邊可以篩選單人遊戲和連線遊戲，手機在上面那一排。",
+ "version": 58,
+ "app": "1.57",
+ "note": "「雀友茶樓」v1.3：輪到自己和倒數計時更明顯。",
  "files": [
   {
    "path": "app.js",
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "501227f7fc61a55925ea03b94dc702b962d0ff60b65cc15218034dcb6c166dd9"
+   "sha256": "00675293decaab8315962ed9ad94ab4c390ea9a42598b2a4e0e5aff97f682102"
   },
   {
    "path": "go/index.html",
@@ -286,7 +286,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "c6e3e21ebd3e219b9af7163df0b10bf985f013ae4f490ff2775cc4e0c7ff6e0f"
+   "sha256": "61279fd8c2234b21e49911dfa26e5921ec15ca75c22956419a6b4ab9cabc0e8f"
   },
   {
    "path": "jungle/index.html",
@@ -350,11 +350,11 @@
   },
   {
    "path": "mahjong/game.js",
-   "sha256": "77b4430d7e649df5d11ad11a1530217cb67c8abe382d36612281611b6cca17cf"
+   "sha256": "e9ba29356a6b6624e6079bf2a6796043cc1fd21ab0013068a677ced351e311dc"
   },
   {
    "path": "mahjong/index.html",
-   "sha256": "bf1046070006118a1eccd7cf075ff4f4bba703834a7702bea9a81d4aaf24281c"
+   "sha256": "7770be422ac91ffdb8bce22d631a4ad394d0cbc332374a88a93726e945cbb863"
   },
   {
    "path": "mahjong/skins.js",
