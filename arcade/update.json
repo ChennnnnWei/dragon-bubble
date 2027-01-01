@@ -1,11 +1,11 @@
 {
- "version": 52,
- "app": "1.51",
- "note": "平台開始統計各遊戲的遊玩時間，讓站長知道大家喜歡玩什麼。",
+ "version": 53,
+ "app": "1.52",
+ "note": "第一次打開會問暱稱，可以跳過，之後在最下面也能改。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "848d2779a29de791e29c82b34a7dfeea839c920a5a0aa107f02beeb67b1a2fad"
+   "sha256": "0f8a884182231303b18006cf2078a44ae84fac8c37b026fb8e4406778ebc3295"
   },
   {
    "path": "banqi/index.html",
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "96aaa9c344a6c8929e59b7a19886affa7828880e5e9749895eb039d29e566ee4"
+   "sha256": "35a5c703708b87cae4a4f5ef8f35ac6b9f3bb934413c58cc0eddce207a7ca73e"
   },
   {
    "path": "go/index.html",
@@ -286,7 +286,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "034d3515a72701fd66f7ca7a10fe5ef5759b12afc7b2be11c1ce1b517405c02f"
+   "sha256": "dd5ad77ca0b99db7d1b7746e0b4aa2458dc568f8cd7fd549a5993282b2630a9f"
   },
   {
    "path": "jungle/index.html",
@@ -682,7 +682,7 @@
   },
   {
    "path": "play.js",
-   "sha256": "a24d671b77167142996b592298eb0cd3e4412bb303d8fc0c72ad009896722e93"
+   "sha256": "c7f1a26bef1c3ec104ddda16ec80511f3c8f66984d4d83c0f565bb1efa46fe2e"
   },
   {
    "path": "plush-expedition/index.html",
@@ -698,7 +698,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "c1091ff42314e42b6004c5f4dd6fbd214a479cda93c423162d0823127f0574e0"
+   "sha256": "01aa1373fba8ba1ff9e5db1a0030815ab3c09ff22af356327b70e71a45640904"
   },
   {
    "path": "sudoku/index.html",
