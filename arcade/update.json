@@ -1,11 +1,11 @@
 {
- "version": 55,
- "app": "1.54",
- "note": "第一次打開會問暱稱，可以跳過，之後在最下面也能改。",
+ "version": 56,
+ "app": "1.55",
+ "note": "設定過暱稱的人，右上角會顯示暱稱，點一下就能改。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "7e4ceeae37ea6cd9be93efa9c23600eaab33033b33557dfea75c3fa6e774c673"
+   "sha256": "84e3f04cc0ba65dec3323d28d511d5871e1b294327762b5f39a8588347f6b89b"
   },
   {
    "path": "banqi/index.html",
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "2adc44c5b7c6bf586ed7ea7dc700c22b543beb591be590c23a76dcec2ebe2480"
+   "sha256": "085309149b08ac615aab0ae88afc17c627314d06094e4553741854e9c9af4d87"
   },
   {
    "path": "go/index.html",
@@ -286,7 +286,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "9fea4ae79926eb291e56120ad5d6d1606edf84e0cfa17b345d4b1f1a5e2f8c16"
+   "sha256": "ceddcb7da89d24db74263ce6c25c1eba91743125351b081066cb84135d3dab91"
   },
   {
    "path": "jungle/index.html",
@@ -698,7 +698,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "01aa1373fba8ba1ff9e5db1a0030815ab3c09ff22af356327b70e71a45640904"
+   "sha256": "ba7a950117fbbf4e5829d3b0b502b72593603f224d0dd42e9c798ee457dae06b"
   },
   {
    "path": "sudoku/index.html",

@@ -137,7 +137,7 @@ function pictures(p, name, say, busy) {
 const shots = pictures('r', '截圖', say, () => sending); shots.on($('report'));
 $('reportForm').onsubmit = async e => {
   e.preventDefault(); if (sending) return; const text = $('rText').value.trim(); if (!text) { say('請寫一下內容。', true); $('rText').focus(); return; }
-  sending = true; $('rSend').disabled = true; $('rSend').textContent = '傳送中…'; say(''); S.nick = $('rName').value.trim(); save();
+  sending = true; $('rSend').disabled = true; $('rSend').textContent = '傳送中…'; say(''); S.nick = $('rName').value.trim(); save(); nickname();
   const d = { type: $('rType').value, game: $('rGame').value, text, name: S.nick, version: aboutVersion($('rGame').value), shots: shots.list.map(s => s.split(',')[1]) };
   const now = JSON.stringify(d); if (now !== lastBody) { lastBody = now; reportId = Date.now().toString(36) + Math.random().toString(36).slice(2); } // 沒收到結果又原封不動重送，用同一個代號就不會重複
   try {
@@ -159,7 +159,7 @@ function wishOver(t) { S.wish = null; save(); nav(); $('wLeft').textContent = '�
 $('wishForm').onsubmit = async e => {
   e.preventDefault(); if (wishing) return; if (!shown('wish')) { wishOver('許願池的時間到了。'); return; }
   const text = $('wText').value.trim(); if (!text) { wishSay('請寫下願望。', true); $('wText').focus(); return; }
-  wishing = true; $('wSend').disabled = true; $('wSend').textContent = '傳送中…'; wishSay(''); S.nick = $('wName').value.trim(); save();
+  wishing = true; $('wSend').disabled = true; $('wSend').textContent = '傳送中…'; wishSay(''); S.nick = $('wName').value.trim(); save(); nickname();
   const d = { code: S.wish.code, pass: S.wish.pass, text, name: S.nick, shots: wishPics.list.map(s => s.split(',')[1]) }, now = JSON.stringify(d); let over = '';
   if (now !== wishBody) { wishBody = now; wishId = Date.now().toString(36) + Math.random().toString(36).slice(2); }
   try {
@@ -168,8 +168,11 @@ $('wishForm').onsubmit = async e => {
   } catch { wishSay('沒有送成功，請檢查網路再試一次。內容還在。', true); }
   wishing = false; $('wSend').disabled = false; $('wSend').textContent = '許願'; if (over) wishOver(over);
 };
-// ---------- 暱稱：第一次打開問一次，可以跳過，之後從最下面改。後台用暱稱認玩家 ----------
-function nickname() { const b = button(S.nick ? `暱稱：${S.nick}（修改）` : '設定暱稱', '', askNick); b.id = 'nickSet'; $('nickSet')?.remove(); $('foot').append(b); }
+// ---------- 暱稱：第一次打開問一次，可以跳過，之後點右上角的暱稱改。後台用暱稱認玩家 ----------
+function nickname() { // 有暱稱就放在右上角，點一下能改；還沒有的話，最下面可以設定
+  $('me').textContent = S.nick || ''; $('me').hidden = !S.nick; $('nickSet')?.remove(); if (S.nick) return; const b = button('設定暱稱', '', askNick); b.id = 'nickSet'; $('foot').append(b);
+}
+$('me').onclick = askNick;
 function askNick() { $('nName').value = S.nick || ''; $('nick').showModal(); $('nName').focus(); }
 $('nickNo').onclick = () => $('nick').close(); $('nick').addEventListener('close', () => { S.asked = true; save(); });
 $('nickForm').onsubmit = e => { e.preventDefault(); const n = $('nName').value.trim(); if (!n) { $('nName').value = ''; $('nName').reportValidity(); return; } S.nick = n; S.asked = true; save(); $('nick').close(); nickname(); self.Play?.sync(true); };
@@ -205,7 +208,7 @@ $('redeem').onclick = () => { if (!redeeming) codeSay(''); if (!$('cName').value
 $('codeNo').onclick = () => $('code').close();
 $('codeForm').onsubmit = async e => {
   e.preventDefault(); if (redeeming) return; const code = $('cCode').value.normalize('NFKC').toUpperCase().replace(/[\s-]/g, ''); if (!code) { codeSay('請輸入序號。', true); return; }
-  redeeming = true; $('cSend').disabled = true; $('cSend').textContent = '檢查中…'; codeSay(''); S.nick = $('cName').value.trim();
+  redeeming = true; $('cSend').disabled = true; $('cSend').textContent = '檢查中…'; codeSay(''); S.nick = $('cName').value.trim(); nickname();
   const id = S.claim[code] ||= Date.now().toString(36) + Math.random().toString(36).slice(2); save(); // 領到一半斷線，用同一個代號重試就領得回來
   try {
     const r = await (await fetch(FEEDBACK.api, { method: 'POST', body: JSON.stringify({ act: 'redeem', id, code, dev: S.dev, name: S.nick, can: Object.keys(GIFTS) }), signal: AbortSignal.timeout(6e4) })).json();
