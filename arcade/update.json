@@ -1,7 +1,7 @@
 {
- "version": 50,
- "app": "1.49",
- "note": "「末日生存者」v1.2：美術全面重畫，還能幫主角換裝。",
+ "version": 51,
+ "app": "1.50",
+ "note": "「末日生存者」v1.3：毒霧調暗、可以調技能透明度，暫停時能看技能和傷害。",
  "files": [
   {
    "path": "app.js",
@@ -33,7 +33,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "9869dd726b5fd5655ad5678021bdab9a1f59212262f8784c80951a5d14c5cd87"
+   "sha256": "add4978dd1ac117ddd41300ee08a95b10b7ab892e856c4af12931f56cda55348"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "3d8275ea3325a65d84f97c4f8127364638eca2aac1d145038040024b94df737f"
+   "sha256": "5d9db6f4c3e2c509e65514c4d6ef9727a2be75879cbb1e15bbd05838877525c9"
   },
   {
    "path": "go/index.html",
@@ -286,7 +286,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "25f8e7471d0d36cca01cf568056eca8b26bf7e2af2f278a0b4914ce0ec42cdb6"
+   "sha256": "35cb4e2c407984cf2685ebce4f64bbf4ff04cef8c0043491166ca4650c15a4be"
   },
   {
    "path": "jungle/index.html",
