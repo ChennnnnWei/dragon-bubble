@@ -1,7 +1,7 @@
 {
- "version": 60,
- "app": "1.59",
- "note": "新遊戲「幼稚園合併樂」上架，把一樣的小動物合在一起，沒有上限。",
+ "version": 61,
+ "app": "1.60",
+ "note": "「雀友茶樓」v1.4：手機直拿時，左邊玩家碰的牌不再被擋住。",
  "files": [
   {
    "path": "app.js",
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "f213c1bf3ee544dcc82b1aca882bb0bff535a9f2067f21faf725004a51e25ad4"
+   "sha256": "afe145a41d72516bd737d0b29a85cf13ee0a2c12cd84e8c5d4fb7258621da51b"
   },
   {
    "path": "go/index.html",
@@ -294,7 +294,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "9884e59dd8928a26e389ade737cb5eb54e7cb2914069abeb01b2611b01269791"
+   "sha256": "1ba8699a611c348b8cbbb1baca6100c517525b86129bab80a1176fe93d585258"
   },
   {
    "path": "jungle/index.html",
@@ -358,11 +358,11 @@
   },
   {
    "path": "mahjong/game.js",
-   "sha256": "e9ba29356a6b6624e6079bf2a6796043cc1fd21ab0013068a677ced351e311dc"
+   "sha256": "2bb9d86df56be2b2fca054a234837f03d4459e20050d7b37b00eb11ba2d8d43d"
   },
   {
    "path": "mahjong/index.html",
-   "sha256": "7770be422ac91ffdb8bce22d631a4ad394d0cbc332374a88a93726e945cbb863"
+   "sha256": "cc34a90c0c8c4cc63c40e4f510c40caa2aad19cbf1ac34d9ec055d9c130b6b42"
   },
   {
    "path": "mahjong/skins.js",
