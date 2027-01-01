@@ -32,7 +32,7 @@ if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) { // 開場�
   im[1].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-in-out' }); d.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 370, duration: 130, fill: 'forwards' }).onfinish = () => d.remove();
 } else $('intro').remove();
 const SELF = !!PROGRAM && !newer('1.7', PROGRAM); // v1.7 以後的程式會自己更新
-$('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '') + '　會統計各遊戲的遊玩時間';
+$('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '');
 const kind = g => TOOLS.includes(g) ? 'tools' : g.cat || 'games'; // 遊戲放在哪個分頁：games.js 的 cat，不寫就是一般遊戲
 const TABS = { games: GAMES.filter(g => !g.cat), card: GAMES.filter(g => g.cat === 'card'), board: GAMES.filter(g => g.cat === 'board'), tools: TOOLS }, HEAD = { games: '我的遊戲', card: '紙牌與益智', board: '棋類遊戲', tools: '我的小工具' };
 const shown = t => t === 'wish' ? S.wish?.until > Date.now() : !!TABS[t]?.length; // 許願池要用序號開啟，24 小時內才看得到
