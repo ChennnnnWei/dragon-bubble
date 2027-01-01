@@ -1,11 +1,11 @@
 {
- "version": 58,
- "app": "1.57",
- "note": "「雀友茶樓」v1.3：輪到自己和倒數計時更明顯。",
+ "version": 59,
+ "app": "1.58",
+ "note": "「末日生存者」v1.4：按 TAB 打開大地圖，找大補給箱更方便。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "eda206b1f76e1ff5237a89b63b644b87c326175c6401d4ed6a6ac93048f282fe"
+   "sha256": "bc0f705e0fbb60fdee0ae9fec059667950e9ccd20f32de504b8ac4ead8df1d1d"
   },
   {
    "path": "banqi/index.html",
@@ -33,7 +33,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "552f06a4a185b3c9f8af4bd16e19b53430389c3ae25e965eae6de78f10296eb6"
+   "sha256": "66b61e2c428ee13b2c3f6eb7adb7f76be4dece8e83dc3f1187582a360118c5e1"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "00675293decaab8315962ed9ad94ab4c390ea9a42598b2a4e0e5aff97f682102"
+   "sha256": "2c4b19d1bd2d70bbf20bb703048385de7e13bbd8fcf629694400a7e99df7de2c"
   },
   {
    "path": "go/index.html",
@@ -286,7 +286,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "61279fd8c2234b21e49911dfa26e5921ec15ca75c22956419a6b4ab9cabc0e8f"
+   "sha256": "2b660aac4f8951ad2009ca2b331a3acbfd8bbf2e22c2b1168cde370e169b072b"
   },
   {
    "path": "jungle/index.html",

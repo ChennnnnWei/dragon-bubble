@@ -306,10 +306,14 @@ function route() {
   if (!S.nick && !S.asked && !document.querySelector('dialog[open]')) setTimeout(() => { if (!playing && !S.nick && !S.asked && !document.querySelector('dialog[open]')) askNick(); }, DESKTOP ? 700 : 0); // 等開場動畫播完
 }
 $('back').onclick = () => { location.hash = tab; };
-$('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); };
+$('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); $('frame').focus(); };
 document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕'; });
 $('q').oninput = list; $('q').onkeydown = e => { if (e.key === 'Enter') document.querySelector('.tile')?.click(); };
 addEventListener('keydown', e => { if (e.key === 'F11' && DESKTOP) { e.preventDefault(); if (playing) $('full').click(); } });
+addEventListener('keydown', e => { // 遊戲自己要用 TAB 的（games.js 寫 tab: true），就不讓平台的按鈕搶走
+  if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey || !playing || document.querySelector('dialog[open]') || !GAMES.find(g => g.id === playing)?.tab) return;
+  e.preventDefault(); $('frame').focus(); try { const w = $('frame').contentWindow; w.focus(); w.dispatchEvent(new w.KeyboardEvent('keydown', { code: 'Tab', key: 'Tab', shiftKey: e.shiftKey, repeat: e.repeat, bubbles: true, cancelable: true })); } catch {}
+});
 addEventListener('hashchange', route); addEventListener('pageshow', e => e.persisted && route());
 { const s = el('script'); s.src = 'play.js' + VER; document.head.append(s); } // 遊玩時數統計
 route(); askTool();
