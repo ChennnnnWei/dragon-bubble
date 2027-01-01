@@ -1,11 +1,15 @@
 {
- "version": 61,
- "app": "1.60",
- "note": "「雀友茶樓」v1.4：手機直拿時，左邊玩家碰的牌不再被擋住。",
+ "version": 62,
+ "app": "1.61",
+ "note": "新遊戲「剪紙棋陣」上架，剪紙風格的自走棋，挑戰撐過 20 回合。",
  "files": [
   {
    "path": "app.js",
    "sha256": "bc0f705e0fbb60fdee0ae9fec059667950e9ccd20f32de504b8ac4ead8df1d1d"
+  },
+  {
+   "path": "autochess/index.html",
+   "sha256": "0c6376c26d1ded6f7eddeffdeb121eb2299314fa748bbd43396920db5cef8b65"
   },
   {
    "path": "banqi/index.html",
@@ -54,7 +58,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "afe145a41d72516bd737d0b29a85cf13ee0a2c12cd84e8c5d4fb7258621da51b"
+   "sha256": "055c09f77112ff98f5156e8b21a0b9bffc1150348611c1c97e1e837bfc9168ad"
   },
   {
    "path": "go/index.html",
@@ -67,6 +71,14 @@
   {
    "path": "hearts/index.html",
    "sha256": "768ae660117ac24e2b4f167e8a670567de06688204969285502a34a06a56c825"
+  },
+  {
+   "path": "img/autochess-cover.webp",
+   "sha256": "3888839a937a5d273e12d14b5b00d2ede8ff59520ea267d511181fba33122a60"
+  },
+  {
+   "path": "img/autochess-icon.webp",
+   "sha256": "34d5ce9ed8e7e6931631a34b7357ac9a799d00dd127b2c9f799c00aedce9b7c3"
   },
   {
    "path": "img/banqi-cover.webp",
@@ -294,7 +306,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "1ba8699a611c348b8cbbb1baca6100c517525b86129bab80a1176fe93d585258"
+   "sha256": "56bcb9367af32addbe6fc28d5036f5fc9d791d1ca61ac6c2d71788cb7b7f1faf"
   },
   {
    "path": "jungle/index.html",
