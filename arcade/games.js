@@ -2,13 +2,14 @@
 //   id 英文代號（不能重複）、name 名稱、intro 介紹、tags 特色
 //   url 遊戲的 index.html 位置、icon 正方形圖示、cover 橫式大圖
 //   cat 放在哪個分頁：不寫是「遊戲」，'card' 是紙牌/益智，'board' 是棋類
+//   online 可以和朋友連線的遊戲寫 true，不寫就是單人，左邊的篩選會用到
 //   focus 可以不寫：大圖要對準的位置
 //   version 遊戲版本，改了遊戲就要加
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
-self.VERSION = '1.55'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '設定過暱稱的人，右上角會顯示暱稱，點一下就能改。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.56'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '左邊可以篩選單人遊戲和連線遊戲，手機在上面那一排。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -59,7 +60,7 @@ self.GAMES = [
   },
   {
     // 網頁版的遊戲放在儲存庫最外層，桌面版才在 dragon-bubble 資料夾
-    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '12', url: self.chrome?.webview ? 'dragon-bubble/index.html' : '../index.html',
+    id: 'dragon-bubble', name: '龍泡大亂鬥', version: '12', online: true, url: self.chrome?.webview ? 'dragon-bubble/index.html' : '../index.html',
     icon: 'img/dragon-bubble-icon.webp', cover: 'img/dragon-bubble-cover.webp', added: '2026-12-30',
     intro: '湊滿 4 顆同色龍珠就會消除，接出連鎖把石頭丟給對手。有 100 關劇情、10 位可以召喚的角色，還能和朋友連線。',
     tags: ['1 到 6 人', '可以連線', '100 關劇情'],
@@ -73,7 +74,7 @@ self.GAMES = [
     ],
   },
   {
-    id: 'mahjong', name: '雀友茶樓', version: '1.2', url: 'mahjong/index.html',
+    id: 'mahjong', name: '雀友茶樓', version: '1.2', online: true, url: 'mahjong/index.html',
     icon: 'img/mahjong-icon.webp', cover: 'img/mahjong-cover.webp', focus: '50% 20%', added: '2027-01-01',
     intro: '台灣 16 張麻將。挑一位雀士上桌，和電腦打，或開房間把代碼傳給朋友一起打。',
     tags: ['可以連線，1 到 4 人', '電腦 5 級難度', '造型可以換'],

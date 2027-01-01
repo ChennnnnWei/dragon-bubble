@@ -1,11 +1,11 @@
 {
- "version": 56,
- "app": "1.55",
- "note": "設定過暱稱的人，右上角會顯示暱稱，點一下就能改。",
+ "version": 57,
+ "app": "1.56",
+ "note": "左邊可以篩選單人遊戲和連線遊戲，手機在上面那一排。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "84e3f04cc0ba65dec3323d28d511d5871e1b294327762b5f39a8588347f6b89b"
+   "sha256": "eda206b1f76e1ff5237a89b63b644b87c326175c6401d4ed6a6ac93048f282fe"
   },
   {
    "path": "banqi/index.html",
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "085309149b08ac615aab0ae88afc17c627314d06094e4553741854e9c9af4d87"
+   "sha256": "501227f7fc61a55925ea03b94dc702b962d0ff60b65cc15218034dcb6c166dd9"
   },
   {
    "path": "go/index.html",
@@ -286,7 +286,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "ceddcb7da89d24db74263ce6c25c1eba91743125351b081066cb84135d3dab91"
+   "sha256": "c6e3e21ebd3e219b9af7163df0b10bf985f013ae4f490ff2775cc4e0c7ff6e0f"
   },
   {
    "path": "jungle/index.html",
@@ -698,7 +698,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "ba7a950117fbbf4e5829d3b0b502b72593603f224d0dd42e9c798ee457dae06b"
+   "sha256": "52e418fb11e2e18d969b12c9ee16a11ee38e36d7171f2f53dcbd56db67810f70"
   },
   {
    "path": "sudoku/index.html",

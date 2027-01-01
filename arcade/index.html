@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="font/round.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=(JSON.parse(localStorage.getItem('arcade'))||{}).theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
-<link rel="stylesheet" href="style.css?v=56">
+<link rel="stylesheet" href="style.css?v=57">
 </head>
 <body>
 <div id="intro" hidden><i class="logos" aria-hidden="true"></i></div>
@@ -23,6 +23,7 @@
   </div>
 </header>
 <div id="body">
+  <aside id="filter" aria-labelledby="filterTitle"><h2 id="filterTitle">遊戲方式</h2><div id="modes" role="group" aria-labelledby="filterTitle"></div></aside>
   <main>
     <div id="page"></div>
     <form id="wishForm" hidden>
@@ -74,7 +75,7 @@
     <div class="end"><button id="nickNo" class="plain" type="button">先不要</button><button class="plain yes">確定</button></div>
   </form>
 </dialog>
-<script src="games.js?v=56"></script>
-<script src="app.js?v=56"></script>
+<script src="games.js?v=57"></script>
+<script src="app.js?v=57"></script>
 </body>
 </html>
