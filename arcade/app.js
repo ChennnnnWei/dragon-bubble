@@ -41,14 +41,24 @@ let tab = 'games', picked = {}, helper = null, playing = null;
 
 // ---------- 收藏庫：最愛在最前面，再來是最近玩過的 ----------
 const sorted = t => [...TABS[t]].sort((a, b) => S.fav.includes(b.id) - S.fav.includes(a.id) || (S.last[b.id] || 0) - (S.last[a.id] || 0));
-const current = () => find(picked[tab]) || sorted(tab)[0];
+const current = () => { const a = sorted(tab).filter(x => fits(x)), g = find(picked[tab]); return a.includes(g) ? g : a[0]; };
+// 左邊的篩選：games.js 有寫 online 的是連線遊戲，其他是單人遊戲。每個分頁各選各的，重開平台會回到全部
+const MODES = [['all', '全部'], ['solo', '單人遊戲'], ['online', '連線遊戲']], mode = {};
+const fits = (g, m = mode[tab]) => m === 'solo' ? !g.online : m === 'online' ? !!g.online : true;
+function modes() {
+  const now = mode[tab] || 'all'; $('filter').hidden = !['games', 'card', 'board'].includes(tab); if ($('filter').hidden) return;
+  $('modes').replaceChildren(...MODES.map(([id, name]) => {
+    const n = TABS[tab].filter(g => fits(g, id)).length, b = button(name, '', () => { mode[tab] = id; $('q').value = ''; draw(); $('modes').querySelector('[aria-pressed=true]').focus(); }, !n);
+    b.append(el('small', '', n)); b.setAttribute('aria-pressed', id === now); return b;
+  }));
+}
 const isNew = g => (Date.now() - new Date(g.added + 'T00:00:00')) / 864e5 < 7 && !S.last[g.id];
 const isGame = g => GAMES.includes(g);
 function pick(g) { if (current() === g) return; picked[tab] = g.id; for (const b of document.querySelectorAll('.tile')) b.setAttribute('aria-current', b.dataset.id === g.id); page(); }
 function open_(g) { pick(g); if (isGame(g)) play(g); else { const m = tool().main; if (m && !m.disabled) m.click(); } }
 function like(g) { S.fav = S.fav.includes(g.id) ? S.fav.filter(i => i !== g.id) : [...S.fav, g.id]; save(); draw(); }
 function list() {
-  const q = $('q').value.trim().toLowerCase(), now = current(), a = sorted(tab).filter(g => !q || [g.name, ...g.tags].join(' ').toLowerCase().includes(q));
+  const q = $('q').value.trim().toLowerCase(), now = current(), a = sorted(tab).filter(g => fits(g) && (!q || [g.name, ...g.tags].join(' ').toLowerCase().includes(q)));
   $('heading').textContent = HEAD[tab]; $('find').hidden = TABS[tab].length < 8;
   $('list').replaceChildren(...a.map(g => {
     const li = el('li'), b = button('', 'tile', () => pick(g)), box = el('span', 'pic'), tag = g.id === 'tad-helper' && outdated() ? '需要更新' : isNew(g) ? '新' : '';
@@ -217,7 +227,7 @@ $('codeForm').onsubmit = async e => {
 };
 function nav() { for (const a of document.querySelectorAll('nav a')) { a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'); a.hidden = a.dataset.tab !== 'feedback' && !shown(a.dataset.tab); } } // 還沒有東西或沒開啟的分頁先不顯示
 function draw() {
-  const fb = tab === 'feedback', wish = tab === 'wish'; $('shelf').hidden = fb || wish; $('page').hidden = wish; $('wishForm').hidden = !wish; nav();
+  const fb = tab === 'feedback', wish = tab === 'wish'; $('shelf').hidden = fb || wish; $('page').hidden = wish; $('wishForm').hidden = !wish; nav(); modes();
   $('toolDot').hidden = !outdated(); if (fb || wish) { $('newsBox').hidden = true; if (fb) feedback(); else { wishLeft(); if (!$('wName').value) $('wName').value = S.nick || ''; } return; }
   list(); page();
 }
