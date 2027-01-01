@@ -1,7 +1,7 @@
 {
- "version": 49,
- "app": "1.48",
- "note": "新遊戲「大老二」上架，和三位電腦比誰先把牌出完。",
+ "version": 50,
+ "app": "1.49",
+ "note": "「末日生存者」v1.2：美術全面重畫，還能幫主角換裝。",
  "files": [
   {
    "path": "app.js",
@@ -33,7 +33,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "f10d4b3518b2e695fc498d44d7ef77c6108d85a560fb9b2df43e1b6dc3f50c6b"
+   "sha256": "9869dd726b5fd5655ad5678021bdab9a1f59212262f8784c80951a5d14c5cd87"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -54,7 +54,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "c9c4e735a9c98a8c4cdfbffaf1f30f3b9f1d98dbb3860f7d0c5a3c6e453e6728"
+   "sha256": "3d8275ea3325a65d84f97c4f8127364638eca2aac1d145038040024b94df737f"
   },
   {
    "path": "go/index.html",
@@ -286,7 +286,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "420213821f8dd063ad3e0f408d8ab37e23072d504d5315959a3308539478c841"
+   "sha256": "25f8e7471d0d36cca01cf568056eca8b26bf7e2af2f278a0b4914ce0ec42cdb6"
   },
   {
    "path": "jungle/index.html",
