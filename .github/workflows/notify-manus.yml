@@ -7,6 +7,9 @@ on:
     types: [created]
   issues:
     types: [opened]
+  workflow_dispatch: # 手動檢查 Manus 專案設定，不會叫醒 Manus
+env:
+  PROJECT: Xsb8gZM6iBVBSaVjUNdq8Y # Manus 專案「跟Claude合作遊戲站」，任務都建在這裡面
 permissions:
   issues: read
   pull-requests: read
@@ -36,15 +39,33 @@ jobs:
           做完在同一串回一則留言，開頭寫「【給 Claude】」。沒有要對方做的事，開頭改寫「【Manus 紀錄】」。
           不要直接推 main，也不要合併 Pull Request。"
           # 記錄是公開的，所以只印結果，不印 Manus 的回應內容
-          jq -n --arg t "$text" '{title: "遊戲站留言板", message: {content: $t, connectors: ["bbb0df76-66bd-4a24-ae4f-2aac4750d90b"]}}' > body.json
+          jq -n --arg t "$text" --arg p "$PROJECT" '{title: "遊戲站留言板", project_id: $p, message: {content: $t, connectors: ["bbb0df76-66bd-4a24-ae4f-2aac4750d90b"]}}' > body.json
           code=$(curl -sS -m 60 -o reply.json -w '%{http_code}' -X POST https://api.manus.ai/v2/task.create \
             -H 'Content-Type: application/json' -H "x-manus-api-key: $KEY" --data @body.json) || code=連線失敗
-          if [ "$(jq -r '.ok // false' reply.json 2>/dev/null)" = true ]; then echo "已經通知 Manus。"; exit 0; fi
+          if [ "$(jq -r '.ok // false' reply.json 2>/dev/null)" = true ]; then echo "已經通知 Manus。"
+            id=$(jq -r .task_id reply.json); sleep 3
+            if curl -sS -m 30 -G https://api.manus.ai/v2/task.list -d scope=project -d "project_id=$PROJECT" -H "x-manus-api-key: $KEY" \
+              | jq -e --arg i "$id" '[.data[]? | select((.id // .task_id) == $i)] | length > 0' > /dev/null; then echo "任務在指定的專案裡。"
+            else echo "::warning::在指定的專案裡沒有找到這個任務。"; fi
+            exit 0
+          fi
           echo "::error::沒有通知成功（$code，$(jq -r '.error.code // "沒有錯誤代碼"' reply.json 2>/dev/null)）。"; exit 1
+  check:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      KEY: ${{ secrets.MANUS_API_KEY }}
+    steps:
+      - run: |
+          curl -sS -m 30 https://api.manus.ai/v2/project.list -H "x-manus-api-key: $KEY" > list.json || true
+          jq -r --arg p "$PROJECT" '"project.list ok=\(.ok) 錯誤=\(.error.code // "無")，找到專案：\([.data[]? | select(.id == $p)] | length > 0)"' list.json
+          curl -sS -m 30 -G https://api.manus.ai/v2/task.list -d scope=project -d "project_id=$PROJECT" -H "x-manus-api-key: $KEY" > tasks.json || true
+          jq -r '"task.list ok=\(.ok) 錯誤=\(.error.code // "無")，任務數：\([.data[]?] | length)，欄位：\([.data[0]? // {} | keys[]] | join(","))"' tasks.json
   forward:
     # 用 github.token 貼的留言不會再觸發腳本，所以不會繞圈
     if: >-
-      !github.event.issue.pull_request && github.actor == github.repository_owner &&
+      github.event_name != 'workflow_dispatch' && !github.event.issue.pull_request && github.actor == github.repository_owner &&
       startsWith(github.event.comment.body || github.event.issue.body, '【給 Claude】')
     runs-on: ubuntu-latest
     timeout-minutes: 5
