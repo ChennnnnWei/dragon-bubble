@@ -1236,7 +1236,7 @@ const setT = (id, v) => { const e = typeof id === 'string' ? $(id) : id; if (e.t
 let hudT = 0, nextK = '';
 function hudTd(p, c, boss) {
   const s = G.td, n = D.TD.waves.length, rest = s.rest > 0, N = Sim.tdNext(G); setT('dayT', s.wave ? `第 ${s.wave} / ${n} 波` : '準備'); setT('dayS', rest ? `${Math.ceil(s.rest)} 秒後第 ${s.wave + 1} 波` : `怪物剩 ${G.foes.length + s.q.length} 隻`); $('early').hidden = !rest;
-  const k = rest && N ? 'n' + s.wave : ''; if (k !== nextK) { nextK = k; $('next').replaceChildren(...(k ? N.map(([f, q]) => { const x = el('span', '', `${D.FOES[f].name} `); x.append(el('em', '', `×${D.FOES[f].elite ? q : Math.round(q * D.TD.n[G.hard])}`)); return x; }) : [])); }
+  const k = rest && N ? 'n' + s.wave : ''; if (k !== nextK) { nextK = k; $('next').replaceChildren(...(k ? N.map(([f, q]) => { const x = el('span', '', `${D.FOES[f].name}${D.FOES[f].fly ? '（會飛）' : ''} `); x.append(el('em', '', `×${D.FOES[f].elite ? q : Math.round(q * D.TD.n[G.hard])}`)); return x; }) : [])); }
   for (const b of $('bar').children) { const k = b.dataset.k; b.className = (k === tool ? 'on ' : '') + (Sim.afford(G, Sim.cost0(G, k)) ? '' : 'poor'); }
 }
 function hudSurv(p, boss) {
