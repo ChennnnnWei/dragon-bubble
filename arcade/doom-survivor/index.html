@@ -89,6 +89,7 @@ body.town #ver { display: none; } body.surv #bar, body.surv #early, body.surv #d
 @media (max-width: 360px) { .mats { gap: 2px; } .mats span { padding: 0 3px 0 0; gap: 1px; } .mats img { width: 19px; height: 19px; } #tLow button { min-height: 40px; } #town .tb b { line-height: 1.25; padding: 0 3px; } }
 @media (max-width: 640px) { .tech, .picks { max-width: 100%; } .tech > *, .picks > * { min-width: 0; } .picks { width: 100%; } #screen { overflow-x: hidden; } }
 </style>
+<link rel="stylesheet" href="coop-ui.css">
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -273,7 +274,18 @@ const Sim = (() => {
   const rnd = G => { let t = G.seed = (G.seed + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const rr = (G, a, b) => a + rnd(G) * (b - a), hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const tile = v => clamp(Math.floor(v / T), 0, N - 1), at = (x, y) => tile(y) * N + tile(x), d2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
-  const fx = (G, k, o) => { if (G.fx.length < 600) G.fx.push({ k, ...o }); };
+  const fx = (G, k, o) => { if (G.fx.length < 600) G.fx.push({ k, i: G.cur, ...o }); };
+  // ---------- 多人 ----------
+  // G.P 是全隊，只有連線時才有。每人自己的東西放在 G.P[i]，G.cur 是現在輪到誰，G.p、G.st、G.skills 這些會自動指到那個人
+  const OWN = ['p', 'st', 'hero', 'tech', 'town', 'gear', 'loot', 'weapons', 'skills', 'choice', 'picks', 'rerolls', 'first', 'lion', 'lionT', 'revive', 'altar', 'read'];
+  const each = (G, f) => { if (!G.P) { f(); return; } const c = G.cur; for (let i = 0; i < G.P.length; i++) { G.cur = i; f(); } G.cur = c; };
+  const me = G => G.P ? G.P[G.cur] : G.surv, team = (G, n) => each(G, () => { G.picks += n; }), recalc = G => each(G, () => calc(G)), heal = (G, n) => { if (!G.p.dead) G.p.hp = Math.min(G.st.hp, G.p.hp + n); };
+  // 指到離 o 最近、還站著的人；全倒了就不變
+  function aim(G, o) { let m = 1e12; for (let i = 0; i < G.P.length; i++) { const p = G.P[i].p; if (p.dead) continue; const q = (p.x - o.x) ** 2 + (p.y - o.y) ** 2; if (q < m) { m = q; G.cur = i; } } return m < 1e12; }
+  const mine = (G, o) => { const c = G.cur; aim(G, o); const r = G.cur === c; G.cur = c; return r; };
+  const crowd = (G, x, y) => G.P.some(q => !q.p.dead && hyp(q.p.x - x, q.p.y - y) < 620);
+  const any = G => { const a = []; G.P.forEach((q, i) => q.p.dead || a.push(i)); G.cur = a.length ? a[Math.floor(rnd(G) * a.length)] : 0; };
+
 
   const TD = D.TD, bd = (G, k) => G.td ? TD.tower[k] : BUILD[k]; // 塔防有自己的塔
   const MP = G => D.MAPS[G.map || 0]; // 現在的關卡
@@ -321,11 +333,12 @@ const Sim = (() => {
   // ---------- 裝備 ----------
   // 舊存檔沒有 gear 和 loot，當成沒穿。worn 是身上某件的效果，might 是整身有多強（0 到 1）
   const worn = (G, k) => { const o = (G.gear || {})[D.GEAR[k].slot]; return o && o.split(':')[0] === k ? D.GEAR[k].v[+o.split(':')[1]] : 0; };
-  const might = G => Object.values(G.gear || {}).reduce((n, o) => n + (o ? +o.split(':')[1] + 1 : 0), 0) / 12;
+  const might1 = G => Object.values(G.gear || {}).reduce((n, o) => n + (o ? +o.split(':')[1] + 1 : 0), 0) / 12;
+  const might = G => G.P ? G.P.reduce((n, q) => n + might1(q), 0) / G.P.length : might1(G);
   // 掉寶用自己的亂數，才不會改到原本怪物怎麼出現
   function luck(G) { const v = Math.imul((G.luck = ((G.luck ?? G.seed ^ 0x5bd1e995) + 0x6d2b79f5) | 0) ^ (G.luck >>> 15), 1 | G.luck), w = v ^ (v + Math.imul(v ^ (v >>> 7), 61 | v)); return ((w ^ (w >>> 14)) >>> 0) / 4294967296; }
   function roll(G, boss) { const [a0, b] = D.LOOT[boss ? 'boss' : 'elite'][G.hard], a = a0 + (G.map || 0) * (boss ? 0.08 : 0.03), q = luck(G), ks = Object.keys(D.GEAR); return ks[Math.floor(luck(G) * ks.length)] + ':' + (q < a ? 2 : q < a + b ? 1 : 0); }
-  function gain(G, id) { (G.loot = G.loot || []).push(id); fx(G, 'gear', { x: G.p.x, y: G.p.y, id }); }
+  function gain(G, id) { each(G, () => { (G.loot = G.loot || []).push(id); fx(G, 'gear', { x: G.p.x, y: G.p.y, id }); }); }
   function spoil(G, e) { // 首領直接給，其他掉在地上要去撿
     const f = FOES[e.k]; if (e.k === 'boss') { for (const g of G.gems) if (g.k === 'gear' && !g.dead) { g.dead = 1; gain(G, g.id); } gain(G, roll(G, true)); return; }
     if (f.elite ? !G.surv && (G.eliteLoot || 0) >= D.LOOT.defMax || luck(G) >= (G.surv ? D.LOOT.surv : D.LOOT.def) : G.mobLoot || luck(G) >= D.LOOT.mob) return;
@@ -344,7 +357,7 @@ const Sim = (() => {
       tfire: 1 + 0.25 * s('flame') + (G.hero === 'mage' ? 0.4 : 0), cost: (G.hero === 'engineer' ? 0.8 : 1) * (1 - 0.08 * s('engi')), loot: 1 + 0.5 * s('loot'), range: G.td ? 1 + 0.05 * s('tower') : 1, make: 1 + 0.3 * s('harvest') + (G.hero === 'lion' ? 0.2 : 0), xp: 1 + 0.06 * t('wise') + worn(G, 'sage') / 100 };
     if (old && st.hp > old.hp) G.p.hp += st.hp - old.hp; G.p.hp = Math.min(G.p.hp, st.hp);
     const lab = G.blds.find(b => b.k === 'lab'); if (lab) st.tdmg *= 1 + BUILD.lab.lv[lab.lv - 1].boost;
-    for (const b of G.blds) { const m = b.k === 'core' ? CORE[b.lv - 1].hp * (1 + 0.12 * t('core')) : (bd(G, b.k).lv[b.lv - 1].hp || 100) * st.bhp * (b.k === 'wall' ? st.wall : 1); if (m !== b.mhp) { b.hp = b.hp / b.mhp * m; b.mhp = m; } }
+    for (const b of G.blds) { if (G.P && (b.ow || 0) !== G.cur) continue; const m = b.k === 'core' ? CORE[b.lv - 1].hp * (1 + 0.12 * t('core')) : (bd(G, b.k).lv[b.lv - 1].hp || 100) * st.bhp * (b.k === 'wall' ? st.wall : 1); if (m !== b.mhp) { b.hp = b.hp / b.mhp * m; b.mhp = m; } }
   }
 
   // ---------- 建造 ----------
@@ -364,7 +377,7 @@ const Sim = (() => {
   }
   function build(G, k, tx, ty) {
     const why = canBuild(G, k, tx, ty); if (why) return why; const c = cost0(G, k); pay(G, c);
-    const b = { id: G.nid++, k, lv: 1, x: (tx + 0.5) * T, y: (ty + 0.5) * T, tx, ty, mhp: (bd(G, k).lv[0].hp || 100) * G.st.bhp * (k === 'wall' ? G.st.wall : 1), t: 0, spent: { ...c } }; b.hp = b.mhp; G.blds.push(b); put(G, b); if (k === 'lab') calc(G); G.stat.built++; fx(G, 'build', { x: b.x, y: b.y }); return '';
+    const b = { id: G.nid++, ow: G.cur, k, lv: 1, x: (tx + 0.5) * T, y: (ty + 0.5) * T, tx, ty, mhp: (bd(G, k).lv[0].hp || 100) * G.st.bhp * (k === 'wall' ? G.st.wall : 1), t: 0, spent: { ...c } }; b.hp = b.mhp; G.blds.push(b); put(G, b); if (k === 'lab') recalc(G); G.stat.built++; fx(G, 'build', { x: b.x, y: b.y }); return '';
   }
   function upInfo(G, b) {
     if (b.k === 'core') { const n = CORE[b.lv]; return n ? { name: `核心 ${b.lv + 1} 級`, cost: price(G, n.cost), why: '' } : null; }
@@ -373,7 +386,7 @@ const Sim = (() => {
   }
   function upgrade(G, b) {
     const u = upInfo(G, b); if (!u) return '已經是最高級'; if (u.why) return u.why; if (!afford(G, u.cost)) return '材料不夠'; pay(G, u.cost); b.lv++; if (b.spent) for (const k in u.cost) b.spent[k] = (b.spent[k] || 0) + u.cost[k];
-    calc(G); b.hp = Math.min(b.mhp, b.hp + b.mhp * 0.5); G.dirty = true; fx(G, 'up', { x: b.x, y: b.y, big: b.k === 'core' }); return '';
+    recalc(G); b.hp = Math.min(b.mhp, b.hp + b.mhp * 0.5); G.dirty = true; fx(G, 'up', { x: b.x, y: b.y, big: b.k === 'core' }); return '';
   }
   // 修理費用：損失多少生命，就付建造費的一半乘上那個比例
   function repairCost(b) { const lost = 1 - b.hp / b.mhp, src = b.k === 'core' ? { stone: 40 } : b.spent, c = {}; for (const k in src) if (k !== 'energy') { const v = Math.ceil(src[k] * lost * 0.5); if (v > 0) c[k] = v; } return c; }
@@ -384,7 +397,7 @@ const Sim = (() => {
   function repairAll(G) { let n = 0; if (G.night && G.fixCd > 0) return 0; for (const b of [...G.blds].sort((a, b) => a.hp / a.mhp - b.hp / b.mhp)) if (b.hp < b.mhp - 0.5 && !repair(G, b, true)) n++; return n; }
   function remove(G, b, refund = true) {
     if (b.k === 'core') return; if (refund) for (const k in b.spent) G.res[k] += Math.floor(b.spent[k] * (G.td ? TD.back : 0.6) * b.hp / b.mhp);
-    G.blds.splice(G.blds.indexOf(b), 1); G.byId.delete(b.id); G.grid[b.ty * N + b.tx] = 0; G.dirty = true; if (b.k === 'lab') calc(G); fx(G, 'break', { x: b.x, y: b.y });
+    G.blds.splice(G.blds.indexOf(b), 1); G.byId.delete(b.id); G.grid[b.ty * N + b.tx] = 0; G.dirty = true; if (b.k === 'lab') recalc(G); fx(G, 'break', { x: b.x, y: b.y });
   }
   function hurtB(G, b, d) { if (G.td && b.k !== 'core') return; b.hp -= d; b.hit = 0.15; if (b.hp > 0) return; if (b.k === 'core') { b.hp = 0; end(G, false); } else remove(G, b, false); }
 
@@ -416,7 +429,7 @@ const Sim = (() => {
 
   // ---------- 怪物 ----------
   // 現在的怪物倍率：m 生命、dm 傷害、sm 速度、bm 首領生命
-  function grow(G) { const r = grow0(G), q = might(G); if (q) { r.m *= 1 + D.LOOT.push.hp * q; r.bm *= 1 + D.LOOT.push.hp * q; r.dm *= 1 + D.LOOT.push.dmg * q; } return r; } // 裝備越好，怪物也強一點
+  function grow(G) { const r = grow0(G), q = might(G); if (q) { r.m *= 1 + D.LOOT.push.hp * q; r.bm *= 1 + D.LOOT.push.hp * q; r.dm *= 1 + D.LOOT.push.dmg * q; } if (G.P) { r.m *= G.K.hp; r.bm *= G.K.boss; r.dm *= G.K.dmg; } return r; } // 裝備越好，怪物也強一點
   function grow0(G) {
     if (G.surv) { const t = G.time / 60, s = SV.grow[G.hard], z = G.surv.size < 1 ? 1.05 : 1, M = MP(G), w = M.ramp ? Math.min(1, t / M.ramp) : 1; return { m: s.hp(t) * z * (1 + (M.hp - 1) * w), dm: s.dmg(t) * (1 + (M.dmg - 1) * w), sm: s.sp(t) * SV.speed * (z > 1 ? 1.05 : 1), bm: 16 * SV.bossHp * SV.grow[0].hp(t) * s.boss * M.hp }; }
     if (G.td) { const w = Math.max(0, G.td.wave - 1), h = TD.hp[G.hard]; return { m: TD.grow(w) * h, dm: 1 + 0.1 * w, sm: TD.speed, bm: TD.boss * h }; }
@@ -438,34 +451,34 @@ const Sim = (() => {
   const DIRN = ['東', '南', '西', '北'];
   function edge(G) { if (G.gates.length) { const g = G.gates[Math.floor(rnd(G) * G.gates.length)]; return [g.x, g.y]; } const a = G.dirs[Math.floor(rnd(G) * G.dirs.length)] * Math.PI / 2 + rr(G, -0.38, 0.38), r = rr(G, 17, 20) * T; return [MID + Math.cos(a) * r, MID + Math.sin(a) * r]; }
   function hit(G, e, d, type = '', o = {}) {
-    if (e.hp <= 0) return; const st = G.st; let c = false;
+    if (e.hp <= 0) return; if (G.P) e.by = G.cur; const st = G.st; let c = false;
     if (!o.raw) { if (rnd(G) < st.crit) { d *= st.critd; c = true; } d = Math.max(d * 0.3, d - (FOES[e.k].armor || 0)); } if (e.stun > 0) d *= 1.5; d *= G.dawn && e.k !== 'boss' ? 1.5 : 1; if (FOES[e.k].elite && st.foe && type !== 'tower') d *= st.foe;
     if (e.sh > 0) { const q = Math.min(e.sh, d); e.sh -= q; d -= q; if (d <= 0) { e.hit = 0.06; return; } }
     e.hp -= d; e.hit = 0.1; G.stat.dmg[o.src || type] = (G.stat.dmg[o.src || type] || 0) + d; if (o.burn) { e.burn = Math.max(e.burn, o.burn); e.burnT = 3; } if (o.push && e.k !== 'boss') { const l = hyp(o.push[0], o.push[1]) || 1, p = (o.pow || 60) * (1 - (FOES[e.k].kb || 0)); e.kx += o.push[0] / l * p; e.ky += o.push[1] / l * p; }
     if (!o.quiet) fx(G, 'dmg', { x: e.x, y: e.y - e.r, n: d, c, type }); if (e.hp <= 0) die(G, e, type);
   }
   function die(G, e, type) {
-    const f = FOES[e.k]; e.dead = true; G.stat.kills++; fx(G, 'die', { x: e.x, y: e.y, r: e.r, foe: e.k }); spoil(G, e); if (e.k === 'boss') { end(G, true); return; } if (f.elite) G.stat.elites++;
+    if (G.P && e.by != null) G.cur = e.by; const f = FOES[e.k]; if (G.P && f.elite) back(G); e.dead = true; G.stat.kills++; fx(G, 'die', { x: e.x, y: e.y, r: e.r, foe: e.k }); spoil(G, e); if (e.k === 'boss') { end(G, true); return; } if (f.elite) G.stat.elites++;
     gem(G, e.x, e.y, (f.xp + (e.ate || 0)) * (G.surv ? SV.grow[G.hard].xp(G.time / 60) * (G.surv.size < 1 ? 1.4 : 1) : 1)); const q = rnd(G);
     if (f.split && !e.eaten) for (let i = 0; i < f.split; i++) foe(G, 'slime', e.x + rr(G, -18, 18), e.y + rr(G, -18, 18), { mad: 1, pi: e.pi });
     if (G.surv && f.elite) { G.pois.push({ k: 'chest', x: e.x, y: e.y, t: 0, state: 0, box: 1, gift: e.tier === 2 ? 2 : 1 }); drop(G, e.x, e.y + 20, 'heal', 30); }
     else if (G.td) bounty(G, e, f);
     else if (f.elite) { drop(G, e.x + 20, e.y, 'energy', 6); drop(G, e.x - 20, e.y, 'iron', 6); drop(G, e.x, e.y + 20, 'heal', 30); }
     else if (q < 0.09 * G.st.loot) drop(G, e.x, e.y, ['wood', 'wood', 'stone', 'stone', 'food', 'iron', 'energy'][Math.floor(rnd(G) * (G.surv ? 6 : G.day > 2 ? 7 : 5))], e.k === 'eater' ? 5 : 2); else if (q > 0.988) drop(G, e.x, e.y, 'heal', 15);
-    if (G.hero === 'necro' && rnd(G) < (G.surv ? 0.18 : 0.12)) ally(G, 'skel', e.x, e.y); const w = type === 'poison' && G.weapons.find(w => w.k === 'poison' && w.evo); if (w && rnd(G) < 0.35 && G.pools.length < 30) G.pools.push({ x: e.x, y: e.y, r: 55 * G.st.area, t: 2, tick: 0, d: 20 * G.st.dmg, drift: 40 });
+    if (G.hero === 'necro' && rnd(G) < (G.surv ? 0.18 : 0.12)) ally(G, 'skel', e.x, e.y); const w = type === 'poison' && G.weapons.find(w => w.k === 'poison' && w.evo); if (w && rnd(G) < 0.35 && G.pools.length < 30) G.pools.push({ ow: G.cur, x: e.x, y: e.y, r: 55 * G.st.area, t: 2, tick: 0, d: 20 * G.st.dmg, drift: 40 });
     if (G.hero === 'lion' && rnd(G) < (G.surv ? 0.15 : 0.25)) blast(G, e.x, e.y, 80 * G.st.area, (26 + 6 * G.lv) * G.st.dmg, 'cracker', { c: '#ff5a3c' });
     if (f.boom) boom(G, e.x, e.y, 70, e.dmg * 0.4);
   }
   // 自爆：只傷到玩家和建築
-  function boom(G, x, y, r, d) { fx(G, 'boom', { x, y, r, c: '#b6ff4a' }); if (hyp(G.p.x - x, G.p.y - y) < r) hurtP(G, d * 0.5); for (const b of [...G.blds]) if (hyp(b.x - x, b.y - y) < r + (b.k === 'core' ? 60 : 20)) hurtB(G, b, d); }
+  function boom(G, x, y, r, d) { fx(G, 'boom', { x, y, r, c: '#b6ff4a' }); each(G, () => { if (hyp(G.p.x - x, G.p.y - y) < r) hurtP(G, d * 0.5); }); for (const b of [...G.blds]) if (hyp(b.x - x, b.y - y) < r + (b.k === 'core' ? 60 : 20)) hurtB(G, b, d); }
   function gem(G, x, y, n) { if (G.gems.length > 260) { let g = null, m = 1e12; for (const o of G.gems) if (o.k === 'xp') { const q = (o.x - x) ** 2 + (o.y - y) ** 2; if (q < m) { m = q; g = o; } } if (g) { g.n += n; return; } } G.gems.push({ k: 'xp', x: x + rr(G, -8, 8), y: y + rr(G, -8, 8), n, v: G.td ? 260 : 0 }); }
   function drop(G, x, y, k, n) { G.gems.push({ k, x, y, n, v: 0 }); }
 
   function foes(G, dt) {
-    const p = G.p, alive = !p.dead, H = new Map();
+    let p = G.p, alive = !p.dead; const H = new Map();
     for (const e of G.foes) { const k = (e.x >> 5) * 1000 + (e.y >> 5), a = H.get(k); a ? a.push(e) : H.set(k, [e]); }
     for (const e of G.foes) {
-      if (e.dead) continue; const f = FOES[e.k]; e.hit -= dt; e.slow -= dt; e.t -= dt; e.wob += dt * 6;
+      if (e.dead) continue; if (G.P) { aim(G, e); p = G.p; alive = !p.dead; } const f = FOES[e.k]; e.hit -= dt; e.slow -= dt; e.t -= dt; e.wob += dt * 6;
       if (e.burnT > 0) { e.burnT -= dt; e.hp -= e.burn * dt; G.stat.dmg.fire = (G.stat.dmg.fire || 0) + e.burn * dt; if (e.hp <= 0) { die(G, e, 'fire'); continue; } }
       if (G.dawn && e.k !== 'boss' && e.nest == null) { e.hp -= e.mhp * 0.12 * dt; if (e.hp <= 0) { die(G, e, 'sun'); continue; } }
       if (e.kx || e.ky) { move(G, e, e.kx * dt * 5, e.ky * dt * 5); e.kx *= 1 - 5 * dt; e.ky *= 1 - 5 * dt; if (Math.abs(e.kx) + Math.abs(e.ky) < 2) e.kx = e.ky = 0; }
@@ -488,7 +501,7 @@ const Sim = (() => {
       // 護盾：甲蟲每 7 秒替附近的怪物套一層，每隻只會有一次
       if (f.role === 'shield' && (e.cast = (e.cast ?? rr(G, 1, 6)) - dt) <= 0) { e.cast = 7; let n = 0; for (const o of G.foes) if (o !== e && !o.dead && !o.had && o.k !== 'boss' && n < 6 && d2(o, e) < 12100) { o.had = 1; o.sh = o.mhp * 0.3; n++; } if (n) fx(G, 'ward', { x: e.x, y: e.y, r: 110 }); }
       // 倖存者模式的枯木巨人會從地上長樹根
-      if (G.surv && e.k === 'treant' && (e.cast = (e.cast ?? 3) - dt) <= 0) { e.cast = e.tier > 2 ? 4.5 : 3.6; if (pd < 620) for (let i = 0; i < 2 + e.tier; i++) G.zones.push({ x: p.x + (i ? rr(G, -150, 150) : 0), y: p.y + (i ? rr(G, -150, 150) : 0), r: 52, t: 1.1 + i * 0.1, T: 1.1 + i * 0.1, d: 16 * grow(G).dm, foe: 1 }); }
+      if (G.surv && e.k === 'treant' && (e.cast = (e.cast ?? 3) - dt) <= 0) { e.cast = e.tier > 2 ? 4.5 : 3.6; if (pd < 620) for (let i = 0; i < 2 + e.tier; i++) G.zones.push({ ow: G.cur, x: p.x + (i ? rr(G, -150, 150) : 0), y: p.y + (i ? rr(G, -150, 150) : 0), r: 52, t: 1.1 + i * 0.1, T: 1.1 + i * 0.1, d: 16 * grow(G).dm, foe: 1 }); }
       if (f.range) {
         let t = pd < f.range ? p : null; if (!t && G.night) { let m = f.range ** 2; for (const b of G.blds) { const q = d2(b, e); if (q < m) { m = q; t = b; } } }
         if (t) { sp *= t === p && pd < 120 ? -0.6 : 0; if (e.t <= 0) { e.t = 2.2; const l = hyp(t.x - e.x, t.y - e.y) || 1; G.shots.push({ x: e.x, y: e.y - 8, vx: (t.x - e.x) / l * 190, vy: (t.y - e.y) / l * 190, d: e.dmg, r: 7, t: 2 }); } }
@@ -506,7 +519,7 @@ const Sim = (() => {
     }
     G.foes = G.foes.filter(e => !e.dead);
     // 巢穴的怪物可能被吃掉或自爆，所以看「還有沒有活著的」，不看是誰打倒的
-    G.pois.forEach((o, i) => { if (o.k !== 'nest' || o.state !== 1 || G.foes.some(e => e.nest === i)) return; o.state = 2; G.stat.nests++; G.res.energy += 10; G.res.iron += 15; G.picks++; fx(G, 'note', { text: '清掉巢穴！源能 +10、銅塊 +15，多選一次能力' }); });
+    G.pois.forEach((o, i) => { if (o.k !== 'nest' || o.state !== 1 || G.foes.some(e => e.nest === i)) return; o.state = 2; G.stat.nests++; G.res.energy += 10; G.res.iron += 15; team(G, 1); fx(G, 'note', { text: '清掉巢穴！源能 +10、銅塊 +15，多選一次能力' }); });
   }
   // 移動並回傳撞到的建築
   function move(G, e, dx, dy) {
@@ -527,7 +540,7 @@ const Sim = (() => {
       if (e.st_t <= 0) {
         e.n = (e.n || 0) + 1; const m = (two ? ['charge', 'ring', 'roots', 'charge', 'call'] : ['charge', 'roots', 'call'])[e.n % (two ? 5 : 3)];
         if (m === 'charge') { const g = e.n % 2 ? tgt : base, q = hyp(g.x - e.x, g.y - e.y) || 1; e.cx = (g.x - e.x) / q; e.cy = (g.y - e.y) / q; e.face = e.cx > 0 ? 1 : -1; e.st = 'aim'; e.st_t = two ? 0.75 : 1; }
-        if (m === 'roots') { for (let i = 0; i < (two ? 9 : 6); i++) G.zones.push({ x: tgt.x + (i ? rr(G, -170, 170) : 0), y: tgt.y + (i ? rr(G, -170, 170) : 0), r: 52, t: 1.1 + i * 0.09, T: 1.1 + i * 0.09, d: 26, foe: 1 }); e.st_t = 2.2; }
+        if (m === 'roots') { for (let i = 0; i < (two ? 9 : 6); i++) G.zones.push({ ow: G.cur, x: tgt.x + (i ? rr(G, -170, 170) : 0), y: tgt.y + (i ? rr(G, -170, 170) : 0), r: 52, t: 1.1 + i * 0.09, T: 1.1 + i * 0.09, d: 26, foe: 1 }); e.st_t = 2.2; }
         if (m === 'call') { fx(G, 'roar', { x: e.x, y: e.y }); for (let i = 0; i < (two ? 14 : 9); i++) { const a = rnd(G) * TAU; foe(G, i % 3 ? 'wolf' : 'beetle', e.x + Math.cos(a) * 90, e.y + Math.sin(a) * 90, { mad: 1 }); } e.st_t = 3; }
         if (m === 'ring') { for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; G.shots.push({ x: e.x, y: e.y, vx: Math.cos(a) * 150, vy: Math.sin(a) * 150, d: 16, r: 9, t: 4 }); } e.st_t = 1.8; }
       }
@@ -543,28 +556,30 @@ const Sim = (() => {
   // ---------- 玩家 ----------
   function hurtP(G, d) {
     const p = G.p; if (p.dead || p.inv > 0 || G.over) return; if (p.shield) { p.shield = 0; p.shT = G.st.shield; p.inv = 0.6; fx(G, 'shield', { x: p.x, y: p.y }); return; }
-    d *= G.st.armor; G.stat.hits++; if (G.surv) { G.surv.calm = 0; const q = Math.min(p.bar || 0, d); p.bar -= q; d -= q; }
+    d *= G.st.armor; G.stat.hits++; if (G.surv) { me(G).calm = 0; const q = Math.min(p.bar || 0, d); p.bar -= q; d -= q; }
     p.hp -= d; p.inv = 0.28; fx(G, 'hurt', { x: p.x, y: p.y }); if (p.hp > 0) return;
     if (G.surv && G.revive) { p.hp = G.st.hp * G.revive; G.revive = 0; p.inv = 3; for (const e of G.foes) if (e.k !== 'boss') { const l = hyp(e.x - p.x, e.y - p.y) || 1; if (l < 300) { e.kx += (e.x - p.x) / l * 160; e.ky += (e.y - p.y) / l * 160; } } fx(G, 'up', { x: p.x, y: p.y, big: 1 }); fx(G, 'note', { text: '維修站把你救回來了，只有這一次' }); return; }
+    if (G.P) { down(G); return; }
     if (G.surv) { p.hp = 0; p.dead = 1e9; fx(G, 'down', { x: p.x, y: p.y }); end(G, false); return; }
     p.hp = 0; p.dead = 8 - 2 * (G.tech.revive || 0); fx(G, 'down', { x: p.x, y: p.y }); if (!G.td) hurtB(G, core(G), core(G).mhp * (0.15 - 0.04 * (G.tech.revive || 0)));
   }
   function player(G, dt, I) {
-    const p = G.p, st = G.st; p.inv -= dt; p.dashCd -= dt; p.cd -= dt; if (p.dead) { p.dead -= dt; if (p.dead <= 0) { p.dead = 0; p.hp = st.hp * 0.7; p.x = MID; p.y = MID + 100; p.inv = 2; fx(G, 'up', { x: p.x, y: p.y }); } return; }
+    const p = G.p, st = G.st; p.inv -= dt; p.dashCd -= dt; p.cd -= dt; if (G.P && p.dead) { lie(G, dt); return; } if (p.dead) { p.dead -= dt; if (p.dead <= 0) { p.dead = 0; p.hp = st.hp * 0.7; p.x = MID; p.y = MID + 100; p.inv = 2; fx(G, 'up', { x: p.x, y: p.y }); } return; }
     let mx = I.x || 0, my = I.y || 0; const l = hyp(mx, my); if (l > 1) { mx /= l; my /= l; } p.move = Math.min(1, l); if (l > 0.1) { p.dx = mx / (l > 1 ? 1 : l); p.dy = my / (l > 1 ? 1 : l); if (Math.abs(mx) > 0.05) p.face = mx > 0 ? 1 : -1; }
     if (I.dash && p.dashCd <= 0) { p.dashCd = st.dash || 2.4; p.dash = 0.17; p.inv = Math.max(p.inv, 0.32); fx(G, 'dash', { x: p.x, y: p.y }); } if (I.act && p.cd <= 0) active(G);
     if (G.lion > 0) { G.lion -= dt; p.inv = Math.max(p.inv, 0.1); if ((G.lionT -= dt) <= 0) { G.lionT = 0.3; blast(G, p.x, p.y, 105 * st.area, (32 + 9 * G.lv) * st.dmg, 'cracker', { c: '#ff5a3c' }); } }
     p.dash -= dt; const s = p.dash > 0 ? st.sp * 4.6 : G.lion > 0 ? st.sp * 1.35 : st.sp; p.x = clamp(p.x + (p.dash > 0 ? p.dx : mx) * s * dt, 30, SIZE - 30); p.y = clamp(p.y + (p.dash > 0 ? p.dy : my) * s * dt, 30, SIZE - 30);
     if (G.td) { p.x = clamp(p.x, MID - (TD.area[0] + 0.4) * T, MID + (TD.area[0] + 0.4) * T); p.y = clamp(p.y, MID - (TD.area[1] + 0.4) * T, MID + (TD.area[1] + 0.4) * T); }
-    if (G.surv) { G.surv.calm += dt; p.bar = G.surv.calm > 5 ? st.bar : Math.min(p.bar || 0, st.bar); }
+    if (G.surv) { const c = me(G); c.calm += dt; p.bar = c.calm > 5 ? st.bar : Math.min(p.bar || 0, st.bar); }
     else if (Math.max(Math.abs(p.x - MID), Math.abs(p.y - MID)) < 84) { const q = hyp(p.x - MID, p.y - MID) || 1; if (q < 66) { p.x = MID + (p.x - MID) / q * 66; p.y = MID + (p.y - MID) / q * 66; } }
     p.hp = Math.min(st.hp, p.hp + (st.regen + (!G.surv && hyp(p.x - MID, p.y - MID) < 170 ? 2 : 0)) * dt); if (st.shield && !p.shield && (p.shT -= dt) <= 0) p.shield = 1;
+    if (I.px != null && I.tp === (p.tp || 0)) { p.x = clamp(I.px, 30, SIZE - 30); p.y = clamp(I.py, 30, SIZE - 30); } // 朋友的位置由朋友自己的畫面決定，走路才不會卡
     // 採集：站在資源旁邊就會自動採
     let best = null, m = G.surv ? 9216 : 62 * 62; for (const n of G.nodes) { const q = d2(n, p); if (q < 400 && n.k !== 'bush') { const w = Math.sqrt(q) || 1; p.x += (p.x - n.x) / w * (20 - w) * 0.5; p.y += (p.y - n.y) / w * (20 - w) * 0.5; } if (q < m && !G.td) { m = q; best = n; } } p.node = best ? best.tx * 100 + best.ty : 0;
     if (best && (p.gT -= dt * st.gather) <= 0) { p.gT = 0.36; const q = NODES[best.k]; best.hp--; best.hit = 0.15; G.res[q.res] += q.n; p.swing = 0.2; fx(G, 'chop', { x: best.x, y: best.y, res: q.res, n: q.n }); if (best.hp <= 0) { G.nodes.splice(G.nodes.indexOf(best), 1); fx(G, 'fell', { x: best.x, y: best.y, node: best.k }); } } p.swing = Math.max(0, (p.swing || 0) - dt);
     // 撿東西
-    for (const g of G.gems) { const q = hyp(g.x - p.x, g.y - p.y); if (q < st.pick || g.v) { g.v = Math.min(1500, (g.v || 120) + 900 * dt); const k = Math.min(1, g.v * dt / (q || 1)); g.x += (p.x - g.x) * k; g.y += (p.y - g.y) * k; } if (q < 20) { g.dead = 1; if (g.k === 'xp') { G.xp += g.n * st.xp; fx(G, 'xp', {}); } else if (g.k === 'gear') gain(G, g.id); else if (g.k === 'heal') p.hp = Math.min(st.hp, p.hp + g.n); else { G.res[g.k] += g.n; fx(G, 'chop', { x: p.x, y: p.y - 20, res: g.k, n: g.n, soft: 1 }); } } }
-    G.gems = G.gems.filter(g => !g.dead); while (G.xp >= G.need) { G.xp -= G.need; G.lv++; G.need = G.surv ? Math.round(5 + G.lv * 5 + G.lv * G.lv * 0.45) : Math.round(6 + G.lv * 6.5); G.picks++; fx(G, 'level', { x: p.x, y: p.y }); }
+    for (const g of G.gems) { if (G.P && g.to != null && g.to !== G.cur) continue; const q = hyp(g.x - p.x, g.y - p.y); if (q < st.pick || g.v) { if (G.P) g.to = G.cur; g.v = Math.min(1500, (g.v || 120) + 900 * dt); const k = Math.min(1, g.v * dt / (q || 1)); g.x += (p.x - g.x) * k; g.y += (p.y - g.y) * k; } if (q < 20) { g.dead = 1; if (g.k === 'xp') { G.xp += g.n * st.xp; fx(G, 'xp', {}); } else if (g.k === 'gear') gain(G, g.id); else if (g.k === 'heal') p.hp = Math.min(st.hp, p.hp + g.n); else { G.res[g.k] += g.n; fx(G, 'chop', { x: p.x, y: p.y - 20, res: g.k, n: g.n, soft: 1 }); } } }
+    G.gems = G.gems.filter(g => !g.dead); while (G.xp >= G.need) { G.xp -= G.need; G.lv++; G.need = G.surv ? Math.round(5 + G.lv * 5 + G.lv * G.lv * 0.45) : Math.round(6 + G.lv * 6.5); if (G.P) G.need = Math.round(G.need * G.K.xp); team(G, 1); each(G, () => fx(G, 'level', { x: G.p.x, y: G.p.y })); }
     const sx = clamp(Math.floor(p.x / T / 4), 0, 20), sy = clamp(Math.floor(p.y / T / 4), 0, 20); for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) if (sx + x >= 0 && sy + y >= 0 && sx + x < 21 && sy + y < 21) G.seen[(sy + y) * 21 + sx + x] = 1;
     pois(G, dt);
   }
@@ -578,17 +593,17 @@ const Sim = (() => {
   }
   function pois(G, dt) {
     const p = G.p; G.pois.forEach((o, i) => {
-      if (o.state >= 2) return; const d = hyp(o.x - p.x, o.y - p.y);
+      if (o.state >= 2 || (G.P && !mine(G, o))) return; const d = hyp(o.x - p.x, o.y - p.y);
       if (o.k === 'nest') { if (!o.state && d < 300) { o.state = 1; foe(G, G.day > 3 ? 'treant' : 'beetle', o.x, o.y, { nest: i }); for (let j = 0; j < 6 + G.day; j++) { const a = rnd(G) * TAU; foe(G, choose(G), o.x + Math.cos(a) * 70, o.y + Math.sin(a) * 70, { nest: i }); } fx(G, 'roar', { x: o.x, y: o.y, text: '驚動巢穴了！' }); } return; }
       if (d > 60) { o.t = Math.max(0, o.t - dt); o.no = 0; return; } if (o.no) return; const need = o.k === 'chest' ? 0.5 : o.k === 'altar' ? 1 : 2.5; o.t += dt; if (o.t < need) return;
       if (o.k === 'altar') { o.t = 0; o.no = 1; G.altar = i; return; } o.state = 2;
       if (o.k === 'chest' && G.surv) openBox(G, o);
-      else if (o.k === 'chest') { const s = 1 + G.day * 0.15, w = Math.round(12 * s), n = Math.round(10 * s), e = 3 + Math.floor(rnd(G) * 4); G.res.wood += w; G.res.stone += n; G.res.energy += e; if (G.day > 1) G.res.iron += 5; if (rnd(G) < 0.3) G.picks++; fx(G, 'chest', { x: o.x, y: o.y }); fx(G, 'note', { text: `寶箱：木材 +${w}、石材 +${n}、源能 +${e}` }); }
-      else { G.stat.ruins++; G.res.energy += 8; G.picks++; const left = D.NOTES.map((_, j) => j).filter(j => !G.notes.includes(j)); if (left.length) { const j = left[Math.floor(rnd(G) * left.length)]; G.notes.push(j); G.read = j; } fx(G, 'chest', { x: o.x, y: o.y }); }
+      else if (o.k === 'chest') { const s = 1 + G.day * 0.15, w = Math.round(12 * s), n = Math.round(10 * s), e = 3 + Math.floor(rnd(G) * 4); G.res.wood += w; G.res.stone += n; G.res.energy += e; if (G.day > 1) G.res.iron += 5; if (rnd(G) < 0.3) team(G, 1); fx(G, 'chest', { x: o.x, y: o.y }); fx(G, 'note', { text: `寶箱：木材 +${w}、石材 +${n}、源能 +${e}` }); }
+      else { G.stat.ruins++; G.res.energy += 8; team(G, 1); const left = D.NOTES.map((_, j) => j).filter(j => !G.notes.includes(j)); if (left.length) { const j = left[Math.floor(rnd(G) * left.length)]; G.notes.push(j); if (G.P) fx(G, 'story', { j }); else G.read = j; } fx(G, 'chest', { x: o.x, y: o.y }); }
     });
   }
   function pray(G, n) { // 祭壇：0 獻血、1 獻源能、2 離開
-    const o = G.pois[G.altar]; if (!o) return ''; if (n === 1 && G.res.energy < 8) return '源能不夠'; if (n === 0) { G.p.blood += 0.18; G.p.bloodHp += 15; calc(G); } if (n === 1) { G.res.energy -= 8; const c = core(G); c.hp = Math.min(c.mhp, c.hp + c.mhp * 0.35); G.picks++; } if (n < 2) o.state = 2; G.altar = null; return '';
+    const o = G.pois[G.altar]; if (!o || (G.P && o.state >= 2)) { G.altar = null; return ''; } if (n === 1 && G.res.energy < 8) return '源能不夠'; if (n === 0) { G.p.blood += 0.18; G.p.bloodHp += 15; calc(G); } if (n === 1) { G.res.energy -= 8; const c = core(G); c.hp = Math.min(c.mhp, c.hp + c.mhp * 0.35); team(G, 1); } if (n < 2) o.state = 2; G.altar = null; return '';
   }
 
   // ---------- 武器 ----------
@@ -605,29 +620,29 @@ const Sim = (() => {
         for (const e of G.foes) { const d = hyp(e.x - p.x, e.y - p.y); if (d > 200 * st.area || w.hits[e.id] > G.time) continue; for (const R of w.rings) { if (R === w.rings[0] ? d > R + 18 + e.r : Math.abs(d - R) > 18 + e.r) continue; const a = Math.atan2(e.y - p.y, e.x - p.x) - w.a * (R === w.rings[0] ? 1 : -1), q = ((a % (TAU / n)) + TAU / n) % (TAU / n), off = Math.min(q, TAU / n - q) * R; if (off < 20 + e.r) { w.hits[e.id] = G.time + 0.42; hit(G, e, (w.evo ? 46 : 9 + 4.5 * L) * D0, 'blade', { push: [e.x - p.x, e.y - p.y], pow: 45 }); if (w.evo) p.hp = Math.min(st.hp, p.hp + 0.25); break; } } }
         if (w.t < -8) { w.t = 0; w.hits = {}; } continue;
       }
-      if (w.k === 'totem' && w.evo) { if (!G.allies.some(a => a.k === 'golem')) ally(G, 'golem', p.x + 40, p.y); }
+      if (w.k === 'totem' && w.evo) { if (!G.allies.some(a => a.k === 'golem' && a.ow === G.cur)) ally(G, 'golem', p.x + 40, p.y); }
       if (w.t > 0) continue;
       if (w.k === 'staff') {
-        if (w.evo) { const a = G.foes.filter(e => hyp(e.x - p.x, e.y - p.y) < 430); if (!a.length) continue; w.t = 1.25; for (let i = 0; i < 4; i++) { const e = a[Math.floor(rnd(G) * a.length)]; G.zones.push({ x: e.x + rr(G, -20, 20), y: e.y + rr(G, -20, 20), r: 88 * st.area, t: 0.45 + i * 0.12, T: 0.6, d: 62 * D0 * st.fire, meteor: 1 }); } }
-        else { const e = nearest(G, p.x, p.y, 400); if (!e) continue; w.t = 1.15 - 0.05 * L; const n = 1 + (L >= 3) + (L >= 5), a = Math.atan2(e.y - p.y, e.x - p.x); for (let i = 0; i < n; i++) G.bolts.push({ k: 'fire', x: p.x, y: p.y - 14, a: a + (i - (n - 1) / 2) * 0.4, v: 330, t: 1.8, d: (13 + 5 * L) * D0 * st.fire, area: (44 + 4 * L) * st.area, home: 5, burn: (3 + L) * D0 * st.fire, tg: e.id }); fx(G, 'cast', { type: 'fire' }); }
+        if (w.evo) { const a = G.foes.filter(e => hyp(e.x - p.x, e.y - p.y) < 430); if (!a.length) continue; w.t = 1.25; for (let i = 0; i < 4; i++) { const e = a[Math.floor(rnd(G) * a.length)]; G.zones.push({ ow: G.cur, x: e.x + rr(G, -20, 20), y: e.y + rr(G, -20, 20), r: 88 * st.area, t: 0.45 + i * 0.12, T: 0.6, d: 62 * D0 * st.fire, meteor: 1 }); } }
+        else { const e = nearest(G, p.x, p.y, 400); if (!e) continue; w.t = 1.15 - 0.05 * L; const n = 1 + (L >= 3) + (L >= 5), a = Math.atan2(e.y - p.y, e.x - p.x); for (let i = 0; i < n; i++) G.bolts.push({ ow: G.cur, k: 'fire', x: p.x, y: p.y - 14, a: a + (i - (n - 1) / 2) * 0.4, v: 330, t: 1.8, d: (13 + 5 * L) * D0 * st.fire, area: (44 + 4 * L) * st.area, home: 5, burn: (3 + L) * D0 * st.fire, tg: e.id }); fx(G, 'cast', { type: 'fire' }); }
       }
       if (w.k === 'thunder') { let ok = false; for (let i = 0; i < (w.evo ? 3 : 1); i++) { const a = rnd(G) * TAU; ok = chain(G, p.x + (w.evo ? Math.cos(a) * 90 : 0), p.y - 14 + (w.evo ? Math.sin(a) * 90 : 0), w.evo ? 12 : 2 + L, (w.evo ? 44 : 12 + 5 * L) * D0, 300 * st.area) || ok; } if (ok) { w.t = w.evo ? 0.95 : 1.3 - 0.04 * L; fx(G, 'cast', { type: 'thunder' }); } }
-      if (w.k === 'ballista') { const e = nearest(G, p.x, p.y, 460); if (!e) continue; w.t = w.evo ? 1.15 : 1.25 - 0.05 * L; const n = w.evo ? 5 : 1 + (L >= 4), a = Math.atan2(e.y - p.y, e.x - p.x); for (let i = 0; i < n; i++) G.bolts.push({ k: w.evo ? 'dragon' : 'arrow', x: p.x, y: p.y - 10, a: a + (i - (n - 1) / 2) * 0.17, v: 620, t: 0.95, d: (w.evo ? 58 : 20 + 9 * L) * D0 * st.pierceDmg, pierce: 3 + L + st.pierce, did: [], area: w.evo ? 40 * st.area : 0, big: 1 }); fx(G, 'cast', { type: 'arrow' }); }
-      if (w.k === 'poison') { const e = nearest(G, p.x, p.y, 330); if (!e) continue; w.t = w.evo ? 1.7 : 2.5 - 0.1 * L; const n = 1 + (L >= 4) + (w.evo ? 1 : 0); for (let i = 0; i < n; i++) G.pools.push({ x: e.x + (i ? rr(G, -90, 90) : 0), y: e.y + (i ? rr(G, -90, 90) : 0), r: (w.evo ? 105 : 56 + 6 * L) * st.area, t: w.evo ? 5 : 4, tick: 0, d: (w.evo ? 24 : 6 + 3 * L) * D0, drift: w.evo ? 55 : 0 }); fx(G, 'cast', { type: 'poison' }); }
-      if (w.k === 'totem') { if (!nearest(G, p.x, p.y, 430)) continue; w.t = 6.5; G.totems.push({ x: p.x, y: p.y + 10, t: (6 + L * 0.6) * st.summonT, a: 0, d: (9 + 4.5 * L) * D0 * st.summon * (G.surv ? 1 + 0.2 * (G.skills.tower || 0) : 1), cd: 0.62 - 0.04 * L, n: 1 + (L >= 4) }); fx(G, 'cast', { type: 'summon' }); }
+      if (w.k === 'ballista') { const e = nearest(G, p.x, p.y, 460); if (!e) continue; w.t = w.evo ? 1.15 : 1.25 - 0.05 * L; const n = w.evo ? 5 : 1 + (L >= 4), a = Math.atan2(e.y - p.y, e.x - p.x); for (let i = 0; i < n; i++) G.bolts.push({ ow: G.cur, k: w.evo ? 'dragon' : 'arrow', x: p.x, y: p.y - 10, a: a + (i - (n - 1) / 2) * 0.17, v: 620, t: 0.95, d: (w.evo ? 58 : 20 + 9 * L) * D0 * st.pierceDmg, pierce: 3 + L + st.pierce, did: [], area: w.evo ? 40 * st.area : 0, big: 1 }); fx(G, 'cast', { type: 'arrow' }); }
+      if (w.k === 'poison') { const e = nearest(G, p.x, p.y, 330); if (!e) continue; w.t = w.evo ? 1.7 : 2.5 - 0.1 * L; const n = 1 + (L >= 4) + (w.evo ? 1 : 0); for (let i = 0; i < n; i++) G.pools.push({ ow: G.cur, x: e.x + (i ? rr(G, -90, 90) : 0), y: e.y + (i ? rr(G, -90, 90) : 0), r: (w.evo ? 105 : 56 + 6 * L) * st.area, t: w.evo ? 5 : 4, tick: 0, d: (w.evo ? 24 : 6 + 3 * L) * D0, drift: w.evo ? 55 : 0 }); fx(G, 'cast', { type: 'poison' }); }
+      if (w.k === 'totem') { if (!nearest(G, p.x, p.y, 430)) continue; w.t = 6.5; G.totems.push({ ow: G.cur, x: p.x, y: p.y + 10, t: (6 + L * 0.6) * st.summonT, a: 0, d: (9 + 4.5 * L) * D0 * st.summon * (G.surv ? 1 + 0.2 * (G.skills.tower || 0) : 1), cd: 0.62 - 0.04 * L, n: 1 + (L >= 4) }); fx(G, 'cast', { type: 'summon' }); }
     }
   }
-  function ally(G, k, x, y) { if (k === 'skel' && G.allies.filter(a => a.k === 'skel').length >= (G.surv ? 18 : 14)) return; G.allies.push({ id: G.nid++, k, x, y, t: k === 'golem' ? 1e9 : 14 * G.st.summonT, a: 0, face: 1, w: rnd(G) * 6 }); fx(G, 'raise', { x, y }); }
+  function ally(G, k, x, y) { if (k === 'skel' && G.allies.filter(a => a.k === 'skel' && a.ow === G.cur).length >= (G.surv ? 18 : 14)) return; G.allies.push({ ow: G.cur, id: G.nid++, k, x, y, t: k === 'golem' ? 1e9 : 14 * G.st.summonT, a: 0, face: 1, w: rnd(G) * 6 }); fx(G, 'raise', { x, y }); }
   function helpers(G, dt) {
-    const st = G.st, p = G.p;
-    const fast = G.surv && G.overload > 0 ? 2 : 1; for (const a of G.allies) { a.t -= dt; a.a -= dt * fast; a.w += dt * 8; a.hitT = Math.max(0, (a.hitT || 0) - dt); const g = a.k === 'golem', e = nearest(G, a.x, a.y, 320); let q = e; if (g && hyp(a.x - p.x, a.y - p.y) > 420) q = null; if (!q) q = hyp(a.x - p.x, a.y - p.y) > 70 ? p : null; if (!q) continue; const l = hyp(q.x - a.x, q.y - a.y) || 1, R = g ? 46 : 26; a.face = q.x > a.x ? 1 : -1; if (l > R) { a.x += (q.x - a.x) / l * (g ? 135 : 125) * dt; a.y += (q.y - a.y) / l * (g ? 135 : 125) * dt; } else if (q === e && a.a <= 0) { a.a = g ? 1.1 : 0.7; a.hitT = 0.2; if (g) blast(G, a.x, a.y + 10, 95 * st.area, 85 * st.dmg * st.summon, 'summon', { c: '#7ff5c4' }); else hit(G, e, ((G.surv ? 15 : 8) + G.lv * 1.1) * st.dmg * st.summon, 'summon'); } }
+    let st = G.st, p = G.p; const use = o => { if (G.P) { G.cur = o.ow; st = G.st; p = G.p; } };
+    const fast = G.surv && G.overload > 0 ? 2 : 1; for (const a of G.allies) { use(a); a.t -= dt; a.a -= dt * fast; a.w += dt * 8; a.hitT = Math.max(0, (a.hitT || 0) - dt); const g = a.k === 'golem', e = nearest(G, a.x, a.y, 320); let q = e; if (g && hyp(a.x - p.x, a.y - p.y) > 420) q = null; if (!q) q = hyp(a.x - p.x, a.y - p.y) > 70 ? p : null; if (!q) continue; const l = hyp(q.x - a.x, q.y - a.y) || 1, R = g ? 46 : 26; a.face = q.x > a.x ? 1 : -1; if (l > R) { a.x += (q.x - a.x) / l * (g ? 135 : 125) * dt; a.y += (q.y - a.y) / l * (g ? 135 : 125) * dt; } else if (q === e && a.a <= 0) { a.a = g ? 1.1 : 0.7; a.hitT = 0.2; if (g) blast(G, a.x, a.y + 10, 95 * st.area, 85 * st.dmg * st.summon, 'summon', { c: '#7ff5c4' }); else hit(G, e, ((G.surv ? 15 : 8) + G.lv * 1.1) * st.dmg * st.summon, 'summon'); } }
     G.allies = G.allies.filter(a => a.t > 0);
-    for (const t of G.totems) { t.t -= dt; t.a -= dt * fast; if (t.a > 0) continue; const did = new Set(); for (let i = 0; i < t.n; i++) { const e = nearest(G, t.x, t.y, 310, did); if (!e) break; did.add(e.id); t.a = t.cd; G.bolts.push({ k: 'soul', x: t.x, y: t.y - 30, a: Math.atan2(e.y - t.y, e.x - t.x), v: 380, t: 1.2, d: t.d, home: 7, tg: e.id }); } }
+    for (const t of G.totems) { use(t); t.t -= dt; t.a -= dt * fast; if (t.a > 0) continue; const did = new Set(); for (let i = 0; i < t.n; i++) { const e = nearest(G, t.x, t.y, 310, did); if (!e) break; did.add(e.id); t.a = t.cd; G.bolts.push({ ow: G.cur, k: 'soul', x: t.x, y: t.y - 30, a: Math.atan2(e.y - t.y, e.x - t.x), v: 380, t: 1.2, d: t.d, home: 7, tg: e.id }); } }
     G.totems = G.totems.filter(t => t.t > 0);
   }
   function shoot(G, dt) {
-    const p = G.p;
-    for (const b of G.bolts) {
+    let p = G.p;
+    for (const b of G.bolts) { if (G.P) G.cur = b.ow;
       b.t -= dt; if (b.home) { let e = G.foes.find(e => e.id === b.tg && !e.dead); if (!e) { e = nearest(G, b.x, b.y, 220); b.tg = e ? e.id : 0; } if (e) { let q = Math.atan2(e.y - b.y, e.x - b.x) - b.a; q = Math.atan2(Math.sin(q), Math.cos(q)); b.a += clamp(q, -b.home * dt, b.home * dt); } }
       const s = b.v * dt; b.x += Math.cos(b.a) * s; b.y += Math.sin(b.a) * s;
       for (const e of G.foes) { if (e.dead || b.t <= 0 || (e.x - b.x) ** 2 + (e.y - b.y) ** 2 > (e.r + (b.big ? 13 : 8)) ** 2 || (b.did && b.did.includes(e.id))) continue;
@@ -637,22 +652,22 @@ const Sim = (() => {
         else { hit(G, e, b.d, type, { push: [Math.cos(b.a), Math.sin(b.a)], pow: 30, src: b.src }); if (b.area) blast(G, b.x, b.y, b.area, b.d * 0.4, 'fire', { c: '#ffb13c' }); if (b.did) b.did.push(e.id); if (!b.did || b.did.length > b.pierce) b.t = 0; } }
     }
     G.bolts = G.bolts.filter(b => b.t > 0);
-    for (const s of G.shots) { s.t -= dt; s.x += s.vx * dt; s.y += s.vy * dt; if (!p.dead && hyp(s.x - p.x, s.y - p.y + 6) < s.r + 12) { hurtP(G, s.d); s.t = 0; } else { const b = bAt(G, s.x, s.y); if (solid(b)) { hurtB(G, b, s.d * (b.k === 'core' ? 0.4 : 0.7)); s.t = 0; } } if (s.t <= 0) fx(G, 'pop', { x: s.x, y: s.y }); } G.shots = G.shots.filter(s => s.t > 0);
-    for (const o of G.pools) { o.t -= dt; if (o.drift) { const e = nearest(G, o.x, o.y, 400); if (e) { const l = hyp(e.x - o.x, e.y - o.y) || 1; o.x += (e.x - o.x) / l * o.drift * dt; o.y += (e.y - o.y) / l * o.drift * dt; } } if ((o.tick -= dt) <= 0) { o.tick = 0.5; let n = 0; for (const e of [...G.foes]) if (!e.dead && hyp(e.x - o.x, e.y - o.y) < o.r) { e.slow = 0.6; hit(G, e, o.d * many(n++), 'poison', { quiet: rnd(G) < 0.5 }); } } } G.pools = G.pools.filter(o => o.t > 0);
-    for (const z of G.zones) { z.t -= dt; if (z.t > 0) continue; if (z.meteor) blast(G, z.x, z.y, z.r, z.d, 'fire', { burn: 14 * G.st.dmg }); else { fx(G, 'root', { x: z.x, y: z.y, r: z.r }); if (hyp(p.x - z.x, p.y - z.y) < z.r + 6) hurtP(G, z.d); for (const b of [...G.blds]) if (hyp(b.x - z.x, b.y - z.y) < z.r) hurtB(G, b, z.d); } } G.zones = G.zones.filter(z => z.t > 0);
+    for (const s of G.shots) { if (G.P) { aim(G, s); p = G.p; } s.t -= dt; s.x += s.vx * dt; s.y += s.vy * dt; if (!p.dead && hyp(s.x - p.x, s.y - p.y + 6) < s.r + 12) { hurtP(G, s.d); s.t = 0; } else { const b = bAt(G, s.x, s.y); if (solid(b)) { hurtB(G, b, s.d * (b.k === 'core' ? 0.4 : 0.7)); s.t = 0; } } if (s.t <= 0) fx(G, 'pop', { x: s.x, y: s.y }); } G.shots = G.shots.filter(s => s.t > 0);
+    for (const o of G.pools) { if (G.P) G.cur = o.ow; o.t -= dt; if (o.drift) { const e = nearest(G, o.x, o.y, 400); if (e) { const l = hyp(e.x - o.x, e.y - o.y) || 1; o.x += (e.x - o.x) / l * o.drift * dt; o.y += (e.y - o.y) / l * o.drift * dt; } } if ((o.tick -= dt) <= 0) { o.tick = 0.5; let n = 0; for (const e of [...G.foes]) if (!e.dead && hyp(e.x - o.x, e.y - o.y) < o.r) { e.slow = 0.6; hit(G, e, o.d * many(n++), 'poison', { quiet: rnd(G) < 0.5 }); } } } G.pools = G.pools.filter(o => o.t > 0);
+    for (const z of G.zones) { if (G.P) G.cur = z.ow; z.t -= dt; if (z.t > 0) continue; if (z.meteor) blast(G, z.x, z.y, z.r, z.d, 'fire', { burn: 14 * G.st.dmg }); else { fx(G, 'root', { x: z.x, y: z.y, r: z.r }); each(G, () => { if (hyp(G.p.x - z.x, G.p.y - z.y) < z.r + 6) hurtP(G, z.d); }); for (const b of [...G.blds]) if (hyp(b.x - z.x, b.y - z.y) < z.r) hurtB(G, b, z.d); } } G.zones = G.zones.filter(z => z.t > 0);
   }
 
   // ---------- 建築運作 ----------
   function buildings(G, dt) {
-    const st = G.st; G.overload = Math.max(0, G.overload - dt);
-    for (const b of G.blds) {
+    let st = G.st; G.overload = Math.max(0, G.overload - dt);
+    for (const b of G.blds) { if (G.P) { G.cur = b.ow || 0; st = G.st; }
       if (b.hit > 0) b.hit -= dt; if (b.k === 'core') continue; const B = BUILD[b.k], L = B.lv[b.lv - 1]; b.t -= dt;
       if (B.make) { b.w = (b.w || 0) + dt * st.make; if (b.w >= L.every) { b.w = 0; G.res[B.make]++; if (L.iron && (b.i = (b.i || 0) + 1) % L.iron === 0) { G.res.iron++; fx(G, 'chop', { x: b.x, y: b.y - 22, res: 'iron', n: 1, soft: 1, quiet: 1 }); } fx(G, 'chop', { x: b.x, y: b.y, res: B.make, n: 1, soft: 1, quiet: 1 }); } }
       if (b.k === 'repair' && b.t <= 0) { b.t = 0.5; for (const o of G.blds) if (o.hp < o.mhp && d2(o, b) < L.range ** 2) o.hp = Math.min(o.mhp, o.hp + o.mhp * L.heal * st.fix * 0.5 * (o.k === 'core' ? 0.4 : 1)); }
       if (B.tower && b.t <= 0) {
         let e = null, q0 = 1e12; for (const o of G.foes) if (!o.dead && d2(o, b) < L.range ** 2) { const q = (o.x - MID) ** 2 + (o.y - MID) ** 2; if (q < q0) { q0 = q; e = o; } } if (!e) { b.t = 0.1; continue; } b.t = L.cd / (st.trate * (G.overload > 0 ? 2.5 : 1)); b.a = Math.atan2(e.y - b.y, e.x - b.x); b.kick = 0.15;
-        if (b.k === 'arrow') G.bolts.push({ k: 'dart', type: 'tower', src: 'tower', x: b.x, y: b.y - 22, a: Math.atan2(e.y - b.y + 22, e.x - b.x), v: 560, t: 0.8, d: L.dmg * st.tdmg, home: 6, tg: e.id, ...(L.pierce ? { did: [], pierce: L.pierce, home: 0, big: 1 } : {}) });
-        if (b.k === 'fire') G.bolts.push({ k: 'fire', src: 'tower', x: b.x, y: b.y - 24, a: b.a, v: 320, t: 1.2, d: L.dmg * st.tdmg * st.tfire, area: L.area, burn: L.dmg * 0.3 * st.tfire, home: 6, tg: e.id });
+        if (b.k === 'arrow') G.bolts.push({ ow: G.cur, k: 'dart', type: 'tower', src: 'tower', x: b.x, y: b.y - 22, a: Math.atan2(e.y - b.y + 22, e.x - b.x), v: 560, t: 0.8, d: L.dmg * st.tdmg, home: 6, tg: e.id, ...(L.pierce ? { did: [], pierce: L.pierce, home: 0, big: 1 } : {}) });
+        if (b.k === 'fire') G.bolts.push({ ow: G.cur, k: 'fire', src: 'tower', x: b.x, y: b.y - 24, a: b.a, v: 320, t: 1.2, d: L.dmg * st.tdmg * st.tfire, area: L.area, burn: L.dmg * 0.3 * st.tfire, home: 6, tg: e.id });
         if (b.k === 'thunder') chain(G, b.x, b.y - 30, L.chain, L.dmg * st.tdmg, L.range + 30, 'tower');
       }
       if (b.kick > 0) b.kick -= dt;
@@ -676,11 +691,11 @@ const Sim = (() => {
 
   // ---------- 日夜 ----------
   function dusk(G) {
-    G.night = true; G.clock = D.NIGHT; G.dawn = false; G.day === D.DAYS ? fx(G, 'phase', { text: '最後一夜', sub: '腐化鹿王來了' }) : fx(G, 'phase', { text: `第 ${G.day} 夜`, sub: `怪物從${G.dirs.map(i => DIRN[i]).join('、')}邊來` }); const n = Math.round((26 + D.GROW[G.hard][3] * G.day) * D.TOUGH[G.hard][2]); G.spawn = { left: n, all: n, t: 0, w: 0, q: 0, name: '', boss: G.day === D.DAYS ? 6 : 0, elite: G.day >= 5 ? Math.floor((G.day - 3) / 2) : 0 };
+    G.night = true; G.clock = D.NIGHT; G.dawn = false; G.day === D.DAYS ? fx(G, 'phase', { text: '最後一夜', sub: '腐化鹿王來了' }) : fx(G, 'phase', { text: `第 ${G.day} 夜`, sub: `怪物從${G.dirs.map(i => DIRN[i]).join('、')}邊來` }); const n = Math.round((26 + D.GROW[G.hard][3] * G.day) * D.TOUGH[G.hard][2] * (G.P ? G.K.n : 1)); G.spawn = { left: n, all: n, t: 0, w: 0, q: 0, name: '', boss: G.day === D.DAYS ? 6 : 0, elite: G.day >= 5 ? Math.floor((G.day - 3) / 2) : 0 };
   }
   function morning(G) {
-    G.night = false; G.dawn = true; G.dawnT = 9; G.day++; G.clock = D.DAY; G.spawn = null; plan(G); for (const g of G.gems) g.v = 300; const need = 4 + G.day * 2; G.hungry = G.res.food < need; G.ate = Math.min(G.res.food, need); G.res.food = Math.max(0, G.res.food - need); if (!G.hungry) G.p.hp = Math.min(G.st.hp, G.p.hp + 40);
-    const c = 0.25 * (G.tech.crew || 0); for (const b of G.blds) b.hp = Math.min(b.mhp, b.hp + b.mhp * (b.k === 'core' ? 0.1 : c)); calc(G);
+    G.night = false; G.dawn = true; G.dawnT = 9; G.day++; G.clock = D.DAY; G.spawn = null; plan(G); for (const g of G.gems) g.v = 300; const need = Math.round((4 + G.day * 2) * (G.P ? G.K.food : 1)); G.hungry = G.res.food < need; G.ate = Math.min(G.res.food, need); G.res.food = Math.max(0, G.res.food - need); if (!G.hungry) each(G, () => heal(G, 40));
+    const c = 0.25 * (G.tech.crew || 0); for (const b of G.blds) b.hp = Math.min(b.mhp, b.hp + b.mhp * (b.k === 'core' ? 0.1 : c)); recalc(G);
     for (let i = 0; i < 60; i++) scatter(G, 'tree', 9, 41); for (let i = 0; i < 28; i++) scatter(G, 'rock', 9, 41); for (let i = 0; i < 14; i++) scatter(G, 'iron', 13, 41); for (let i = 0; i < 16; i++) scatter(G, 'bush', 9, 40); for (let i = 0; i < 14; i++) scatter(G, 'crystal', 12, 41);
     for (let i = 0; i < 2; i++) poi(G, 'chest', 13, 38); G.saveNow = true; fx(G, 'phase', { text: `第 ${G.day} 天`, sub: G.hungry ? '食物不夠！今天攻擊和速度下降' : `大家吃掉 ${need} 份食物` });
   }
@@ -705,7 +720,7 @@ const Sim = (() => {
   // ---------- 倖存者模式：沒有核心和建築，怪物一直補到目標數量 ----------
   const SV = D.SURV, town = (G, k) => (G.town || {})[k] || 0;
   const goalAt = t => { const a = SV.alive; let i = 1; while (i < a.length - 1 && a[i][0] < t) i++; const [x, m] = a[i - 1], [y, n] = a[i]; return m + (n - m) * clamp((t - x) / (y - x), 0, 1); };
-  function spawnXY(G, a, r = rr(G, 720, 800)) { for (let i = 0; i < 12; i++) { const x = G.p.x + Math.cos(a) * r, y = G.p.y + Math.sin(a) * r; if (x > 30 && y > 30 && x < SIZE - 30 && y < SIZE - 30) return [x, y]; a += 0.55 * (i % 2 ? i : -i); } return [clamp(G.p.x + Math.cos(a) * r, 30, SIZE - 30), clamp(G.p.y + Math.sin(a) * r, 30, SIZE - 30)]; }
+  function spawnXY(G, a, r = rr(G, 720, 800)) { for (let i = 0; i < 12; i++) { const x = G.p.x + Math.cos(a) * r, y = G.p.y + Math.sin(a) * r; if (x > 30 && y > 30 && x < SIZE - 30 && y < SIZE - 30 && !(G.P && crowd(G, x, y))) return [x, y]; a += 0.55 * (i % 2 ? i : -i); } return [clamp(G.p.x + Math.cos(a) * r, 30, SIZE - 30), clamp(G.p.y + Math.sin(a) * r, 30, SIZE - 30)]; }
   function pack_(G, k, n, a, w = 0.16, o) { for (let i = 0; i < n; i++) { const [x, y] = spawnXY(G, a + rr(G, -w, w)); foe(G, k, x, y, o); } }
   function kind(G, special) { const t = G.time / G.surv.k, a = Object.entries(special ? MP(G).special : MP(G).normal).filter(([k]) => MP(G).from[k] <= t); if (!a.length) return 'slime'; let s = a.reduce((n, q) => n + q[1], 0) * rnd(G); for (const [k, w] of a) if ((s -= w) <= 0) return k; return a[0][0]; }
   // 人牆和衝鋒群：排好隊往同一個方向衝過去
@@ -730,10 +745,10 @@ const Sim = (() => {
   // 毒霧：先冒紫色圈提醒 1.5 秒，之後站在裡面每半秒受傷
   function fogs(G, dt) {
     const s = G.surv, p = G.p, t = G.time / s.k; s.fogs = s.fogs || []; if ((s.fogT = (s.fogT ?? 20) - dt) <= 0) { s.fogT = Math.max(4.5, 9 - t / 120); const a = rnd(G) * TAU, l = rr(G, 0, 260); s.fogs.push({ x: clamp(p.x + p.dx * 90 + Math.cos(a) * l, 60, SIZE - 60), y: clamp(p.y + p.dy * 90 + Math.sin(a) * l, 60, SIZE - 60), r: rr(G, 85, 120), warn: 1.5, t: 11, tick: 0 }); }
-    for (const o of s.fogs) { if (o.warn > 0) { o.warn -= dt; continue; } o.t -= dt; if ((o.tick -= dt) > 0) continue; o.tick = 0.5; if (p.inv <= 0 && p.dash <= 0 && hyp(p.x - o.x, p.y - o.y) < o.r) { hurtP(G, 4 * grow(G).dm); if (p.inv === 0.28) p.inv = 0; } } s.fogs = s.fogs.filter(o => o.t > 0);
+    for (const o of s.fogs) { if (o.warn > 0) { o.warn -= dt; continue; } o.t -= dt; if ((o.tick -= dt) > 0) continue; o.tick = 0.5; each(G, () => { const p = G.p; if (p.inv <= 0 && p.dash <= 0 && hyp(p.x - o.x, p.y - o.y) < o.r) { hurtP(G, 4 * grow(G).dm); if (p.inv === 0.28) p.inv = 0; } }); } s.fogs = s.fogs.filter(o => o.t > 0);
   }
   function survive(G, dt) {
-    const s = G.surv, p = G.p, t = G.time / s.k; const E = MP(G).events; while (s.i < E.length && t >= E[s.i][0] && !G.over) event(G, E[s.i++]); if (G.over) return; if (MP(G).fog) fogs(G, dt); if (G.hero === 'necro' && (s.raise = (s.raise ?? 4) - dt) <= 0) { s.raise = 4; if (G.allies.filter(a => a.k === 'skel').length < 6) ally(G, 'skel', p.x + 30, p.y + 20); }
+    const s = G.surv, t = G.time / s.k; let p = G.p; const E = MP(G).events; while (s.i < E.length && t >= E[s.i][0] && !G.over) event(G, E[s.i++]); if (G.over) return; if (MP(G).fog) fogs(G, dt); each(G, () => { const s = me(G); if (G.hero === 'necro' && !(G.P && G.p.dead) && (s.raise = (s.raise ?? 4) - dt) <= 0) { s.raise = 4; if (G.allies.filter(a => a.k === 'skel' && a.ow === G.cur).length < 6) ally(G, 'skel', G.p.x + 30, G.p.y + 20); } });
     if ((s.box -= dt) <= 0) { s.box = rr(G, 45, 75) / (1 + 0.15 * (G.skills.gather || 0)); if (supply(G)) fx(G, 'note', { text: '附近掉了一個補給箱' }); }
     if ((s.ring -= dt) <= 0) { s.ring = rr(G, 45, 60); if (t < 600) { const m = Math.floor(rnd(G) * 3), n = Math.round((16 + t / 14) * s.size); if (m === 0) for (let i = 0; i < n; i++) { const [x, y] = spawnXY(G, i / n * TAU, 720); foe(G, 'slime', x, y, { sp: 74 }); } else if (m === 1) line(G, 'slime', n + 6, 2, 105); else line(G, t > 60 ? 'wolf' : 'slime', n, 4, 190); } }
     if ((s.turn -= dt) <= 0) { s.turn = 18; s.dirs = [0, 1, 2].slice(rnd(G) < 0.5 ? 1 : 0).map(() => rnd(G) * TAU); }
@@ -745,23 +760,24 @@ const Sim = (() => {
       for (let j = 0; j < 4 && G.foes.length < goal; j++) { const k = kind(G, rnd(G) < SV.grow[G.hard].sx(G.time / 60) * 0.6 * (MP(G).sx || 1)), c = FOES[k].cost || 1, m = Math.min(4 + Math.floor(rnd(G) * 9), Math.floor(s.bud / c), Math.ceil(goal - G.foes.length)); if (m < 1) break; s.bud -= m * c; pack_(G, k, m, rnd(G) < 0.7 ? s.dirs[Math.floor(rnd(G) * s.dirs.length)] : rnd(G) * TAU); }
     }
     // 被甩太遠的怪物搬到前面，不要讓玩家一直跑就沒事
-    for (const e of G.foes) if (!(e.run > 0) && hyp(e.x - p.x, e.y - p.y) > 1050) { const [x, y] = spawnXY(G, Math.atan2(p.dy, p.dx) + rr(G, -1.4, 1.4)); e.x = x; e.y = y; }
+    for (const e of G.foes) if (!(e.run > 0) && (!G.P || (aim(G, e), p = G.p)) && hyp(e.x - p.x, e.y - p.y) > 1050) { const [x, y] = spawnXY(G, Math.atan2(p.dy, p.dx) + rr(G, -1.4, 1.4)); e.x = x; e.y = y; }
     // 小補給箱 80 秒沒撿就消失
     for (const o of G.pois) if (o.box && !o.gift && !o.big && o.state < 2) o.age = (o.age || 0) + dt;
     G.pois = G.pois.filter(o => !(o.age > 80) && !(o.box && o.state >= 2 && hyp(o.x - p.x, o.y - p.y) > 900));
   }
   // 臨時箭塔：工程學技能和機械工程師會自動放
-  function setTower(G, mine) { const st = G.st, a = rnd(G) * TAU; G.turrets.push({ x: G.p.x + Math.cos(a) * 46, y: G.p.y + Math.sin(a) * 40, a: 0, t: (mine ? 15 : 12) * (town(G, 'watchTower') > 2 ? 1.3 : 1), cd: 0.2, mine, d: (10 + G.lv * 1.7) * st.dmg * (1 + 0.2 * (G.skills.tower || 0)) * (town(G, 'watchTower') > 1 ? 1.15 : 1) }); fx(G, 'build', { x: G.p.x, y: G.p.y }); }
+  function setTower(G, mine) { const st = G.st, a = rnd(G) * TAU; G.turrets.push({ ow: G.cur, x: G.p.x + Math.cos(a) * 46, y: G.p.y + Math.sin(a) * 40, a: 0, t: (mine ? 15 : 12) * (town(G, 'watchTower') > 2 ? 1.3 : 1), cd: 0.2, mine, d: (10 + G.lv * 1.7) * st.dmg * (1 + 0.2 * (G.skills.tower || 0)) * (town(G, 'watchTower') > 1 ? 1.15 : 1) }); fx(G, 'build', { x: G.p.x, y: G.p.y }); }
   function turrets(G, dt) {
-    const s = G.surv, e = G.skills.engi || 0; if (G.p.dead) return; G.overload = Math.max(0, G.overload - dt);
+    if (!G.P && G.p.dead) return; G.overload = Math.max(0, G.overload - dt);
+    each(G, () => { const s = me(G), e = G.skills.engi || 0; if (G.p.dead) return;
     if (e && (s.engi -= dt) <= 0) { s.engi = 27 - 3 * e; setTower(G); }
-    if (G.hero === 'engineer' && (s.auto -= dt) <= 0) { s.auto = 20; if (G.turrets.filter(o => o.mine).length < 2) setTower(G, 1); }
-    for (const o of G.turrets) { o.t -= dt; o.cd -= dt * (G.overload > 0 ? 2 : 1); o.kick = Math.max(0, (o.kick || 0) - dt); if (o.cd > 0) continue; const q = nearest(G, o.x, o.y, 330); if (!q) { o.cd = 0.1; continue; } o.cd = 0.5; o.kick = 0.15; o.a = Math.atan2(q.y - o.y, q.x - o.x); G.bolts.push({ k: 'dart', type: 'tower', src: 'tower', x: o.x, y: o.y - 22, a: Math.atan2(q.y - o.y + 22, q.x - o.x), v: 600, t: 0.8, d: o.d, did: [], pierce: 1, big: 1 }); }
+    if (G.hero === 'engineer' && (s.auto -= dt) <= 0) { s.auto = 20; if (G.turrets.filter(o => o.mine && o.ow === G.cur).length < 2) setTower(G, 1); } });
+    for (const o of G.turrets) { if (G.P) G.cur = o.ow; o.t -= dt; o.cd -= dt * (G.overload > 0 ? 2 : 1); o.kick = Math.max(0, (o.kick || 0) - dt); if (o.cd > 0) continue; const q = nearest(G, o.x, o.y, 330); if (!q) { o.cd = 0.1; continue; } o.cd = 0.5; o.kick = 0.15; o.a = Math.atan2(q.y - o.y, q.x - o.x); G.bolts.push({ ow: G.cur, k: 'dart', type: 'tower', src: 'tower', x: o.x, y: o.y - 22, a: Math.atan2(q.y - o.y + 22, q.x - o.x), v: 600, t: 0.8, d: o.d, did: [], pierce: 1, big: 1 }); }
     G.turrets = G.turrets.filter(o => o.t > 0);
   }
   function openBox(G, o) { // 倖存者模式的箱子：補給箱是物資，菁英掉的箱子是能力
-    if (o.gift) { G.picks += o.gift; for (const g of G.gems) g.v = 300; fx(G, 'note', { text: `寶箱：多選 ${o.gift} 次能力，經驗全部吸過來` }); fx(G, 'chest', { x: o.x, y: o.y }); return; }
-    const m = (1 + 0.3 * (G.skills.harvest || 0)) * (o.big ? 2.5 : 1), k = ['wood', 'wood', 'stone', 'stone', 'iron', 'food'][Math.floor(rnd(G) * 6)], n = Math.round({ wood: 16, stone: 13, iron: 7, food: 10 }[k] * m); G.res[k] += n; G.p.hp = Math.min(G.st.hp, G.p.hp + 12);
+    if (o.gift) { team(G, o.gift); for (const g of G.gems) g.v = 300; fx(G, 'note', { text: `寶箱：多選 ${o.gift} 次能力，經驗全部吸過來` }); fx(G, 'chest', { x: o.x, y: o.y }); return; }
+    const m = (1 + 0.3 * (G.skills.harvest || 0)) * (o.big ? 2.5 : 1), k = ['wood', 'wood', 'stone', 'stone', 'iron', 'food'][Math.floor(rnd(G) * 6)], n = Math.round({ wood: 16, stone: 13, iron: 7, food: 10 }[k] * m); G.res[k] += n; each(G, () => heal(G, 12));
     fx(G, 'chest', { x: o.x, y: o.y }); fx(G, 'note', { text: `補給箱：${D.RES[k]} +${n}，生命 +12` });
   }
 
@@ -775,35 +791,36 @@ const Sim = (() => {
     for (let y = -24; y <= 24; y++) for (let x = -30; x <= 30; x++) { const ax = Math.abs(x) - TD.area[0], ay = Math.abs(y) - TD.area[1], i = (C + y) * N + C + x; if ((ax < 1 && ay < 1) || ROAD.has(i) || ROAD.has(i - N) || (y < -5 && y > -9 && x < 0 && x > -20 && ay < 1) || rnd(G) > (Math.max(ax, ay) < 3 ? 0.4 : 0.3)) continue; put1(rnd(G) < 0.9 ? 'tree' : 'rock', C + x, C + y); }
     G.gates = [{ x: WAY[0][0] + 2 * T, y: WAY[0][1] }]; link(G); return G;
   }
+  const tdN = G => TD.n[G.hard] * (G.P ? G.K.n : 1); // 怪物數量倍率
   const tdNext = G => TD.waves[G.td.wave] || null; // 下一波有什麼
   function tdWave(G, early) {
     const s = G.td, W = TD.waves[s.wave]; if (!W) return; if (early && s.rest > 0) { const n = Math.ceil(s.rest * 0.4); G.res.wood += n; G.res.stone += n; fx(G, 'note', { text: `提早開始：木材 +${n}、石材 +${n}` }); }
-    s.wave++; s.t = 0; s.rest = 0; s.q = W.flatMap(([k, n, gap, at]) => { const m = FOES[k].elite ? n : Math.round(n * TD.n[G.hard]); return Array.from({ length: m }, (_, i) => [at + i * gap * n / m, k]); }).sort((a, b) => a[0] - b[0]);
+    s.wave++; s.t = 0; s.rest = 0; s.q = W.flatMap(([k, n, gap, at]) => { const m = FOES[k].elite ? n : Math.round(n * tdN(G)); return Array.from({ length: m }, (_, i) => [at + i * gap * n / m, k]); }).sort((a, b) => a[0] - b[0]);
     fx(G, 'phase', { text: s.wave === TD.waves.length ? '最後一波' : `第 ${s.wave} 波`, sub: W.map(([k]) => FOES[k].name).join('、') });
   }
   function tdFlow(G, dt) {
     const s = G.td; if (s.rest > 0) { if ((s.rest -= dt) <= 0) tdWave(G); return; } s.t += dt;
     while (s.q.length && s.q[0][0] <= s.t) { const k = s.q.shift()[1], e = foe(G, k, G.gates[0].x + rr(G, -10, 10), G.gates[0].y + rr(G, -10, 10), { pi: 1 }); if (e && k === 'treant') { e.hp = e.mhp *= TD.elite; fx(G, 'note', { text: '枯木巨人來了' }); } if (e && k === 'boss') { e.sp *= 0.5; fx(G, 'roar', { x: e.x, y: e.y, text: '腐化鹿王現身' }); } }
-    if (!s.q.length && !G.foes.length && !G.over) { const c = TD.clear, w = s.wave, a = c.map((v, i) => Math.round(i < 2 ? v + w * 2 : v + w / 3)); G.res.wood += a[0]; G.res.stone += a[1]; G.res.iron += a[2]; s.rest = TD.rest; G.p.hp = Math.min(G.st.hp, G.p.hp + 30); fx(G, 'phase', { text: `守住第 ${w} 波`, sub: `木材 +${a[0]}、石材 +${a[1]}、銅塊 +${a[2]}` }); }
+    if (!s.q.length && !G.foes.length && !G.over) { const c = TD.clear, w = s.wave, a = c.map((v, i) => Math.round(i < 2 ? v + w * 2 : v + w / 3)); G.res.wood += a[0]; G.res.stone += a[1]; G.res.iron += a[2]; s.rest = TD.rest; each(G, () => heal(G, 30)); fx(G, 'phase', { text: `守住第 ${w} 波`, sub: `木材 +${a[0]}、石材 +${a[1]}、銅塊 +${a[2]}` }); }
   }
-  function bounty(G, e, f) { const s = G.td, v = (f.cost || (f.elite ? 14 : 1)) * (e.mad ? 0.5 : 1) * (G.hero === 'lion' ? 1.2 : 1) / TD.n[G.hard]; ['wood', 'stone', 'iron'].forEach((k, i) => { s.pay[i] += v * TD.pay[i]; const n = Math.floor(s.pay[i]); if (n) { s.pay[i] -= n; G.res[k] += n; } }); }
+  function bounty(G, e, f) { const s = G.td, v = (f.cost || (f.elite ? 14 : 1)) * (e.mad ? 0.5 : 1) * (G.hero === 'lion' ? 1.2 : 1) / tdN(G) * (G.P ? G.K.pay : 1); ['wood', 'stone', 'iron'].forEach((k, i) => { s.pay[i] += v * TD.pay[i]; const n = Math.floor(s.pay[i]); if (n) { s.pay[i] -= n; G.res[k] += n; } }); }
   function freeze(G, b) { let n = 0; fx(G, 'ice', { x: b.x, y: b.y, r: b.area }); for (const e of [...G.foes]) if (!e.dead && !FOES[e.k].fly && hyp(e.x - b.x, e.y - b.y) < b.area + e.r * 0.6) { e.cold = Math.max(e.chill > 0 ? e.cold : 0, b.cold * (FOES[e.k].elite ? 0.5 : 1)); e.chill = b.sec; hit(G, e, b.d * many(n++), 'ice', { src: b.src }); } }
   function tdTowers(G, dt) {
-    const st = G.st; G.overload = Math.max(0, G.overload - dt);
-    for (const b of G.blds) {
+    let st = G.st; G.overload = Math.max(0, G.overload - dt);
+    for (const b of G.blds) { if (G.P) { G.cur = b.ow || 0; st = G.st; }
       if (b.hit > 0) b.hit -= dt; if (b.k === 'core') continue; if (b.kick > 0) b.kick -= dt; if (b.off > 0) { b.off -= dt; continue; } if ((b.t -= dt) > 0) continue; const L = TD.tower[b.k].lv[b.lv - 1], r = tdRange(G, b), air = b.k === 'arrow' || b.k === 'thunder';
       let e = null, q0 = -1e9; for (const o of G.foes) { if (o.dead || (!air && FOES[o.k].fly) || d2(o, b) > r * r) continue; const q = (o.go || 0) - (b.k === 'frost' && o.chill > 0.4 ? 1e5 : 0) + (b.k === 'arrow' && FOES[o.k].fly ? 400 : 0); if (q > q0) { q0 = q; e = o; } }
       if (!e) { b.t = 0.1; continue; } b.t = L.cd / (st.trate * (G.overload > 0 ? 2.5 : 1)); b.a = Math.atan2(e.y - b.y, e.x - b.x); b.kick = 0.15; const y = b.y - 52 - b.lv * 8, d = L.dmg * st.tdmg, src = 'tower';
-      if (b.k === 'arrow') G.bolts.push({ k: 'dart', type: 'tower', src, x: b.x, y, a: Math.atan2(e.y - y, e.x - b.x), v: 620, t: 1, d, home: 9, tg: e.id, big: b.lv > 2 });
-      if (b.k === 'fire') G.bolts.push({ k: 'fire', src, x: b.x, y, a: Math.atan2(e.y - y, e.x - b.x), v: 340, t: 1.4, d: d * st.tfire, area: L.area, burn: L.dmg * 0.25 * st.tfire, home: 9, tg: e.id });
-      if (b.k === 'frost') G.bolts.push({ k: 'ice', src, x: b.x, y, a: Math.atan2(e.y - y, e.x - b.x), v: 400, t: 1.2, d, area: L.area, cold: L.cold, sec: L.sec, home: 9, tg: e.id });
+      if (b.k === 'arrow') G.bolts.push({ ow: G.cur, k: 'dart', type: 'tower', src, x: b.x, y, a: Math.atan2(e.y - y, e.x - b.x), v: 620, t: 1, d, home: 9, tg: e.id, big: b.lv > 2 });
+      if (b.k === 'fire') G.bolts.push({ ow: G.cur, k: 'fire', src, x: b.x, y, a: Math.atan2(e.y - y, e.x - b.x), v: 340, t: 1.4, d: d * st.tfire, area: L.area, burn: L.dmg * 0.25 * st.tfire, home: 9, tg: e.id });
+      if (b.k === 'frost') G.bolts.push({ ow: G.cur, k: 'ice', src, x: b.x, y, a: Math.atan2(e.y - y, e.x - b.x), v: 400, t: 1.2, d, area: L.area, cold: L.cold, sec: L.sec, home: 9, tg: e.id });
       if (b.k === 'thunder') chain(G, b.x, y, L.chain, d, r + 60, src);
     }
   }
   function march(G, dt) { // 怪物走路
-    const p = G.p, alive = !p.dead;
+    let p = G.p, alive = !p.dead;
     for (const e of G.foes) {
-      if (e.dead) continue; const f = FOES[e.k]; e.hit -= dt; e.slow -= dt; e.t -= dt; e.chill = (e.chill || 0) - dt; e.wob += dt * 6; e.lunge = Math.max(0, (e.lunge || 0) - dt);
+      if (e.dead) continue; if (G.P) { aim(G, e); p = G.p; alive = !p.dead; } const f = FOES[e.k]; e.hit -= dt; e.slow -= dt; e.t -= dt; e.chill = (e.chill || 0) - dt; e.wob += dt * 6; e.lunge = Math.max(0, (e.lunge || 0) - dt);
       if (e.burnT > 0) { e.burnT -= dt; e.hp -= e.burn * dt; G.stat.dmg.fire = (G.stat.dmg.fire || 0) + e.burn * dt; if (e.hp <= 0) { die(G, e, 'fire'); continue; } }
       let sp = e.sp * (e.slow > 0 ? 0.7 : 1) * (e.chill > 0 ? 1 - e.cold : 1);
       if (f.role === 'charger') { e.rush = (e.rush ?? rr(G, 1, 4)) - dt; if (e.rush <= 0) { e.rush = 4.5; e.dash = 0.6; } if (e.dash > 0) { e.dash -= dt; sp *= 1.9; } }
@@ -836,13 +853,55 @@ const Sim = (() => {
 
 
   function step(G, dt, I = {}) {
-    if (G.over) return; G.time += dt; if (G.surv) { player(G, dt, I); weapons(G, dt); turrets(G, dt); helpers(G, dt); shoot(G, dt); foes(G, dt); if (!G.over) survive(G, dt); return; } if (G.td) { player(G, dt, I); weapons(G, dt); tdTowers(G, dt); helpers(G, dt); shoot(G, dt); march(G, dt); if (!G.over) tdFlow(G, dt); return; } G.fixCd = G.night ? Math.max(0, (G.fixCd || 0) - dt) : 0; G.flowT -= dt; if (G.dirty && G.flowT <= 0) route(G);
+    if (G.over) return; if (G.P) { stepN(G, dt, I); return; } G.time += dt; if (G.surv) { player(G, dt, I); weapons(G, dt); turrets(G, dt); helpers(G, dt); shoot(G, dt); foes(G, dt); if (!G.over) survive(G, dt); return; } if (G.td) { player(G, dt, I); weapons(G, dt); tdTowers(G, dt); helpers(G, dt); shoot(G, dt); march(G, dt); if (!G.over) tdFlow(G, dt); return; } G.fixCd = G.night ? Math.max(0, (G.fixCd || 0) - dt) : 0; G.flowT -= dt; if (G.dirty && G.flowT <= 0) route(G);
     player(G, dt, I); weapons(G, dt); buildings(G, dt); helpers(G, dt); shoot(G, dt); foes(G, dt); if (!G.over) clock(G, dt);
+  }
+  // ---------- 多人：倒地、救人、輪流計算 ----------
+  const SAVE = 3, LIE = 20; // 救起來要 3 秒，20 秒沒人救就出局（倖存者）或回核心（守城、塔防）
+  function down(G) { const p = G.p; p.hp = 0; p.dead = LIE; p.save = 0; p.dash = 0; p.move = 0; G.lion = 0; fx(G, 'down', { x: p.x, y: p.y }); wipe(G); }
+  function wipe(G) { if (G.surv && G.P.every(q => q.p.dead)) end(G, false); } // 倖存者全倒才算輸
+  function rise(G, v, x, y) { const p = G.p; p.dead = 0; p.out = 0; p.save = 0; p.hp = G.st.hp * v; p.inv = 2.5; if (x != null) { p.x = clamp(x, 30, SIZE - 30); p.y = clamp(y, 30, SIZE - 30); p.tp = (p.tp || 0) + 1; } fx(G, 'up', { x: p.x, y: p.y }); }
+  function lie(G, dt) {
+    const p = G.p; if (p.out || p.off) return; const n = G.P.filter(q => !q.p.dead && hyp(q.p.x - p.x, q.p.y - p.y) < 75).length;
+    p.save = n ? p.save + dt * (1 + 0.25 * (n - 1)) : Math.max(0, p.save - dt); if (p.save >= SAVE) { rise(G, 0.5); return; } if (n) return; // 有人在救就不倒數
+    if ((p.dead -= dt) > 0) return; if (G.surv) { p.dead = 1e9; p.out = 1; fx(G, 'out', {}); } else rise(G, 0.7, MID, MID + 100);
+  }
+  function back(G) { const c = G.cur; for (let i = 0; i < G.P.length; i++) { const p = G.P[i].p; if (!p.out || p.off) continue; G.cur = c; if (G.p.dead) any(G); const o = G.p; G.cur = i; rise(G, 0.5, o.x + rr(G, -40, 40), o.y + rr(G, -40, 40)); } G.cur = c; } // 打倒菁英，出局的人回來
+  function leave(G, i) { const p = G.P[i].p; p.off = 1; p.dead = 1e9; p.move = 0; if (!G.over) wipe(G); }
+  function join(G, i) { const p = G.P[i].p; if (!p.off) return; p.off = 0; const c = G.cur; G.cur = i; let o = G.P.find(q => !q.p.dead)?.p; if (!G.surv || !o) o = { x: MID, y: MID + 100 }; rise(G, 0.6, o.x + 30, o.y); G.cur = c; }
+  // list：每個人的 { hero, tech, gear, town }。第一個是房主
+  function createN({ list, mode, hard = 0, map = 0, seed }) {
+    const n = list.length, all = list.map(o => create({ ...o, mode, hard, map, seed })), G = all[0], e = n - 1;
+    G.P = all.map((g, i) => { const q = { calm: 0, engi: 3, auto: 2, wait: 0 }; for (const k of OWN) q[k] = g[k]; q.p.x += e ? Math.cos(i / n * TAU) * 45 : 0; q.p.y += e ? Math.sin(i / n * TAU) * 30 : 0; return q; }); G.cur = 0;
+    for (const k of OWN) { delete G[k]; Object.defineProperty(G, k, { get() { return this.P[this.cur][k]; }, set(v) { this.P[this.cur][k] = v; }, enumerable: false }); }
+    G.allies = all.flatMap((g, i) => g.allies.map(a => ({ ...a, id: G.nid++, ow: i }))); for (const b of G.blds) b.ow = 0;
+    G.K = tune(mode, e); if (G.surv) G.surv.size = G.K.n; G.need = Math.round(G.need * G.K.xp); for (const k in G.res) G.res[k] = Math.round(Math.max(...all.map(g => g.res[k])) * G.K.start); return G;
+  }
+  /*TUNE-START 難度調整區*/
+  // e 是多出來的人數。n 怪物數量、hp 生命、boss 首領生命、dmg 傷害、xp 升級要的經驗、pay 塔防的材料、food 早上吃掉的食物
+  const tune = (mode, e) => mode === 'survivor' ? { n: 1 + 0.16 * e, hp: 1 + 0.55 * e, boss: 1 + 0.8 * e, dmg: 1 + 0.05 * e, xp: 1 + 0.25 * e, pay: 1, food: 1, start: 1 }
+    : mode === 'td' ? { n: 1 + 0.14 * e, hp: 1 + 0.4 * e, boss: 1 + 0.55 * e, dmg: 1 + 0.05 * e, xp: 1 + 0.12 * e, pay: 1 + 0.35 * e, food: 1, start: 1 + 0.2 * e }
+    : { n: 1 + 0.2 * e, hp: 1 + 0.35 * e, boss: 1 + 0.7 * e, dmg: 1 + 0.05 * e, xp: 1 + 0.22 * e, pay: 1, food: 1 + 0.5 * e, start: 1 + 0.2 * e };
+  /*TUNE-END*/
+  function stepN(G, dt, In) {
+    G.time += dt; for (const g of G.gems) { if (g.to != null && G.P[g.to].p.dead) { g.to = null; g.v = 0; } if (g.v && g.to == null && aim(G, g)) g.to = G.cur; }
+    if (!G.surv && !G.td) { G.fixCd = G.night ? Math.max(0, (G.fixCd || 0) - dt) : 0; G.flowT -= dt; if (G.dirty && G.flowT <= 0) route(G); }
+    for (let i = 0; i < G.P.length && !G.over; i++) { G.cur = i; player(G, dt, In[i] || {}); G.cur = i; weapons(G, dt); G.cur = i; const q = G.P[i]; if (q.p.off) { q.choice = null; continue; } if (offer(G)) { if ((q.wait += dt) > 20) { take(G, Math.floor(rnd(G) * q.choice.length)); q.wait = 0; } } else q.wait = 0; }
+    if (!G.over) { any(G); if (G.surv) { turrets(G, dt); helpers(G, dt); shoot(G, dt); foes(G, dt); any(G); if (!G.over) survive(G, dt); } else if (G.td) { tdTowers(G, dt); helpers(G, dt); shoot(G, dt); any(G); march(G, dt); G.cur = 0; if (!G.over) tdFlow(G, dt); } else { buildings(G, dt); helpers(G, dt); shoot(G, dt); foes(G, dt); any(G); if (!G.over) clock(G, dt); } }
+    G.cur = 0;
+  }
+  // 朋友的畫面自己走路用，和 player() 的走路規則一樣
+  function walk(G, dt, I) {
+    const p = G.p, st = G.st; p.inv -= dt; p.dashCd -= dt; p.cd -= dt; if (p.dead) return; let mx = I.x || 0, my = I.y || 0; const l = hyp(mx, my); if (l > 1) { mx /= l; my /= l; } p.move = Math.min(1, l); if (l > 0.1) { p.dx = mx / (l > 1 ? 1 : l); p.dy = my / (l > 1 ? 1 : l); if (Math.abs(mx) > 0.05) p.face = mx > 0 ? 1 : -1; }
+    if (I.dash && p.dashCd <= 0) { p.dashCd = st.dash || 2.4; p.dash = 0.17; fx(G, 'dash', { x: p.x, y: p.y }); } p.dash -= dt; const s = p.dash > 0 ? st.sp * 4.6 : G.lion > 0 ? st.sp * 1.35 : st.sp; p.x = clamp(p.x + (p.dash > 0 ? p.dx : mx) * s * dt, 30, SIZE - 30); p.y = clamp(p.y + (p.dash > 0 ? p.dy : my) * s * dt, 30, SIZE - 30);
+    if (G.td) { p.x = clamp(p.x, MID - (TD.area[0] + 0.4) * T, MID + (TD.area[0] + 0.4) * T); p.y = clamp(p.y, MID - (TD.area[1] + 0.4) * T, MID + (TD.area[1] + 0.4) * T); }
+    if (!G.surv && Math.max(Math.abs(p.x - MID), Math.abs(p.y - MID)) < 84) { const q = hyp(p.x - MID, p.y - MID) || 1; if (q < 66) { p.x = MID + (p.x - MID) / q * 66; p.y = MID + (p.y - MID) / q * 66; } }
+    for (const n of G.nodes) { const q = d2(n, p); if (q < 400 && n.k !== 'bush') { const w = Math.sqrt(q) || 1; p.x += (p.x - n.x) / w * (20 - w) * 0.5; p.y += (p.y - n.y) / w * (20 - w) * 0.5; } }
   }
   // ---------- 存檔：只在早上存 ----------
   function pack(G) { const { grid, byId, flow, fx, st, ...o } = G; return JSON.stringify({ ...o, foes: [], shots: [], bolts: [], zones: [], pools: [] }); }
   function unpack(s) { const G = JSON.parse(s); G.fx = []; for (const p of G.pois) if (p.k === 'nest' && p.state === 1) p.state = 0; link(G); calc(G); return G; }
-  return { ROAD, WAY, HIGH, onHigh, tdRange, tdNext, tdWave, T, N, SIZE, C, MID, DIRN, create, step, end, reward, goalAt, grow, build, canBuild, cost0, upgrade, upInfo, repair, repairAll, fixable, FIX_CD, repairCost, remove, price, afford, reach, core, offer, take, reroll, eat, pray, dusk, crystals, pack, unpack, calc, bAt, foe, steer, route, solid, might };
+  return { team: createN, drop: leave, back: join, each, tdN, walk, hyp, mhp: 0, put, link, ROAD, WAY, HIGH, onHigh, tdRange, tdNext, tdWave, T, N, SIZE, C, MID, DIRN, create, step, end, reward, goalAt, grow, build, canBuild, cost0, upgrade, upInfo, repair, repairAll, fixable, FIX_CD, repairCost, remove, price, afford, reach, core, offer, take, reroll, eat, pray, dusk, crystals, pack, unpack, calc, bAt, foe, steer, route, solid, might };
 })();
 if (typeof module !== 'undefined') module.exports = Sim;
 
@@ -1473,6 +1532,8 @@ document.documentElement.style.setProperty('--art', `url(${IMG.title})`); for (c
 Promise.all([Art.ready, document.fonts.load('800 20px GoRound', '末')]).then(() => { title(); requestAnimationFrame(frame); });
 
 </script>
+<script src="coop.js"></script>
+<script src="coop-ui.js"></script>
 <script src="../play.js" data-game="doom-survivor"></script>
 </body>
 </html>
