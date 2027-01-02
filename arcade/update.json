@@ -1,7 +1,7 @@
 {
- "version": 66,
- "app": "1.65",
- "note": "21 點換上新封面。",
+ "version": 67,
+ "app": "1.66",
+ "note": "21 點換上寫實風格的新封面。",
  "files": [
   {
    "path": "app.js",
@@ -62,7 +62,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "98155282e72b3b2d4e5b2c9ee23c054cefe2fd184c87bc906a8cba81e4bb4c43"
+   "sha256": "221beb6cb1692a8cc51fdcd27efce8e1f60ac9893ed47e8c4c2a5c8e250ea45c"
   },
   {
    "path": "go/index.html",
@@ -102,7 +102,7 @@
   },
   {
    "path": "img/blackjack-cover.webp",
-   "sha256": "d65239f16df8ced579c8d9cca939f3c8b23816bf1b0a3188e81a42b7c76741b2"
+   "sha256": "c77038e07fa07ff932720bbf62e4725d2c14cfb37a59315355e49f98a27ef844"
   },
   {
    "path": "img/blackjack-icon.webp",
@@ -318,7 +318,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "cdc2d7658f8c0c254cfa5731498d96515ea16d91151020608ef103a8d8d6a12d"
+   "sha256": "62e74e1030128d39c1610f06c13100b1cfbc962ae35d9a8b846b1afec6019a6e"
   },
   {
    "path": "jungle/index.html",
