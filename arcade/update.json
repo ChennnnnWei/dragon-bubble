@@ -1,7 +1,7 @@
 {
- "version": 62,
- "app": "1.61",
- "note": "新遊戲「剪紙棋陣」上架，剪紙風格的自走棋，挑戰撐過 20 回合。",
+ "version": 63,
+ "app": "1.62",
+ "note": "末日生存者 v1.5：倖存者模式升級時不再出現工程學，堅固防線改名護身屏障。",
  "files": [
   {
    "path": "app.js",
@@ -37,7 +37,7 @@
   },
   {
    "path": "doom-survivor/index.html",
-   "sha256": "66b61e2c428ee13b2c3f6eb7adb7f76be4dece8e83dc3f1187582a360118c5e1"
+   "sha256": "d706edba36ecb3ad8989c0906be12c514c696e0e46299fcde68a8d7cff0b756a"
   },
   {
    "path": "dragon-bubble/index.html",
@@ -58,7 +58,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "055c09f77112ff98f5156e8b21a0b9bffc1150348611c1c97e1e837bfc9168ad"
+   "sha256": "e98e429160e732a0353c2af07826b15ec682e1573d2991525d48698771b93cb1"
   },
   {
    "path": "go/index.html",
@@ -306,7 +306,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "56bcb9367af32addbe6fc28d5036f5fc9d791d1ca61ac6c2d71788cb7b7f1faf"
+   "sha256": "1f789469f67756122a736dd90a47f655daacccbee730633a6815e05a9cf91067"
   },
   {
    "path": "jungle/index.html",
