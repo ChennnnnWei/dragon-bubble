@@ -1,11 +1,11 @@
 {
- "version": 65,
- "app": "1.64",
- "note": "雀友茶樓 v1.5：新桌布「琥珀菊席」，深咖啡底配淡金色菊花。",
+ "version": 66,
+ "app": "1.65",
+ "note": "大廳新增「我的存檔」總覽，按上次玩的時間排序，點一列直接進遊戲。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "bc0f705e0fbb60fdee0ae9fec059667950e9ccd20f32de504b8ac4ead8df1d1d"
+   "sha256": "2bb007e72290dc1ad90fb0089ac47e754ac0eb730d6fc9703efc811a48822da4"
   },
   {
    "path": "autochess/index.html",
@@ -62,7 +62,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "9c17677b5051cc3a796e815b1c75ce3b29e7dd9d6d2f4c652045aca65c9e8903"
+   "sha256": "10ad7f3dcf1be6463c64e7980274facce980087189866123c44051b2e78057e7"
   },
   {
    "path": "go/index.html",
@@ -318,7 +318,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "75b1a3fcf9011673b51dc55109ca65010d9e11a625303778b7ef9a97e519fc0a"
+   "sha256": "84182c3e9ed9b4fb2aa88979bf1641721dbe5ea64c1b4ca8aa60006c472471eb"
   },
   {
    "path": "jungle/index.html",
@@ -738,7 +738,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "52e418fb11e2e18d969b12c9ee16a11ee38e36d7171f2f53dcbd56db67810f70"
+   "sha256": "cf24030df1c5ebc16dab444472a9a22d6108b952fac7b928416af7894112baad"
   },
   {
    "path": "sudoku/index.html",

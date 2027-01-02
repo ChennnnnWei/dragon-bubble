@@ -308,6 +308,35 @@ function route() {
 $('back').onclick = () => { location.hash = tab; };
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); $('frame').focus(); };
 document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕'; });
+// ---------- 我的存檔：只讀總覽。打開、排序、顯示都不寫 localStorage；點一列進遊戲時，平台原本就會記的上次玩時間不算在內 ----------
+// 每款 progress() 分開接錯誤：壞掉的那款顯示「存檔讀不到」，其他款照常顯示。工具（TOOLS）不列。
+function saveRows() {
+  return GAMES.map(g => {
+    const last = S.last[g.id] || 0;
+    let prog = null, bad = false;
+    try { prog = g.progress?.() || null; } catch { bad = true; }
+    const progText = bad ? '存檔讀不到' : prog ? `${prog[0]}：${prog[1]}` : last ? '還沒有紀錄' : '還沒有紀錄';
+    return { g, last, bad, progText, timeText: last ? spent(S.time[g.id]) : '0 分鐘' };
+  }).sort((a, b) => (b.last || 0) - (a.last || 0));
+}
+function savesList() {
+  const box = $('saveList');
+  box.replaceChildren(...saveRows().map(({ g, last, bad, progText, timeText }) => {
+    const li = el('li');
+    const b = button('', 'saveRow', () => { $('saves').close(); open_(g); });
+    b.setAttribute('aria-label', last ? `${g.name}，上次玩 ${ago(last)}，遊玩時間 ${timeText}，${progText}` : `${g.name}，還沒有紀錄`);
+    const mid = el('span', '', undefined); mid.append(el('span', 'sName', g.name), el('br'), el('span', bad ? 'sProg bad' : 'sProg', progText));
+    const meta = el('span', 'sMeta', undefined);
+    meta.append(el('b', '', last ? ago(last) : '還沒有紀錄'), el('span', '', `遊玩 ${timeText}`));
+    b.append(pic(g.icon), mid, meta); li.append(b); return li;
+  }));
+}
+function openSaves() { savesList(); if (!$('saves').open) { history.pushState(null, '', location.href); $('saves').showModal(); } $('savesNo').focus(); }
+$('savesBtn').onclick = openSaves;
+$('savesNo').onclick = () => $('saves').close();
+// 視窗開著時按返回鍵：先關視窗，不直接離開平台。dialog 本來就接 Escape；這裡補 popstate，關閉後把剛才那一筆歷史補回來。
+addEventListener('popstate', () => { if ($('saves').open) $('saves').close(); });
+$('saves').addEventListener('close', () => { $('savesBtn')?.focus(); });
 $('q').oninput = list; $('q').onkeydown = e => { if (e.key === 'Enter') document.querySelector('.tile')?.click(); };
 addEventListener('keydown', e => { if (e.key === 'F11' && DESKTOP) { e.preventDefault(); if (playing) $('full').click(); } });
 addEventListener('keydown', e => { // 遊戲自己要用 TAB 的（games.js 寫 tab: true），就不讓平台的按鈕搶走

@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="font/round.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=(JSON.parse(localStorage.getItem('arcade'))||{}).theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
-<link rel="stylesheet" href="style.css?v=65">
+<link rel="stylesheet" href="style.css?v=66">
 </head>
 <body>
 <div id="intro" hidden><i class="logos" aria-hidden="true"></i></div>
@@ -17,6 +17,7 @@
   <nav aria-label="主選單"><a href="#games" data-tab="games">遊戲</a><a href="#card" data-tab="card">紙牌/益智</a><a href="#board" data-tab="board">棋類</a><a href="#wish" data-tab="wish" hidden>許願池</a><a href="#tools" data-tab="tools">小工具<i id="toolDot" hidden>更新</i></a><a href="#feedback" data-tab="feedback">意見回饋&amp;BUG</a></nav>
   <div id="side">
     <button id="update" type="button" hidden>更新平台</button>
+    <button id="savesBtn" type="button">我的存檔</button>
     <button id="redeem" type="button"><span>輸入</span>序號</button>
     <button id="theme" type="button" role="switch" aria-label="暗色模式"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1z"/></svg></button>
     <button id="me" type="button" title="修改暱稱" hidden></button>
@@ -75,7 +76,12 @@
     <div class="end"><button id="nickNo" class="plain" type="button">先不要</button><button class="plain yes">確定</button></div>
   </form>
 </dialog>
-<script src="games.js?v=65"></script>
-<script src="app.js?v=65"></script>
+<dialog id="saves" aria-labelledby="savesTitle">
+  <div class="top"><h2 id="savesTitle">我的存檔</h2><button id="savesNo" class="plain" type="button">關閉</button></div>
+  <p class="tip">點一款遊戲就直接進去。排序按上次玩的時間，新到舊；沒玩過的排在最後。</p>
+  <ul id="saveList"></ul>
+</dialog>
+<script src="games.js?v=66"></script>
+<script src="app.js?v=66"></script>
 </body>
 </html>
