@@ -1,7 +1,7 @@
 {
- "version": 64,
- "app": "1.63",
- "note": "新遊戲「21 點」上架，四種規則，一次可以開 1 到 3 門。",
+ "version": 65,
+ "app": "1.64",
+ "note": "雀友茶樓 v1.5：新桌布「琥珀菊席」，深咖啡底配淡金色菊花。",
  "files": [
   {
    "path": "app.js",
@@ -62,7 +62,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "720bb8da81cb8802d9e41950c6ab966d49616fd9783b2d70a044535eaae8e541"
+   "sha256": "9c17677b5051cc3a796e815b1c75ce3b29e7dd9d6d2f4c652045aca65c9e8903"
   },
   {
    "path": "go/index.html",
@@ -318,7 +318,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "a7b93a9c1feca5599a5d189429c46ed023abfd273e6724b5f9f5891330dd57c6"
+   "sha256": "75b1a3fcf9011673b51dc55109ca65010d9e11a625303778b7ef9a97e519fc0a"
   },
   {
    "path": "jungle/index.html",
@@ -331,6 +331,10 @@
   {
    "path": "mahjong/art/baishuang.webp",
    "sha256": "59cc2a4fe91f2a27810411fcd623e38fee7cf17f3afeb38ada4c187d165f0165"
+  },
+  {
+   "path": "mahjong/art/cloth-amber.webp",
+   "sha256": "edaf58d65ed3641efd506a2dbf0387252abae87ecb5c4929925cb2e81de08e91"
   },
   {
    "path": "mahjong/art/face-ink.webp",
@@ -386,11 +390,11 @@
   },
   {
    "path": "mahjong/index.html",
-   "sha256": "cc34a90c0c8c4cc63c40e4f510c40caa2aad19cbf1ac34d9ec055d9c130b6b42"
+   "sha256": "85130ccb70de21b9d176cbcf0bd605f57feb820250a7174a7765ed13040beb77"
   },
   {
    "path": "mahjong/skins.js",
-   "sha256": "958424d6ceef33e04a267f8b770a857605bd38f8fe8a5856986fc4830d9f809b"
+   "sha256": "f97ea19e20b653aee80f2663cb176c338f24957825051d1d799a3bb01c44151f"
   },
   {
    "path": "mahjong/voice/baishuang/callchi.mp3",

@@ -49,7 +49,7 @@ self.SKINS = {
   ],
   cloths: [
     { id: 'sea', name: '深海祥雲', color: '#0c1426', color2: '#20304f', pattern: 'cloud', rim: '#1a1c26', price: 0 }, { id: 'pine', name: '松石花窗', color: '#08211f', color2: '#154540', pattern: 'lattice', rim: '#1f1a18', price: 0 },
-    { id: 'spring', name: '紅梅迎春', color: '#2e0a12', color2: '#611a24', pattern: 'plum', line: '#ffd9a216', rim: '#1f1518', price: 300, tag: '新春' }, { id: 'night', name: '夜浪', color: '#0c0f24', color2: '#232954', pattern: 'wave', rim: '#20222e', trim: '#bfc9dc', price: 300 }, { id: 'wisteria', name: '紫藤花影', color: '#1a1030', color2: '#3c2862', pattern: 'plum', rim: '#2b1c36', price: 300 },
+    { id: 'spring', name: '紅梅迎春', color: '#2e0a12', color2: '#611a24', pattern: 'plum', line: '#ffd9a216', rim: '#1f1518', price: 300, tag: '新春' }, { id: 'night', name: '夜浪', color: '#0c0f24', color2: '#232954', pattern: 'wave', rim: '#20222e', trim: '#bfc9dc', price: 300 }, { id: 'wisteria', name: '紫藤花影', color: '#1a1030', color2: '#3c2862', pattern: 'plum', rim: '#2b1c36', price: 300 }, { id: 'ambertea', name: '琥珀菊席', img: 'cloth-amber.webp', color: '#2a160b', color2: '#56300f', rim: '#2e1a0c', trim: '#d9b380', price: 300 },
   ],
   frames: [
     { id: 'plain', name: '素雅', css: '#8d99b3', price: 0 }, { id: 'flame', name: '烈焰', css: 'linear-gradient(160deg,#ffd257,#f0582d 55%,#a5162b)', price: 200 }, { id: 'tide', name: '潮汐', css: 'linear-gradient(160deg,#c7fff4,#2fb3d6 50%,#2747a8)', price: 200 },
