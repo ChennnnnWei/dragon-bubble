@@ -76,12 +76,15 @@ a.go{display:grid;place-items:center}.go.second{background:var(--hover);color:va
 #notice{right:12px;bottom:76px}#bar{grid-template-columns:auto 1fr auto;gap:8px}#bar b{overflow:hidden;text-overflow:ellipsis;font-size:19px;text-align:center}#back{font-size:19px}#playNew{display:none}}
 @media(max-width:460px){header{gap:4px 6px!important}#logo{gap:6px!important}#savesBtn span{display:none}#saveList .saveRow{display:grid;grid-template-columns:48px 1fr;gap:2px 12px}#saveList .saveRow img{grid-row:1/3}#saveList .sMeta{grid-column:2;margin:0;text-align:left;display:flex;gap:10px}#saveList .sMeta:empty{display:none}#saveList .saveRow:has(.sMeta:empty){align-content:center}#savesBtn{height:42px;padding:0 9px;font-size:17px}#redeem span{display:none}#redeem{height:42px;padding:0 9px;font-size:17px}#name{font-size:20px!important}#logo .logos{width:34px!important}#ver{display:none}#me{max-width:4em;font-size:16px}#theme{width:60px;padding:0 7px}#theme[aria-checked=true]::before{transform:translateX(24px)}#side{gap:6px!important}nav{flex-wrap:wrap}}
 @media(max-width:374px){#name{font-size:18px!important}#redeem{padding:0 6px}#me{max-width:3em}}
-@media(prefers-reduced-motion:reduce){*,#theme::before{transition:none!important}}
+/* 減少動畫改由 html[data-reduced="1"] 處理（跟隨系統或玩家手動選擇），不再用系統 CSS 蓋掉手動關閉 */
 
 /* 大字模式：只放大文字（body 基準 19px -> 23px，約 1.2 倍），版面尺寸不動 */
 html[data-big="1"] body{font-size:23px}
 html[data-big="1"] nav a{font-size:23px}
-html[data-big="1"] #name{font-size:31px}
+html[data-big="1"] #name{font-size:32px}
+html[data-big="1"] #savesBtn,html[data-big="1"] #redeem,html[data-big="1"] #me{font-size:23px}
+html[data-big="1"] #modes button{font-size:24px}
+html[data-big="1"] #modes small{font-size:20px}
 html[data-big="1"] #ver{font-size:18px}
 html[data-big="1"] #update{font-size:22px}
 html[data-big="1"] .tag{font-size:18px}
@@ -93,3 +96,7 @@ html[data-big="1"] #filter h2{font-size:23px}
 html[data-big="1"] #foot .ftoggle{font-size:20px}
 /* 減少動畫（共用設定）：平台本身的過渡與開場動畫停掉 */
 html[data-reduced="1"] *,html[data-reduced="1"] *::before,html[data-reduced="1"] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media(max-width:1080px){html[data-big="1"] #name{font-size:28px}html[data-big="1"] #me{font-size:22px}}
+@media(max-width:1180px){html[data-big="1"] #modes button{font-size:22px}}
+@media(max-width:460px){html[data-big="1"] #name{font-size:24px!important}html[data-big="1"] #savesBtn,html[data-big="1"] #redeem{font-size:20px}html[data-big="1"] #me{font-size:19px}}
+@media(max-width:374px){html[data-big="1"] #name{font-size:22px!important}}
