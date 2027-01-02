@@ -33,6 +33,24 @@ if (DESKTOP && !location.hash && !sessionStorage.getItem('intro')) { // 開場�
 } else $('intro').remove();
 const SELF = !!PROGRAM && !newer('1.7', PROGRAM); // v1.7 以後的程式會自己更新
 $('ver').textContent = 'v' + VERSION; $('foot').textContent = `平台 v${VERSION}` + (PROGRAM ? `　程式 v${PROGRAM}` : '') + (oldProgram() ? `（有新程式 v${PROGRAM_NEW}）` : '');
+// ---------- 大字與減少動畫開關（放在頁尾，手機找得到；標題列已滿不加新按鈕） ----------
+function a11yNow() { const a = S.a11y || {}; return { big: !!a.big, motion: typeof a.motion === 'boolean' ? a.motion : null }; }
+function applyA11yUI() {
+  const a = a11yNow(), r = a.motion === null ? matchMedia('(prefers-reduced-motion:reduce)').matches : a.motion;
+  document.documentElement.dataset.big = a.big ? '1' : ''; document.documentElement.dataset.reduced = r ? '1' : '';
+  const b = $('bigToggle'), m = $('motionToggle');
+  if (b) { b.setAttribute('aria-checked', a.big); b.classList.toggle('on', a.big); }
+  if (m) { m.setAttribute('aria-checked', r); m.classList.toggle('on', r); m.querySelector('.st').textContent = a.motion === null ? (r ? '跟隨系統：開' : '跟隨系統：關') : (r ? '已打開' : '已關閉'); }
+}
+{
+  const wrap = el('span', 'ftoggles'); wrap.style.cssText = 'display:inline-flex;flex-wrap:wrap;gap:10px;justify-content:center';
+  const mk = (id, label) => { const b = el('button', 'ftoggle', ''); b.type = 'button'; b.id = id; b.setAttribute('role', 'switch'); b.append(el('span', '', label), el('span', 'st', '')); return b; };
+  const bBig = mk('bigToggle', '大字'), bMot = mk('motionToggle', '減少動畫');
+  bBig.onclick = () => { S.a11y = { ...(S.a11y || {}), big: !a11yNow().big }; save(); self.Play?.setA11y({ big: S.a11y.big }); applyA11yUI(); };
+  bMot.onclick = () => { const cur = a11yNow().motion === null ? matchMedia('(prefers-reduced-motion:reduce)').matches : a11yNow().motion; S.a11y = { ...(S.a11y || {}), motion: !cur }; save(); self.Play?.setA11y({ motion: S.a11y.motion }); applyA11yUI(); };
+  wrap.append(bBig, bMot); $('foot').append(wrap); applyA11yUI();
+  matchMedia('(prefers-reduced-motion:reduce)').addEventListener?.('change', () => { if (a11yNow().motion === null) applyA11yUI(); });
+}
 const kind = g => TOOLS.includes(g) ? 'tools' : g.cat || 'games'; // 遊戲放在哪個分頁：games.js 的 cat，不寫就是一般遊戲
 const TABS = { games: GAMES.filter(g => !g.cat), card: GAMES.filter(g => g.cat === 'card'), board: GAMES.filter(g => g.cat === 'board'), tools: TOOLS }, HEAD = { games: '我的遊戲', card: '紙牌與益智', board: '棋類遊戲', tools: '我的小工具' };
 const shown = t => t === 'wish' ? S.wish?.until > Date.now() : !!TABS[t]?.length; // 許願池要用序號開啟，24 小時內才看得到

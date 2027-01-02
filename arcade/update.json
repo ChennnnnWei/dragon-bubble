@@ -1,11 +1,11 @@
 {
- "version": 70,
- "app": "1.69",
- "note": "「末日生存者」新增塔防模式：在路邊蓋塔，守住 10 波怪物。",
+ "version": 72,
+ "app": "1.71",
+ "note": "新增「大字」和「減少動畫」開關，放在頁面最下方；五款遊戲跟著共用設定。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "c870147ff0b41549a5346390ca72cc2cadf6563c4144fb66bf7ec527f03d2131"
+   "sha256": "72b8a2db60189600684d0fde070db3aa8160e5c3e75282e4e53940bafe912e24"
   },
   {
    "path": "autochess/index.html",
@@ -45,8 +45,7 @@
   },
   {
    "path": "dragon-bubble/index.html",
-   "sha256": "c706fd6745f71fc23ee93d3a1ad3c5ef69cf9c69485195c1da714655da413cf0",
-   "url": "../index.html"
+   "sha256": "c706fd6745f71fc23ee93d3a1ad3c5ef69cf9c69485195c1da714655da413cf0"
   },
   {
    "path": "font/OFL.txt",
@@ -58,11 +57,11 @@
   },
   {
    "path": "freecell/index.html",
-   "sha256": "b752faf7346ea8a8bece286ecf6c5897de20f3069576587b53b9e41ddb811bec"
+   "sha256": "acb8c405c4ca524ed3eb5b9d0222ffaabdd8a750baef0fcd9b897972dd517fed"
   },
   {
    "path": "games.js",
-   "sha256": "86baada5e1936c06d12e140447343c208f8595202aa1e490a0f6bdba69fea3cf"
+   "sha256": "ccf09fc32d0305347efd563797122c88e1ada3e61a711a8db8a21b13605562a9"
   },
   {
    "path": "go/index.html",
@@ -318,7 +317,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "a5b3cbe3c7357adf8e77d8a30bf309f2c3fea64a9cbe4caf59203db84e7c3dc7"
+   "sha256": "be9d9af5ac2ccaaf6996bb549802772a7558e85f308768313d6538b3a3a670e0"
   },
   {
    "path": "jungle/index.html",
@@ -714,7 +713,7 @@
   },
   {
    "path": "minesweeper/index.html",
-   "sha256": "5f81b3fd4e29dbb884c379dd95feac69fcaac7903aee464a5df491518d684402"
+   "sha256": "be9abcabc21e501a1f36c7ccd53df210dfc74a368e73917c04176d707d59891d"
   },
   {
    "path": "othello/index.html",
@@ -722,7 +721,7 @@
   },
   {
    "path": "play.js",
-   "sha256": "c7f1a26bef1c3ec104ddda16ec80511f3c8f66984d4d83c0f565bb1efa46fe2e"
+   "sha256": "719eba3f132438495c8cd7a00e09b8764c2561bc3f145ebf5d0e37c6586e786e"
   },
   {
    "path": "plush-expedition/index.html",
@@ -730,19 +729,19 @@
   },
   {
    "path": "solitaire/index.html",
-   "sha256": "81632e9b6e3e3782220abbcb03a48617213d0c6b866670c17fbcde029538c2aa"
+   "sha256": "b989b9e111100eaf25c358bbde7868376ffcc59122c420ef83135e3c8e251c3d"
   },
   {
    "path": "spider/index.html",
-   "sha256": "86f72a6dd7b8f1089183adf20df93bbc0dee6574c5bdc4172ef01a7360078266"
+   "sha256": "9cf201546108d814608ea12b2bd6eaf3dc18d4c97bd633ba1abd747ee9962c67"
   },
   {
    "path": "style.css",
-   "sha256": "5b33fa4cf5cf65d6a6ea755ef99d940d699af24e50fc06ee0da40a257331de00"
+   "sha256": "90d3e65825db09de44033e0c7496f1d97fa615219220963bcf349eb08036aa5c"
   },
   {
    "path": "sudoku/index.html",
-   "sha256": "ce8bf4c0648a70039e9d2039ef3f77cb94a34a282bd7a41ca8fbc8607eb717d1"
+   "sha256": "76bd416f6921083147d0d7b63334cbe7a959762917700a4b2e86893904a3c9cd"
   },
   {
    "path": "xiangqi/index.html",
