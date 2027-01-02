@@ -1,11 +1,11 @@
 {
- "version": 66,
- "app": "1.65",
- "note": "21 點換上新封面。",
+ "version": 67,
+ "app": "1.66",
+ "note": "新增「我的存檔」：一次看完每款遊戲的進度和遊玩時間。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "bc0f705e0fbb60fdee0ae9fec059667950e9ccd20f32de504b8ac4ead8df1d1d"
+   "sha256": "c870147ff0b41549a5346390ca72cc2cadf6563c4144fb66bf7ec527f03d2131"
   },
   {
    "path": "autochess/index.html",
@@ -62,7 +62,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "98155282e72b3b2d4e5b2c9ee23c054cefe2fd184c87bc906a8cba81e4bb4c43"
+   "sha256": "aa283c1dd25c16eb1c5d37cc5fe26b0e6693a910e92fea4772740fc1d2d1deb2"
   },
   {
    "path": "go/index.html",
@@ -318,7 +318,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "cdc2d7658f8c0c254cfa5731498d96515ea16d91151020608ef103a8d8d6a12d"
+   "sha256": "0450baf47a562f742e08f4b7d210f4085cff2dae88dda2b69b86a11e3f4bb4ee"
   },
   {
    "path": "jungle/index.html",
@@ -738,7 +738,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "52e418fb11e2e18d969b12c9ee16a11ee38e36d7171f2f53dcbd56db67810f70"
+   "sha256": "5b33fa4cf5cf65d6a6ea755ef99d940d699af24e50fc06ee0da40a257331de00"
   },
   {
    "path": "sudoku/index.html",

@@ -308,6 +308,37 @@ function route() {
 $('back').onclick = () => { location.hash = tab; };
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('play').requestFullscreen?.(); $('frame').focus(); };
 document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕'; });
+// ---------- 我的存檔：只讀總覽。打開、排序、顯示都不寫 localStorage；點一列進遊戲時，平台原本就會記的上次玩時間不算在內 ----------
+// 每款 progress() 分開接錯誤：壞掉的那款顯示「存檔讀不到」，其他款照常顯示。工具（TOOLS）不列。
+let saveGo = null; // 從總覽點了哪一款，等退回剛才那一筆歷史再進去
+function saveRows() {
+  return GAMES.map(g => {
+    const last = S.last[g.id] || 0;
+    let prog = null, bad = false;
+    try { prog = g.progress?.() || null; } catch { bad = true; }
+    const progText = bad ? '存檔讀不到' : prog && (last || prog[1] !== '還沒有') ? `${prog[0]}：${prog[1]}` : '還沒有紀錄';
+    return { g, last, bad, progText, timeText: last ? spent(S.time[g.id]) : '0 分鐘' };
+  }).sort((a, b) => (b.last || 0) - (a.last || 0));
+}
+function savesList() {
+  const box = $('saveList');
+  box.replaceChildren(...saveRows().map(({ g, last, bad, progText, timeText }) => {
+    const li = el('li');
+    const b = button('', 'saveRow', () => { saveGo = g; history.back(); });
+    b.setAttribute('aria-label', last ? `${g.name}，上次玩 ${ago(last)}，遊玩時間 ${timeText}，${progText}` : `${g.name}，還沒有紀錄`);
+    const mid = el('span', '', undefined); mid.append(el('span', 'sName', g.name), el('br'), el('span', bad ? 'sProg bad' : 'sProg', progText));
+    const meta = el('span', 'sMeta', undefined);
+    if (last) meta.append(el('b', '', ago(last)), el('span', '', `玩了 ${timeText}`));
+    b.append(pic(g.icon), mid, meta); li.append(b); return li;
+  }));
+}
+function openSaves() { savesList(); if (!$('saves').open) { history.pushState(null, '', location.href); $('saves').showModal(); } $('savesNo').focus(); }
+$('savesBtn').onclick = openSaves;
+$('savesNo').onclick = () => history.back();
+$('saves').addEventListener('cancel', e => { e.preventDefault(); history.back(); });
+// 開視窗時多記一筆歷史。返回鍵、關閉、Escape 都退回那一筆再關，所以不會離開平台，也不會留下多餘的歷史。
+addEventListener('popstate', () => { const g = saveGo; saveGo = null; if ($('saves').open) $('saves').close(); if (g) open_(g); });
+$('saves').addEventListener('close', () => { $('savesBtn')?.focus(); });
 $('q').oninput = list; $('q').onkeydown = e => { if (e.key === 'Enter') document.querySelector('.tile')?.click(); };
 addEventListener('keydown', e => { if (e.key === 'F11' && DESKTOP) { e.preventDefault(); if (playing) $('full').click(); } });
 addEventListener('keydown', e => { // 遊戲自己要用 TAB 的（games.js 寫 tab: true），就不讓平台的按鈕搶走
