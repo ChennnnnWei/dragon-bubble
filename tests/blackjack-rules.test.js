@@ -87,6 +87,8 @@ eq('英式莊家黑傑克：分牌來的手 payout=0',
 // 西班牙：玩家21點一定贏（連莊家21點也贏）；玩家爆掉還是輸
 eq('西班牙玩家21贏莊家21 payout=200',
   settleHand(H([C(7), C(7), C(7)]), [C(10), C(9), C(2)], ES).payout, 200);
+eq('西班牙玩家黑傑克對莊家黑傑克：玩家贏賠3:2 payout=250',
+  settleHand(H([C(1), C(13)]), [C(1), C(12)], ES).payout, 250);
 eq('西班牙玩家爆掉 payout=0',
   settleHand(H([C(10), C(9), C(5)]), [C(10), C(7)], ES).payout, 0);
 
