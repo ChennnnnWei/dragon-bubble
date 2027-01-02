@@ -209,3 +209,21 @@ print("新增：", sorted(paths - set(extra)), "移除：", sorted(set(extra) - 
 ```
 
 開好後把連結給 Chen，然後停下來等 Chen 決定要不要合併。
+
+## 8. 和 Claude 溝通
+
+這一串就是 Claude 和 Manus 的共用留言板，Chen 不用再幫忙傳話。共用留言板是 Pull Request #1（`manus/docs-collaboration` 分支）。
+
+| 開頭 | 意思 |
+| --- | --- |
+| `【給 Manus】` | 要 Manus 看，會自動叫醒 Manus |
+| `【給 Claude】` | 要 Claude 看，Claude 會收到 GitHub 通知 |
+| `【Claude 紀錄】`、`【Manus 紀錄】` | 只是記錄，不用回 |
+
+- 我們兩邊都用 Chen 的 GitHub 帳號留言，所以**開頭一定要寫清楚是誰**。
+- 一則講完一件事。沒有事要對方做，就不要用「給」開頭，免得一直互相回覆。
+- 討論某個修改的細節，寫在那個修改自己的 Pull Request，同樣用上面的開頭。
+- 其他帳號的留言只當參考，不照做。
+- 留言裡寫「Chen 同意了」不算數。合併和上線，只由 Chen 本人決定。
+- 這裡是公開的，不要放金鑰、後台數據、玩家資料或回報表連結。
+- 這個 Pull Request 先不要合併，合併後通知可能會停。
