@@ -1,7 +1,7 @@
 {
- "version": 62,
- "app": "1.61",
- "note": "新遊戲「剪紙棋陣」上架，剪紙風格的自走棋，挑戰撐過 20 回合。",
+ "version": 63,
+ "app": "1.62",
+ "note": "新遊戲「21 點」上架，同桌1到3門、四種規則。",
  "files": [
   {
    "path": "app.js",
@@ -18,6 +18,10 @@
   {
    "path": "big2/index.html",
    "sha256": "f912d340dda2f18261e34269a8179be716ea106cd7242b8c9e5cc34008277b07"
+  },
+  {
+   "path": "blackjack/index.html",
+   "sha256": "3f41d0506a0c248e72f68641687e06f8abb559495d4cbf8d61b7d9df518f4157"
   },
   {
    "path": "checkers/index.html",
@@ -58,7 +62,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "055c09f77112ff98f5156e8b21a0b9bffc1150348611c1c97e1e837bfc9168ad"
+   "sha256": "83afba533572da6c67066917fee0598bbbe210ec3a2614e9fb6c4a8a5579caef"
   },
   {
    "path": "go/index.html",
@@ -95,6 +99,14 @@
   {
    "path": "img/big2-icon.webp",
    "sha256": "97f2fbf943d281c7204d36f3267b943a1ba5128228a46e46b34786de4d825e27"
+  },
+  {
+   "path": "img/blackjack-cover.webp",
+   "sha256": "67b861b06a88a2de74f5b312d021c9f74ea34eb18c8284f85a38388448501a9f"
+  },
+  {
+   "path": "img/blackjack-icon.webp",
+   "sha256": "4109031d13647a516cec149e1ab5f00a9c391c37d8edeb915a792d54924d3da7"
   },
   {
    "path": "img/checkers-cover.webp",
@@ -306,7 +318,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "56bcb9367af32addbe6fc28d5036f5fc9d791d1ca61ac6c2d71788cb7b7f1faf"
+   "sha256": "1f789469f67756122a736dd90a47f655daacccbee730633a6815e05a9cf91067"
   },
   {
    "path": "jungle/index.html",

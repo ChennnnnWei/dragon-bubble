@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21 點</title>
+<style>
+@font-face{font-family:GoRound;font-weight:200 900;src:url(../font/round.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:GoRound,"Microsoft JhengHei","PingFang TC",sans-serif;background:#123d2b;color:#fff8ec;min-height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:26px;margin:2px 0 2px;text-align:center;letter-spacing:2px}
+.sub{text-align:center;color:#bfe6cf;font-size:14px;margin:0 0 10px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:8px 12px;margin-bottom:10px}
+.chips{font-size:18px;font-weight:800}
+.chips small{color:#ffe08a}
+.stats{font-size:13px;color:#d8f3e3}
+select,button{font-family:inherit}
+select{font-size:16px;font-weight:700;border-radius:12px;border:2px solid #0c2c1e;padding:9px 10px;background:#fff8ec;color:#123d2b;min-height:44px}
+.table{background:radial-gradient(ellipse at 50% 30%,#2e7d55,#14532f 75%);border:4px solid #7a4a21;border-radius:24px;padding:14px 12px 16px;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.dealer{text-align:center}
+.zone-label{font-size:15px;font-weight:800;color:#ffe9b8;margin:2px 0 6px}
+.zone-label .pts{background:#fff8ec;color:#14532f;border-radius:999px;padding:1px 10px;margin-left:6px;font-size:14px}
+.cards{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:78px;align-items:flex-start}
+.card{width:52px;height:74px;background:#fffdf6;border-radius:9px;border:2px solid #d8d2c2;color:#223;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.25);position:relative;flex:0 0 auto}
+.card .r{font-size:20px;line-height:1}
+.card .s{font-size:22px;line-height:1.1}
+.card.red{color:#d92b2b}
+.card.back{background:repeating-linear-gradient(45deg,#274156 0 8px,#1d3247 8px 16px);border-color:#f3e2b3}
+.card.back::after{content:"21";color:#ffe08a;font-size:18px;font-weight:900;letter-spacing:1px}
+.card.small{width:44px;height:62px}
+.card.small .r{font-size:16px}.card.small .s{font-size:18px}
+.msg{min-height:28px;text-align:center;font-size:17px;font-weight:800;color:#ffe08a;margin:10px 4px 2px}
+.msg.win{color:#9dffb0}.msg.lose{color:#ffb3ab}
+.hands{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.hand{background:rgba(0,0,0,.18);border:3px solid transparent;border-radius:18px;padding:8px 8px 10px}
+.hand.active{border-color:#ffe08a;background:rgba(255,224,138,.14);box-shadow:0 0 0 3px rgba(255,224,138,.35)}
+.hand.done{opacity:.92}
+.hand-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hand-name{font-weight:900;font-size:16px}
+.hand-name .pts{background:#fff8ec;color:#14532f;border-radius:999px;padding:1px 10px;margin-left:4px;font-size:14px}
+.hand-bet{font-size:14px;color:#ffe08a;font-weight:800}
+.hand .cards{min-height:64px;margin-top:6px}
+.result{font-size:14px;font-weight:800;text-align:center;margin-top:4px;min-height:20px}
+.result.win{color:#9dffb0}.result.lose{color:#ffb3ab}.result.push{color:#bfe6cf}
+.betrow{margin-top:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 12px}
+.betrow h2{font-size:16px;margin:0 0 8px}
+.spotbtns{display:flex;gap:8px;flex-wrap:wrap}
+.spotbtns button{flex:1 1 28%;min-height:48px;font-size:16px;font-weight:800;border-radius:14px;border:2px solid #ffe08a;background:#123d2b;color:#fff8ec;cursor:pointer}
+.spotbtns button.on{background:#ffe08a;color:#123d2b}
+.denoms{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chipbtn{min-width:58px;min-height:52px;border-radius:999px;border:3px solid #fff8ec;font-size:17px;font-weight:900;cursor:pointer;color:#fff}
+.chipbtn:active{transform:scale(.96)}
+.c5{background:#d92b2b}.c25{background:#2e9e5b}.c100{background:#223}.c500{background:#7b3fd4}
+.betinfo{margin-top:8px;font-size:15px;color:#d8f3e3}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1 1 30%;min-height:56px;font-size:18px;font-weight:900;border-radius:16px;border:2px solid #0c2c1e;background:#fff8ec;color:#123d2b;cursor:pointer;padding:6px 4px}
+.actions button.primary{background:#ffb703}
+.actions button:disabled{opacity:.35;cursor:not-allowed}
+.actions button:not(:disabled):active{transform:scale(.97)}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rowbtns button{min-height:48px;font-size:16px;font-weight:800;border-radius:14px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff8ec;cursor:pointer;padding:8px 14px;flex:1 1 30%}
+.rowbtns button:disabled{opacity:.35}
+.vol{display:flex;align-items:center;gap:8px;font-size:14px;color:#d8f3e3;margin-top:10px}
+.vol input[type=range]{flex:1;height:34px;accent-color:#ffb703}
+dialog{border:4px solid #7a4a21;border-radius:20px;background:#fff8ec;color:#123d2b;max-width:92vw;width:560px;max-height:86dvh;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{margin:0 0 8px;font-size:20px}
+dialog h3{margin:14px 0 4px;font-size:16px}
+dialog p,dialog li{font-size:15px;line-height:1.55}
+dialog table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}
+dialog th,dialog td{border:1.5px solid #9db8a9;padding:5px 6px;text-align:left;vertical-align:top}
+dialog th{background:#dcefe4}
+dialog .closebtn{width:100%;min-height:52px;font-size:18px;font-weight:900;border-radius:14px;border:2px solid #0c2c1e;background:#ffb703;color:#123d2b;cursor:pointer;margin-top:12px}
+.foot{font-size:12.5px;color:#9fc8ae;text-align:center;margin-top:10px}
+@media (max-width:430px){
+  .card{width:46px;height:66px}
+  .card .r{font-size:17px}.card .s{font-size:19px}
+  h1{font-size:23px}
+  .actions button{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>21 點</h1>
+  <p class="sub">同一張桌，1 到 3 門一起玩，對同一個莊家</p>
+
+  <div class="topbar">
+    <div class="chips">籌碼 <span id="bank">1000</span> <small id="bankHint"></small></div>
+    <div class="stats" id="stats">玩 0 局・贏 0 局・最高 1000</div>
+    <label>規則
+      <select id="variant" aria-label="選擇規則">
+        <option value="american">美式</option>
+        <option value="british">英式</option>
+        <option value="spanish">西班牙</option>
+        <option value="freebet">免加註</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="table">
+    <div class="dealer">
+      <div class="zone-label">莊家<span class="pts" id="dealerPts">—</span></div>
+      <div class="cards" id="dealerCards"></div>
+    </div>
+    <div class="msg" id="msg">選好幾門、放好籌碼，按「發牌」開始。</div>
+    <div class="hands" id="hands"></div>
+  </div>
+
+  <div class="betrow" id="betRow">
+    <h2>下注（同一張桌，1 到 3 門）</h2>
+    <div class="spotbtns" id="spotBtns">
+      <button type="button" data-spots="1" class="on">1 門</button>
+      <button type="button" data-spots="2">2 門</button>
+      <button type="button" data-spots="3">3 門</button>
+    </div>
+    <div class="denoms" id="denoms">
+      <button type="button" class="chipbtn c5" data-chip="5">5</button>
+      <button type="button" class="chipbtn c25" data-chip="25">25</button>
+      <button type="button" class="chipbtn c100" data-chip="100">100</button>
+      <button type="button" class="chipbtn c500" data-chip="500">500</button>
+    </div>
+    <div class="betinfo" id="betInfo">第 1 門下了 0。點籌碼放到輪到的那一門。</div>
+  </div>
+
+  <div class="actions">
+    <button type="button" id="btnHit" disabled>要牌</button>
+    <button type="button" id="btnStand" disabled>停牌</button>
+    <button type="button" id="btnDouble" disabled>加倍</button>
+    <button type="button" id="btnSplit" disabled>分牌</button>
+    <button type="button" id="btnInsurance" disabled>買保險</button>
+    <button type="button" id="btnDeal" class="primary">發牌</button>
+  </div>
+
+  <div class="rowbtns">
+    <button type="button" id="btnRefill" disabled>補領 1000 籌碼</button>
+    <button type="button" id="btnHelp">怎麼玩</button>
+    <button type="button" id="btnReset">重新開始</button>
+  </div>
+
+  <div class="vol">
+    <label for="vol">音量</label>
+    <input type="range" id="vol" min="0" max="100" step="1" value="70" aria-label="音量">
+  </div>
+  <p class="foot">籌碼只是遊戲分數，沒有真錢。打到一半離開，下次打開會接著同一局。</p>
+</div>
+
+<dialog id="helpDlg">
+  <h2>怎麼玩 21 點</h2>
+  <p>選 1 到 3 門下注，按「發牌」。輪到的那一門會亮黃邊，一門一門玩完，莊家最後才補牌。點數儘量接近 21 點又不能超過，超過就爆掉了。</p>
+  <h3>基本規則</h3>
+  <ul>
+    <li>A 可以算 1 點或 11 點，自動選對你最好的點數；J、Q、K 算 10 點。</li>
+    <li>前兩張就 21 點是「黑傑克」，賠 3 比 2（下 100 賠 150 的獲利）。分牌後湊成的 21 點不算黑傑克。</li>
+    <li>每一門最多分成 4 手，分牌後可以加倍。分 A 之後每手只補一張牌。</li>
+    <li>籌碼四種規則共用，開局 1000，輸光可以免費補領 1000。</li>
+  </ul>
+  <h3>四種規則差在哪裡</h3>
+  <table>
+    <tr><th></th><th>美式</th><th>英式</th><th>西班牙</th><th>免加註</th></tr>
+    <tr><td>牌</td><td>6 副牌</td><td>6 副牌</td><td>6 副牌，但拿掉數字 10（J、Q、K 還在）</td><td>6 副牌</td></tr>
+    <tr><td>莊家暗牌</td><td>有。明牌是 A 或 10 點時，會先看有沒有黑傑克</td><td>沒有。玩家都玩完才補第二張</td><td>跟美式一樣</td><td>跟美式一樣</td></tr>
+    <tr><td>莊家軟 17</td><td>停牌</td><td>停牌</td><td>停牌</td><td>要牌</td></tr>
+    <tr><td>保險</td><td>有，賠 2 比 1</td><td>沒有</td><td>有，賠 2 比 1</td><td>有，賠 2 比 1</td></tr>
+    <tr><td>加倍</td><td>前兩張牌可以加倍</td><td>只有硬 9、10、11 可以加倍</td><td>任意張數可以加倍</td><td>硬 9、10、11 免費加倍，其他前兩張要自己出籌碼</td></tr>
+    <tr><td>特色</td><td>標準玩法</td><td>莊家黑傑克時，加倍和分牌多下的籌碼也會輸掉</td><td>玩家拿到 21 點一定贏</td><td>對子免費分牌（10 點牌除外），莊家 22 點算平手</td></tr>
+  </table>
+  <h3>小提醒</h3>
+  <ul>
+    <li>「免費」加倍或分牌：贏了照你自己出的籌碼賠，輸了只輸你自己出的，免費的那份不用賠。</li>
+    <li>買保險要出一半的注金，莊家有黑傑克才會賠 2 比 1。</li>
+    <li>西班牙規則：你拿到 21 點一定贏，莊家 21 點不算贏你。</li>
+    <li>免加註規則：莊家補到 22 點算平手，退回你的注金。</li>
+  </ul>
+  <button type="button" class="closebtn" id="helpClose">知道了</button>
+</dialog>
+
+<script>
+'use strict';
+/*PURE-START*/
+/* ================= 規則設定（方便 Chen 之後修正） ================= */
+const RULES = {
+  american: { name:'美式',   decks:6, removeTens:false, holeCard:true,  dealerSoft17:'stand', insurance:true,  doubleMode:'first2',   player21Wins:false, dealer22Push:false, enNoir:false, freePairSplit:false },
+  british:  { name:'英式',   decks:6, removeTens:false, holeCard:false, dealerSoft17:'stand', insurance:false, doubleMode:'hard91011',player21Wins:false, dealer22Push:false, enNoir:true,  freePairSplit:false },
+  spanish:  { name:'西班牙', decks:6, removeTens:true,  holeCard:true,  dealerSoft17:'stand', insurance:true,  doubleMode:'any',      player21Wins:true,  dealer22Push:false, enNoir:false, freePairSplit:false },
+  freebet:  { name:'免加註', decks:6, removeTens:false, holeCard:true,  dealerSoft17:'hit',   insurance:true,  doubleMode:'freebet',  player21Wins:false, dealer22Push:true,  enNoir:false, freePairSplit:true },
+};
+const BLACKJACK_PAY = 1.5;      /* 黑傑克賠 3:2 */
+const INSURANCE_PAY = 2;        /* 保險賠 2:1 */
+const MAX_HANDS_PER_SPOT = 4;   /* 每門最多分 4 手 */
+const SUITS = ['♠','♥','♦','♣'];
+function buildShoe(rule, rng){
+  const cards = [];
+  for(let d=0; d<rule.decks; d++)
+    for(let s=0; s<4; s++)
+      for(let r=1; r<=13; r++){
+        if(rule.removeTens && r===10) continue;   /* 西班牙拿掉數字 10，保留 J/Q/K */
+        cards.push({ r, s });
+      }
+  for(let i=cards.length-1; i>0; i--){ const j=Math.floor(rng()*(i+1)); const t=cards[i]; cards[i]=cards[j]; cards[j]=t; }
+  return cards;
+}
+function cardValue(r){ return r===1 ? 1 : Math.min(r,10); }        /* A 先算 1，再看要不要變 11 */
+function handValue(cards){
+  let total = 0, aces = 0;
+  for(const c of cards){ total += cardValue(c.r); if(c.r===1) aces++; }
+  let soft = false;
+  if(aces>0 && total+10<=21){ total += 10; soft = true; }
+  return { total, soft };
+}
+function isBlackjack(cards){ return cards.length===2 && handValue(cards).total===21; }
+function isPair(cards){
+  if(cards.length!==2) return false;
+  if(cards[0].r===cards[1].r) return true;
+  return cardValue(cards[0].r)===10 && cardValue(cards[1].r)===10;  /* 10/J/Q/K 互視為同點對子 */
+}
+function isFreeDoubleSpot(hand, rule){
+  if(rule.doubleMode!=='freebet') return false;
+  const v = handValue(hand.cards);
+  return hand.cards.length===2 && !v.soft && (v.total===9||v.total===10||v.total===11);
+}
+function canDouble(hand, rule){
+  if(!hand || hand.done || hand.doubled || hand.cards.length===0) return false;
+  const v = handValue(hand.cards);
+  if(rule.doubleMode==='first2') return hand.cards.length===2;
+  if(rule.doubleMode==='any') return true;                          /* 西班牙：任意張數 */
+  if(rule.doubleMode==='hard91011') return hand.cards.length===2 && !v.soft && (v.total===9||v.total===10||v.total===11);
+  if(rule.doubleMode==='freebet') return hand.cards.length===2;     /* 硬 9/10/11 免費，其他前兩張要自己出 */
+  return false;
+}
+function doubleCost(hand, rule){
+  if(isFreeDoubleSpot(hand, rule)) return 0;                        /* 免費加倍 */
+  return hand.bet + (hand.freeBet||0);                              /* 自己出的份（含免費分牌來的免費份一起加倍時照付） */
+}
+function canSplit(hand, rule, spotHands){
+  if(!hand || hand.done || hand.splitAce || !isPair(hand.cards)) return false;
+  if(spotHands.length >= MAX_HANDS_PER_SPOT) return false;
+  if(rule.freePairSplit && cardValue(hand.cards[0].r)===10) return false;  /* 免加註：10 點牌不能分 */
+  return true;
+}
+function splitCost(hand, rule){
+  if(rule.freePairSplit && cardValue(hand.cards[0].r)!==10) return 0;
+  return hand.bet + (hand.freeBet||0);
+}
+function dealerShouldHit(cards, rule){
+  const v = handValue(cards);
+  if(v.total < 17) return true;
+  if(v.total===17 && v.soft && rule.dealerSoft17==='hit') return true;
+  return false;
+}
+/* 結算一手。hand 欄位：bet（自己出注金）、extraBet（加倍自己出）、freeBet（免費份）、insuranceBet。
+   回傳 payout（要退回給玩家的總額，含注金與獲利，保險賠付也算在內）、net（payout − 自己出的錢）、note。 */
+function settleHand(hand, dealerCards, rule){
+  const dv = handValue(dealerCards);
+  const hv = handValue(hand.cards);
+  const dealerBJ = isBlackjack(dealerCards);
+  const playerBJ = !hand.fromSplit && isBlackjack(hand.cards);
+  const stake = hand.bet + (hand.extraBet||0);          /* 自己出的總注金（不含免費份） */
+  const freeStake = hand.freeBet||0;                    /* 免費的那份：贏時照賠，輸時不扣 */
+  const ins = hand.insuranceBet||0;
+  let stakePayout = 0, note = '';
+
+  if(hv.total > 21){
+    note = '爆掉了';
+  } else if(dealerBJ && playerBJ){
+    stakePayout = stake; note = '平手（雙方黑傑克）';
+  } else if(dealerBJ){
+    if(rule.enNoir){
+      stakePayout = 0;                                  /* 英式：加倍、分牌多下的也輸 */
+    } else {
+      stakePayout = hand.extraBet||0;                   /* 其他規則：只輸原注金，加倍多下的退回 */
+    }
+    note = '莊家黑傑克';
+  } else if(playerBJ){
+    stakePayout = hand.bet + Math.floor(hand.bet * BLACKJACK_PAY);
+    note = '黑傑克！';
+  } else if(rule.dealer22Push && dv.total===22){
+    stakePayout = stake; note = '莊家 22 點，平手退注';
+  } else if(rule.player21Wins && hv.total===21){
+    stakePayout = stake + (stake + freeStake);          /* 西班牙：玩家 21 點一定贏 */
+    note = '21 點，一定贏！';
+  } else if(dv.total > 21){
+    stakePayout = stake + (stake + freeStake);
+    note = '莊家爆掉，你贏了';
+  } else if(hv.total > dv.total){
+    stakePayout = stake + (stake + freeStake);
+    note = '你贏了';
+  } else if(hv.total < dv.total){
+    stakePayout = 0; note = '莊家贏了';
+  } else {
+    stakePayout = stake; note = '平手，退回注金';
+  }
+
+  const insurancePayout = dealerBJ && ins>0 ? ins + ins*INSURANCE_PAY : 0;
+  const payout = stakePayout + insurancePayout;
+  const net = payout - (stake + ins);
+  return { payout, stakePayout, insurancePayout, profit: stakePayout - stake, net, note };
+}
+/*PURE-END*/
+
+/* ================= 音效 ================= */
+let AC = null, volLevel = 0.7;
+function beep(freq, dur, type){
+  if(volLevel<=0) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type||'sine'; o.frequency.value = freq;
+    g.gain.value = Math.max(0.02, volLevel*0.25) * (1 - (dur||0.15)*0.3);
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + (dur||0.15));
+  }catch(e){}
+}
+const sfx = {
+  deal(){ beep(520,.09,'triangle'); },
+  chip(){ beep(880,.07,'square'); setTimeout(()=>beep(1174,.08,'square'),60); },
+  win(){ [523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*110)); },
+  lose(){ [392,330,262].forEach((f,i)=>setTimeout(()=>beep(f,.18,'sine'),i*120)); },
+  push(){ beep(440,.2,'sine'); },
+  flip(){ beep(660,.1,'triangle'); }
+};
+
+/* ================= 遊戲狀態 ================= */
+const $ = id => document.getElementById(id);
+const RESHUFFLE_AT = 52;
+const SAVE_KEY = 'blackjack-save-v1';
+const VOL_KEY = 'blackjack-vol-v1';
+let G = null;
+
+function freshState(){
+  return {
+    variant:'american', bank:1000,
+    stats:{ played:0, won:0, best:1000 },
+    shoe:[], dealer:{ cards:[], revealed:false },
+    spots:[], phase:'betting', curSpot:0, betSpot:0,
+  };
+}
+function save(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(G)); }catch(e){}
+}
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
+    if(s && s.variant && RULES[s.variant] && Array.isArray(s.spots)) return Object.assign(freshState(), s);
+  }catch(e){}
+  return null;
+}
+function rule(){ return RULES[G.variant]; }
+function ensureShoe(){
+  if(!G.shoe || G.shoe.length < RESHUFFLE_AT) G.shoe = buildShoe(rule(), Math.random);
+}
+function draw(){ ensureShoe(); return G.shoe.pop(); }
+function curSpotObj(){ return G.spots[G.curSpot] || null; }
+function curHand(){
+  const sp = curSpotObj();
+  return sp ? (sp.hands[sp.activeIdx] || null) : null;
+}
+function newHand(bet){
+  return { cards:[], bet:bet||0, extraBet:0, freeBet:0, insuranceBet:0, doubled:false, fromSplit:false, splitAce:false, done:false, busted:false, result:null, net:0 };
+}
+function newSpot(bet){
+  return { bet:bet||0, hands:[newHand(bet||0)], activeIdx:0 };
+}
+function syncSpotBet(sp){
+  let t = 0;
+  for(const h of sp.hands) t += h.bet + (h.extraBet||0) + (h.insuranceBet||0);
+  sp.bet = t;
+}
+
+/* ================= 發牌流程 ================= */
+function startDeal(){
+  const ruleObj = rule();
+  ensureShoe();
+  G.dealer = { cards:[], revealed:false };
+  for(const sp of G.spots){
+    sp.hands = [newHand(sp.bet)];
+    sp.activeIdx = 0;
+  }
+  for(const sp of G.spots) for(const h of sp.hands){ h.cards.push(draw()); h.cards.push(draw()); }
+  if(ruleObj.holeCard){
+    G.dealer.cards.push(draw());           /* 明牌 */
+    G.dealer.cards.push(draw());           /* 暗牌 */
+  } else {
+    G.dealer.cards.push(draw());           /* 英式：只有明牌，之後才補第二張 */
+  }
+  G.phase = 'playing';
+  G.curSpot = 0; G.betSpot = 0;
+
+  const up = G.dealer.cards[0];
+  /* 美式/西班牙/免加註：明牌是 A 或 10 點時，先看莊家有沒有黑傑克 */
+  if(ruleObj.holeCard && (up.r===1 || cardValue(up.r)===10)){
+    if(isBlackjack(G.dealer.cards)){ finishRound(); return; }
+  }
+  /* 保險：明牌是 A，且規則有保險，才在玩家行動前提供（全部門一起買） */
+  if(ruleObj.insurance && up.r===1){
+    G.phase = 'insurance';
+    setMsg('莊家明牌是 A，可以先買保險（賠 2 比 1）。買保險按「買保險」，不買按「不買保險，開始」。');
+    render(); save(); return;
+  }
+  beginPlay();
+}
+function beginPlay(){
+  G.phase = 'playing';
+  advanceIfDone();
+  if(G.phase==='playing') render();
+  save();
+}
+function advanceIfDone(){
+  while(true){
+    const sp = curSpotObj();
+    if(!sp){ dealerTurn(); return; }
+    const h = curHand();
+    if(!h){ nextSpot(); continue; }
+    if(h.done){ sp.activeIdx++; continue; }
+    const v = handValue(h.cards);
+    if(v.total>=21){ h.done = true; h.busted = v.total>21; sp.activeIdx++; continue; }
+    return;
+  }
+}
+function nextSpot(){
+  G.curSpot++;
+  const sp = curSpotObj();
+  if(!sp){ dealerTurn(); return; }
+  sp.activeIdx = 0;
+}
+function dealerTurn(){
+  const ruleObj = rule();
+  if(!ruleObj.holeCard){
+    G.dealer.cards.push(draw());   /* 英式：玩家都玩完才補第二張 */
+  }
+  const anyLive = G.spots.some(sp => sp.hands.some(h => !h.busted && handValue(h.cards).total<=21));
+  if(anyLive){
+    while(dealerShouldHit(G.dealer.cards, ruleObj)) G.dealer.cards.push(draw());
+  }
+  finishRound();
+}
+function finishRound(){
+  const ruleObj = rule();
+  G.dealer.revealed = true;
+  G.phase = 'done';
+  let anyWin = false, anyLose = false;
+  for(const sp of G.spots){
+    let spotNet = 0;
+    for(const h of sp.hands){
+      const r = settleHand(h, G.dealer.cards, ruleObj);
+      h.result = r;
+      h.net = r.net;
+      G.bank += r.payout;
+      spotNet += r.net;
+      if(r.net>0) anyWin = true;
+      if(r.net<0) anyLose = true;
+    }
+    syncSpotBet(sp);
+    G.stats.played += 1;                 /* 一門算一局 */
+    if(spotNet>0) G.stats.won += 1;
+  }
+  if(G.bank > G.stats.best) G.stats.best = G.bank;
+  const dv = handValue(G.dealer.cards);
+  setMsg('莊家 ' + dv.total + ' 點。看每一門的結果，改下注或按「再來一局」。', anyWin&&!anyLose?'win':(anyLose&&!anyWin?'lose':''));
+  if(anyWin) sfx.win(); else if(anyLose) sfx.lose(); else sfx.push();
+  render(); save();
+}
+
+/* ================= 玩家操作 ================= */
+function doHit(){
+  const h = curHand(); if(!h) return;
+  h.cards.push(draw()); sfx.deal();
+  const v = handValue(h.cards);
+  if(v.total>=21){ h.done = true; h.busted = v.total>21; }
+  advanceIfDone(); render(); save();
+}
+function doStand(){
+  const h = curHand(), sp = curSpotObj(); if(!h||!sp) return;
+  h.done = true; sp.activeIdx++;
+  advanceIfDone(); render(); save();
+}
+function doDouble(){
+  const h = curHand(), sp = curSpotObj(); if(!h||!sp) return;
+  const cost = doubleCost(h, rule());
+  if(cost>0 && G.bank < cost){ setMsg('籌碼不夠加倍了。'); render(); return; }
+  const eff = h.bet + (h.freeBet||0);
+  if(cost>0){ G.bank -= cost; h.extraBet += cost; }
+  else { h.freeBet += eff; }              /* 免費加倍：免費份等於這手目前全部注金 */
+  h.doubled = true;
+  h.cards.push(draw()); sfx.chip();
+  h.done = true; h.busted = handValue(h.cards).total>21;
+  sp.activeIdx++;
+  advanceIfDone(); render(); save();
+}
+function doSplit(){
+  const h = curHand(), sp = curSpotObj(); if(!h||!sp) return;
+  const cost = splitCost(h, rule());
+  if(cost>0 && G.bank < cost){ setMsg('籌碼不夠分牌了。'); render(); return; }
+  const c1 = h.cards[0], c2 = h.cards[1];
+  const isAcePair = (c1.r===1 && c2.r===1);
+  const effBet = h.bet + (h.freeBet||0);
+  const isFree = cost===0;
+  if(cost>0) G.bank -= cost;
+  const h1 = newHand(isFree ? h.bet : effBet);
+  h1.cards = [c1, draw()];
+  h1.fromSplit = true;
+  h1.splitAce = isAcePair;
+  h1.freeBet = isFree ? (h.freeBet||0) : 0;
+  h1.insuranceBet = h.insuranceBet||0;
+  const h2 = newHand(isFree ? 0 : effBet);
+  h2.cards = [c2, draw()];
+  h2.fromSplit = true;
+  h2.splitAce = isAcePair;
+  h2.freeBet = isFree ? effBet : 0;
+  if(isAcePair){ h1.done = true; h2.done = true; }
+  sp.hands.splice(sp.activeIdx, 1, h1, h2);
+  sp.activeIdx = sp.hands.indexOf(h1);
+  syncSpotBet(sp);
+  sfx.deal();
+  advanceIfDone(); render(); save();
+}
+function doInsurance(){
+  if(G.phase!=='insurance') return;
+  /* 全部門的第一手一起買，各付一半注金 */
+  let total = 0;
+  const costs = G.spots.map(sp => Math.floor((sp.hands[0] ? sp.hands[0].bet : sp.bet)/2));
+  for(const c of costs) total += c;
+  if(total<=0 || G.bank < total){ setMsg('籌碼不夠買保險。'); render(); return; }
+  G.bank -= total;
+  G.spots.forEach((sp,i)=>{
+    if(sp.hands[0]) sp.hands[0].insuranceBet = costs[i];
+    syncSpotBet(sp);
+  });
+  sfx.chip();
+  setMsg('已買保險，賠 2 比 1。');
+  beginPlay();
+}
+
+/* ================= 下注 ================= */
+function toBetting(n, preserve){
+  const oldBets = (preserve && G.phase==='betting') ? G.spots.map(s=>s.bet) : [];
+  if(preserve && G.phase==='betting'){
+    for(let i=n; i<G.spots.length; i++) G.bank += G.spots[i].bet;   /* 拿掉的門退回注金 */
+  }
+  G.spots = [];
+  for(let i=0;i<n;i++) G.spots.push(newSpot(oldBets[i]||0));
+  G.dealer = { cards:[], revealed:false };
+  G.phase = 'betting'; G.curSpot = 0; G.betSpot = 0;
+}
+function addChip(v){
+  if(G.phase==='playing'||G.phase==='insurance') return;
+  const sp = G.spots[G.betSpot]; if(!sp) return;
+  if(G.bank < v){ setMsg('籌碼不夠了。'); render(); return; }
+  G.bank -= v;
+  sp.bet += v;
+  sp.hands = [newHand(sp.bet)];
+  sfx.chip();
+  setMsg('第 ' + (G.betSpot+1) + ' 門下了 ' + sp.bet + '。');
+  render(); save();
+}
+function refundBets(){
+  if(G.phase!=='betting') return;
+  for(const sp of G.spots) G.bank += sp.bet;
+}
+
+/* ================= 畫面 ================= */
+function setMsg(t, cls){
+  const m = $('msg'); m.textContent = t;
+  m.className = 'msg' + (cls ? ' '+cls : '');
+}
+function cardEl(c, faceDown, small){
+  const d = document.createElement('div');
+  d.className = 'card' + (small?' small':'') + (faceDown?' back':'');
+  if(!faceDown && c){
+    if(c.s===1||c.s===2) d.classList.add('red');
+    const label = c.r===1?'A':c.r===11?'J':c.r===12?'Q':c.r===13?'K':String(c.r);
+    d.innerHTML = '<span class="r">'+label+'</span><span class="s">'+SUITS[c.s]+'</span>';
+  }
+  return d;
+}
+function render(){
+  $('bank').textContent = G.bank;
+  const noBet = G.spots.every(s=>!s.bet);
+  $('bankHint').textContent = G.bank<=0 ? '（可以補領）' : '';
+  $('btnRefill').disabled = !(G.bank<=0 && ((G.phase==='betting'&&noBet) || G.phase==='done'));
+  $('stats').textContent = '玩 ' + G.stats.played + ' 局・贏 ' + G.stats.won + ' 局・最高 ' + G.stats.best;
+  $('variant').value = G.variant;
+  /* 莊家 */
+  const dc = $('dealerCards'); dc.innerHTML = '';
+  if(G.dealer.cards.length===0){
+    dc.innerHTML = '<div class="card back small"></div>';
+    $('dealerPts').textContent = '—';
+  } else {
+    G.dealer.cards.forEach((c,i)=>{
+      const down = rule().holeCard && !G.dealer.revealed && i===1;
+      dc.appendChild(cardEl(c, down, false));
+    });
+    if(rule().holeCard && !G.dealer.revealed){
+      $('dealerPts').textContent = handValue([G.dealer.cards[0]]).total + ' 點＋暗牌';
+    } else {
+      $('dealerPts').textContent = handValue(G.dealer.cards).total + ' 點';
+    }
+  }
+  /* 每一門 */
+  const handsEl = $('hands'); handsEl.innerHTML = '';
+  G.spots.forEach((sp, si)=>{
+    sp.hands.forEach((h, hi)=>{
+      const box = document.createElement('div');
+      const isActive = G.phase==='playing' && G.curSpot===si && sp.activeIdx===hi && !h.done;
+      box.className = 'hand' + (isActive?' active':'') + (h.done?' done':'');
+      const v = handValue(h.cards);
+      const pts = h.cards.length ? v.total + (v.soft && h.cards.length>1 ? '（軟）' : '') : '—';
+      const betTxt = '自己出 ' + (h.bet + (h.extraBet||0)) + (h.freeBet? '＋免費 ' + h.freeBet : '') + (h.insuranceBet? '・保險 ' + h.insuranceBet : '');
+      let resultTxt = '';
+      if(h.result){
+        const r = h.result;
+        const cls = h.net>0 ? 'win' : (h.net<0 ? 'lose' : 'push');
+        resultTxt = '<div class="result '+cls+'">'+r.note+'（'+(h.net>=0?'+':'')+h.net+'）</div>';
+      }
+      box.innerHTML = '<div class="hand-head"><span class="hand-name">第 '+(si+1)+' 門'+(sp.hands.length>1?' 第 '+(hi+1)+' 手':'')+'<span class="pts">'+pts+' 點</span></span><span class="hand-bet">'+betTxt+'</span></div>';
+      const cd = document.createElement('div'); cd.className='cards';
+      if(h.cards.length===0) cd.appendChild(cardEl(null,true,true));
+      else h.cards.forEach(c=>cd.appendChild(cardEl(c,false,sp.hands.length>1||G.spots.length>1)));
+      box.appendChild(cd);
+      if(resultTxt) box.insertAdjacentHTML('beforeend', resultTxt);
+      handsEl.appendChild(box);
+    });
+  });
+  /* 下注列 */
+  document.querySelectorAll('#spotBtns button').forEach(b=>{
+    b.classList.toggle('on', Number(b.dataset.spots)===G.spots.length);
+  });
+  $('betInfo').textContent = G.spots.length
+    ? G.spots.map((s,i)=>'第 '+(i+1)+' 門 '+(G.phase==='betting'? s.bet : s.hands.reduce((t,h)=>t+h.bet+(h.extraBet||0)+(h.freeBet||0),0)) + (i===G.betSpot && G.phase==='betting' ? ' ← 現在下這門':'')).join('・') + '。同數量按鈕再按一次可換下注門。'
+    : '先選幾門。';
+  $('betRow').style.display = (G.phase==='betting'||G.phase==='done') ? '' : 'none';
+
+  /* 按鈕狀態 */
+  const h = curHand();
+  const playing = G.phase==='playing' && h && !h.done;
+  $('btnHit').disabled = !playing;
+  $('btnStand').disabled = !playing;
+  const rObj = rule();
+  const sp = curSpotObj();
+  $('btnDouble').disabled = !(playing && canDouble(h, rObj) && (doubleCost(h,rObj)===0 || G.bank>=doubleCost(h,rObj)));
+  $('btnSplit').disabled = !(playing && sp && canSplit(h, rObj, sp.hands) && (splitCost(h,rObj)===0 || G.bank>=splitCost(h,rObj)));
+  $('btnInsurance').disabled = !(G.phase==='insurance' && rObj.insurance && G.dealer.cards.length && G.dealer.cards[0].r===1);
+  if(G.phase==='insurance'){
+    $('btnDeal').disabled = false;
+    $('btnDeal').textContent = '不買保險，開始';
+  } else {
+    const anyBet = G.spots.some(s=>s.bet>0);
+    $('btnDeal').disabled = !((G.phase==='betting'||G.phase==='done') && anyBet);
+    $('btnDeal').textContent = G.phase==='done' ? '再來一局' : '發牌';
+  }
+  if(playing){
+    setMsg('第 '+(G.curSpot+1)+' 門' + (sp.hands.length>1 ? ' 第 '+(sp.activeIdx+1)+' 手' : '') + '：要牌、停牌' + ($('btnDouble').disabled?'':'、加倍') + ($('btnSplit').disabled?'':'、分牌') + '。');
+  }
+}
+
+/* ================= 事件 ================= */
+$('spotBtns').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  if(G.phase==='playing'||G.phase==='insurance') return;
+  const n = Number(b.dataset.spots);
+  if(n===G.spots.length && G.phase==='betting'){
+    G.betSpot = (G.betSpot+1) % Math.max(1,n);
+    setMsg('現在下注在第 '+(G.betSpot+1)+' 門。');
+    render(); save(); return;
+  }
+  const preserve = G.phase==='betting';
+  toBetting(n, preserve);
+  setMsg('共 ' + n + ' 門。點籌碼下注，點同數量按鈕可換下注門。');
+  render(); save();
+});
+$('denoms').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  addChip(Number(b.dataset.chip));
+});
+$('variant').addEventListener('change', e=>{
+  if(G.phase==='playing'||G.phase==='insurance'){ e.target.value = G.variant; return; }
+  refundBets();
+  G.variant = e.target.value;
+  G.shoe = [];
+  G.spots = [newSpot(0)];
+  G.dealer = { cards:[], revealed:false };
+  G.phase = 'betting'; G.curSpot = 0; G.betSpot = 0;
+  setMsg('已切換到「'+RULES[G.variant].name+'」規則。選幾門、放好籌碼，按「發牌」。');
+  sfx.deal(); render(); save();
+});
+$('btnHit').addEventListener('click', doHit);
+$('btnStand').addEventListener('click', doStand);
+$('btnDouble').addEventListener('click', doDouble);
+$('btnSplit').addEventListener('click', doSplit);
+$('btnInsurance').addEventListener('click', doInsurance);
+$('btnDeal').addEventListener('click', ()=>{
+  if(G.phase==='insurance'){ beginPlay(); return; }
+  if(G.phase==='done'){
+    toBetting(G.spots.length, false);
+    setMsg('選好幾門、放好籌碼，按「發牌」開始。');
+    render(); save();
+    return;
+  }
+  if(G.phase!=='betting') return;
+  const active = G.spots.filter(s=>s.bet>0);
+  if(active.length===0){ setMsg('先放一點籌碼再發牌。'); render(); return; }
+  G.spots = active;
+  startDeal();
+  sfx.deal();
+});
+$('btnRefill').addEventListener('click', ()=>{
+  if(G.bank>0) return;
+  G.bank += 1000;
+  if(G.bank > G.stats.best) G.stats.best = G.bank;
+  setMsg('補領了 1000 籌碼。');
+  sfx.chip(); render(); save();
+});
+$('btnHelp').addEventListener('click', ()=>{ $('helpDlg').showModal(); });
+$('helpClose').addEventListener('click', ()=>{ $('helpDlg').close(); });
+$('btnReset').addEventListener('click', ()=>{
+  if(!confirm('重新開始？籌碼會回到 1000，戰績也會歸零。')) return;
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  G = freshState();
+  G.spots = [newSpot(0)];
+  setMsg('選好幾門、放好籌碼，按「發牌」開始。');
+  render(); save();
+});
+/* 音量 */
+function initVol(){
+  let v = 70;
+  try{ const s = JSON.parse(localStorage.getItem(VOL_KEY)||'null'); if(s && typeof s.v==='number') v = s.v; }catch(e){}
+  volLevel = v/100;
+  $('vol').value = v;
+}
+$('vol').addEventListener('input', e=>{
+  volLevel = Number(e.target.value)/100;
+  try{ localStorage.setItem(VOL_KEY, JSON.stringify({v:Number(e.target.value)})); }catch(err){}
+  if(volLevel>0) beep(660,.08,'sine');
+});
+
+/* ================= 初始化 ================= */
+(function init(){
+  initVol();
+  G = load() || freshState();
+  if(!G.spots || G.spots.length===0) G.spots = [newSpot(0)];
+  render();
+  if(G.phase==='playing' && curHand()) setMsg('接著打這一局，輪到你出牌。');
+  else if(G.phase==='insurance') setMsg('接著這一局：可以買保險，或按「不買保險，開始」。');
+  else if(G.phase==='done') setMsg('看完結果，按「再來一局」或改下注再發牌。');
+  else setMsg('選好幾門、放好籌碼，按「發牌」開始。');
+})();
+</script>
+<script src="../play.js" data-game="blackjack"></script>
+</body>
+</html>
