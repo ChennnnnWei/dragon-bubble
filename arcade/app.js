@@ -39,7 +39,7 @@ function applyA11yUI() {
   const a = a11yNow(), r = a.motion === null ? matchMedia('(prefers-reduced-motion:reduce)').matches : a.motion;
   document.documentElement.dataset.big = a.big ? '1' : ''; document.documentElement.dataset.reduced = r ? '1' : '';
   const b = $('bigToggle'), m = $('motionToggle');
-  if (b) { b.setAttribute('aria-checked', a.big); b.classList.toggle('on', a.big); }
+  if (b) { b.setAttribute('aria-checked', a.big); b.classList.toggle('on', a.big); b.querySelector('.st').textContent = a.big ? '已打開' : '已關閉'; }
   if (m) { m.setAttribute('aria-checked', r); m.classList.toggle('on', r); m.querySelector('.st').textContent = a.motion === null ? (r ? '跟隨系統：開' : '跟隨系統：關') : (r ? '已打開' : '已關閉'); }
 }
 {
