@@ -22,7 +22,7 @@ jobs:
       REPO: ${{ github.repository }}
       NUMBER: ${{ github.event.issue.number }}
       LINK: ${{ github.event.comment.html_url }}
-      LIMIT: 8 # 24 小時內最多叫幾次，避免兩邊一直互相回覆
+      LIMIT: 20 # 24 小時內最多叫幾次，避免兩邊一直互相回覆
     steps:
       - run: |
           if [ -z "$KEY" ]; then echo "::notice::還沒有放 MANUS_API_KEY，這次沒有通知 Manus。"; exit 0; fi
