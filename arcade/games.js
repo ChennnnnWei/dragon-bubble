@@ -9,8 +9,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
-self.VERSION = '1.69'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '「末日生存者」新增塔防模式：在路邊蓋塔，守住 10 波怪物。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.71'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '新增「大字」和「減少動畫」開關，放在頁面最下方；五款遊戲跟著共用設定。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -110,22 +110,24 @@ self.GAMES = [
       { date: '2027-01-01', title: 'v1.0 上架', text: '手機用滑的，電腦用方向鍵、WASD 或滑鼠拖曳。六種小動物輪流登場，合完一輪會多一朵花。有輕柔的背景音樂，音樂和音效可以分開調整。玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'sudoku', name: '數獨', version: '1.1', url: 'sudoku/index.html', cat: 'card',
+    id: 'sudoku', name: '數獨', version: '1.2', url: 'sudoku/index.html', cat: 'card',
     icon: 'img/sudoku-icon.webp', cover: 'img/sudoku-cover.webp', added: '2026-12-31',
     intro: '每排、每宮的數字都不能重複，把空格填滿就贏。卡住了按提示，會告訴你下一格填什麼，還有為什麼。',
     tags: ['單人', '益智', '5 種難度'],
     progress() { return wins('sudoku'); },
     news: [
+      { date: '2027-01-02', title: 'v1.2 大字與減少動畫', text: '平台頁尾可以開「大字」放大字，也可以開「減少動畫」。設定會跟平台共用，數獨格子裡的數字大小不變。' },
       { date: '2027-01-01', title: 'v1.1 音量改成滑桿', text: '選單「遊戲」裡的「音量」可以左右拉動調整大小，拉到最左邊就是靜音。紙牌和益智遊戲共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '5 級難度：幼幼班是 6×6 的小盤面，小班到園長是 9×9。每一題都只有一個答案，不用猜就解得開。可以寫筆記、復原和看提示，提示會說明理由。玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'solitaire', name: '接龍', version: '1.5', url: 'solitaire/index.html', cat: 'card',
+    id: 'solitaire', name: '接龍', version: '1.6', url: 'solitaire/index.html', cat: 'card',
     icon: 'img/solitaire-icon.webp', cover: 'img/solitaire-cover.webp', added: '2026-12-31',
     intro: '把牌從 A 收到 K。一次翻 1 張或 3 張，可以復原、看提示，贏了會有整桌彈跳的牌。',
     tags: ['單人', '紙牌', '一局約 5 分鐘'],
     progress() { return wins('solitaire'); },
     news: [
+      { date: '2027-01-02', title: 'v1.6 大字與減少動畫', text: '平台頁尾可以開「大字」放大字，也可以開「減少動畫」。設定會跟平台共用，撲克牌面大小不變。' },
       { date: '2027-01-01', title: 'v1.5 音樂和音效都有滑桿', text: '選單「遊戲」裡的「音量」可以分開調整音樂和音效，拉到最左邊就是靜音。' },
       { date: '2026-12-31', title: 'v1.4 變更外觀更好找', text: '「變更外觀」移到最上面，在「遊戲」和「說明」中間，按一下就能換背景、牌背和音樂大小聲。F7 一樣可以用。' },
       { date: '2026-12-31', title: 'v1.3 古箏音樂和古風背景', text: '選單「遊戲」可以播放古箏和洞簫的背景音樂，跟音效分開開關。按 F7「變更外觀」可以換成雲海仙山、竹林月夜、荷塘晨霧、雪山紅梅四張背景，也能調音樂大小聲。預設還是原本的桌面，音樂要自己打開。' },
@@ -134,12 +136,13 @@ self.GAMES = [
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'spider', name: '連環新接龍', version: '1.4', url: 'spider/index.html', cat: 'card',
+    id: 'spider', name: '連環新接龍', version: '1.5', url: 'spider/index.html', cat: 'card',
     icon: 'img/spider-icon.webp', cover: 'img/spider-cover.webp', added: '2026-12-31',
     intro: '把同花色從 K 排到 A，收滿 8 組就贏。難度分成 1 種、2 種和 4 種花色。',
     tags: ['單人', '紙牌', '3 種難度'],
     progress() { return wins('spider'); },
     news: [
+      { date: '2027-01-02', title: 'v1.5 大字與減少動畫', text: '平台頁尾可以開「大字」放大字，也可以開「減少動畫」。設定會跟平台共用，撲克牌面大小不變。' },
       { date: '2027-01-01', title: 'v1.4 音量改成滑桿', text: '選單「遊戲」裡的「音量」可以左右拉動調整大小，拉到最左邊就是靜音。紙牌和益智遊戲共用同一個設定。' },
       { date: '2027-01-01', title: 'v1.3 不會再發無解的牌', text: '三種難度平常發的牌都一定有解。提示會照著能贏的走法帶你，走岔了會重新找路，找不到就建議你按「復原」。想要什麼牌都發，可以到「選項」改成完全隨機。' },
       { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
@@ -147,24 +150,26 @@ self.GAMES = [
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'freecell', name: '新接龍', version: '1.3', url: 'freecell/index.html', cat: 'card',
+    id: 'freecell', name: '新接龍', version: '1.4', url: 'freecell/index.html', cat: 'card',
     icon: 'img/freecell-icon.webp', cover: 'img/freecell-cover.webp', added: '2026-12-31',
     intro: '所有牌一開始就看得到，靠四個暫放格慢慢解。選同一個局數，就能和朋友比同一副牌。',
     tags: ['單人', '紙牌', '100 萬種牌局'],
     progress() { return wins('freecell'); },
     news: [
+      { date: '2027-01-02', title: 'v1.4 大字與減少動畫', text: '平台頁尾可以開「大字」放大字，也可以開「減少動畫」。設定會跟平台共用，撲克牌面大小不變。' },
       { date: '2027-01-01', title: 'v1.3 音量改成滑桿', text: '選單「遊戲」裡的「音量」可以左右拉動調整大小，拉到最左邊就是靜音。紙牌和益智遊戲共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'minesweeper', name: '踩地雷', version: '1.3', url: 'minesweeper/index.html', cat: 'card',
+    id: 'minesweeper', name: '踩地雷', version: '1.4', url: 'minesweeper/index.html', cat: 'card',
     icon: 'img/minesweeper-icon.webp', cover: 'img/minesweeper-cover.webp', added: '2026-12-31',
     intro: '看數字找地雷，第一下一定安全。有初級、中級、高級和自訂，還能換成花園主題。',
     tags: ['單人', '益智', '比速度'],
     progress() { return wins('minesweeper'); },
     news: [
+      { date: '2027-01-02', title: 'v1.4 大字與減少動畫', text: '平台頁尾可以開「大字」放大字，也可以開「減少動畫」。設定會跟平台共用，棋盤大小不變。' },
       { date: '2027-01-01', title: 'v1.3 音量改成滑桿', text: '選單「遊戲」裡的「音量」可以左右拉動調整大小，拉到最左邊就是靜音。紙牌和益智遊戲共用同一個設定。' },
       { date: '2026-12-31', title: 'v1.2 手機視窗修正', text: '說明、外觀這些比較長的視窗，在手機上不會再超出畫面，最下面的按鈕按得到了。' },
       { date: '2026-12-31', title: 'v1.1 牌面和字體重做', text: '換成傳統撲克牌圖案和圓潤的大字，按鈕也變大了。' },

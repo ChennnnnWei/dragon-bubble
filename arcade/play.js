@@ -44,5 +44,22 @@ self.Play = (() => {
   if (self === top) addEventListener('pagehide', () => { const list = waiting(state()); if (list.length) try { navigator.sendBeacon(API, body(list)); } catch {} });
   if (game && self === top) { watch(self); setInterval(() => tick(game, self), STEP * 1000); }
   if (self === top) setTimeout(() => sync(), 5000);
-  return { tick, sync };
+  // 大字與減少動畫（共用設定，存在平台存檔 'arcade' 的 a11y 欄位；遊戲只能讀）
+  const sysMotion = matchMedia('(prefers-reduced-motion:reduce)');
+  function a11y() { const a = load('arcade').a11y || {}; return { big: !!a.big, motion: typeof a.motion === 'boolean' ? a.motion : null }; }
+  function reduced() { const m = a11y().motion; return m === null ? sysMotion.matches : m; }
+  function applyA11y() {
+    const { big } = a11y(), r = reduced();
+    document.documentElement.dataset.big = big ? '1' : '';
+    document.documentElement.dataset.reduced = r ? '1' : '';
+    return { big, reduced: r };
+  }
+  function setA11y(patch) { // 只有平台（沒有 data-game 的載入）可以寫；遊戲頁只讀
+    if (game) return a11y();
+    const a = load('arcade'); a.a11y = { ...(a.a11y || {}), ...patch }; try { localStorage.setItem('arcade', JSON.stringify(a)); } catch {}
+    return applyA11y();
+  }
+  sysMotion.addEventListener?.('change', () => { if (a11y().motion === null) applyA11y(); });
+  applyA11y();
+  return { tick, sync, a11y, reduced, big: () => a11y().big, setA11y, applyA11y };
 })();
