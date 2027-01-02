@@ -73,3 +73,9 @@ node tests/doom-solo-same.js 舊版.html 新版.html  # 單人結果不能變
 ## 完成的樣子
 
 從 `claude/doom-coop` 開分支 `manus/doom-coop-ui`，PR 的目標也選 `claude/doom-coop`（不是 main）。A、B 可以放同一個 PR。PR 說明寫：做了什麼、四種大小有沒有看過、難度表、沒做完的地方。
+
+## 更新：coop.js 已經放進這個分支
+
+- `coop.js`（連線）、`peer.js`（PeerJS 1.5.5）和 `index.html` 的畫面接點都好了，可以直接接 `coop-ui.js` 試，不用再用假的 Net。
+- 多人瀏覽器測試：`node tests/doom-coop-web.js 模式 人數 秒數`，要先在 127.0.0.1:8950 開網頁、在 127.0.0.1:9001 開配對伺服器（`npx peerjs --host 127.0.0.1 --port 9001 --path /`）。`self.NET_SERVER` 可以改配對伺服器。
+- `begin`、`hud`（每 0.1 秒一次）、`pause`、`end`、`open`、`room` 由 coop.js 和 index.html 呼叫，名稱和上面寫的一樣。
