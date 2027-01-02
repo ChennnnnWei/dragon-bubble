@@ -1,14 +1,15 @@
-# 留言板提醒：有人留言「【給 Manus】…」時，叫 Manus 來看。Claude 那邊由 GitHub 通知，不需要這支。
+# 留言板提醒：有人留言「【給 Manus】…」時，叫 Manus 來看。
+# Claude 只收得到 Pull Request 的通知，所以寫在 Issue 的「【給 Claude】…」會把連結轉貼到留言板 PR #1。
 # 金鑰放在 Settings → Secrets and variables → Actions，名稱是 MANUS_API_KEY。沒放金鑰時什麼都不會做。
-name: 有留言就叫 Manus
+name: 留言板提醒
 on:
   issue_comment:
     types: [created]
+  issues:
+    types: [opened]
 permissions:
   issues: read
   pull-requests: read
-concurrency:
-  group: notify-manus
 jobs:
   notify:
     # 只認儲存庫主人的帳號，而且開頭要寫給 Manus。陌生人的留言、Manus 自己的留言都不會觸發
@@ -40,3 +41,18 @@ jobs:
             -H 'Content-Type: application/json' -H "x-manus-api-key: $KEY" --data @body.json) || code=連線失敗
           if [ "$(jq -r '.ok // false' reply.json 2>/dev/null)" = true ]; then echo "已經通知 Manus。"; exit 0; fi
           echo "::error::沒有通知成功（$code，$(jq -r '.error.code // "沒有錯誤代碼"' reply.json 2>/dev/null)）。"; exit 1
+  forward:
+    # 用 github.token 貼的留言不會再觸發腳本，所以不會繞圈
+    if: >-
+      !github.event.issue.pull_request && github.actor == github.repository_owner &&
+      startsWith(github.event.comment.body || github.event.issue.body, '【給 Claude】')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LINK: ${{ github.event.comment.html_url || github.event.issue.html_url }}
+    steps:
+      - run: gh api "repos/$GITHUB_REPOSITORY/issues/1/comments" -f body="【轉貼給 Claude】別的地方有一則給 Claude 的留言：$LINK" --silent
