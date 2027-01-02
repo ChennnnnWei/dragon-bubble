@@ -1,7 +1,7 @@
 {
- "version": 63,
- "app": "1.62",
- "note": "末日生存者 v1.5：倖存者模式升級時不再出現工程學，堅固防線改名護身屏障。",
+ "version": 64,
+ "app": "1.63",
+ "note": "新遊戲「21 點」上架，四種規則，一次可以開 1 到 3 門。",
  "files": [
   {
    "path": "app.js",
@@ -18,6 +18,10 @@
   {
    "path": "big2/index.html",
    "sha256": "f912d340dda2f18261e34269a8179be716ea106cd7242b8c9e5cc34008277b07"
+  },
+  {
+   "path": "blackjack/index.html",
+   "sha256": "1c8ab093880de2a8102c1d0b19f439b32cb59bb17dc34edf106a3aa89327e83b"
   },
   {
    "path": "checkers/index.html",
@@ -58,7 +62,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "e98e429160e732a0353c2af07826b15ec682e1573d2991525d48698771b93cb1"
+   "sha256": "720bb8da81cb8802d9e41950c6ab966d49616fd9783b2d70a044535eaae8e541"
   },
   {
    "path": "go/index.html",
@@ -95,6 +99,14 @@
   {
    "path": "img/big2-icon.webp",
    "sha256": "97f2fbf943d281c7204d36f3267b943a1ba5128228a46e46b34786de4d825e27"
+  },
+  {
+   "path": "img/blackjack-cover.webp",
+   "sha256": "67b861b06a88a2de74f5b312d021c9f74ea34eb18c8284f85a38388448501a9f"
+  },
+  {
+   "path": "img/blackjack-icon.webp",
+   "sha256": "4109031d13647a516cec149e1ab5f00a9c391c37d8edeb915a792d54924d3da7"
   },
   {
    "path": "img/checkers-cover.webp",
@@ -306,7 +318,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "1f789469f67756122a736dd90a47f655daacccbee730633a6815e05a9cf91067"
+   "sha256": "a7b93a9c1feca5599a5d189429c46ed023abfd273e6724b5f9f5891330dd57c6"
   },
   {
    "path": "jungle/index.html",
