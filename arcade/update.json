@@ -1,11 +1,11 @@
 {
- "version": 68,
- "app": "1.67",
+ "version": 69,
+ "app": "1.68",
  "note": "新增「我的存檔」：一次看完每款遊戲的進度和遊玩時間。",
  "files": [
   {
    "path": "app.js",
-   "sha256": "bc0f705e0fbb60fdee0ae9fec059667950e9ccd20f32de504b8ac4ead8df1d1d"
+   "sha256": "c870147ff0b41549a5346390ca72cc2cadf6563c4144fb66bf7ec527f03d2131"
   },
   {
    "path": "autochess/index.html",
@@ -62,7 +62,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "9d8746644ace5897f023a2f8b68eba3e6cfaf85b361be37c8bb9ed4ff94c3358"
+   "sha256": "80343869c1b651ae03026fd0529cad6cafa7db98d44078265f39b062a1dca5c2"
   },
   {
    "path": "go/index.html",
@@ -318,7 +318,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "047cb849ce207f04cfac342a782b6220c93b233db4f413b12e96dd6113f81327"
+   "sha256": "5bf7d9eaebeff6df7e7e4668661127c376aeb858f628094f1173ee2c7c0613f1"
   },
   {
    "path": "jungle/index.html",
@@ -738,7 +738,7 @@
   },
   {
    "path": "style.css",
-   "sha256": "52e418fb11e2e18d969b12c9ee16a11ee38e36d7171f2f53dcbd56db67810f70"
+   "sha256": "5b33fa4cf5cf65d6a6ea755ef99d940d699af24e50fc06ee0da40a257331de00"
   },
   {
    "path": "sudoku/index.html",
