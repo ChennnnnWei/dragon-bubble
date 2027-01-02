@@ -1,7 +1,7 @@
 {
- "version": 67,
- "app": "1.66",
- "note": "21 點換上寫實風格的新封面。",
+ "version": 68,
+ "app": "1.67",
+ "note": "新增「我的存檔」：一次看完每款遊戲的進度和遊玩時間。",
  "files": [
   {
    "path": "app.js",
@@ -62,7 +62,7 @@
   },
   {
    "path": "games.js",
-   "sha256": "221beb6cb1692a8cc51fdcd27efce8e1f60ac9893ed47e8c4c2a5c8e250ea45c"
+   "sha256": "9d8746644ace5897f023a2f8b68eba3e6cfaf85b361be37c8bb9ed4ff94c3358"
   },
   {
    "path": "go/index.html",
@@ -318,7 +318,7 @@
   },
   {
    "path": "index.html",
-   "sha256": "62e74e1030128d39c1610f06c13100b1cfbc962ae35d9a8b846b1afec6019a6e"
+   "sha256": "047cb849ce207f04cfac342a782b6220c93b233db4f413b12e96dd6113f81327"
   },
   {
    "path": "jungle/index.html",
