@@ -8,62 +8,89 @@
 @font-face{font-family:GoRound;font-weight:200 900;src:url(../font/round.woff2) format("woff2")}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:GoRound,"Microsoft JhengHei","PingFang TC",sans-serif;background:#123d2b;color:#fff8ec;min-height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}
-.wrap{max-width:760px;margin:0 auto}
-h1{font-size:26px;margin:2px 0 2px;text-align:center;letter-spacing:2px}
-.sub{text-align:center;color:#bfe6cf;font-size:14px;margin:0 0 10px}
-.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:8px 12px;margin-bottom:10px}
-.chips{font-size:18px;font-weight:800}
-.chips small{color:#ffe08a}
-.stats{font-size:13px;color:#d8f3e3}
-select,button{font-family:inherit}
-select{font-size:16px;font-weight:700;border-radius:12px;border:2px solid #0c2c1e;padding:9px 10px;background:#fff8ec;color:#123d2b;min-height:44px}
-.table{background:radial-gradient(ellipse at 50% 30%,#2e7d55,#14532f 75%);border:4px solid #7a4a21;border-radius:24px;padding:14px 12px 16px;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
-.dealer{text-align:center}
-.zone-label{font-size:15px;font-weight:800;color:#ffe9b8;margin:2px 0 6px}
-.zone-label .pts{background:#fff8ec;color:#14532f;border-radius:999px;padding:1px 10px;margin-left:6px;font-size:14px}
-.cards{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:78px;align-items:flex-start}
-.card{width:52px;height:74px;background:#fffdf6;border-radius:9px;border:2px solid #d8d2c2;color:#223;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.25);position:relative;flex:0 0 auto}
+body{font-family:GoRound,"Microsoft JhengHei","PingFang TC",sans-serif;background:#0a2e1f;color:#fff3d6;min-height:100dvh;padding:calc(6px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 牌桌：寬螢幕用 table-wide，直式用 table-tall；圖片載入失敗時底色仍是綠色 */
+.stage{position:relative;max-width:1180px;margin:0 auto;overflow:hidden;border-radius:18px;background:#14532f;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.stage .felt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.toprow{position:absolute;top:1.2%;left:0;right:0;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 8px;z-index:5}
+.pill{background:rgba(20,10,4,.82);border:1.5px solid #e2b665;color:#fff3d6;border-radius:999px;padding:3px 14px;font-weight:800;font-size:15px;line-height:1.5;white-space:nowrap}
+.pill small{color:#ffe08a;font-weight:700}
+.pill select{font:inherit;color:#fff3d6;background:transparent;border:0;min-height:44px;padding:0 2px;cursor:pointer}
+.pill select option{color:#123d2b}
+.dealerzone{position:absolute;top:6%;left:0;right:0;text-align:center;z-index:4}
+.cards{display:flex;gap:5px;justify-content:center;align-items:flex-start;flex-wrap:nowrap}
+.card{width:52px;height:74px;background:linear-gradient(135deg,#fff,#f3efe6);border-radius:8px;border:1px solid #0003;color:#1b1b20;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:0 3px 7px rgba(0,0,0,.5);position:relative;flex:0 0 auto;line-height:1}
 .card .r{font-size:20px;line-height:1}
-.card .s{font-size:22px;line-height:1.1}
-.card.red{color:#d92b2b}
-.card.back{background:repeating-linear-gradient(45deg,#274156 0 8px,#1d3247 8px 16px);border-color:#f3e2b3}
-.card.back::after{content:"21";color:#ffe08a;font-size:18px;font-weight:900;letter-spacing:1px}
+.card .s{font-size:22px;line-height:1.05}
+.card.red{color:#c8201f}
+.card.back{background:repeating-linear-gradient(45deg,#b8323c 0 4px,#d9646b 4px 8px);border:3px solid #fff8ec}
+.card.back::after{content:"21";color:#ffe9b8;font-size:16px;font-weight:900}
 .card.small{width:44px;height:62px}
 .card.small .r{font-size:16px}.card.small .s{font-size:18px}
-.msg{min-height:28px;text-align:center;font-size:17px;font-weight:800;color:#ffe08a;margin:10px 4px 2px}
+.card.mini{width:36px;height:51px;border-radius:6px}
+.card.mini .r{font-size:13px}.card.mini .s{font-size:14px}
+.dealerpts{margin-top:5px}
+.arc{position:absolute;left:0;right:0;top:26%;text-align:center;z-index:3;pointer-events:none}
+.arc svg{width:100%;height:90px;display:block}
+.arc text{fill:#f0cf86;font-weight:800}
+.msg{min-height:24px;text-align:center;font-size:16px;font-weight:800;color:#ffe08a;margin:6px 10px 0;text-shadow:0 1px 3px #000}
 .msg.win{color:#9dffb0}.msg.lose{color:#ffb3ab}
-.hands{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-.hand{background:rgba(0,0,0,.18);border:3px solid transparent;border-radius:18px;padding:8px 8px 10px}
-.hand.active{border-color:#ffe08a;background:rgba(255,224,138,.14);box-shadow:0 0 0 3px rgba(255,224,138,.35)}
-.hand.done{opacity:.92}
-.hand-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.hand-name{font-weight:900;font-size:16px}
-.hand-name .pts{background:#fff8ec;color:#14532f;border-radius:999px;padding:1px 10px;margin-left:4px;font-size:14px}
-.hand-bet{font-size:14px;color:#ffe08a;font-weight:800}
-.hand .cards{min-height:64px;margin-top:6px}
-.result{font-size:14px;font-weight:800;text-align:center;margin-top:4px;min-height:20px}
+.spots{position:relative;z-index:4;display:grid;gap:8px;padding:4px 10px 0}
+.spot{position:relative;border:2.5px solid transparent;border-radius:16px;padding:6px 6px 8px;text-align:center;cursor:pointer;min-width:0}
+.spot.active{border-color:#ffd36b;background:rgba(255,211,107,.13);box-shadow:0 0 0 2px rgba(255,211,107,.4)}
+.spot.betpick{border-color:#ffe08a;background:rgba(255,224,138,.12)}
+.spot.empty{opacity:.75}
+.spot .cards{min-height:62px}
+.spot.many .cards{min-height:54px}
+.handmini{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 2px;vertical-align:top}
+.handmini .cards{min-height:51px}
+.handmini .hcards{display:flex;gap:3px;justify-content:center;flex-wrap:wrap}
+.handmini.cur{outline:2.5px solid #ffd36b;border-radius:8px;padding:2px}
+.handmini.done{opacity:.82}
+.hlabel{font-size:12.5px;font-weight:800;color:#fff3d6;background:rgba(20,10,4,.78);border:1.5px solid #e2b665;border-radius:999px;padding:1px 9px;white-space:nowrap;line-height:1.5}
+.hlabel.hot{background:#ffd36b;color:#3a1010;border-color:#ffd36b}
+.hlabel.win{background:#1d6b34;color:#eaffef}.hlabel.lose{background:#7a1f1a;color:#ffe9e5}.hlabel.push{background:#33523f;color:#eaffef}
+.betstack{position:relative;width:46px;height:46px;margin:4px auto 0}
+.betstack img{position:absolute;left:0;width:46px;height:46px;border-radius:50%}
+.betstack span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;text-shadow:0 1px 3px #000}
+.betstack .nchip{font-size:10px}
+.spotbet{font-size:12.5px;font-weight:800;color:#ffe9b8;margin-top:2px;line-height:1.45}
+.result{font-size:13.5px;font-weight:800;margin-top:3px;line-height:1.45}
 .result.win{color:#9dffb0}.result.lose{color:#ffb3ab}.result.push{color:#bfe6cf}
-.betrow{margin-top:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 12px}
-.betrow h2{font-size:16px;margin:0 0 8px}
-.spotbtns{display:flex;gap:8px;flex-wrap:wrap}
-.spotbtns button{flex:1 1 28%;min-height:48px;font-size:16px;font-weight:800;border-radius:14px;border:2px solid #ffe08a;background:#123d2b;color:#fff8ec;cursor:pointer}
+.betting{position:relative;z-index:5;padding:8px 12px 2px;text-align:center}
+.spotbtns{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.spotbtns button{min-width:74px;min-height:44px;padding:6px 16px;font-size:16px;font-weight:900;border-radius:999px;border:2px solid #ffe08a;background:rgba(10,40,26,.9);color:#fff8ec;cursor:pointer}
 .spotbtns button.on{background:#ffe08a;color:#123d2b}
-.denoms{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chipbtn{min-width:58px;min-height:52px;border-radius:999px;border:3px solid #fff8ec;font-size:17px;font-weight:900;cursor:pointer;color:#fff}
-.chipbtn:active{transform:scale(.96)}
-.c5{background:#d92b2b}.c25{background:#2e9e5b}.c100{background:#223}.c500{background:#7b3fd4}
-.betinfo{margin-top:8px;font-size:15px;color:#d8f3e3}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions button{flex:1 1 30%;min-height:56px;font-size:18px;font-weight:900;border-radius:16px;border:2px solid #0c2c1e;background:#fff8ec;color:#123d2b;cursor:pointer;padding:6px 4px}
-.actions button.primary{background:#ffb703}
-.actions button:disabled{opacity:.35;cursor:not-allowed}
-.actions button:not(:disabled):active{transform:scale(.97)}
-.rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.rowbtns button{min-height:48px;font-size:16px;font-weight:800;border-radius:14px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff8ec;cursor:pointer;padding:8px 14px;flex:1 1 30%}
-.rowbtns button:disabled{opacity:.35}
-.vol{display:flex;align-items:center;gap:8px;font-size:14px;color:#d8f3e3;margin-top:10px}
-.vol input[type=range]{flex:1;height:34px;accent-color:#ffb703}
+.betinfo{font-size:14.5px;color:#eafff2;font-weight:700;margin-top:7px;text-shadow:0 1px 3px #000;line-height:1.5}
+.clearbet{margin-top:8px;min-height:44px;padding:8px 22px;font-size:15px;font-weight:900;border-radius:12px;border:2px solid #ffe08a;background:rgba(255,248,236,.95);color:#123d2b;cursor:pointer}
+.clearbet:disabled{opacity:.4;cursor:default}
+.controls{position:relative;z-index:6;display:flex;align-items:flex-end;gap:10px;padding:8px 10px 10px;flex-wrap:wrap}
+.denoms{display:flex;gap:8px;align-items:flex-end}
+.chipbtn{position:relative;width:56px;height:56px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer;flex:none}
+.chipbtn img{width:100%;height:100%;border-radius:50%;display:block}
+.chipbtn span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
+.chipbtn.sel{filter:drop-shadow(0 0 7px #ffd36b)}
+.chipbtn:disabled{opacity:.45;cursor:default}
+.chipbtn:not(:disabled):active{transform:scale(.94)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;align-items:flex-end}
+.abtn{position:relative;width:64px;height:64px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer;flex:none;color:#fff}
+.abtn img{width:100%;height:100%;border-radius:50%;display:block;pointer-events:none}
+.abtn .t{position:absolute;left:0;right:0;bottom:9%;text-align:center;font-weight:900;font-size:14px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none;line-height:1.1}
+.abtn:disabled{filter:grayscale(1) brightness(.6);opacity:.75;cursor:not-allowed}
+.abtn:not(:disabled):active{transform:scale(.95)}
+.abtn.primary{width:76px;height:76px}
+.abtn.primary .t{font-size:15px}
+.abtn.textbtn{background:linear-gradient(#fff3,#0002),#7a4a21;border:1.5px solid #fff5;width:auto;height:52px;border-radius:14px;padding:0 16px;font-size:16px}
+.abtn.textbtn .t{position:static;text-shadow:0 1px 2px #0007}
+.subbar{max-width:1180px;margin:8px auto 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.subbar button{min-height:44px;padding:8px 18px;font-size:15px;font-weight:800;border-radius:12px;border:2px solid rgba(255,248,236,.55);background:rgba(255,255,255,.1);color:#fff8ec;cursor:pointer}
+.subbar button:disabled{opacity:.4;cursor:default}
+.vol{display:flex;align-items:center;gap:8px;font-size:14px;color:#d8f3e3;font-weight:700}
+.vol input[type=range]{width:150px;height:34px;accent-color:#ffb703}
+.foot{font-size:12.5px;color:#9fc8ae;text-align:center;margin-top:8px}
 dialog{border:4px solid #7a4a21;border-radius:20px;background:#fff8ec;color:#123d2b;max-width:92vw;width:560px;max-height:86dvh;padding:18px}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog h2{margin:0 0 8px;font-size:20px}
@@ -73,102 +100,135 @@ dialog table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}
 dialog th,dialog td{border:1.5px solid #9db8a9;padding:5px 6px;text-align:left;vertical-align:top}
 dialog th{background:#dcefe4}
 dialog .closebtn{width:100%;min-height:52px;font-size:18px;font-weight:900;border-radius:14px;border:2px solid #0c2c1e;background:#ffb703;color:#123d2b;cursor:pointer;margin-top:12px}
-.foot{font-size:12.5px;color:#9fc8ae;text-align:center;margin-top:10px}
-.hand[data-spot]{cursor:pointer}
-.hand.betpick{border-color:#ffe08a;background:rgba(255,224,138,.12)}
-.clearbet{width:100%;margin-top:8px}
+/* 寬螢幕：牌桌圖撐滿，下方控制列在桌內下緣 */
 @media (min-width:900px){
-  body{padding-top:8px}
-  .wrap{max-width:1150px}
-  h1{font-size:22px;margin:0}
-  .sub{margin:2px 0 6px}
-  .table{padding:8px 12px 10px}
-  .cards{min-height:64px}
-  .card{width:46px;height:66px}
-  .card.small{width:40px;height:56px}
-  .hands{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;align-items:start}
-  .msg{min-height:22px;margin:4px 4px 0}
-  .betrow{margin-top:8px;padding:8px 12px}
-  .actions{margin-top:8px}
-  .actions button{min-height:48px}
+  .stage{aspect-ratio:16/9}
+  .stage .felt{display:block}
+  .dealerzone{top:11%}.arc{top:27%}.spots{grid-template-columns:repeat(3,1fr);margin-top:29%}.stage .card{width:48px;height:68px}.stage .card .r{font-size:18px}.stage .card .s{font-size:20px}
+  .controls{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(8,34,22,.88);border-radius:16px;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+  .abtn{width:72px;height:72px}
+  .abtn.primary{width:84px;height:84px}
+}
+/* 直式／窄螢幕：牌桌圖在上，控制列在下，不用捲動也能玩 */
+@media (max-width:899px){
+  .stage{display:flex;flex-direction:column;min-height:calc(100dvh - 96px)}
+  .stage .felt{position:absolute}
+  .toprow{position:static;padding:8px 8px 0}
+  .dealerzone{position:static;margin-top:8px}
+  .arc{position:static;margin-top:2px}
+  .arc svg{height:56px}
+  .spots{grid-template-columns:repeat(3,1fr);flex:1;align-content:start}
+  .spot .cards{min-height:54px}
+  .controls{position:sticky;bottom:calc(4px + env(safe-area-inset-bottom));background:rgba(8,34,22,.94);border-radius:16px;margin:8px 8px 8px;box-shadow:0 -4px 18px rgba(0,0,0,.35)}
+  .abtn{width:60px;height:60px}
+  .abtn.primary{width:70px;height:70px}
 }
 @media (max-width:430px){
   .card{width:46px;height:66px}
   .card .r{font-size:17px}.card .s{font-size:19px}
-  h1{font-size:23px}
-  .actions button{font-size:16px}
+  .card.mini{width:32px;height:46px}
+  .spots{gap:5px;padding:4px 6px 0}
+  .pill{font-size:13.5px;padding:2px 10px}
+  .msg{font-size:15px}
 }
+@media (max-height:640px) and (max-width:899px){
+  .stage{min-height:0}
+  .card{width:42px;height:60px}
+  .card.mini{width:30px;height:43px}
+  .spot .cards{min-height:48px}
+  .abtn{width:52px;height:52px}
+  .abtn.primary{width:60px;height:60px}
+  .chipbtn{width:48px;height:48px}
+}
+
 @media (max-width:899px){
-  .actions{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom));z-index:6;background:rgba(10,44,30,.94);border-radius:18px;padding:8px;box-shadow:0 -4px 18px rgba(0,0,0,.35)}
-  .actions{margin-top:10px}
+  .toprow{gap:6px}
+  .pill{font-size:13px;padding:1px 10px}
+  .pill select{min-height:40px}
+  .arc svg{height:44px}
+  .msg{margin-top:2px;font-size:15px;min-height:20px}
+  .controls{gap:6px;padding:7px 6px}
+  .denoms{gap:6px}
+  .chipbtn{width:50px;height:50px}
+  .actions{gap:6px}
+  .abtn{width:54px;height:54px}
+  .abtn .t{font-size:12.5px}
+  .abtn.primary{width:64px;height:64px}
+  .abtn.primary .t{font-size:13px}
+  .betting{padding:6px 8px 0}
+  .betinfo{font-size:13px;margin-top:5px}
+  .clearbet{min-height:40px}
+  .subbar{margin-top:6px}
+  .subbar button{min-height:40px;padding:6px 14px;font-size:14px}
+}
+@media (max-height:640px) and (max-width:899px){
+  .foot{display:none}
+  .arc{display:none}
+  #stats{display:none}
+  .dealerzone{margin-top:4px}
+  .card{width:40px;height:57px}
+  .card .r{font-size:15px}.card .s{font-size:16px}
+  .spot .cards{min-height:46px}
+  .handmini .hcards .card{width:38px;height:54px}
+  .betstack{width:40px;height:40px}
+  .betstack img{width:40px;height:40px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>21 點</h1>
-  <p class="sub">同一張桌，1 到 3 門一起玩，對同一個莊家</p>
-
-  <div class="topbar">
-    <div class="chips">籌碼 <span id="bank">1000</span> <small id="bankHint"></small></div>
-    <div class="stats" id="stats">玩 0 局・贏 0 局・最高 1000</div>
-    <label>規則
-      <select id="variant" aria-label="選擇規則">
-        <option value="american">美式</option>
-        <option value="british">英式</option>
-        <option value="spanish">西班牙</option>
-        <option value="freebet">免加註</option>
-      </select>
-    </label>
+<div class="stage" id="stage">
+  <img class="felt" id="feltWide" src="art/table-wide.webp" alt="" aria-hidden="true">
+  <img class="felt" id="feltTall" src="art/table-tall.webp" alt="" aria-hidden="true" hidden>
+  <div class="toprow">
+    <span class="pill" id="bankPill">籌碼 <b id="bank">1000</b><small id="bankHint"></small></span>
+    <label class="pill"><span class="sr">規則</span><select id="variant" aria-label="選擇規則">
+      <option value="american">美式規則</option>
+      <option value="british">英式規則</option>
+      <option value="spanish">西班牙規則</option>
+      <option value="freebet">免加註規則</option>
+    </select></label>
+    <span class="pill" id="stats">玩 0 局・贏 0 局・最高 1000</span>
   </div>
-
-  <div class="table">
-    <div class="dealer">
-      <div class="zone-label">莊家<span class="pts" id="dealerPts">—</span></div>
-      <div class="cards" id="dealerCards"></div>
-    </div>
-    <div class="msg" id="msg">選好幾門、放好籌碼，按「發牌」開始。</div>
-    <div class="hands" id="hands"></div>
+  <div class="dealerzone">
+    <div class="cards" id="dealerCards"></div>
+    <div><span class="hlabel" id="dealerPts">—</span></div>
   </div>
-
-  <div class="betrow" id="betRow">
-    <h2>下注（同一張桌，1 到 3 門）</h2>
-    <div class="spotbtns" id="spotBtns">
+  <div class="arc" aria-hidden="true"><svg viewBox="0 0 1000 90" preserveAspectRatio="none"><path id="arcPath" d="M120 8 Q500 88 880 8" fill="none"/><text font-size="21" letter-spacing="2"><textPath href="#arcPath" startOffset="50%" text-anchor="middle" id="arcText">21 點 3 賠 2　★　保險 2 賠 1</textPath></text></svg></div>
+  <p class="msg" id="msg">選好幾門、放好籌碼，按「發牌」開始。</p>
+  <div class="spots" id="spots"></div>
+  <div class="betting" id="betRow">
+    <div class="spotbtns" id="spotBtns" role="group" aria-label="幾門">
       <button type="button" data-spots="1" class="on">1 門</button>
       <button type="button" data-spots="2">2 門</button>
       <button type="button" data-spots="3">3 門</button>
     </div>
-    <div class="denoms" id="denoms">
-      <button type="button" class="chipbtn c5" data-chip="10">10</button>
-      <button type="button" class="chipbtn c25" data-chip="50">50</button>
-      <button type="button" class="chipbtn c100" data-chip="100">100</button>
-      <button type="button" class="chipbtn c500" data-chip="500">500</button>
-    </div>
     <div class="betinfo" id="betInfo">第 1 門下了 0。點籌碼放到輪到的那一門。</div>
     <button type="button" id="btnClearBet" class="clearbet">清除下注</button>
   </div>
-
-  <div class="actions">
-    <button type="button" id="btnHit" disabled>要牌</button>
-    <button type="button" id="btnStand" disabled>停牌</button>
-    <button type="button" id="btnDouble" disabled>加倍</button>
-    <button type="button" id="btnSplit" disabled>分牌</button>
-    <button type="button" id="btnInsurance" disabled>買保險</button>
-    <button type="button" id="btnDeal" class="primary">發牌</button>
+  <div class="controls">
+    <div class="denoms" id="denoms" role="group" aria-label="籌碼面額">
+      <button type="button" class="chipbtn" data-chip="10" aria-label="10 籌碼"><img src="art/chip-10.webp" alt="" aria-hidden="true" onerror="this.remove()"><span>10</span></button>
+      <button type="button" class="chipbtn" data-chip="50" aria-label="50 籌碼"><img src="art/chip-50.webp" alt="" aria-hidden="true" onerror="this.remove()"><span>50</span></button>
+      <button type="button" class="chipbtn" data-chip="100" aria-label="100 籌碼"><img src="art/chip-100.webp" alt="" aria-hidden="true" onerror="this.remove()"><span>100</span></button>
+      <button type="button" class="chipbtn" data-chip="500" aria-label="500 籌碼"><img src="art/chip-500.webp" alt="" aria-hidden="true" onerror="this.remove()"><span>500</span></button>
+    </div>
+    <div class="actions">
+      <button type="button" class="abtn" id="btnHit" aria-label="要牌" disabled><img src="art/btn-hit.webp" alt="" aria-hidden="true" onerror="this.remove()"><span class="t">要牌</span></button>
+      <button type="button" class="abtn" id="btnStand" aria-label="停牌" disabled><img src="art/btn-stand.webp" alt="" aria-hidden="true" onerror="this.remove()"><span class="t">停牌</span></button>
+      <button type="button" class="abtn" id="btnDouble" aria-label="加倍" disabled><img src="art/btn-double.webp" alt="" aria-hidden="true" onerror="this.remove()"><span class="t">加倍</span></button>
+      <button type="button" class="abtn" id="btnSplit" aria-label="分牌" disabled><img src="art/btn-split.webp" alt="" aria-hidden="true" onerror="this.remove()"><span class="t">分牌</span></button>
+      <button type="button" class="abtn" id="btnInsurance" aria-label="買保險" disabled><img src="art/btn-insurance.webp" alt="" aria-hidden="true" onerror="this.remove()"><span class="t">保險</span></button>
+      <button type="button" class="abtn primary textbtn" id="btnDeal"><span class="t">發牌</span></button>
+    </div>
   </div>
-
-  <div class="rowbtns">
-    <button type="button" id="btnRefill" disabled>補領 1000 籌碼</button>
-    <button type="button" id="btnHelp">怎麼玩</button>
-    <button type="button" id="btnReset">重新開始</button>
-  </div>
-
-  <div class="vol">
-    <label for="vol">音量</label>
-    <input type="range" id="vol" min="0" max="100" step="1" value="70" aria-label="音量">
-  </div>
-  <p class="foot">籌碼只是遊戲分數，沒有真錢。打到一半離開，下次打開會接著同一局。</p>
 </div>
+<div class="subbar">
+  <button type="button" id="btnRefill" disabled>補領 1000 籌碼</button>
+  <button type="button" id="btnHelp">怎麼玩</button>
+  <button type="button" id="btnReset">重新開始</button>
+  <span class="vol"><label for="vol">音量</label><input type="range" id="vol" min="0" max="100" step="1" value="70" aria-label="音量"></span>
+</div>
+<p class="foot">籌碼只是遊戲分數，沒有真錢。打到一半離開，下次打開會接著同一局。</p>
 
 <dialog id="helpDlg">
   <h2>怎麼玩 21 點</h2>
@@ -199,7 +259,6 @@ dialog .closebtn{width:100%;min-height:52px;font-size:18px;font-weight:900;borde
   </ul>
   <button type="button" class="closebtn" id="helpClose">知道了</button>
 </dialog>
-
 <script>
 'use strict';
 /*PURE-START*/
@@ -418,6 +477,7 @@ function flowSettle(state, rule){
   return state;
 }
 /*PURE-END*/
+
 
 /* ================= 音效 ================= */
 let AC = null, volLevel = 0.7;
@@ -652,6 +712,8 @@ function clearBets(){
 }
 
 /* ================= 畫面 ================= */
+
+/* ================= 畫面（新版：只換排版，規則與存檔不變） ================= */
 function setMsg(t, cls){
   const m = $('msg'); m.textContent = t;
   m.className = 'msg' + (cls ? ' '+cls : '');
@@ -666,60 +728,115 @@ function cardEl(c, faceDown, small){
   }
   return d;
 }
+function miniCardEl(c, faceDown){
+  const d = cardEl(c, faceDown, false);
+  d.className = 'card mini' + (faceDown?' back':'') + ((c && (c.s===1||c.s===2))?' red':'');
+  return d;
+}
+function chipStackHtml(amount){
+  if(!amount || amount<=0) return '';
+  const denoms=[500,100,50,10];
+  const imgs=[]; let rest=amount;
+  for(const d of denoms){ let n=Math.floor(rest/d); rest-=n*d; while(n-- >0 && imgs.length<3) imgs.push(d); if(imgs.length>=3) break; }
+  if(!imgs.length) imgs.push(10);
+  let h='<div class="betstack" aria-hidden="true">';
+  imgs.forEach((d,i)=>{ h+='<img src="art/chip-'+d+'.webp" alt="" style="top:'+(imgs.length-1-i)*3+'px" onerror="this.remove()">'; });
+  h+='<span'+(imgs.length>1?' class="nchip"':'')+'>'+amount+'</span></div>';
+  return h;
+}
+function arcTextFor(rObj){
+  let t='21 點 3 賠 2';
+  if(rObj.insurance) t+='　★　保險 2 賠 1';
+  return t;
+}
 function render(){
   $('bank').textContent = G.bank;
-  const noBet = G.spots.every(s=>!s.bet);
   $('bankHint').textContent = (G.bank<10 && (G.phase==='betting'||G.phase==='done') && G.spots.every(s=>!s.bet)) ? '（可以補領）' : '';
   const onTable = G.phase==='done' ? false : G.spots.some(s=>s.bet>0);
   $('btnRefill').disabled = !(G.bank<10 && !onTable && (G.phase==='betting'||G.phase==='done'));
   $('stats').textContent = '玩 ' + G.stats.played + ' 局・贏 ' + G.stats.won + ' 局・最高 ' + G.stats.best;
   $('variant').value = G.variant;
+  $('arcText').textContent = arcTextFor(rule());
+  /* 直式／橫式牌桌圖跟著螢幕切換 */
+  const tall = window.innerWidth < 900;
+  $('feltWide').hidden = tall; $('feltTall').hidden = !tall;
   /* 莊家 */
   const dc = $('dealerCards'); dc.innerHTML = '';
   if(G.dealer.cards.length===0){
-    dc.innerHTML = '<div class="card back small"></div>';
-    $('dealerPts').textContent = '—';
+    dc.appendChild(cardEl(null,true,true));
+    const p=$('dealerPts'); p.textContent='莊家 —'; p.className='hlabel';
   } else {
     G.dealer.cards.forEach((c,i)=>{
       const down = rule().holeCard && !G.dealer.revealed && i===1;
       dc.appendChild(cardEl(c, down, false));
     });
+    const p=$('dealerPts');
     if(rule().holeCard && !G.dealer.revealed){
-      $('dealerPts').textContent = handValue([G.dealer.cards[0]]).total + ' 點＋暗牌';
+      p.textContent = '莊家 ' + handValue([G.dealer.cards[0]]).total + ' 點＋暗牌';
     } else {
-      $('dealerPts').textContent = handValue(G.dealer.cards).total + ' 點';
+      p.textContent = '莊家 ' + handValue(G.dealer.cards).total + ' 點';
     }
+    p.className='hlabel';
   }
-  /* 每一門 */
-  const handsEl = $('hands'); handsEl.innerHTML = '';
+  /* 每一門（下注圈）：分牌多手時縮小牌面，正在玩的那手放大並亮起 */
+  const spotsEl = $('spots'); spotsEl.innerHTML = '';
   G.spots.forEach((sp, si)=>{
+    const box = document.createElement('div');
+    const isCurSpot = (G.phase==='playing' && G.curSpot===si);
+    const hasCards = sp.hands.some(h=>h.cards.length>0);
+    const spotBet = sp.hands.reduce((t,h)=>t+h.bet+(h.extraBet||0)+(h.freeBet||0),0);
+    const showBet = G.phase==='betting' ? sp.bet : spotBet;
+    box.className = 'spot' + (isCurSpot?' active':'') + (G.phase==='betting' && G.betSpot===si?' betpick':'') + (!hasCards && G.phase!=='betting' ? ' empty':'') + (sp.hands.length>1?' many':'');
+    box.dataset.spot = si;
+    box.setAttribute('role','button');
+    box.setAttribute('tabindex','0');
+    box.setAttribute('aria-label','第 '+(si+1)+' 門，下注 '+showBet+(isCurSpot?'，正在玩這一門':(G.phase==='betting' && G.betSpot===si?',現在下這門':'')));
+    let inner='';
     sp.hands.forEach((h, hi)=>{
-      const box = document.createElement('div');
       const isActive = G.phase==='playing' && G.curSpot===si && sp.activeIdx===hi && !h.done;
-      box.className = 'hand' + (isActive?' active':'') + (h.done?' done':'');
       const v = handValue(h.cards);
       const pts = h.cards.length ? (v.soft && h.cards.length>1 ? '軟 ' + v.total : v.total) : '—';
-      const betTxt = '自己出 ' + (h.bet + (h.extraBet||0)) + (h.freeBet? '＋免費 ' + h.freeBet : '') + (h.insuranceBet? '・保險 ' + h.insuranceBet : '');
-      let resultTxt = '';
+      let cls='hlabel';
+      if(h.result) cls += h.net>0?' win':(h.net<0?' lose':' push');
+      else if(isActive) cls += ' hot';
+      const label = (sp.hands.length>1 ? '第 '+(hi+1)+' 手 ' : '第 '+(si+1)+' 門 ') + pts + ' 點';
+      inner += '<span class="handmini'+(isActive?' cur':'')+(h.done?' done':'')+'" data-hand="'+hi+'"><span class="hcards"></span><span class="'+cls+'">'+label+'</span></span>';
       if(h.result){
-        const r = h.result;
-        const cls = h.net>0 ? 'win' : (h.net<0 ? 'lose' : 'push');
-        resultTxt = '<div class="result '+cls+'">'+r.note+'（'+(h.net>=0?'+':'')+h.net+'）</div>';
+        const r=h.result; const rc = h.net>0?'win':(h.net<0?'lose':'push');
+        inner += '<div class="result '+rc+'">'+r.note+'（'+(h.net>=0?'+':'')+h.net+'）</div>';
       }
-      box.dataset.spot = si;
-      box.classList.toggle('betpick', G.phase==='betting' && G.betSpot===si);
-      box.innerHTML = '<div class="hand-head"><span class="hand-name">第 '+(si+1)+' 門'+(sp.hands.length>1?' 第 '+(hi+1)+' 手':'')+'<span class="pts">'+pts+' 點</span></span><span class="hand-bet">'+betTxt+'</span></div>';
-      const cd = document.createElement('div'); cd.className='cards';
-      if(h.cards.length===0) cd.appendChild(cardEl(null,true,true));
-      else h.cards.forEach(c=>cd.appendChild(cardEl(c,false,sp.hands.length>1||G.spots.length>1)));
-      box.appendChild(cd);
-      if(resultTxt) box.insertAdjacentHTML('beforeend', resultTxt);
-      handsEl.appendChild(box);
     });
+    box.innerHTML = inner;
+    /* 補上每手的牌（先建構再放進對應的小格） */
+    const minis = box.querySelectorAll('.handmini');
+    sp.hands.forEach((h, hi)=>{
+      const host = minis[hi] ? minis[hi].querySelector('.hcards') : null;
+      if(!host) return;
+      const many = sp.hands.length>1;
+      if(h.cards.length===0){
+        /* 下注階段只顯示下注圈，不顯示空牌背 */
+        if(G.phase==='betting' || G.phase==='done') host.appendChild(miniCardEl(null,true));
+      } else {
+        h.cards.forEach(c=>{ host.appendChild(many ? miniCardEl(c,false) : cardEl(c,false,false)); });
+      }
+    });
+    /* 沒下注的門在玩牌階段不顯示（render 只畫有注的門，見下方過濾） */
+    box.insertAdjacentHTML('beforeend', chipStackHtml(showBet));
+    const betTxt = '下注 ' + showBet + (sp.hands.some(h=>h.insuranceBet)?'・保險 '+sp.hands.reduce((t,h)=>t+(h.insuranceBet||0),0):'') + (sp.hands.some(h=>h.freeBet)?'・免費 '+sp.hands.reduce((t,h)=>t+(h.freeBet||0),0):'');
+    const betDiv=document.createElement('div'); betDiv.className='spotbet'; betDiv.textContent=betTxt;
+    box.appendChild(betDiv);
+    spotsEl.appendChild(box);
   });
-  if(G.phase==='playing'){
-    const act = handsEl.querySelector('.hand.active');
-    if(act && window.innerWidth<900) act.scrollIntoView({block:'nearest'});
+  /* 玩牌／結算時只顯示有下注的門，避免空門占位 */
+  if(G.phase==='playing' || G.phase==='insurance'){
+    spotsEl.querySelectorAll('.spot').forEach((el,i)=>{
+      const sp=G.spots[i];
+      if(sp && !sp.hands.some(h=>h.cards.length>0)) el.style.display='none';
+    });
+    const visible=[...spotsEl.querySelectorAll('.spot')].filter(el=>el.style.display!=='none');
+    spotsEl.style.gridTemplateColumns = visible.length===1 ? '1fr' : '';
+  } else {
+    spotsEl.style.gridTemplateColumns='';
   }
   /* 下注列 */
   document.querySelectorAll('#spotBtns button').forEach(b=>{
@@ -729,7 +846,6 @@ function render(){
     ? G.spots.map((s,i)=>'第 '+(i+1)+' 門 '+(G.phase==='betting'? s.bet : s.hands.reduce((t,h)=>t+h.bet+(h.extraBet||0)+(h.freeBet||0),0)) + (i===G.betSpot && G.phase==='betting' ? ' ← 現在下這門':'')).join('・') + '。直接點那一門牌桌就可換下注門。'
     : '先選幾門。';
   $('betRow').style.display = (G.phase==='betting'||G.phase==='done') ? '' : 'none';
-
   /* 按鈕狀態 */
   const h = curHand();
   const playing = G.phase==='playing' && h && !h.done;
@@ -743,17 +859,21 @@ function render(){
   if(G.phase==='insurance'){
     $('btnDeal').disabled = false;
     $('btnDeal').textContent = '不買保險，開始';
+    $('btnDeal').classList.add('textbtn');
   } else {
     const anyBet = G.spots.some(s=>s.bet>0);
     $('btnDeal').disabled = !((G.phase==='betting'||G.phase==='done') && anyBet);
     $('btnDeal').textContent = G.phase==='done' ? '再來一局' : '發牌';
+    $('btnDeal').classList.toggle('textbtn', G.phase==='done');
   }
+  document.querySelectorAll('#denoms .chipbtn').forEach(b=>{ b.disabled = !(G.phase==='betting'||G.phase==='done'); });
   const cb = $('btnClearBet');
   if(cb) cb.disabled = !(G.phase==='betting' && G.spots.some(s=>s.bet>0));
   if(playing){
     setMsg('第 '+(G.curSpot+1)+' 門' + (sp.hands.length>1 ? ' 第 '+(sp.activeIdx+1)+' 手' : '') + '：要牌、停牌' + ($('btnDouble').disabled?'':'、加倍') + ($('btnSplit').disabled?'':'、分牌') + '。');
   }
 }
+addEventListener('resize', ()=>{ if(typeof G!=='undefined' && G) render(); });
 
 /* ================= 事件 ================= */
 $('spotBtns').addEventListener('click', e=>{
@@ -765,8 +885,8 @@ $('spotBtns').addEventListener('click', e=>{
   setMsg('共 ' + n + ' 門。點籌碼下注，直接點那一門牌桌可換下注門。');
   render(); save();
 });
-$('hands').addEventListener('click', e=>{
-  const box = e.target.closest('.hand[data-spot]'); if(!box) return;
+$('spots').addEventListener('click', e=>{
+  const box = e.target.closest('.spot[data-spot]'); if(!box) return;
   if(G.phase!=='betting') return;
   G.betSpot = Number(box.dataset.spot) || 0;
   setMsg('現在下注在第 '+(G.betSpot+1)+' 門。點籌碼放上去。');
@@ -858,6 +978,16 @@ $('vol').addEventListener('input', e=>{
   else if(G.phase==='done') setMsg('看完結果，按「再來一局」或改下注再發牌。');
   else setMsg('選好幾門、放好籌碼，按「發牌」開始。');
 })();
+
+$('spots').addEventListener('keydown', e=>{
+  if(e.key!=='Enter' && e.key!==' ') return;
+  const box = e.target.closest('.spot[data-spot]'); if(!box) return;
+  e.preventDefault();
+  if(G.phase!=='betting' && G.phase!=='done') return;
+  G.betSpot = Number(box.dataset.spot) || 0;
+  setMsg('現在下注在第 '+(G.betSpot+1)+' 門。點籌碼放上去。');
+  render();
+});
 </script>
 <script src="../play.js" data-game="blackjack"></script>
 </body>
