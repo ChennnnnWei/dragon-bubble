@@ -9,8 +9,8 @@
 //   added 上架日期（7 天內會顯示「新」）
 //   progress 可以不寫：讀取玩家在這台電腦上的進度，回傳 [標題, 內容]
 //   news 更新消息，新的放最上面。title 開頭一定要寫版本號（例如「v1.2 修正」），text 每句用「。」分開，會變成一條一條
-self.VERSION = '1.69'; // 平台版本，每次更新都要改，會顯示在標題旁邊
-self.NOTE = '「末日生存者」新增塔防模式：在路邊蓋塔，守住 10 波怪物。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
+self.VERSION = '1.70'; // 平台版本，每次更新都要改，會顯示在標題旁邊
+self.NOTE = '21 點換上全新的綠色牌桌和圓按鈕。'; // 這次更新的一句話，每次都要改，會出現在更新提醒裡
 self.PROGRAM_NEW = '1.8'; // 最新的程式（exe）版本，出新程式時要改，v1.6 以前的舊程式會跳提醒，v1.7 以後會自己更新
 self.PROGRAM_NOTE = '換成新的 LOGO 圖示，以後程式也能自己更新。'; // 新程式多了什麼
 // 意見回饋&BUG：api 是 Google 小程式的網址，負責把回報寫進表格。form 是表格，玩家只能看
@@ -192,12 +192,13 @@ self.GAMES = [
       { date: '2026-12-31', title: 'v1.0 上架', text: '玩到一半離開會自動存檔，下次打開接著玩。' }],
   },
   {
-    id: 'blackjack', name: '21 點', version: '1.0', url: 'blackjack/index.html', cat: 'card',
+    id: 'blackjack', name: '21 點', version: '1.1', url: 'blackjack/index.html', cat: 'card',
     icon: 'img/blackjack-icon.webp', cover: 'img/blackjack-cover.webp', added: '2027-01-02',
     intro: '同一張桌一次下 1 到 3 門，對同一個莊家。美式、英式、西班牙、免加註四種規則可以換。',
     tags: ['單人', '紙牌', '四種規則'],
     progress() { const s = JSON.parse(localStorage.getItem('blackjack-save-v1') || 'null'); return s && s.stats ? [`籌碼 ${s.bank}`, `玩 ${s.stats.played} 局，贏 ${s.stats.won} 局`] : ['籌碼 1000', '還沒有']; },
     news: [
+      { date: '2027-01-03', title: 'v1.1 換上新牌桌', text: '整個畫面變成綠色牌桌，按鈕改成金屬邊的圓按鈕，籌碼直接放在金圈裡，結算時每一門的輸贏更清楚。規則、賠率和存檔都沒變，打到一半的局會接著玩。（Manus 和 Claude 合作）' },
       { date: '2027-01-02', title: 'v1.0 上架', text: '美式、英式、西班牙、免加註四種規則，同一張桌可以同時開 1 到 3 門。籌碼共用，輸光可以補領。打到一半離開，下次打開接著玩。' }],
   },
   {
