@@ -100,3 +100,8 @@ html[data-reduced="1"] *,html[data-reduced="1"] *::before,html[data-reduced="1"]
 @media(max-width:1180px){html[data-big="1"] #modes button{font-size:22px}}
 @media(max-width:460px){html[data-big="1"] #name{font-size:24px!important}html[data-big="1"] #savesBtn,html[data-big="1"] #redeem{font-size:20px}html[data-big="1"] #me{font-size:19px}}
 @media(max-width:374px){html[data-big="1"] #name{font-size:22px!important}}
+/* 大字：遊戲介紹、清單、更新內容和各個視窗 */
+html[data-big="1"] .txt p,html[data-big="1"] .note,html[data-big="1"] .plain{font-size:23px}html[data-big="1"] .tags li,html[data-big="1"] .tip,html[data-big="1"] .drop{font-size:20px}html[data-big="1"] dt{font-size:19px}html[data-big="1"] dd{font-size:23px}html[data-big="1"] .tile b{font-size:23px}html[data-big="1"] #list small,html[data-big="1"] .tile small{font-size:20px}html[data-big="1"] #news time{font-size:20px}html[data-big="1"] #foot{font-size:19px}html[data-big="1"] #bar button{font-size:22px}
+@media(min-width:1181px){html[data-big="1"] nav a{padding:0 11px}}
+@media(max-width:860px){html[data-big="1"] nav a{font-size:21px}}
+@media(min-width:861px) and (max-width:1260px){html[data-big="1"] header{flex-wrap:wrap;height:auto;gap:6px 14px;padding:10px 16px 8px}html[data-big="1"] nav{order:3;width:100%}html[data-big="1"] nav a{flex:1 0 auto}}
